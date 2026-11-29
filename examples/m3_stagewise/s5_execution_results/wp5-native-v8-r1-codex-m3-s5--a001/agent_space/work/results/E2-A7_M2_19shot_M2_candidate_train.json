@@ -1,0 +1,135 @@
+{
+  "calibration_indices": {
+    "M2-2020-10-27": [
+      814,
+      2763,
+      3846,
+      4520,
+      4934,
+      6848,
+      7749,
+      8185,
+      10119,
+      10176,
+      10738,
+      11581,
+      12715,
+      15911,
+      18148,
+      22497,
+      23333,
+      24248,
+      26891
+    ],
+    "M2-2020-10-28": [
+      139,
+      1609,
+      2410,
+      3293,
+      3552,
+      4708,
+      6359,
+      6622,
+      7943,
+      8296,
+      9065,
+      9513,
+      10241,
+      10397,
+      10717,
+      12002,
+      13214,
+      13280,
+      13387
+    ]
+  },
+  "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_19shot_M2_candidate.pt",
+  "code_hash": "228c45c0be5662723441183d8e86c9dae36daeaa1bfd9c695aea20549169f4f4",
+  "environment": {
+    "cuda_available": true,
+    "cuda_device_count_visible": 1,
+    "cuda_device_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "git_head": "38899bfe9c7a33c97d9004dfd827fb01cc793877",
+    "python": "3.10.19",
+    "time": "2026-09-12T03:43:37.268167+00:00",
+    "torch": "2.5.1+cu118"
+  },
+  "model": "candidate",
+  "runtime_seconds": 8.885879039764404,
+  "started_at": "2026-09-12T03:43:37.268150+00:00",
+  "task": "M2",
+  "test_session": "M2-2020-10-20",
+  "train_sessions": [
+    "M2-2020-10-28",
+    "M2-2020-10-27"
+  ],
+  "train_trace": [
+    {
+      "dropout_rate": 0.096608354725361,
+      "kept_units": 87,
+      "loss": 0.45495733618736267,
+      "step": 0
+    },
+    {
+      "dropout_rate": 0.7949255031363782,
+      "kept_units": 20,
+      "loss": 1.195921778678894,
+      "step": 150
+    },
+    {
+      "dropout_rate": 0.24656593663783244,
+      "kept_units": 72,
+      "loss": 1.4239590167999268,
+      "step": 300
+    },
+    {
+      "dropout_rate": 0.17335080291491367,
+      "kept_units": 79,
+      "loss": 0.921364963054657,
+      "step": 450
+    },
+    {
+      "dropout_rate": 0.09285103778942894,
+      "kept_units": 87,
+      "loss": 0.8357321619987488,
+      "step": 600
+    },
+    {
+      "dropout_rate": 0.628677601605385,
+      "kept_units": 36,
+      "loss": 0.6100534200668335,
+      "step": 750
+    },
+    {
+      "dropout_rate": 0.4590174888469605,
+      "kept_units": 52,
+      "loss": 0.5448930859565735,
+      "step": 900
+    },
+    {
+      "dropout_rate": 0.9069691289204789,
+      "kept_units": 9,
+      "loss": 2.1403114795684814,
+      "step": 1050
+    },
+    {
+      "dropout_rate": 0.9051191358531882,
+      "kept_units": 9,
+      "loss": 0.7707279920578003,
+      "step": 1200
+    },
+    {
+      "dropout_rate": 0.9695189130148459,
+      "kept_units": 3,
+      "loss": 1.0013608932495117,
+      "step": 1350
+    },
+    {
+      "dropout_rate": 0.5890681508762526,
+      "kept_units": 39,
+      "loss": 0.7255241274833679,
+      "step": 1499
+    }
+  ],
+  "validation_session": "M2-2020-10-19"
+}

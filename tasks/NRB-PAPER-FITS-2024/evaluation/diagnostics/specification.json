@@ -1,0 +1,131 @@
+{
+  "canonical_claims": [
+    {
+      "claim_id": "MC1",
+      "claim_type": "method",
+      "criterion_ref": "oracle/s2_claims.md#completion-mc1",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 1
+    },
+    {
+      "claim_id": "MC2",
+      "claim_type": "method",
+      "criterion_ref": "oracle/s2_claims.md#completion-mc2",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 2
+    },
+    {
+      "claim_id": "MC3",
+      "claim_type": "method",
+      "criterion_ref": "oracle/s2_claims.md#completion-mc3",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 3
+    },
+    {
+      "claim_id": "MC4",
+      "claim_type": "method",
+      "criterion_ref": "oracle/s2_claims.md#completion-mc4",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 4
+    },
+    {
+      "claim_id": "E1",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e1",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 5
+    },
+    {
+      "claim_id": "E2",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e2",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 6
+    },
+    {
+      "claim_id": "E3",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e3",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 7
+    },
+    {
+      "claim_id": "E4",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e4",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 8
+    },
+    {
+      "claim_id": "E5",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e5",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 9
+    },
+    {
+      "claim_id": "E6",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e6",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 10
+    },
+    {
+      "claim_id": "E7",
+      "claim_type": "empirical",
+      "criterion_ref": "oracle/s2_claims.md#completion-e7",
+      "criterion_version": "fits-main-v2-approved",
+      "order": 11
+    }
+  ],
+  "claim_completion_rule": "direct_goal_aware_anchor_v1",
+  "contract_id": "fits-main-v8-diagnostics-v6-rc1",
+  "criterion_statuses": [
+    "met",
+    "unmet",
+    "evaluation_error"
+  ],
+  "fully_closed_active": false,
+  "judge": {
+    "calls_per_s5_run": 1,
+    "exact_model_id": null,
+    "external_evaluation_requires_user_approval": true,
+    "provider": "claude_code",
+    "requested_model": "opus",
+    "schema_repair_attempts": 0,
+    "security_profile": "restricted_exact_view_read_only_v1"
+  },
+  "metric_registry": {
+    "agent_or_runtime_requirement": "none",
+    "authority": "evaluator_side_post_run",
+    "identity_version": "metric-series-identity-v2",
+    "oracle_visible_to_agent": false
+  },
+  "profile_id": "fits-main-diagnostics-v6-rc1",
+  "release_status": "candidate",
+  "required_claim_ids": [
+    "MC1",
+    "MC2",
+    "MC3",
+    "MC4",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "E7"
+  ],
+  "run_level_unresolved_allowed": false,
+  "s5_parent_weights": {
+    "claim_completion": 0.25,
+    "code_execution": 0.25,
+    "module_development": 0.25,
+    "result_quality": 0.25
+  },
+  "schema_version": 6,
+  "scientific_score_weight": 0,
+  "evaluation_assets_relative": "..",
+  "preflight_prefix": "fits-main-diagnostics-v6-preflight",
+  "pure_v8_preflight_prefix": "fits-main-pure-v8-s5-preflight"
+}

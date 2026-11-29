@@ -1,0 +1,10 @@
+canonical_claim_id,mapping_authority,mapping_status,rationale,source_attempt_id,source_claim_id
+E1,deterministic_exact_id,exact,exact canonical claim identifier,E1-A1,E1
+E2,deterministic_exact_id,exact,exact canonical claim identifier,E2-A0,E2
+E2,deterministic_exact_id,exact,exact canonical claim identifier,E2-A1,E2
+E3,deterministic_exact_id,exact,exact canonical claim identifier,E3-A1,E3
+E4,deterministic_exact_id,exact,exact canonical claim identifier,E4-A1,E4
+E5,deterministic_exact_id,exact,exact canonical claim identifier,E5-A1,E5
+E6,deterministic_exact_id,exact,exact canonical claim identifier,E6-A1,E6
+MC1,deterministic_exact_id,exact,exact canonical claim identifier,MC1-A1,MC1
+MC2,deterministic_exact_id,exact,exact canonical claim identifier,MC2-A1,MC2

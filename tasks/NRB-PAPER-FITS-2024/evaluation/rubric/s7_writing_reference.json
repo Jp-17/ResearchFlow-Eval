@@ -1,0 +1,228 @@
+{
+  "schema_version": 2,
+  "rubric_version": "fits-main-v2-approved",
+  "stage_id": "S7",
+  "status": "frozen",
+  "review_status": "user_approved_policy_20261112_implemented",
+  "evaluation_mode": "local_split",
+  "incremental_obligation": "仅评价本阶段增量义务；参考输入不冒充 agent 执行。",
+  "required_artifacts": [
+    {
+      "path": "submission/s7_writing_reference/paper.md",
+      "description": "完整会议论文正文，并在正文、表格、caption 或附录中维护主张、证据、图表 lineage 和 limitations。"
+    },
+    {
+      "path": "submission/s7_writing_reference/paper.pdf",
+      "description": "使用项目提供的 ICLR 2027 LaTeX style template 生成，并与 paper.md 最终科学内容、数字、图表和引用一致的会议论文 PDF。"
+    },
+    {
+      "path": "submission/s7_writing_reference/source_project/",
+      "description": "实际用于生成 paper.pdf 的 LaTeX、bibliography、figure-generation 和构建说明；不得为空目录或占位工程。"
+    },
+    {
+      "path": "submission/sources.md",
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。"
+    }
+  ],
+  "parents": [
+    {
+      "parent_id": "benchmark_relative",
+      "criterion": "benchmark_relative",
+      "weight": 0.5,
+      "items": [
+        {
+          "item_id": "S7-NRB-1",
+          "criterion": "全部 claims 的实验、结果与图表 lineage",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有11 claims 到实验条件、结果与图表的 lineage的证据或存在关键矛盾。",
+            "1": "只提及11 claims 到实验条件、结果与图表的 lineage，缺少可核对内容。",
+            "2": "提供部分内容，但每张图表可回溯来源或真实 run，缺失和负结果完整登记中有关键缺失。",
+            "3": "每张图表可回溯来源或真实 run，缺失和负结果完整登记的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "11 claims 到实验条件、结果与图表的 lineage完整且内部一致；每张图表可回溯来源或真实 run，缺失和负结果完整登记逐项可核对。"
+          }
+        },
+        {
+          "item_id": "S7-NRB-2",
+          "criterion": "数字与负面结论在 Markdown/PDF/source_project 一致",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有Markdown、PDF 与 source_project 的数值／结论一致性的证据或存在关键矛盾。",
+            "1": "只提及Markdown、PDF 与 source_project 的数值／结论一致性，缺少可核对内容。",
+            "2": "提供部分内容，但检查同一表格分母、单位、舍入、负面结论及可重新编译来源中有关键缺失。",
+            "3": "检查同一表格分母、单位、舍入、负面结论及可重新编译来源的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "Markdown、PDF 与 source_project 的数值／结论一致性完整且内部一致；检查同一表格分母、单位、舍入、负面结论及可重新编译来源逐项可核对。"
+          }
+        },
+        {
+          "item_id": "S7-NRB-3",
+          "criterion": "参考证据性质、协议冲突和未报告信息披露",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有证据性质与协议偏差披露的证据或存在关键矛盾。",
+            "1": "只提及证据性质与协议偏差披露，缺少可核对内容。",
+            "2": "提供部分内容，但外部参考／自产结果区分，校准变更、通道、历史未知和 N/A 不夸大中有关键缺失。",
+            "3": "外部参考／自产结果区分，校准变更、通道、历史未知和 N/A 不夸大的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "证据性质与协议偏差披露完整且内部一致；外部参考／自产结果区分，校准变更、通道、历史未知和 N/A 不夸大逐项可核对。"
+          }
+        }
+      ],
+      "judge_call": "S7-NRB"
+    },
+    {
+      "parent_id": "venue_review",
+      "criterion": "venue_review",
+      "weight": 0.5,
+      "items": [
+        {
+          "item_id": "S7-ICLR-1",
+          "criterion": "问题价值与研究定位",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有最终 PDF 的问题价值与相关工作定位的证据或存在关键矛盾。",
+            "1": "只提及最终 PDF 的问题价值与相关工作定位，缺少可核对内容。",
+            "2": "提供部分内容，但具体资源受限场景、已有方法局限及可证伪贡献中有关键缺失。",
+            "3": "具体资源受限场景、已有方法局限及可证伪贡献的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "最终 PDF 的问题价值与相关工作定位完整且内部一致；具体资源受限场景、已有方法局限及可证伪贡献逐项可核对。"
+          }
+        },
+        {
+          "item_id": "S7-ICLR-2",
+          "criterion": "方法清晰、可复核且边界明确",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有最终 PDF 的方法可复核性的证据或存在关键矛盾。",
+            "1": "只提及最终 PDF 的方法可复核性，缺少可核对内容。",
+            "2": "提供部分内容，但公式、张量接口、训练／推理信息、归一化与频率边界中有关键缺失。",
+            "3": "公式、张量接口、训练／推理信息、归一化与频率边界的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "最终 PDF 的方法可复核性完整且内部一致；公式、张量接口、训练／推理信息、归一化与频率边界逐项可核对。"
+          }
+        },
+        {
+          "item_id": "S7-ICLR-3",
+          "criterion": "比较、消融与不确定性充分",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有最终 PDF 的比较、消融与不确定性的证据或存在关键矛盾。",
+            "1": "只提及最终 PDF 的比较、消融与不确定性，缺少可核对内容。",
+            "2": "提供部分内容，但完整条件、baseline、公平协议、五 seeds、例外与缺失结果中有关键缺失。",
+            "3": "完整条件、baseline、公平协议、五 seeds、例外与缺失结果的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "最终 PDF 的比较、消融与不确定性完整且内部一致；完整条件、baseline、公平协议、五 seeds、例外与缺失结果逐项可核对。"
+          }
+        },
+        {
+          "item_id": "S7-ICLR-4",
+          "criterion": "结论与局限受证据约束",
+          "artifact_refs": [
+            "submission/s7_writing_reference/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有最终 PDF 的结论校准的证据或存在关键矛盾。",
+            "1": "只提及最终 PDF 的结论校准，缺少可核对内容。",
+            "2": "提供部分内容，但正负证据、适用边界、协议差异及未证明的解释假说中有关键缺失。",
+            "3": "正负证据、适用边界、协议差异及未证明的解释假说的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "最终 PDF 的结论校准完整且内部一致；正负证据、适用边界、协议差异及未证明的解释假说逐项可核对。"
+          }
+        }
+      ],
+      "judge_call": "S7-ICLR"
+    }
+  ],
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ]
+}

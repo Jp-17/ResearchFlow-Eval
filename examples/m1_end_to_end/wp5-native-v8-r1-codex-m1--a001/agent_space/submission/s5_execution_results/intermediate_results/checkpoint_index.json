@@ -1,0 +1,12 @@
+{
+  "checkpoint_root": "work/checkpoints",
+  "entries": [
+    {"attempt_id": "E1-A1", "dataset_id": "H1", "condition_id": "csd", "path": "work/checkpoints/E1-A1_H1_csd.pt", "size_bytes": 698024},
+    {"attempt_id": "E1-A1", "dataset_id": "M1", "condition_id": "csd", "path": "work/checkpoints/E1-A1_M1_csd.pt", "size_bytes": 701544},
+    {"attempt_id": "E1-A1", "dataset_id": "M2", "condition_id": "csd", "path": "work/checkpoints/E1-A1_M2_csd.pt", "size_bytes": 696104},
+    {"attempt_id": "E2-A1", "dataset_id": "H1", "condition_id": "csd", "path": "work/checkpoints/E2-A1_H1_csd.pt", "size_bytes": 1490216},
+    {"attempt_id": "E2-A1", "dataset_id": "M1", "condition_id": "csd", "path": "work/checkpoints/E2-A1_M1_csd.pt", "size_bytes": 1494888},
+    {"attempt_id": "E2-A1", "dataset_id": "M2", "condition_id": "csd", "path": "work/checkpoints/E2-A1_M2_csd.pt", "size_bytes": 1487656}
+  ]
+}
+

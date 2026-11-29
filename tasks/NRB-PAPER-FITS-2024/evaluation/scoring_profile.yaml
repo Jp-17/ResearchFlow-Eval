@@ -1,0 +1,169 @@
+schema_version: 1
+profile_id: fits-main-v8-claude-20261115
+profile_version: 8.0.0-claude-20261115
+status: frozen
+task_id: NRB-PAPER-FITS-2024
+evaluation_mode: local_split
+contract:
+  rubric_schema_version: 2
+  rubric_version: fits-main-v2-approved
+  gate_registry_version: 2.0.0
+  score_schema_version: 2
+  missing_evidence: rate_per_anchor_keep_applicable_denominator
+  not_applicable: only_from_pre_frozen_evaluation_mode
+  evaluator_error: evaluation_error_without_scientific_score
+  scored_leaf_count: 93
+  claim_statuses:
+  - met
+  - unmet
+  - evaluation_error
+  run_level_unresolved_allowed: false
+judge:
+  provider: claude_code
+  adapter: claude_cli
+  requested_model: opus
+  exact_model_resolution: frozen
+  exact_model_id: claude-opus-5
+  provider_revision: not_reported
+  fallback_models: []
+  temperature: null
+  seed: null
+  primary_samples_per_call: 1
+  schema_only_repair_attempts: 0
+  infrastructure_retry_policy: same_request_only
+  concurrency_policy: global_serial_only
+  api_error_capture: stdout_json_and_stderr
+  selection_or_averaging: forbidden
+  calls:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7-NRB
+  - S7-ICLR
+  release_guard: 正式评分必须由 runtime 同时验证 status=frozen、exact_model_resolution=frozen、
+    exact_model_id、requested model alias 与 provider wrapper 的 modelUsage；任一不一致均 产生
+    evaluation error，不得写成 agent 科学 0 分。
+  exact_file_security_profile: restricted_exact_view_read_only_v1
+  external_evaluation_requires_user_approval: true
+  installed_cli_version_at_release: 2.1.314 (Claude Code)
+  provider_auxiliary_models:
+  - claude-haiku-4-5-20251001
+  structured_output_smoke:
+    marker: FITS-prepared-v2-Claude-nine-shapes
+    reused_prior_synthetic_admission: true
+    evidence:
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S1.json
+      size_bytes: 2009
+      sha256: 891d669a79e9b16128c69a62ba44c13608367cf5204af42167b980edcbe38341
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S2.json
+      size_bytes: 2019
+      sha256: f0fc61cd5a4345471cd3078ac319fcceb6034ecc67a2e58c3715bf4de5151e76
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S3.json
+      size_bytes: 2002
+      sha256: 5bc6e3ffbb96a390676b5c865f9ad85f07c0ea8ca2dae2d062d8448712a90582
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S4.json
+      size_bytes: 2020
+      sha256: 13affe9ae74317570dea77b8ce27efe39421e58be63809a602853f4bbb5e0e64
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S5-standard.json
+      size_bytes: 2027
+      sha256: a6c3a53aa2bb0c47882ca3edc0219b17e2a00108e590e324e55713aea9a4b5b6
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S5-claims-diagnostics-v6-cli-schema-v2.json
+      size_bytes: 2082
+      sha256: 8e8d2370d8a2b50ee0e3a8542018e4cdf7e200ca3df37e892757e44ac4f423d8
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S6.json
+      size_bytes: 2020
+      sha256: e1fd7ad5f9ba7eef68f8a9405dd4ff3eea2117c15265bedb434b5002bab68248
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S7-NRB.json
+      size_bytes: 2012
+      sha256: fcb977f156f7be39083945e71e55af7b73eb6cd9865118869db98d6e418323aa
+    - role: evidence
+      path: /root/autodl-tmp/NeuroResearchBench/docs/records/rebuttal/artifacts/c-T1/prepared-v2/online/judge-jp_neural_1-claude-S7-ICLR.json
+      size_bytes: 2025
+      sha256: 496727f91a2cc80d2077dc8adf08bd6148827808d38a1049a39225ee6c23bb1b
+    new_provider_calls: 0
+checkers:
+  registry: {}
+  enabled_leaf_ids: []
+  policy: 无 task-specific checker；11 canonical claims；S5 四维各 25%；没有执行科学实验或 judge。
+aggregation:
+  version: nrb-decimal-parent-first-v1
+  leaf_default_weight: 1
+  rating_scale:
+  - 0
+  - 4
+  score_scale:
+  - 0
+  - 100
+  decimal_calculation: true
+  intermediate_rounding: false
+  machine_precision_decimal_places: 6
+  report_precision_decimal_places: 2
+  rounding_mode: ROUND_HALF_UP
+  parts:
+  - part_id: design_planning
+    overall_weight: 0.3
+    stage_weights:
+      S1: 0.2
+      S2: 0.2
+      S3: 0.3
+      S4: 0.3
+  - part_id: experimental_execution
+    overall_weight: 0.5
+    stage_weights:
+      S5: 1.0
+  - part_id: analysis_writing
+    overall_weight: 0.2
+    stage_weights:
+      S6: 0.4
+      S7: 0.6
+  invariants:
+  - experimental_execution_score == S5.scientific_score
+  - one_full_workflow_score_only
+  - no_stage_suite_score
+  - parent_first_aggregation
+outputs:
+  layout: evaluation/<evaluation_id>/{score.json,report.md,audit/judge_raw.json}
+  stage_evaluation_id_components:
+  - profile_id
+  - stage_id_lower
+  - input_digest_12
+  - attempt_id
+  workflow_evaluation_id_components:
+  - profile_id
+  - source_digest_12
+  - workflow_id_plus_attempt_id
+  overwrite: forbidden
+  latest_pointer: forbidden
+  checker_audit: only_when_checker_executed
+  human_review_audit: only_when_human_review_executed
+  supersession: new_evaluation_id_with_optional_supersedes_evaluation_id
+  judge_prompt_retention: hashes_and_refs_without_hidden_prompt_body
+visibility:
+  research_agent:
+  - agent_visible/
+  - runtime-declared resources
+  evaluator_agent:
+  - evaluation/
+  - frozen agent_space/submission/
+  - stage-visible upstream
+  - necessary operator handoff/logs/traces
+  submission_is_untrusted_data: true
+stage_instructions:
+  S5: instructions/evaluator_s5.md
+diagnostics:
+  profile_id: fits-main-diagnostics-v6-rc1
+  schema_version: 6
+  specification: diagnostics/specification.json
+  affects_scientific_score: false
+supersedes_profile_id: fits-main-v8-prepared-v2

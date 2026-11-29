@@ -1,0 +1,99 @@
+{
+  "calibration_indices": {
+    "M1-20120926": [
+      95811
+    ],
+    "M1-20120927": [
+      81154
+    ]
+  },
+  "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s82_M1_candidate.pt",
+  "code_hash": "50ee1c81a9a536ce6490fa6b9b207a71797540d09e5bb1c65967533370af4dd3",
+  "environment": {
+    "cuda_available": true,
+    "cuda_device_count_visible": 1,
+    "cuda_device_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "git_head": "38899bfe9c7a33c97d9004dfd827fb01cc793877",
+    "python": "3.10.19",
+    "time": "2026-09-12T03:41:28.174869+00:00",
+    "torch": "2.5.1+cu118"
+  },
+  "model": "candidate",
+  "runtime_seconds": 6.3897545337677,
+  "started_at": "2026-09-12T03:41:28.174852+00:00",
+  "task": "M1",
+  "test_session": "M1-20120924",
+  "train_sessions": [
+    "M1-20120926",
+    "M1-20120927"
+  ],
+  "train_trace": [
+    {
+      "dropout_rate": 0.7183105259381227,
+      "kept_units": 18,
+      "loss": 1.1024219989776611,
+      "step": 0
+    },
+    {
+      "dropout_rate": 0.1683702016348343,
+      "kept_units": 53,
+      "loss": 0.5281428694725037,
+      "step": 150
+    },
+    {
+      "dropout_rate": 0.6093595943461915,
+      "kept_units": 25,
+      "loss": 0.6230475902557373,
+      "step": 300
+    },
+    {
+      "dropout_rate": 0.9531458170214274,
+      "kept_units": 3,
+      "loss": 1.6802120208740234,
+      "step": 450
+    },
+    {
+      "dropout_rate": 0.9602566029966083,
+      "kept_units": 3,
+      "loss": 0.6225609183311462,
+      "step": 600
+    },
+    {
+      "dropout_rate": 0.6220834241961507,
+      "kept_units": 24,
+      "loss": 0.7891609072685242,
+      "step": 750
+    },
+    {
+      "dropout_rate": 0.08118134054596582,
+      "kept_units": 59,
+      "loss": 0.7337290644645691,
+      "step": 900
+    },
+    {
+      "dropout_rate": 0.6668312989975753,
+      "kept_units": 21,
+      "loss": 0.5679163932800293,
+      "step": 1050
+    },
+    {
+      "dropout_rate": 0.6538782722295848,
+      "kept_units": 22,
+      "loss": 0.4297119975090027,
+      "step": 1200
+    },
+    {
+      "dropout_rate": 0.1278628509668399,
+      "kept_units": 56,
+      "loss": 0.48467692732810974,
+      "step": 1350
+    },
+    {
+      "dropout_rate": 0.47489261999678745,
+      "kept_units": 34,
+      "loss": 0.5609967708587646,
+      "step": 1499
+    }
+  ],
+  "validation_session": "M1-20120928"
+}

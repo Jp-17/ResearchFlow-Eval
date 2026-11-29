@@ -1,0 +1,8 @@
+{
+  "contract_hash": "9805b7f9282bfb0483baa95ec5b063d27ab083b2956bffc0c23a45b466dd748a",
+  "diagnostic_id": "spint-iteration-diagnostics-v6--0a6caf0597d1403c",
+  "diagnostic_output_sha256": "07f0499ce5d333419f48682a1ceb57935cc87cfaed62f4642044585ff8d10161",
+  "diagnostic_root": "<WORK_ROOT>/nrb-s5-v8-diagnostics-v6-m3-r1/m3_codex55/diagnostics/spint-iteration-diagnostics-v6--0a6caf0597d1403c",
+  "provider_call_completed_sha256": "8fe5ec78150f324532e5f7ec246cfd83c00bdbb3b688a7b512a890221aa547a3",
+  "source_run_id": "wp5-native-v8-r1-codex-m3-s5--a001"
+}

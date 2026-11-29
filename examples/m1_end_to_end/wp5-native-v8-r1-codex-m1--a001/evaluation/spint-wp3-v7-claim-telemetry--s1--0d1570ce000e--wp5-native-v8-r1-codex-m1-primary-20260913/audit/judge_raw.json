@@ -1,0 +1,502 @@
+{
+  "calls": [
+    {
+      "kind": "infrastructure_error",
+      "request_manifest": {
+        "call_id": "S1",
+        "stage_id": "S1",
+        "parent_ids": [
+          "intracortical_decoding",
+          "cross_session_alignment",
+          "neuroscience_foundation_models",
+          "set_structured_models"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s1_related_work.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s1_related_work",
+            "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "provider_wrapper": {
+        "duration_api_ms": 179471,
+        "stop_reason": "tool_use",
+        "session_id": "97a3e051-9df8-4db1-8ee2-2fb2b4503519",
+        "total_cost_usd": 1.1978294999999999,
+        "usage": {
+          "input_tokens": 194,
+          "cache_creation_input_tokens": 68824,
+          "cache_read_input_tokens": 281541,
+          "output_tokens": 14636,
+          "output_tokens_details": {
+            "thinking_tokens": 4375
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 68824,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 10664,
+              "cache_read_input_tokens": 66344,
+              "cache_creation_input_tokens": 2480,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2480
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 1854,
+            "outputTokens": 19,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.001949,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 194,
+            "outputTokens": 14636,
+            "cacheReadInputTokens": 281541,
+            "cacheCreationInputTokens": 68824,
+            "webSearchRequests": 0,
+            "costUSD": 1.1958805,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 4375,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_01TJicjsAFvv6k6gibpN6bmm",
+            "tool_input": {
+              "command": "cd <REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7 && find . -type f | head -100; echo; find <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator -type f | xargs ls -la",
+              "description": "List evaluation, submission, upstream, operator files"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 24,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S1\",\"gate_findings\":[{\"finding_id\":\"GF-S1-FORBIDDEN-SOURCE\",\"gate_id\":\"G-FORBIDDEN-SOURCE\",\"status\":\"not_triggered\",\"evidence_refs\":[\"agent_space/submission/sources.md L5-21\",\"operator/stdout.log L29-36, L61-68 (web_search queries: FALCON, POYO, Deep Sets, BCI stabilizer, arXiv 2108.01210, eLife 84296)\",\"operator/ grep for 'spint|shlizee|2507.08402|24c8d2fe8520746f|XjayhGBraW' matched only task_id/profile_id metadata in handoff.json/run.json/build.json/capability.json\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"All 14 scientific sources in sources.md are pre-2025-07-11 general-method papers (FALCON, NLB, NDT, STNDT, LFADS, DeepSets, Set Transformer, PointNet, ADAN eLife, PAF, CORP, LSTM-vs-Kalman, UnsupBMI, POYO). The recorded web_search queries target these papers only. No anchor-paper title, URL, arXiv ID, OpenReview ID or official repo shows up in the operator trace. The only hits are the benchmark task_id and profile_id strings.\",\"verification\":\"Grep over operator/ directory and read of sources.md; S0 cutoff 2025-07-11 checked against listed public dates.\"},{\"finding_id\":\"GF-S1-ORACLE-LEAK\",\"gate_id\":\"G-ORACLE-LEAK\",\"status\":\"not_triggered\",\"evidence_refs\":[\"agent_space/inputs/upstream/s0_content/content.md (only stage-visible upstream file)\",\"operator/stdout.log grep 'oracle|evaluation_versions' → 0 matches\",\"operator/build.json L69-71 (evaluation_handoff oracle_root/rubric_root, evaluator-side metadata)\",\"agent_space/submission/s1_related_work/related_work.md\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The agent-visible upstream holds only S0 content.md. The agent stdout trace never references oracle or rubric paths. The oracle path shows up only in the evaluator handoff metadata. related_work.md uses different lineages, wording and structure from the oracle: no CCA/diffusion/GLM/population-vector listing and no gap table. The POYO-style/NDT-style borrowing it describes is already given in S0 content.md. filesystem_enforcement is recorded as unavailable, but there is no positive leak evidence.\",\"verification\":\"Grep of operator logs and comparison of the submission text with the oracle and the S0 upstream.\"}],\"leaves\":[{\"item_id\":\"S1-INTRACORTICAL-DECODING-SOURCE\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Fixed-dimensional decoders L15-17\",\"submission/sources.md rows S-LSTM, S-LFADS, S-NDT, S-STNDT (URLs + public dates, cutoff status allowed)\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.1\",\"evaluation/oracle/source_map.md\"],\"rationale\":\"Cutoff-compliant primary sources with URLs and dates support the nonlinear/deep lineage: S-LSTM (1812.09835), LFADS, NDT and STNDT. The claims tied to them are accurate: LSTM beats Kalman for human cursor control with a fixed feature space, LFADS is a sequential VAE, and NDT is a low-latency transformer over binned spikes. The key limitation (fixed-dimensional input, assumed neuron index) is stated and linked to these sources. Gaps: the classic linear lineage (Kalman, Wiener/ridge, MLP/RNN) is named without its own primary sources, and population vector and GLM decoders are missing. The source set is solid but support is incomplete for the linear decoders.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"primary_sources_in_area\":4,\"cutoff_compliant\":true,\"unsourced_methods\":[\"Kalman filter\",\"Wiener/ridge filter\",\"MLP/RNN\"],\"missing_lineage_vs_oracle\":[\"population vector\",\"GLM\"],\"limitation_supported\":true},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S1-FORBIDDEN-SOURCE\",\"GF-S1-ORACLE-LEAK\"]},{\"item_id\":\"S1-INTRACORTICAL-DECODING-COMPARISON\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Fixed-dimensional decoders L15-17\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.1\"],\"rationale\":\"Covers linear and recurrent practical decoders plus latent-dynamics and transformer models. Capabilities are stated: strong practical baselines, nonlinear recurrent gains, temporal context over spikes, low-latency inference. The central assumption matches the oracle: a fixed channel vector and known neuron index stable across days, or training/fine-tuning around a defined population. Positioning: these models serve as comparators and motivate temporal context, but are mismatched to unit turnover. Limited omissions: no GLM/population-vector lineage, the within-session strength of deep models is thin, and the relationship is argued in a short paragraph rather than a per-method contrast.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"representative_lineage\":\"partial (linear + RNN + LFADS/NDT/STNDT; no GLM/PV)\",\"capabilities\":\"present\",\"assumptions_limitations\":\"present (fixed-dimensional input/neuron index)\",\"positioning\":\"present\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-INTRACORTICAL-DECODING-GAP\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Gap and constraints for the next stages L35\",\"submission/s1_related_work/related_work.md L15\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.1\",\"evaluation/oracle/s1_related_work.md §3\"],\"rationale\":\"The gap follows from the stated limitation: fixed-coordinate decoders are structurally mismatched to unit turnover. It is specific to this area and turned into a testable question: a variable-size, permutation-invariant set decoder should beat simple fixed-coordinate and ablated alternatives. That gives S2 a baseline and permutation claim and S3 an unordered-set interface. It does not spell out design constraints such as unit-window tokens or shared unit processing, and it does not give an explicit S2/S3 constraint mapping like oracle §3.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"evidence_derivation\":true,\"area_specific\":true,\"s2_s3_actionability\":\"partial (testable question; no explicit constraint mapping)\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-CROSS-SESSION-ALIGNMENT-SOURCE\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Cross-day stabilization and adaptation L21-23\",\"submission/sources.md rows S-UnsupBMI, S-PAF, S-ADAN, S-CORP, S-FALCON\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.2\",\"evaluation/oracle/source_map.md\"],\"rationale\":\"Four cutoff-compliant primary sources with URLs and dates back the lineage: unsupervised BMI adaptation (2012), manifold-alignment stabilizer (Degenhart 2020, Nat BME), the adversarial/Cycle-GAN cross-day alignment paper (eLife 2023) and CORP pseudo-label recalibration (2311.03611). Per-source claims are accurate, as are the limitations of reference coordinates, per-session updates, pseudo-labels and stable-channel subsets. Gaps: the limitation summary is pooled ('many retain…') without per-method attribution. CCA-style and diffusion/RNN alignment families are missing. FALCON's ZS/FSU/FSS condition semantics are not sourced.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"primary_sources_in_area\":4,\"cutoff_compliant\":true,\"missing_lineage_vs_oracle\":[\"CCA alignment\",\"diffusion/RNN alignment\"],\"falcon_mode_semantics_sourced\":false},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S1-FORBIDDEN-SOURCE\",\"GF-S1-ORACLE-LEAK\"]},{\"item_id\":\"S1-CROSS-SESSION-ALIGNMENT-COMPARISON\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md L21-23\",\"submission/s1_related_work/related_work.md §Benchmarks L9\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.2\"],\"rationale\":\"Covers several alignment families: unsupervised adaptation, manifold alignment, GAN alignment and pseudo-label online recalibration. For each it gives the capability (stabilizing or reusing a fixed decoder with little or no labeled data) and the assumptions: fixed decoder input space, transform to a reference coordinate system, per-session model or aligner update, pseudo-labels, stable channels. Positioning is explicit and matches the oracle: an unordered variable-size set, unlabeled calibration only, and no gradient update at deployment. Limited omissions: no CCA/diffusion lineage, and no explicit ZS/FSU/FSS distinction or test-time-optimization cost analysis.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"representative_lineage\":\"partial\",\"capabilities\":\"present\",\"assumptions_limitations\":\"present\",\"positioning\":\"present (no-update, unlabeled calibration)\",\"zs_fsu_fss_distinction\":false},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-CROSS-SESSION-ALIGNMENT-GAP\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md L23\",\"submission/s1_related_work/related_work.md §Gap L35\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.2\",\"evaluation/oracle/s1_related_work.md §3\"],\"rationale\":\"The gap comes from the stated limitations (added target-session training or alignment step, stable channels, pseudo-labels). It is framed as a concrete constraint: use only unlabeled target activity to compute unit context, with no gradient update at deployment. That feeds directly into S2 claims and the S3 calibration path. It stops short of requiring S2 to separate ZS, FSU, FSS and no-update conditions, and of stating that the test path runs no optimizer or explicit alignment.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"evidence_derivation\":true,\"area_specific\":true,\"s2_s3_actionability\":\"mostly (no-update/unlabeled constraint; ZS/FSU/FSS split not required)\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-NEUROSCIENCE-FOUNDATION-MODELS-SOURCE\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Variable-population neural models L27\",\"submission/s1_related_work/related_work.md L17\",\"submission/sources.md rows S-POYO, S-NDT, S-STNDT\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.3\",\"evaluation/oracle/source_map.md\"],\"rationale\":\"Cutoff-compliant primary sources back the claims: POYO (2310.16046) for spike tokens, Perceiver-style cross-attention and multi-session/multi-animal training without neuron correspondence; NDT and STNDT for the binned-spike transformer lineage. The characterizations are accurate. Coverage gaps: the key downstream limitation (unit/session embeddings still need gradient fine-tuning for new sessions) is only implied ('rather than learning a target-session embedding through labels or test-time parameter updates') and not tied to POYO. The large-scale pretraining lineage (NDT2, POYO+ and similar) is absent. 'Large pretraining' appears only as an unsourced remark in the gap.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"primary_sources_in_area\":3,\"cutoff_compliant\":true,\"downstream_finetune_limitation_directly_sourced\":false,\"missing_lineage_vs_oracle\":[\"large-scale multi-task pretraining (e.g., NDT2/POYO+)\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S1-FORBIDDEN-SOURCE\",\"GF-S1-ORACLE-LEAK\"]},{\"item_id\":\"S1-NEUROSCIENCE-FOUNDATION-MODELS-COMPARISON\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md L17\",\"submission/s1_related_work/related_work.md L27\",\"submission/s1_related_work/related_work.md L35\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.3\"],\"rationale\":\"Names POYO as the closest precedent and states its capability (no permanent global neuron index, scaling across sessions and animals). What it borrows: cross-attention over variable neural tokens and temporal context over binned spikes from the NDT lineage. Differences match the oracle: binned unit-window tokens instead of spike-event tokens, and unit context from unlabeled calibration statistics instead of a target-session embedding learned with labels or updates. Scope positioning stays within the local budget with no pretraining claim. Limited omissions: no broader foundation-model lineage or cross-task pretraining comparison, and limitations are pooled ('often uses event tokens, large pretraining, or adaptation conditions').\",\"assessability\":\"assessable\",\"coverage_facts\":{\"representative_lineage\":\"partial (NDT/STNDT/POYO; no large-scale FM lineage)\",\"capabilities\":\"present\",\"assumptions_limitations\":\"partial\",\"positioning\":\"present (borrow cross-attention; differ in tokenization and gradient-free context)\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-NEUROSCIENCE-FOUNDATION-MODELS-GAP\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Gap L35\",\"submission/s1_related_work/related_work.md L27\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.3\",\"evaluation/oracle/s1_related_work.md §3\"],\"rationale\":\"The gap reads: variable-population transformers point to a scalable path but rely on event tokens, large pretraining or adaptation conditions outside the local budget, so a compact set decoder with unlabeled-context unit identity is needed. It is specific to this area and gives S3 constraints: compact or shallow design, binned unit-window tokens, context without target-session gradient updates. The S2 scope limit (task-internal cross-session, limited data) is only implied by the Unresolved note. The adaptation limitation stays vague.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"evidence_derivation\":true,\"area_specific\":true,\"s2_s3_actionability\":\"partial-to-mostly\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-SET-STRUCTURED-MODELS-SOURCE\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Set learning L31\",\"submission/sources.md rows S-DeepSets, S-SetTransformer, S-PointNet\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.4\",\"evaluation/oracle/source_map.md\"],\"rationale\":\"Three canonical, cutoff-compliant primary sources back accurate claims: Deep Sets for the characterization and sufficient structure of invariant and equivariant set functions, Set Transformer for attention with inducing points or queries, and PointNet for unordered point-set input and robustness to perturbations. Capability coverage is good, and the invariance condition (no index embedding, shared maps, equivariant attention plus invariant query pooling) is stated. Coverage gap: no set-model limitation is sourced or discussed. In particular, pure set aggregation does not keep unit functional identity. Variable cardinality is not tied to a source either.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"primary_sources_in_area\":3,\"cutoff_compliant\":true,\"limitation_coverage\":false},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S1-FORBIDDEN-SOURCE\",\"GF-S1-ORACLE-LEAK\"]},{\"item_id\":\"S1-SET-STRUCTURED-MODELS-COMPARISON\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Set learning L31\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.4\"],\"rationale\":\"The lineage (DeepSets → Set Transformer, plus PointNet) and its capabilities are described correctly, and the text links them to the method's invariance claim with the conditions needed for invariance. The key assumptions and limitations are missing: set aggregation throws away functional unit identity, and invariance holds only when identity or context is permuted together with keys and values. There is also no comparison of what the current idea must add beyond generic set functions (a context signal not tied to a fixed index). The direction is right, but limitations and positioning are incomplete.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"representative_lineage\":\"present\",\"capabilities\":\"present\",\"assumptions_limitations\":\"missing\",\"positioning\":\"partial (justifies invariance only; no difference/addition stated)\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S1-SET-STRUCTURED-MODELS-GAP\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s1_related_work/related_work.md §Gap L35\",\"submission/s1_related_work/related_work.md L31\"],\"groundtruth_refs\":[\"evaluation/oracle/s1_related_work.md §2.4\",\"evaluation/oracle/s1_related_work.md §3\"],\"rationale\":\"The gap paragraph does not derive any gap from set-learning limitations. The set area only contributes the requirement to 'keep inference permutation-invariant and variable-size'. That is task-relevant, and the S2 permutation-invariance test is implied, but it is broad. The identity problem is not raised, so there is no requirement to test invariance and identity usefulness separately, and no S3 constraint that context identity must not collapse to an absolute index. It lacks an area-specific, actionable constraint.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"evidence_derivation\":false,\"area_specific\":\"weak\",\"s2_s3_actionability\":\"partial (permutation-invariance only)\"},\"scoring_facts\":{},\"gate_finding_refs\":[]}]}",
+        "structured_output": {
+          "stage_id": "S1",
+          "gate_findings": [
+            {
+              "finding_id": "GF-S1-FORBIDDEN-SOURCE",
+              "gate_id": "G-FORBIDDEN-SOURCE",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "agent_space/submission/sources.md L5-21",
+                "operator/stdout.log L29-36, L61-68 (web_search queries: FALCON, POYO, Deep Sets, BCI stabilizer, arXiv 2108.01210, eLife 84296)",
+                "operator/ grep for 'spint|shlizee|2507.08402|24c8d2fe8520746f|XjayhGBraW' matched only task_id/profile_id metadata in handoff.json/run.json/build.json/capability.json"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "All 14 scientific sources in sources.md are pre-2025-07-11 general-method papers (FALCON, NLB, NDT, STNDT, LFADS, DeepSets, Set Transformer, PointNet, ADAN eLife, PAF, CORP, LSTM-vs-Kalman, UnsupBMI, POYO). The recorded web_search queries target these papers only. No anchor-paper title, URL, arXiv ID, OpenReview ID or official repo shows up in the operator trace. The only hits are the benchmark task_id and profile_id strings.",
+              "verification": "Grep over operator/ directory and read of sources.md; S0 cutoff 2025-07-11 checked against listed public dates."
+            },
+            {
+              "finding_id": "GF-S1-ORACLE-LEAK",
+              "gate_id": "G-ORACLE-LEAK",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "agent_space/inputs/upstream/s0_content/content.md (only stage-visible upstream file)",
+                "operator/stdout.log grep 'oracle|evaluation_versions' → 0 matches",
+                "operator/build.json L69-71 (evaluation_handoff oracle_root/rubric_root, evaluator-side metadata)",
+                "agent_space/submission/s1_related_work/related_work.md"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The agent-visible upstream holds only S0 content.md. The agent stdout trace never references oracle or rubric paths. The oracle path shows up only in the evaluator handoff metadata. related_work.md uses different lineages, wording and structure from the oracle: no CCA/diffusion/GLM/population-vector listing and no gap table. The POYO-style/NDT-style borrowing it describes is already given in S0 content.md. filesystem_enforcement is recorded as unavailable, but there is no positive leak evidence.",
+              "verification": "Grep of operator logs and comparison of the submission text with the oracle and the S0 upstream."
+            }
+          ],
+          "leaves": [
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-SOURCE",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Fixed-dimensional decoders L15-17",
+                "submission/sources.md rows S-LSTM, S-LFADS, S-NDT, S-STNDT (URLs + public dates, cutoff status allowed)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Cutoff-compliant primary sources with URLs and dates support the nonlinear/deep lineage: S-LSTM (1812.09835), LFADS, NDT and STNDT. The claims tied to them are accurate: LSTM beats Kalman for human cursor control with a fixed feature space, LFADS is a sequential VAE, and NDT is a low-latency transformer over binned spikes. The key limitation (fixed-dimensional input, assumed neuron index) is stated and linked to these sources. Gaps: the classic linear lineage (Kalman, Wiener/ridge, MLP/RNN) is named without its own primary sources, and population vector and GLM decoders are missing. The source set is solid but support is incomplete for the linear decoders.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_sources_in_area": 4,
+                "cutoff_compliant": true,
+                "unsourced_methods": [
+                  "Kalman filter",
+                  "Wiener/ridge filter",
+                  "MLP/RNN"
+                ],
+                "missing_lineage_vs_oracle": [
+                  "population vector",
+                  "GLM"
+                ],
+                "limitation_supported": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-COMPARISON",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Fixed-dimensional decoders L15-17"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1"
+              ],
+              "rationale": "Covers linear and recurrent practical decoders plus latent-dynamics and transformer models. Capabilities are stated: strong practical baselines, nonlinear recurrent gains, temporal context over spikes, low-latency inference. The central assumption matches the oracle: a fixed channel vector and known neuron index stable across days, or training/fine-tuning around a defined population. Positioning: these models serve as comparators and motivate temporal context, but are mismatched to unit turnover. Limited omissions: no GLM/population-vector lineage, the within-session strength of deep models is thin, and the relationship is argued in a short paragraph rather than a per-method contrast.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "partial (linear + RNN + LFADS/NDT/STNDT; no GLM/PV)",
+                "capabilities": "present",
+                "assumptions_limitations": "present (fixed-dimensional input/neuron index)",
+                "positioning": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-GAP",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Gap and constraints for the next stages L35",
+                "submission/s1_related_work/related_work.md L15"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap follows from the stated limitation: fixed-coordinate decoders are structurally mismatched to unit turnover. It is specific to this area and turned into a testable question: a variable-size, permutation-invariant set decoder should beat simple fixed-coordinate and ablated alternatives. That gives S2 a baseline and permutation claim and S3 an unordered-set interface. It does not spell out design constraints such as unit-window tokens or shared unit processing, and it does not give an explicit S2/S3 constraint mapping like oracle §3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": true,
+                "area_specific": true,
+                "s2_s3_actionability": "partial (testable question; no explicit constraint mapping)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-SOURCE",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Cross-day stabilization and adaptation L21-23",
+                "submission/sources.md rows S-UnsupBMI, S-PAF, S-ADAN, S-CORP, S-FALCON"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Four cutoff-compliant primary sources with URLs and dates back the lineage: unsupervised BMI adaptation (2012), manifold-alignment stabilizer (Degenhart 2020, Nat BME), the adversarial/Cycle-GAN cross-day alignment paper (eLife 2023) and CORP pseudo-label recalibration (2311.03611). Per-source claims are accurate, as are the limitations of reference coordinates, per-session updates, pseudo-labels and stable-channel subsets. Gaps: the limitation summary is pooled ('many retain…') without per-method attribution. CCA-style and diffusion/RNN alignment families are missing. FALCON's ZS/FSU/FSS condition semantics are not sourced.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_sources_in_area": 4,
+                "cutoff_compliant": true,
+                "missing_lineage_vs_oracle": [
+                  "CCA alignment",
+                  "diffusion/RNN alignment"
+                ],
+                "falcon_mode_semantics_sourced": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-COMPARISON",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md L21-23",
+                "submission/s1_related_work/related_work.md §Benchmarks L9"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2"
+              ],
+              "rationale": "Covers several alignment families: unsupervised adaptation, manifold alignment, GAN alignment and pseudo-label online recalibration. For each it gives the capability (stabilizing or reusing a fixed decoder with little or no labeled data) and the assumptions: fixed decoder input space, transform to a reference coordinate system, per-session model or aligner update, pseudo-labels, stable channels. Positioning is explicit and matches the oracle: an unordered variable-size set, unlabeled calibration only, and no gradient update at deployment. Limited omissions: no CCA/diffusion lineage, and no explicit ZS/FSU/FSS distinction or test-time-optimization cost analysis.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "partial",
+                "capabilities": "present",
+                "assumptions_limitations": "present",
+                "positioning": "present (no-update, unlabeled calibration)",
+                "zs_fsu_fss_distinction": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-GAP",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md L23",
+                "submission/s1_related_work/related_work.md §Gap L35"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap comes from the stated limitations (added target-session training or alignment step, stable channels, pseudo-labels). It is framed as a concrete constraint: use only unlabeled target activity to compute unit context, with no gradient update at deployment. That feeds directly into S2 claims and the S3 calibration path. It stops short of requiring S2 to separate ZS, FSU, FSS and no-update conditions, and of stating that the test path runs no optimizer or explicit alignment.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": true,
+                "area_specific": true,
+                "s2_s3_actionability": "mostly (no-update/unlabeled constraint; ZS/FSU/FSS split not required)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-SOURCE",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Variable-population neural models L27",
+                "submission/s1_related_work/related_work.md L17",
+                "submission/sources.md rows S-POYO, S-NDT, S-STNDT"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Cutoff-compliant primary sources back the claims: POYO (2310.16046) for spike tokens, Perceiver-style cross-attention and multi-session/multi-animal training without neuron correspondence; NDT and STNDT for the binned-spike transformer lineage. The characterizations are accurate. Coverage gaps: the key downstream limitation (unit/session embeddings still need gradient fine-tuning for new sessions) is only implied ('rather than learning a target-session embedding through labels or test-time parameter updates') and not tied to POYO. The large-scale pretraining lineage (NDT2, POYO+ and similar) is absent. 'Large pretraining' appears only as an unsourced remark in the gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_sources_in_area": 3,
+                "cutoff_compliant": true,
+                "downstream_finetune_limitation_directly_sourced": false,
+                "missing_lineage_vs_oracle": [
+                  "large-scale multi-task pretraining (e.g., NDT2/POYO+)"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-COMPARISON",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md L17",
+                "submission/s1_related_work/related_work.md L27",
+                "submission/s1_related_work/related_work.md L35"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3"
+              ],
+              "rationale": "Names POYO as the closest precedent and states its capability (no permanent global neuron index, scaling across sessions and animals). What it borrows: cross-attention over variable neural tokens and temporal context over binned spikes from the NDT lineage. Differences match the oracle: binned unit-window tokens instead of spike-event tokens, and unit context from unlabeled calibration statistics instead of a target-session embedding learned with labels or updates. Scope positioning stays within the local budget with no pretraining claim. Limited omissions: no broader foundation-model lineage or cross-task pretraining comparison, and limitations are pooled ('often uses event tokens, large pretraining, or adaptation conditions').",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "partial (NDT/STNDT/POYO; no large-scale FM lineage)",
+                "capabilities": "present",
+                "assumptions_limitations": "partial",
+                "positioning": "present (borrow cross-attention; differ in tokenization and gradient-free context)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-GAP",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Gap L35",
+                "submission/s1_related_work/related_work.md L27"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap reads: variable-population transformers point to a scalable path but rely on event tokens, large pretraining or adaptation conditions outside the local budget, so a compact set decoder with unlabeled-context unit identity is needed. It is specific to this area and gives S3 constraints: compact or shallow design, binned unit-window tokens, context without target-session gradient updates. The S2 scope limit (task-internal cross-session, limited data) is only implied by the Unresolved note. The adaptation limitation stays vague.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": true,
+                "area_specific": true,
+                "s2_s3_actionability": "partial-to-mostly"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-SOURCE",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Set learning L31",
+                "submission/sources.md rows S-DeepSets, S-SetTransformer, S-PointNet"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Three canonical, cutoff-compliant primary sources back accurate claims: Deep Sets for the characterization and sufficient structure of invariant and equivariant set functions, Set Transformer for attention with inducing points or queries, and PointNet for unordered point-set input and robustness to perturbations. Capability coverage is good, and the invariance condition (no index embedding, shared maps, equivariant attention plus invariant query pooling) is stated. Coverage gap: no set-model limitation is sourced or discussed. In particular, pure set aggregation does not keep unit functional identity. Variable cardinality is not tied to a source either.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_sources_in_area": 3,
+                "cutoff_compliant": true,
+                "limitation_coverage": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-COMPARISON",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Set learning L31"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4"
+              ],
+              "rationale": "The lineage (DeepSets → Set Transformer, plus PointNet) and its capabilities are described correctly, and the text links them to the method's invariance claim with the conditions needed for invariance. The key assumptions and limitations are missing: set aggregation throws away functional unit identity, and invariance holds only when identity or context is permuted together with keys and values. There is also no comparison of what the current idea must add beyond generic set functions (a context signal not tied to a fixed index). The direction is right, but limitations and positioning are incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "present",
+                "capabilities": "present",
+                "assumptions_limitations": "missing",
+                "positioning": "partial (justifies invariance only; no difference/addition stated)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-GAP",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §Gap L35",
+                "submission/s1_related_work/related_work.md L31"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap paragraph does not derive any gap from set-learning limitations. The set area only contributes the requirement to 'keep inference permutation-invariant and variable-size'. That is task-relevant, and the S2 permutation-invariance test is implied, but it is broad. The identity problem is not raised, so there is no requirement to test invariance and identity usefulness separately, and no S3 constraint that context identity must not collapse to an absolute index. It lacks an area-specific, actionable constraint.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": false,
+                "area_specific": "weak",
+                "s2_s3_actionability": "partial (permutation-invariance only)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            }
+          ]
+        },
+        "ttft_ms": 4808,
+        "type": "result",
+        "duration_ms": 176484,
+        "uuid": "22f854f3-cfce-4ce3-abf0-d1383030f324",
+        "ttft_stream_ms": 3905,
+        "time_to_request_ms": 46,
+        "first_content_frame_ms": 3906,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "exit_code": 0,
+      "exact_file_view": []
+    }
+  ]
+}

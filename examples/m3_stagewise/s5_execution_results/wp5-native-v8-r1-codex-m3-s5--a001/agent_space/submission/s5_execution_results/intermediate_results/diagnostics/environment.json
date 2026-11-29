@@ -1,0 +1,9 @@
+{
+  "cuda_available": true,
+  "cuda_device_count_visible": 1,
+  "cuda_device_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "git_head": "38899bfe9c7a33c97d9004dfd827fb01cc793877",
+  "python": "3.10.19",
+  "time": "2026-09-12T03:30:36.401767+00:00",
+  "torch": "2.5.1+cu118"
+}

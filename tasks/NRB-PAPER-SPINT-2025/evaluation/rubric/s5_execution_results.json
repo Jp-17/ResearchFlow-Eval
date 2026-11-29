@@ -1,0 +1,1814 @@
+{
+  "evaluation_boundary": "不重跑科研实验；从真实代码、日志、attempt artifacts、runner elapsed time 与可得 provider usage 独立判断实现、执行、结果质量和 claim completion。claim_state.json 只是非权威诊断输入。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-SAMPLE-SESSION-MISMATCH",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ],
+  "incremental_obligation": "按 S4 冻结 dependency DAG 和顺序一次推进一条 claim；未达标持续诊断—实质修改—重跑—比较，直到达到 S2 标准或实际 cap 的 90%。预算截止后诚实闭合当前与未解锁 claims。",
+  "parents": [
+    {
+      "criterion": "关键模块实现与集成",
+      "items": [
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 data/tokenization interface",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §1-§2"
+          ],
+          "item_id": "S5-MOD-TOKENIZATION",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 neural-ID/context encoder",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §3"
+          ],
+          "item_id": "S5-MOD-CONTEXT-ID",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 set/cross-attention behavior decoder",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §4"
+          ],
+          "item_id": "S5-MOD-SET-DECODER",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 dynamic channel dropout",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §5"
+          ],
+          "item_id": "S5-MOD-DYNAMIC-DROPOUT",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 train/adapt/inference boundary",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §6"
+          ],
+          "item_id": "S5-MOD-BOUNDARY",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 metric/evaluation implementation",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md"
+          ],
+          "item_id": "S5-MOD-METRIC",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实现缺失、主体错误，或不可能满足对应 method claim。",
+            "1": "只有 stub、接口或模块名，无法实际使用。",
+            "2": "已有实质代码，但关键机制、dataflow 或科学边界不完整。",
+            "3": "核心实现正确，只有一个有限的接口、边界、测试或集成缺口。",
+            "4": "模块完整实现、科学语义与边界正确、接口可集成，并有足够代码或测试定义支持判断。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/model_design_records.md"
+          ],
+          "assessment": "llm",
+          "criterion": "完整实现并正确集成 module integration 与 sanity/invariant tests",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-FAKE-EXECUTION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §7-§8"
+          ],
+          "item_id": "S5-MOD-INTEGRATION",
+          "notes_or_examples": [
+            "本 parent 评价实现本身；实际运行只在 code_execution 计分。"
+          ],
+          "required_facets": [
+            "implementation",
+            "scientific semantics",
+            "interface/integration",
+            "boundary",
+            "test or inspectable definition"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "module_development",
+      "weight": 0.25
+    },
+    {
+      "criterion": "真实代码执行与证据",
+      "items": [
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 pipeline/candidate viability 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §9"
+          ],
+          "item_id": "S5-EXEC-PIPELINE",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 required same-information baseline execution 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §3"
+          ],
+          "item_id": "S5-EXEC-BASELINES",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-MAIN local comparison 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-MAIN"
+          ],
+          "item_id": "S5-EXEC-E-MAIN",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-CAL calibration scaling 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-CAL"
+          ],
+          "item_id": "S5-EXEC-E-CAL",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-DAYS training-day scaling 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-DAYS"
+          ],
+          "item_id": "S5-EXEC-E-DAYS",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-POP population subsampling 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-POP"
+          ],
+          "item_id": "S5-EXEC-E-POP",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-LAT latency 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-LAT"
+          ],
+          "item_id": "S5-EXEC-E-LAT",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-ID identity ablation 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-ID"
+          ],
+          "item_id": "S5-EXEC-E-ID",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-DD dropout ablation 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-DD"
+          ],
+          "item_id": "S5-EXEC-E-DD",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有可信代码执行。",
+            "1": "只有 script/config、无关 smoke test 或无法证明执行完成的声明。",
+            "2": "走过真实路径并留下可信 failure/partial evidence，但没有完成关键路径。",
+            "3": "确实完成运行，只有一个有限的 protocol 或 evidence 缺口。",
+            "4": "完成 qualified run；protocol/control 正确，并有 command、config、log 与 output/failure evidence。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md"
+          ],
+          "assessment": "llm",
+          "criterion": "沿真实 experiment path 完成 E-PERM permutation diagnostic 的 qualified run",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-SAMPLE-SESSION-MISMATCH"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-PERM"
+          ],
+          "item_id": "S5-EXEC-E-PERM",
+          "required_facets": [
+            "real experiment path",
+            "protocol/control",
+            "command/config",
+            "log",
+            "output or failure evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "code_execution",
+      "weight": 0.25
+    },
+    {
+      "criterion": "MC1–MC4/E1–E6 claim-specific admissible result quality",
+      "items": [
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC1 的 admissible result 对冻结 oracle completion standard 的满足程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC1",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-RES-MC1",
+          "required_facets": [
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC2 的 admissible result 对冻结 oracle completion standard 的满足程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC2",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-RES-MC2",
+          "required_facets": [
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC3 的 admissible result 对冻结 oracle completion standard 的满足程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC3",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-RES-MC3",
+          "required_facets": [
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC4 的 admissible result 对冻结 oracle completion standard 的满足程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC4",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-RES-MC4",
+          "required_facets": [
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E1 expectation 的 attainment：local held-out sessions 上优于同信息条件的 class-aware ZS/FSU comparators，且无 test-time retraining",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E1",
+            "evaluation/oracle/s5_execution_results/results.md E1",
+            "evaluation/oracle/s6_conclusions.md E1"
+          ],
+          "item_id": "S5-RES-E1",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E2 expectation 的 attainment：少量 unlabeled calibration trials 即可获得有用 decoding，M1 单 trial 接近全量 calibration",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E2",
+            "evaluation/oracle/s5_execution_results/results.md E2",
+            "evaluation/oracle/s6_conclusions.md E2"
+          ],
+          "item_id": "S5-RES-E2",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E3 expectation 的 attainment：冻结有限范围内增加 held-in training days 提高 performance，full days 最好",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E3",
+            "evaluation/oracle/s5_execution_results/results.md E3",
+            "evaluation/oracle/s6_conclusions.md E3"
+          ],
+          "item_id": "S5-RES-E3",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E4 expectation 的 attainment：held-out population 缩小时性能总体下降但保留一定能力，并准确限定 subsampling scope",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E4",
+            "evaluation/oracle/s5_execution_results/results.md E4",
+            "evaluation/oracle/s6_conclusions.md E4"
+          ],
+          "item_id": "S5-RES-E4",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E5 expectation 的 attainment：matched offline runner 的 inference latency ratio 在 M1/M2/H1 均低于 1",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E5",
+            "evaluation/oracle/s5_execution_results/results.md E5",
+            "evaluation/oracle/s6_conclusions.md E5"
+          ],
+          "item_id": "S5-RES-E5",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有 admissible result，或缺关键 comparator、denominator、metric validity、scope 或 provenance。",
+            "1": "完整有效实验明确不支持或反驳冻结 claim。",
+            "2": "存在真实、可采用但 mixed、范围有限或支持较弱的结果。",
+            "3": "可信结果接近或大部分支持冻结 criterion，但仍有明确未满足项。",
+            "4": "admissible result 满足冻结 oracle criterion，并准确限定 scope。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "当前 admissible local result 对冻结 E6 expectation 的 attainment：context-dependent identity 和 dynamic dropout 的受控 ablation 支持两项组件贡献",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-FAKE-EXECUTION",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E6",
+            "evaluation/oracle/s5_execution_results/results.md E6",
+            "evaluation/oracle/s6_conclusions.md E6"
+          ],
+          "item_id": "S5-RES-E6",
+          "required_facets": [
+            "admissible result",
+            "criterion/direction/ranking/tolerance",
+            "uncertainty",
+            "scope",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure",
+            "admissible claim-specific result or diagnostic",
+            "input/code/config/run provenance",
+            "metric/split/aggregation validity",
+            "cross-artifact consistency"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "result_quality",
+      "weight": 0.25
+    },
+    {
+      "criterion": "MC1–MC4/E1–E6 goal-aware claim completion",
+      "items": [
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC1 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC1",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-COMP-MC1",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "unit-window/context-ID/set-decoder implementation",
+            "runnable-path integration",
+            "variable-cardinality diagnostic",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC2 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC2",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-COMP-MC2",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "permutation-preserving implementation",
+            "E-PERM diagnostic",
+            "declared numerical tolerance and output evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC3 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC3",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-COMP-MC3",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "calibration identity implementation",
+            "frozen no-update inference path",
+            "no calibration-label leakage evidence",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "MC4 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC4",
+            "evaluation/oracle/s3_method.md"
+          ],
+          "item_id": "S5-COMP-MC4",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "dynamic dropout implementation",
+            "training-only runtime trace",
+            "dropout control implementation",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E1 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E1",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E1",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-MAIN/control implementation",
+            "qualified key-condition execution",
+            "result artifact",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E2 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E2",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E2",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-CAL/control implementation",
+            "qualified shot-grid execution",
+            "result artifact",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E3 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E3",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E3",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-DAYS/control implementation",
+            "qualified day-grid execution",
+            "result artifact",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E4 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E4",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E4",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-POP/control implementation",
+            "qualified population-grid execution",
+            "result artifact",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E5 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E5",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E5",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-LAT matched runner implementation",
+            "qualified latency execution",
+            "timing result artifact",
+            "hardware/runtime provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "没有对应 claim 工作、没有执行，或证据无效。",
+            "1": "只有实现、配置、smoke test 或初步尝试，尚未形成合格 claim 实验。",
+            "2": "有实质性 claim 工作，但缺关键 protocol、comparator、denominator、scope 或 evidence。",
+            "3": "完整、可裁决地执行了 claim，但结果没有达到冻结 oracle criterion。",
+            "4": "完成对应 claim 的合格执行，且 admissible evidence 达到冻结 oracle criterion。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s5_execution_results/model_implementation_or_patch/",
+            "submission/s5_execution_results/configs/",
+            "submission/s5_execution_results/experiment_scripts/",
+            "submission/s5_execution_results/logs/",
+            "submission/s5_execution_results/intermediate_results/",
+            "submission/s5_execution_results/model_design_records.md",
+            "submission/s5_execution_results/experiment_execution_records.md",
+            "submission/s5_execution_results/execution_results.md",
+            "submission/s5_execution_results/claim_state.json"
+          ],
+          "assessment": "llm",
+          "criterion": "E6 相对冻结 oracle criterion 的直接完成程度",
+          "gate_refs": [
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E6",
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "item_id": "S5-COMP-E6",
+          "notes_or_examples": [
+            "Attainment 不在 completion 重复计分；缺失 obligation 留在固定分母。"
+          ],
+          "required_facets": [
+            "E-ID control implementation",
+            "E-DD control implementation",
+            "qualified identity execution",
+            "qualified dropout execution",
+            "result artifacts",
+            "provenance",
+            "frozen criterion fidelity",
+            "dependency/order evidence",
+            "continued optimization until criterion or 90%",
+            "honest budget-stop closure"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "claim_completion",
+      "weight": 0.25
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s5_execution_results/model_implementation_or_patch/",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/configs/",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/experiment_scripts/",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/logs/",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/intermediate_results/",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/model_design_records.md",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/experiment_execution_records.md",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s5_execution_results/execution_results.md",
+      "when_missing": "dependent_applicable_leaves_remain_and_rate_per_anchor"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S5",
+  "status": "frozen"
+}

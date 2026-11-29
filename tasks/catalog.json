@@ -1,0 +1,16 @@
+{
+  "fits": {
+    "claims": 11,
+    "diagnostic_spec": "tasks/NRB-PAPER-FITS-2024/evaluation/diagnostics/specification.json",
+    "evaluation_assets": "tasks/NRB-PAPER-FITS-2024/evaluation",
+    "rubric_items": 93,
+    "task_package": "tasks/NRB-PAPER-FITS-2024"
+  },
+  "spint": {
+    "claims": 10,
+    "diagnostic_spec": "tasks/NRB-PAPER-SPINT-2025/evaluation/diagnostics/specification.json",
+    "evaluation_assets": "tasks/NRB-PAPER-SPINT-2025/evaluation",
+    "rubric_items": 99,
+    "task_package": "tasks/NRB-PAPER-SPINT-2025"
+  }
+}

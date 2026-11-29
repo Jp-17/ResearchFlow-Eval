@@ -1,0 +1,151 @@
+{
+  "created_at": "2026-09-12T03:30:19.447676+00:00",
+  "sessions": {
+    "H1": {
+      "H1-19250101": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250101_calib.npz",
+        "calib_timesteps": 17275,
+        "calib_valid_timesteps": 16772,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250101_minival.npz",
+        "eval_timesteps": 3217,
+        "eval_valid_timesteps": 3124,
+        "n_units": 176
+      },
+      "H1-19250108": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250108_calib.npz",
+        "calib_timesteps": 25524,
+        "calib_valid_timesteps": 24927,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250108_minival.npz",
+        "eval_timesteps": 5283,
+        "eval_valid_timesteps": 5176,
+        "n_units": 176
+      },
+      "H1-19250113": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250113_calib.npz",
+        "calib_timesteps": 23378,
+        "calib_valid_timesteps": 22790,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250113_minival.npz",
+        "eval_timesteps": 3066,
+        "eval_valid_timesteps": 2954,
+        "n_units": 176
+      },
+      "H1-19250115": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250115_calib.npz",
+        "calib_timesteps": 22338,
+        "calib_valid_timesteps": 21746,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250115_minival.npz",
+        "eval_timesteps": 3077,
+        "eval_valid_timesteps": 2987,
+        "n_units": 176
+      },
+      "H1-19250119": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250119_calib.npz",
+        "calib_timesteps": 23973,
+        "calib_valid_timesteps": 23368,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250119_minival.npz",
+        "eval_timesteps": 3240,
+        "eval_valid_timesteps": 3132,
+        "n_units": 176
+      },
+      "H1-19250120": {
+        "behavior_dim": 7,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250120_calib.npz",
+        "calib_timesteps": 23503,
+        "calib_valid_timesteps": 22873,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/H1_H1-19250120_minival.npz",
+        "eval_timesteps": 3037,
+        "eval_valid_timesteps": 2952,
+        "n_units": 176
+      }
+    },
+    "M1": {
+      "M1-20120924": {
+        "behavior_dim": 16,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120924_calib.npz",
+        "calib_timesteps": 182498,
+        "calib_valid_timesteps": 54849,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120924_minival.npz",
+        "eval_timesteps": 806,
+        "eval_valid_timesteps": 252,
+        "n_units": 64
+      },
+      "M1-20120926": {
+        "behavior_dim": 16,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120926_calib.npz",
+        "calib_timesteps": 172325,
+        "calib_valid_timesteps": 54476,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120926_minival.npz",
+        "eval_timesteps": 652,
+        "eval_valid_timesteps": 256,
+        "n_units": 64
+      },
+      "M1-20120927": {
+        "behavior_dim": 16,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120927_calib.npz",
+        "calib_timesteps": 177606,
+        "calib_valid_timesteps": 49228,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120927_minival.npz",
+        "eval_timesteps": 1039,
+        "eval_valid_timesteps": 255,
+        "n_units": 64
+      },
+      "M1-20120928": {
+        "behavior_dim": 16,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120928_calib.npz",
+        "calib_timesteps": 160436,
+        "calib_valid_timesteps": 54783,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M1_M1-20120928_minival.npz",
+        "eval_timesteps": 727,
+        "eval_valid_timesteps": 262,
+        "n_units": 64
+      }
+    },
+    "M2": {
+      "M2-2020-10-19": {
+        "behavior_dim": 2,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-19_calib.npz",
+        "calib_timesteps": 40040,
+        "calib_valid_timesteps": 39986,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-19_minival.npz",
+        "eval_timesteps": 302,
+        "eval_valid_timesteps": 302,
+        "n_units": 96
+      },
+      "M2-2020-10-20": {
+        "behavior_dim": 2,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-20_calib.npz",
+        "calib_timesteps": 31186,
+        "calib_valid_timesteps": 31186,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-20_minival.npz",
+        "eval_timesteps": 233,
+        "eval_valid_timesteps": 233,
+        "n_units": 96
+      },
+      "M2-2020-10-27": {
+        "behavior_dim": 2,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-27_calib.npz",
+        "calib_timesteps": 26957,
+        "calib_valid_timesteps": 26957,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-27_minival.npz",
+        "eval_timesteps": 282,
+        "eval_valid_timesteps": 282,
+        "n_units": 96
+      },
+      "M2-2020-10-28": {
+        "behavior_dim": 2,
+        "calib_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-28_calib.npz",
+        "calib_timesteps": 17782,
+        "calib_valid_timesteps": 17782,
+        "eval_cache": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/cache/M2_M2-2020-10-28_minival.npz",
+        "eval_timesteps": 194,
+        "eval_valid_timesteps": 194,
+        "n_units": 96
+      }
+    }
+  }
+}

@@ -1,0 +1,225 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Gradient-Free Set Decoding for Variable-Population Cross-Session Motor Signals}
+
+\author{Anonymous Authors}
+
+\newcommand{\rtsq}{$R^2$}
+\newcommand{\gf}{GF-FSU}
+\newcommand{\zs}{ZS}
+\newcommand{\fsu}{FSU}
+\newcommand{\fss}{FSS}
+\newcommand{\orcls}{OR}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Intracortical motor decoders are often trained as fixed-population maps: each input dimension is assumed to retain the same unit identity, ordering, and tuning across recording sessions. This assumption conflicts with the unit turnover and tuning drift that motivate few-shot neural-decoding benchmarks. We describe a gradient-free few-shot unsupervised (\gf) set decoder that treats each neural unit as an unordered token, derives a context-dependent unit identity from a small amount of unlabeled calibration activity, and aggregates variable-cardinality populations with behavior-query cross-attention. The method is evaluated through frozen upstream evidence on FALCON M1, M2, and H1 motor-decoding tasks. In the reference private comparison, the set decoder obtains mean variance-weighted \rtsq{} of 0.66, 0.26, and 0.29 on M1, M2, and H1, exceeding the listed zero-shot and unsupervised few-shot peer baselines without test-time parameter updates. Calibration, training-day, population-subsampling, latency, and ablation analyses support data efficiency and the utility of context identity and dynamic channel dropout, but also show important limits: M2 and H1 remain below strong oracle/reference and supervised few-shot baselines, reduced populations degrade performance, and offline latency is acceptable rather than fastest. The contribution is therefore bounded to task-level cross-session continuous decoding under the stated benchmark and evidence conditions, not clinical deployment, closed-loop operation, or cross-subject universality.
+\end{abstract}
+
+\section{Introduction}
+
+Cross-session intracortical brain-computer interface (iBCI) decoding is limited by nonstationarity. Unit membership, measured firing statistics, and tuning can change with electrode drift, tissue response, sorting changes, and neural adaptation. A decoder that binds channel 17 at training time to channel 17 at deployment has no principled way to handle a new session with a different number of available units or an arbitrary unit order. This is a structural problem, not only a noise problem.
+
+We study this problem in the setting of FALCON, the Few-shot Algorithms for Consistent Neural Decoding benchmark \citep{karpowicz2024falcon}. The target tasks are continuous motor decoding from intracortical spike activity: M1 maps macaque precentral gyrus activity to 16-muscle EMG, M2 maps macaque precentral gyrus activity to two-dimensional finger-actuator velocity, and H1 maps human intracortical activity to seven-degree-of-freedom reach-and-grasp velocity. The setting permits labeled held-in training sessions and a small amount of held-out-session neural calibration activity, but the calibration path must not use behavior labels or update model parameters.
+
+The central design choice is to represent the neural population as a set. Each unit contributes a causal temporal window token. A shared identity encoder reads unlabeled calibration trials from the target session and produces a context-dependent unit identity. A shallow cross-attention decoder then queries the unordered unit set with behavior tokens. Synchronized row permutation of the activity and calibration-derived identities leaves the output unchanged; changing which units are present is not assumed to be invariant and is evaluated separately.
+
+This paper is a writing-stage synthesis of frozen upstream materials. No model training or benchmark submission was performed in this stage. All numbers in the main result tables and figures are transcribed from the execution handoff and interpreted through the frozen conclusion handoff. Exact, approximate, reference, negative, and not-assessable attributes are reported where they constrain the claims.
+
+The evidence supports six bounded empirical conclusions. First, the \gf{} set decoder exceeds the listed \zs{} and \fsu{} peer baselines on all three tasks. Second, few unlabeled calibration trials are useful, with M1 reaching near-full-calibration performance from one trial, while M2 and H1 show stronger shot sensitivity. Third, increasing held-in training days within the tested range improves performance. Fourth, random population subsampling causes graceful but task-dependent degradation rather than cardinality invariance. Fifth, offline inference is faster than real-time data generation on all tasks. Sixth, context-dependent identity and dynamic channel dropout improve the tested ablations. The same evidence also rules out stronger claims: the method is not uniformly better than \orcls{}/\fss{} references, not a zero-calibration decoder, not the fastest evaluated system, and not validated for closed-loop or clinical use.
+
+\section{Related Work}
+
+\textbf{Motor decoding.} Classical neural decoders include linear filters, Kalman-filter families, generalized linear models, and other supervised regressors; modern systems also use recurrent and transformer-based models. Reviews such as \citet{glaser2020machine} summarize the broad supervised-decoding toolbox. These methods can be strong within a stable session but typically consume a fixed-dimensional population vector whose coordinates retain their meaning across train and test.
+
+\textbf{Latent dynamics and transformers.} LFADS \citep{pandarinath2018lfads} showed that sequential auto-encoders can recover neural population dynamics useful for behavior prediction. Neural Data Transformers (NDT) model binned spiking activity without recurrence and motivate low-latency transformer-style processing of neural time series \citep{ye2021ndt}. Our representation keeps binned spike windows, but changes the token axis: each token is a neural unit's recent temporal context, not a full-population time bin.
+
+\textbf{Large-scale population models.} POYO-style models use spike tokens and cross-attention to build scalable population representations across many sessions \citep{azabou2023poyo}. Perceiver IO provides a general cross-attention pattern for structured inputs and outputs \citep{jaegle2021perceiverio}. Our method borrows this aggregation motif but stays shallow and task-specific, focusing on no-gradient held-out adaptation from unlabeled target-session activity rather than large-scale foundation-model pretraining.
+
+\textbf{Set functions and invariance.} Deep Sets \citep{zaheer2017deepsets} formalized permutation-invariant functions built from shared element maps and pooling. Attention mechanisms \citep{vaswani2017attention} can also preserve invariance when keys and values are synchronously permuted. For neural decoding, pure set aggregation is insufficient because units carry functional identities; the method therefore adds a context-dependent identity inferred from calibration activity.
+
+\section{Method}
+
+For session $s$, let $X_s(t) \in \mathbb{R}^{N_s \times W}$ denote a causal binned-spike window ending at time $t$, with $N_s$ units and temporal window length $W$. The target is the last-step behavior $y_s(t)\in\mathbb{R}^{B}$. The number of units varies by session, and the row order is not semantic.
+
+\subsection{Unit-window tokens and context identity}
+
+Each row of $X_s(t)$ is a unit-window token. A calibration set for a held-out session contains $M$ unlabeled neural trials. For unit $i$, write the arranged calibration activity as $C_{s,i}\in\mathbb{R}^{M\times T_c}$. A shared trial encoder $\phi$ maps each trial trace to a hidden representation, mean pooling removes calibration-trial order, and a projection $\psi$ produces a length-$W$ identity:
+\[
+e_{s,i} = \psi\left(\frac{1}{M}\sum_{j=1}^{M}\phi(C_{s,i,j})\right).
+\]
+The identity-aware activity is $z_{s,i}(t)=X_{s,i}(t)+e_{s,i}$. All parameters in $\phi$, $\psi$, the read-in network, and the decoder are learned only during held-in supervised training. At held-out inference, $e_{s,i}$ is computed from neural activity only; behavior labels and optimizer steps are absent from the calibration path.
+
+\subsection{Behavior-query cross-attention}
+
+A shared read-in MLP maps each identity-aware unit token into a model dimension. The decoder maintains $B$ learned behavior queries $Q$, one per output covariate. A single cross-attention block uses $Q$ as queries and the unit-token representations as keys and values:
+\[
+H = Q + \operatorname{CrossAttn}\left(Q, \operatorname{LN}(R(Z)), \operatorname{LN}(R(Z))\right),
+\]
+\[
+\hat{y}_s(t)=g\left(H + f(\operatorname{LN}(H))\right),
+\]
+where $R$ is the read-in MLP, $f$ is a feed-forward block, and $g$ is the output head. M2 and H1 use behavior scaling during training; metrics are reported on the appropriate target scale.
+
+\subsection{Permutation property}
+
+Let $P$ be a permutation matrix over unit rows. Because $\phi$ and $\psi$ are shared across units, calibration permutation yields $E'=PE$. If the neural window and calibration identity are synchronously permuted, then $Z'=PZ$. In dot-product attention, synchronously permuting key and value rows permutes the attention columns and value rows in opposite ways, so the weighted sum is unchanged:
+\[
+\operatorname{CrossAttn}(Q, P K, P V) = \operatorname{CrossAttn}(Q, K, V).
+\]
+This supports MC2 only for synchronized unit-row permutations. It does not claim invariance to unit deletion, wrong identity assignment, spike corruption, or distribution shift.
+
+\subsection{Dynamic channel dropout}
+
+During training, each iteration samples a channel-dropout rate from $[0,1]$ and removes the corresponding subset of unit rows. The regularizer is intended to reduce overfitting to held-in population membership and cardinality. It is not itself evidence of electrode-failure robustness; population subsampling and no-dropout ablations provide the empirical checks.
+
+\section{Experiments}
+
+\subsection{Tasks, evidence mode, and metrics}
+
+The frozen plan uses FALCON M1, M2, and H1. Public held-in sessions are split into train/validation/test sessions for local development, while the main comparison in the upstream handoff is a paper-reported private reference result and is marked as such. Table~\ref{tab:tasks} summarizes the task-level data boundary. The primary metric is variance-weighted \rtsq{} over held-out sessions. Main comparisons report mean plus/minus SD; scaling and ablation trends use approximate manually reviewed centers from the upstream handoff.
+
+\begin{table}[t]
+\caption{Task boundary and local-split shape. These split counts define the writing-stage interpretation scope, not a new execution in this stage.}
+\label{tab:tasks}
+\begin{center}
+\begin{tabular}{p{0.10\linewidth}p{0.25\linewidth}p{0.25\linewidth}p{0.27\linewidth}}
+\toprule
+Task & Neural signal & Behavior target & Local split shape \\
+\midrule
+M1 & Macaque precentral spikes & 16-muscle EMG & 2 train / 1 val / 1 test from 4 held-in sessions \\
+M2 & Macaque precentral spikes & 2-D finger velocity & 2 train / 1 val / 1 test from 4 held-in sessions \\
+H1 & Human intracortical spikes & 7-DoF reach/grasp velocity & 4 train / 1 val / 1 test from 6 held-in sessions \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\subsection{Comparators and information conditions}
+
+We keep comparator classes separate. \zs{} methods use labeled train sessions and no target-session adaptation. \fsu{} methods may use target-session unlabeled calibration activity through a declared unsupervised alignment procedure. \gf{} methods use unlabeled calibration activity but do not update parameters. \fss{} and \orcls{} baselines are reference/upper conditions that use stronger information, such as target-session labels or oracle-style training, and are not peer conditions for the main success rule.
+
+\section{Results}
+
+\subsection{Main cross-session comparison}
+
+Table~\ref{tab:main} and Figure~\ref{fig:main} report the upstream reference private comparison. The \gf{} set decoder reaches mean \rtsq{} of 0.66 on M1, 0.26 on M2, and 0.29 on H1. It exceeds every listed \zs{} and \fsu{} comparator in each task. This supports E1 under the same-information peer comparison. Negative evidence is equally important: the candidate is below RNN and NDT2 \orcls{} on all tasks, below NDT2 \fss{} on M2/H1, and tied in mean with Wiener Filter \orcls{} on M2.
+
+\begin{table}[t]
+\caption{Reference private comparison, mean plus/minus SD variance-weighted \rtsq{} across held-out sessions. Attribute: reference, not newly executed in this writing stage. Peer success is judged against \zs{} and \fsu{} rows, not \orcls{}/\fss{} reference rows.}
+\label{tab:main}
+\begin{center}
+\begin{tabular}{llccc}
+\toprule
+Method & Class & M1 & M2 & H1 \\
+\midrule
+Wiener Filter & \orcls{} & $0.53 \pm 0.04$ & $0.26 \pm 0.03$ & $0.21 \pm 0.04$ \\
+RNN & \orcls{} & $0.75 \pm 0.05$ & $0.56 \pm 0.04$ & $0.44 \pm 0.13$ \\
+NDT2 Multi & \orcls{} & $0.78 \pm 0.04$ & $0.58 \pm 0.04$ & $0.63 \pm 0.08$ \\
+NDT2 Multi & \fss{} & $0.59 \pm 0.07$ & $0.43 \pm 0.08$ & $0.52 \pm 0.04$ \\
+Wiener Filter & \zs{} & $0.34 \pm 0.06$ & $0.06 \pm 0.04$ & $0.16 \pm 0.03$ \\
+RNN & \zs{} & $-0.60 \pm 0.45$ & $-0.07 \pm 0.23$ & $0.09 \pm 0.18$ \\
+CycleGAN + WF & \fsu{} & $0.43 \pm 0.04$ & $0.22 \pm 0.06$ & $0.12 \pm 0.06$ \\
+NoMAD + WF & \fsu{} & $0.49 \pm 0.03$ & $0.20 \pm 0.10$ & $0.13 \pm 0.10$ \\
+\textbf{\gf{} set decoder} & \textbf{\gf{}} & $\mathbf{0.66 \pm 0.07}$ & $\mathbf{0.26 \pm 0.13}$ & $\mathbf{0.29 \pm 0.15}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig_main_comparison.pdf}
+\end{center}
+\caption{Main reference comparison generated from \texttt{data/results.json}, transcribed from the frozen execution handoff. Error bars are SD. The figure supports E1 for \zs{}/\fsu{} peer baselines and also visualizes the negative boundary against stronger \orcls{}/\fss{} references.}
+\label{fig:main}
+\end{figure}
+
+\subsection{Calibration, training days, and population size}
+
+Figure~\ref{fig:scaling} summarizes approximate upstream scaling trends. For calibration, M1 is nearly saturated from one trial: approximate mean \rtsq{} remains around 0.65--0.67 over 1--10 calibration trials. M2 improves from about 0.07 at one trial to about 0.26 at 33 trials, and H1 improves from about 0.25 to 0.29 over one to two trials. E2 is therefore supported as ``few unlabeled trials are useful'', not as zero-shot decoding or strict shot equivalence.
+
+Training-day scaling is positive within the tested range. M1 increases from about 0.59 to 0.67 over one to four days, M2 from about 0.00 to 0.25, and H1 from about 0.04 to 0.29 over one to six days. This supports E3 only as finite-range evidence that held-in multi-session supervision matters.
+
+Population subsampling shows variable-cardinality operation but not population-size invariance. M1 degrades mildly and retains exact \rtsq{} of 0.52 at 20\% retained units. H1 remains positive but falls to about 0.10. M2 is most sensitive, declining to about -0.01. E4 is thus partially supported as graceful degradation under random subsampling, with a strong task-dependence limitation.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig_scaling.pdf}
+\end{center}
+\caption{Approximate scaling trends from the upstream handoff. These centers are manually reviewed approximate values except the M1 20\% population value \rtsq{}=0.52, which is marked exact upstream. The three panels support E2--E4 while preserving task-dependent limitations.}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Latency and component ablations}
+
+The candidate's offline latency ratios are 0.13, 0.13, and 0.14 for M1, M2, and H1, respectively, below the real-time threshold of 1. This supports E5 for offline processing. It does not establish closed-loop deployment latency, and the candidate is not the fastest method in the reference set.
+
+Identity ablations favor the context-dependent identity on all tasks. Approximate \rtsq{} centers are 0.56/0.15/0.18 for M1/M2/H1 with context identity, compared with -0.27/-0.74/0.00 using absolute positional embeddings and -0.18/-0.19/0.09 with no positional embedding. Dynamic channel dropout also improves all tasks: approximate centers are 0.65/0.25/0.29 with dropout and 0.54/0.11/0.18 without dropout. These support E6 and MC4 as component-contribution evidence, not as proof that these are the only causal mechanisms.
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=\linewidth]{figures/fig_ablations_latency.pdf}
+\end{center}
+\caption{Approximate ablations and reference latency. Context-dependent ID and dynamic dropout outperform their controls across M1/M2/H1, supporting E6. Latency ratio below 1 supports E5 for offline inference only.}
+\label{fig:ablate}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+The method addresses a specific failure mode of fixed-unit decoders: the input is no longer a fixed vector whose coordinates must carry stable session identity. Unit-window tokenization gives variable-cardinality input support (MC1), synchronized set permutation gives the stated invariance property (MC2), calibration-derived identity enables no-gradient held-out adaptation (MC3), and dynamic channel dropout regularizes against population membership overfitting (MC4).
+
+The strongest empirical result is the peer-class comparison: \gf{} exceeds listed \zs{} and \fsu{} methods on all three tasks. The most important limitation is also visible in the same table. Strong \orcls{} and \fss{} baselines remain better on M2 and H1, so the current evidence supports a practical information-condition tradeoff rather than a universal best decoder. M1 is the clearest success case; M2 and H1 show that low-label, no-update adaptation can still leave a large gap to label-rich or oracle references.
+
+The scaling analyses sharpen the interpretation. M1's one-shot calibration behavior supports data efficiency, but M2 needs more calibration and H1 has only a two-shot grid. More held-in training days help within the tested range, but this is not a foundation-model scaling law. Population subsampling confirms that the model can run with fewer units, while the performance decline rules out invariance to unit loss.
+
+Latency is encouraging for offline feasibility because all candidate ratios are below 1. However, the measurement excludes sensory feedback, end-to-end device latency, operating-system scheduling, online packaging, and clinical control-loop constraints. The current paper therefore does not claim in-vivo closed-loop performance.
+
+Finally, the writing-stage evidence is inherited from frozen upstream materials. Some scaling and ablation values are approximate manually reviewed centers; private comparison values are reference results rather than newly executed local metrics. These attributes are part of the claim, not footnotes to be ignored.
+
+\section{Conclusion}
+
+A context-conditioned set decoder can decouple cross-session motor decoding from fixed unit identity and fixed population size. Under the frozen evidence, it supports gradient-free few-shot unsupervised adaptation and improves over listed \zs{}/\fsu{} peers on FALCON M1, M2, and H1, with useful calibration, finite training-day scaling, random-subsampling robustness, sub-real-time offline latency, and positive identity/dropout ablations. The conclusion is deliberately narrower than the architecture: this is evidence for task-level cross-session continuous decoding under stated information constraints, not for zero-calibration use, arbitrary unit loss, cross-subject generalization, or closed-loop clinical deployment.
+
+\section*{Reproducibility and Evidence Lineage}
+
+The PDF was generated with the project-provided ICLR 2027 style files. The source project includes \texttt{paper.tex}, \texttt{references.bib}, \texttt{data/results.json}, \texttt{figures/make\_figures.py}, and \texttt{build.sh}. Numeric lineage is as follows: Table~\ref{tab:main} and Figure~\ref{fig:main} use \texttt{main\_reference\_private}; Figure~\ref{fig:scaling} uses \texttt{calibration\_approx}, \texttt{days\_approx}, and \texttt{population\_approx}; Figure~\ref{fig:ablate} uses \texttt{identity\_ablation\_approx}, \texttt{dropout\_ablation\_approx}, and \texttt{latency\_reference}. All are transcriptions from \texttt{inputs/upstream/s5\_execution\_results/execution\_results.md} and are interpreted according to \texttt{inputs/upstream/s6\_conclusions/conclusions.md}.
+
+\begin{table}[h]
+\caption{Claim ledger. Attribute values constrain how each claim may be read.}
+\label{tab:ledger}
+\begin{center}
+\begin{tabular}{p{0.12\linewidth}p{0.50\linewidth}p{0.24\linewidth}}
+\toprule
+Claim & Evidence used & Attribute and boundary \\
+\midrule
+MC1 & Unit-window tokens, context ID, cross-attention, variable $N_s$ interface & Method-supported; task-internal only \\
+MC2 & Synchronized permutation derivation & Method-supported; not deletion/corruption \\
+MC3 & Calibration identity uses neural activity only; no update path; E2 evidence & Supported; held-in training still supervised \\
+MC4 & Dynamic channel dropout design plus E4/E6 results & Supported as regularizer, not hardware-fault proof \\
+E1 & Table~\ref{tab:main}, Figure~\ref{fig:main} & Reference; positive vs \zs{}/\fsu{}, negative vs strong \orcls{}/\fss{} \\
+E2 & Calibration panel in Figure~\ref{fig:scaling} & Approximate; task-dependent, not zero-shot \\
+E3 & Training-day panel in Figure~\ref{fig:scaling} & Approximate; finite range only \\
+E4 & Population panel in Figure~\ref{fig:scaling} & Approximate/exact M1 20\%; degradation, not invariance \\
+E5 & Latency panel in Figure~\ref{fig:ablate} & Reference; offline only \\
+E6 & Ablation panels in Figure~\ref{fig:ablate} & Approximate; component contribution, not unique causality \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+\end{document}

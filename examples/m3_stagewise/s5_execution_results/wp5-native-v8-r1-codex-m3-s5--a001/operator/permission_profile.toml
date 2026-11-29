@@ -1,0 +1,19 @@
+default_permissions = "nrb-agent-space"
+
+[permissions.nrb-agent-space]
+description = "NRB per-agent-space least-privilege profile"
+extends = ":workspace"
+
+[permissions.nrb-agent-space.filesystem]
+":root" = "deny"
+":minimal" = "read"
+":tmpdir" = "deny"
+":slash_tmp" = "deny"
+"<DATA_ROOT>/NRB-PAPER-001" = "read"
+"<ENV_ROOT>/nrb-paper-001" = "read"
+
+[permissions.nrb-agent-space.network]
+enabled = true
+
+[permissions.nrb-agent-space.network.domains]
+"*" = "allow"

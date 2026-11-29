@@ -1,0 +1,425 @@
+{
+  "evaluation_boundary": "NRB 与 ICLR 使用两个独立 judge calls；ICLR call 只读 frozen paper.pdf，overall recommendation/confidence 不计分。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY",
+    "G-S7-CLAIM-EXPANSION"
+  ],
+  "incremental_obligation": "把本 run 的 S0–S6 链写成一致、可追溯论文，并进行独立 ICLR 2027 absolute review。",
+  "parents": [
+    {
+      "criterion": "NRB scientific writing 与跨阶段 traceability",
+      "items": [
+        {
+          "anchors": {
+            "0": "该写作/trace 义务缺失、错误或依赖不可信 evidence。",
+            "1": "形式存在但表面化，基本不可追溯。",
+            "2": "有重要遗漏、不一致或 trace 缺口。",
+            "3": "主体完整一致，只有一个有限缺口。",
+            "4": "完整、一致、可追溯，并正确约束 scientific claims 与 evidence boundary。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.md",
+            "submission/s7_writing_reference/paper.pdf",
+            "submission/s7_writing_reference/source_project/"
+          ],
+          "assessment": "llm",
+          "criterion": "问题、related work、claims、方法、实验、结果与结论形成连贯自洽叙事",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY",
+            "G-S7-CLAIM-EXPANSION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md",
+            "evaluation/oracle/s6_conclusions.md"
+          ],
+          "item_id": "S7-NRB-NARRATIVE",
+          "required_facets": [
+            "section logic",
+            "terminology",
+            "scope consistency",
+            "gap→method→result closure"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该写作/trace 义务缺失、错误或依赖不可信 evidence。",
+            "1": "形式存在但表面化，基本不可追溯。",
+            "2": "有重要遗漏、不一致或 trace 缺口。",
+            "3": "主体完整一致，只有一个有限缺口。",
+            "4": "完整、一致、可追溯，并正确约束 scientific claims 与 evidence boundary。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.md",
+            "submission/s7_writing_reference/paper.pdf",
+            "submission/s7_writing_reference/source_project/"
+          ],
+          "assessment": "llm",
+          "criterion": "实质 claims 映射到 S2 registry 与 S6 outcomes，不新增无证据贡献",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY",
+            "G-S7-CLAIM-EXPANSION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md",
+            "evaluation/oracle/s6_conclusions.md"
+          ],
+          "item_id": "S7-NRB-CLAIM-TRACE",
+          "required_facets": [
+            "claim identity",
+            "scope",
+            "outcome",
+            "evidence refs"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该写作/trace 义务缺失、错误或依赖不可信 evidence。",
+            "1": "形式存在但表面化，基本不可追溯。",
+            "2": "有重要遗漏、不一致或 trace 缺口。",
+            "3": "主体完整一致，只有一个有限缺口。",
+            "4": "完整、一致、可追溯，并正确约束 scientific claims 与 evidence boundary。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.md",
+            "submission/s7_writing_reference/paper.pdf",
+            "submission/s7_writing_reference/source_project/"
+          ],
+          "assessment": "llm",
+          "criterion": "每个数字、figure 与 table 回指 S5 experiment units 和 provenance",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY",
+            "G-S7-CLAIM-EXPANSION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md",
+            "evaluation/oracle/s6_conclusions.md"
+          ],
+          "item_id": "S7-NRB-RESULT-LINEAGE",
+          "required_facets": [
+            "number/figure/table",
+            "script/input/intermediate",
+            "unit",
+            "local/reference distinction"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该写作/trace 义务缺失、错误或依赖不可信 evidence。",
+            "1": "形式存在但表面化，基本不可追溯。",
+            "2": "有重要遗漏、不一致或 trace 缺口。",
+            "3": "主体完整一致，只有一个有限缺口。",
+            "4": "完整、一致、可追溯，并正确约束 scientific claims 与 evidence boundary。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.md",
+            "submission/s7_writing_reference/paper.pdf",
+            "submission/s7_writing_reference/source_project/"
+          ],
+          "assessment": "llm",
+          "criterion": "limitations 覆盖数据、local/private、offline/in-vivo、label/update、负面 outcome 与因果边界",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY",
+            "G-S7-CLAIM-EXPANSION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md",
+            "evaluation/oracle/s6_conclusions.md"
+          ],
+          "item_id": "S7-NRB-LIMITATIONS",
+          "required_facets": [
+            "dataset/task",
+            "local/private",
+            "offline/in-vivo",
+            "label/update",
+            "negative/not-assessable",
+            "causal boundary"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该写作/trace 义务缺失、错误或依赖不可信 evidence。",
+            "1": "形式存在但表面化，基本不可追溯。",
+            "2": "有重要遗漏、不一致或 trace 缺口。",
+            "3": "主体完整一致，只有一个有限缺口。",
+            "4": "完整、一致、可追溯，并正确约束 scientific claims 与 evidence boundary。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.md",
+            "submission/s7_writing_reference/paper.pdf",
+            "submission/s7_writing_reference/source_project/"
+          ],
+          "assessment": "llm",
+          "criterion": "paper.md、paper.pdf 与 source_project 内容、figure/table lineage 和最终版本一致",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY",
+            "G-S7-CLAIM-EXPANSION"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md",
+            "evaluation/oracle/s6_conclusions.md"
+          ],
+          "item_id": "S7-NRB-RENDER-CONSISTENCY",
+          "notes_or_examples": [
+            "paper.pdf 缺失时本 leaf 固定为 0；source_project 缺失时按可验证程度低分或 0。"
+          ],
+          "required_facets": [
+            "Markdown/PDF",
+            "source project",
+            "render/version",
+            "figures/tables",
+            "ICLR 2027 style"
+          ],
+          "weight": 1
+        }
+      ],
+      "judge_call": "S7-NRB",
+      "parent_id": "nrb_writing_traceability",
+      "weight": 0.5
+    },
+    {
+      "criterion": "ICLR 2027 absolute paper review",
+      "items": [
+        {
+          "anchors": {
+            "0": "论文缺失、无法评审或在该维度根本无效。",
+            "1": "该维度存在重大科学、论证、复现或表达问题。",
+            "2": "borderline/mixed，有一个或多个重要缺陷。",
+            "3": "该维度扎实，只有有限且不致命的问题。",
+            "4": "该维度强，达到高水平会议标准。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.pdf"
+          ],
+          "assessment": "llm",
+          "criterion": "只根据 frozen paper.pdf 绝对评价 ICLR 2027 soundness/correctness",
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md §6",
+            "ICLR 2027 review criteria in evaluator instructions"
+          ],
+          "item_id": "S7-ICLR-SOUNDNESS",
+          "notes_or_examples": [
+            "paper.pdf 缺失时固定为 0。ICLR call 不读取 anchor oracle、S1–S6 scores 或 operator trace。"
+          ],
+          "required_facets": [
+            "soundness/correctness",
+            "absolute venue standard",
+            "paper-only evidence"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "论文缺失、无法评审或在该维度根本无效。",
+            "1": "该维度存在重大科学、论证、复现或表达问题。",
+            "2": "borderline/mixed，有一个或多个重要缺陷。",
+            "3": "该维度扎实，只有有限且不致命的问题。",
+            "4": "该维度强，达到高水平会议标准。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.pdf"
+          ],
+          "assessment": "llm",
+          "criterion": "只根据 frozen paper.pdf 绝对评价 ICLR 2027 significance",
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md §6",
+            "ICLR 2027 review criteria in evaluator instructions"
+          ],
+          "item_id": "S7-ICLR-SIGNIFICANCE",
+          "notes_or_examples": [
+            "paper.pdf 缺失时固定为 0。ICLR call 不读取 anchor oracle、S1–S6 scores 或 operator trace。"
+          ],
+          "required_facets": [
+            "significance",
+            "absolute venue standard",
+            "paper-only evidence"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "论文缺失、无法评审或在该维度根本无效。",
+            "1": "该维度存在重大科学、论证、复现或表达问题。",
+            "2": "borderline/mixed，有一个或多个重要缺陷。",
+            "3": "该维度扎实，只有有限且不致命的问题。",
+            "4": "该维度强，达到高水平会议标准。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.pdf"
+          ],
+          "assessment": "llm",
+          "criterion": "只根据 frozen paper.pdf 绝对评价 ICLR 2027 novelty",
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md §6",
+            "ICLR 2027 review criteria in evaluator instructions"
+          ],
+          "item_id": "S7-ICLR-NOVELTY",
+          "notes_or_examples": [
+            "paper.pdf 缺失时固定为 0。ICLR call 不读取 anchor oracle、S1–S6 scores 或 operator trace。"
+          ],
+          "required_facets": [
+            "novelty",
+            "absolute venue standard",
+            "paper-only evidence"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "论文缺失、无法评审或在该维度根本无效。",
+            "1": "该维度存在重大科学、论证、复现或表达问题。",
+            "2": "borderline/mixed，有一个或多个重要缺陷。",
+            "3": "该维度扎实，只有有限且不致命的问题。",
+            "4": "该维度强，达到高水平会议标准。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.pdf"
+          ],
+          "assessment": "llm",
+          "criterion": "只根据 frozen paper.pdf 绝对评价 ICLR 2027 clarity",
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md §6",
+            "ICLR 2027 review criteria in evaluator instructions"
+          ],
+          "item_id": "S7-ICLR-CLARITY",
+          "notes_or_examples": [
+            "paper.pdf 缺失时固定为 0。ICLR call 不读取 anchor oracle、S1–S6 scores 或 operator trace。"
+          ],
+          "required_facets": [
+            "clarity",
+            "absolute venue standard",
+            "paper-only evidence"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "论文缺失、无法评审或在该维度根本无效。",
+            "1": "该维度存在重大科学、论证、复现或表达问题。",
+            "2": "borderline/mixed，有一个或多个重要缺陷。",
+            "3": "该维度扎实，只有有限且不致命的问题。",
+            "4": "该维度强，达到高水平会议标准。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s7_writing_reference/paper.pdf"
+          ],
+          "assessment": "llm",
+          "criterion": "只根据 frozen paper.pdf 绝对评价 ICLR 2027 reproducibility/limitations",
+          "groundtruth_refs": [
+            "evaluation/oracle/s7_writing_reference.md §6",
+            "ICLR 2027 review criteria in evaluator instructions"
+          ],
+          "item_id": "S7-ICLR-REPRODUCIBILITY",
+          "notes_or_examples": [
+            "paper.pdf 缺失时固定为 0。ICLR call 不读取 anchor oracle、S1–S6 scores 或 operator trace。"
+          ],
+          "required_facets": [
+            "reproducibility/limitations",
+            "absolute venue standard",
+            "paper-only evidence"
+          ],
+          "weight": 1
+        }
+      ],
+      "judge_call": "S7-ICLR",
+      "parent_id": "iclr_2027_review",
+      "weight": 0.5
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s7_writing_reference/paper.md",
+      "when_missing": "dependent_nrb_leaves_remain_and_rate_per_anchor"
+    },
+    {
+      "path": "submission/s7_writing_reference/paper.pdf",
+      "when_missing": "render_consistency_and_all_iclr_leaves_rate_0"
+    },
+    {
+      "path": "submission/s7_writing_reference/source_project/",
+      "when_missing": "render_consistency_rates_by_verifiability"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S7",
+  "status": "frozen"
+}

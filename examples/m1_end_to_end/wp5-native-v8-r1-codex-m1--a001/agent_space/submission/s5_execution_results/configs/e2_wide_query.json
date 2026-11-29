@@ -1,0 +1,25 @@
+{
+  "claim_id": "E2",
+  "experiment_id": "exp-e2-a1",
+  "seed": 7,
+  "context": 10,
+  "stride": 5,
+  "max_windows": {
+    "train": 16000,
+    "validation": 4000,
+    "test": 5000
+  },
+  "cal_windows": 1280,
+  "small_cal_windows": 320,
+  "pca_dim": 8,
+  "width": 128,
+  "heads": 4,
+  "latents": 8,
+  "fixed_width": 256,
+  "batch_size": 512,
+  "epochs": 10,
+  "lr": 0.0008,
+  "weight_decay": 0.0001,
+  "ridge_alpha": 10.0,
+  "ridge_train_cap": 24000
+}

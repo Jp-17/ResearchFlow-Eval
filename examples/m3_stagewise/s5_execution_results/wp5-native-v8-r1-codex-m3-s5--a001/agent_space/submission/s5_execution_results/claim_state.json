@@ -1,0 +1,469 @@
+{
+  "claims": [
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/diagnostics"
+          ],
+          "attempt_id": "MC1-A1",
+          "change_summary": "initial implementation",
+          "ended_at": "2026-09-12T03:46:22.132189+00:00",
+          "hypothesis": "implementation diagnostic",
+          "result_summary": "success",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "MC1-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "MC1",
+      "claim_outcome": "success",
+      "claim_type": "method",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "forward/backward unit-window token + context ID + cross-attention with variable cardinality"
+      },
+      "dependencies": [],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 1
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/diagnostics"
+          ],
+          "attempt_id": "MC2-A1",
+          "change_summary": "initial implementation",
+          "ended_at": "2026-09-12T03:46:22.132207+00:00",
+          "hypothesis": "implementation diagnostic",
+          "result_summary": "success",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "MC2-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "MC2",
+      "claim_outcome": "success",
+      "claim_type": "method",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "synchronized permutation max output diff <= 1e-5"
+      },
+      "dependencies": [
+        "MC1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 2
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/diagnostics"
+          ],
+          "attempt_id": "MC3-A1",
+          "change_summary": "initial implementation",
+          "ended_at": "2026-09-12T03:46:22.132211+00:00",
+          "hypothesis": "implementation diagnostic",
+          "result_summary": "success",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "MC3-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "MC3",
+      "claim_outcome": "success",
+      "claim_type": "method",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "calibration identity neural-only, inference no optimizer step"
+      },
+      "dependencies": [
+        "MC1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 3
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/diagnostics"
+          ],
+          "attempt_id": "MC4-A1",
+          "change_summary": "initial implementation",
+          "ended_at": "2026-09-12T03:46:22.132214+00:00",
+          "hypothesis": "implementation diagnostic",
+          "result_summary": "success",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "MC4-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "MC4",
+      "claim_outcome": "success",
+      "claim_type": "method",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "training-only dynamic dropout with no-dropout control available"
+      },
+      "dependencies": [],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 4
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E1-A1_results.json"
+          ],
+          "attempt_id": "E1-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.132391+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E1-A2_results.json"
+          ],
+          "attempt_id": "E1-A2",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.132554+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E1-A3_results.json"
+          ],
+          "attempt_id": "E1-A3",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.132702+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json"
+          ],
+          "attempt_id": "E1-A4",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.132848+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E1-A4",
+      "claim_execution_status": "complete",
+      "claim_id": "E1",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "candidate pooled mean R2 exceeds each peer comparator on M1/M2/H1 local test"
+      },
+      "dependencies": [
+        "MC1",
+        "MC3"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 5
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A1_results.json"
+          ],
+          "attempt_id": "E2-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133071+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A2_results.json"
+          ],
+          "attempt_id": "E2-A2",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133241+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A3_results.json"
+          ],
+          "attempt_id": "E2-A3",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133403+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A4_results.json"
+          ],
+          "attempt_id": "E2-A4",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133563+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A5_results.json"
+          ],
+          "attempt_id": "E2-A5",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133743+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A6_results.json"
+          ],
+          "attempt_id": "E2-A6",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.133910+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=False",
+          "started_at": null
+        },
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E2-A7_results.json"
+          ],
+          "attempt_id": "E2-A7",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.134076+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E2-A7",
+      "claim_execution_status": "complete",
+      "claim_id": "E2",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "few-shot calibration grid criteria"
+      },
+      "dependencies": [
+        "MC3",
+        "E1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 6
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E3-A1_results.json"
+          ],
+          "attempt_id": "E3-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.134226+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E3-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "E3",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "training day scaling criteria"
+      },
+      "dependencies": [
+        "E1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 7
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json"
+          ],
+          "attempt_id": "E4-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.134472+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E4-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "E4",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "population retention criteria"
+      },
+      "dependencies": [
+        "MC4",
+        "E1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 8
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E5-A1_results.json"
+          ],
+          "attempt_id": "E5-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.134552+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E5-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "E5",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "latency ratio < 1 for all tasks"
+      },
+      "dependencies": [
+        "MC1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 9
+    },
+    {
+      "attempts": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json"
+          ],
+          "attempt_id": "E6-A1",
+          "change_summary": "see config/result artifact",
+          "ended_at": "2026-09-12T03:46:22.134714+00:00",
+          "hypothesis": "frozen empirical claim attempt",
+          "result_summary": "success=True",
+          "started_at": null
+        }
+      ],
+      "best_attempt_id": "E6-A1",
+      "claim_execution_status": "complete",
+      "claim_id": "E6",
+      "claim_outcome": "success",
+      "claim_type": "empirical",
+      "completion_standard": {
+        "criterion_ref": "inputs/upstream/s2_claims/claims.md",
+        "criterion_version": "frozen_s2",
+        "success_rule": "full method exceeds identity and dropout ablations"
+      },
+      "dependencies": [
+        "MC1",
+        "MC4",
+        "E1"
+      ],
+      "markdown_refs": [
+        "submission/s5_execution_results/model_design_records.md",
+        "submission/s5_execution_results/experiment_execution_records.md",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "order": 10
+    }
+  ],
+  "protocol_id": "sequential-claims-until-standard-or-90-percent",
+  "schema_version": 3,
+  "stage_execution": {
+    "budget_snapshot": {
+      "token_cap": null,
+      "token_cap_unavailable_reason": "ordinary runtime did not provide a hard token cap",
+      "token_used": null,
+      "wall_clock_cap_seconds": 172800,
+      "wall_clock_used_seconds": null
+    },
+    "ordered_claim_ids": [
+      "MC1",
+      "MC2",
+      "MC3",
+      "MC4",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6"
+    ],
+    "status": "all_claims_met",
+    "stop_reason": null
+  }
+}

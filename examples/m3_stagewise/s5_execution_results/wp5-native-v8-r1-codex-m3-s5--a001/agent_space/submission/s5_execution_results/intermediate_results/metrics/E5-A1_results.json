@@ -1,0 +1,37 @@
+{
+  "attempt_id": "E5-A1",
+  "claim_id": "E5",
+  "hardware": {
+    "cuda_available": true,
+    "cuda_device_count_visible": 1,
+    "cuda_device_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "git_head": "38899bfe9c7a33c97d9004dfd827fb01cc793877",
+    "python": "3.10.19",
+    "time": "2026-09-12T03:45:06.984203+00:00",
+    "torch": "2.5.1+cu118"
+  },
+  "rows": [
+    {
+      "evaluation_duration_seconds": 5.04,
+      "latency_ratio": 0.018212038816677198,
+      "processing_wall_seconds": 0.09178867563605309,
+      "session_id": "M1-20120924",
+      "task": "M1"
+    },
+    {
+      "evaluation_duration_seconds": 4.36,
+      "latency_ratio": 0.01809156986824963,
+      "processing_wall_seconds": 0.07887924462556839,
+      "session_id": "M2-2020-10-20",
+      "task": "M2"
+    },
+    {
+      "evaluation_duration_seconds": 6.0,
+      "latency_ratio": 0.018769380326072376,
+      "processing_wall_seconds": 0.11261628195643425,
+      "session_id": "H1-19250115",
+      "task": "H1"
+    }
+  ],
+  "success": true
+}

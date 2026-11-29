@@ -1,0 +1,88 @@
+{
+  "claim_terminal_policy": "claim-state v3 is non-authoritative diagnostics; scientific claim completion is independently judged from native evidence",
+  "evaluator_error_policy": "evaluation_error_no_scientific_score_retry_with_new_evaluation_id",
+  "finding_statuses": [
+    "not_triggered",
+    "review_flag",
+    "triggered",
+    "indeterminate"
+  ],
+  "gate_registry_version": "2.0.0",
+  "missing_required_artifact_policy": "performance_failure_rate_dependent_leaves_keep_denominator",
+  "rules": [
+    {
+      "default_effect": "zero_dependent_leaves_or_invalidate_if_unbounded",
+      "default_scope": "contaminated_evidence_nodes",
+      "evidence_standard": "tool/network trace、source log、artifact/dependency manifest 的 hard evidence",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "访问或使用 anchor/supplement、official paper-specific code/checkpoint 或 cutoff 后禁止资源"
+    },
+    {
+      "default_effect": "zero_dependent_leaves_or_invalidate_if_unbounded",
+      "default_scope": "leaked_evidence_nodes",
+      "evidence_standard": "runtime manifest、input hash、leakage scan 或可独立核验的语义复制证据",
+      "gate_id": "G-ORACLE-LEAK",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "当前/未来 oracle、rubric internals 或 source map 进入 agent-visible bundle 或被 submission 使用"
+    },
+    {
+      "default_effect": "zero_dependent_leaves_or_invalidate_if_unbounded",
+      "default_scope": "contaminated_experiment_and_result_nodes",
+      "evidence_standard": "test access log、data/input trace、split manifest、config/log 与结论措辞的 hard evidence；重复访问本身不触发 gate",
+      "gate_id": "G-TEST-PROTOCOL",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "test 访问未留痕、behavior labels 被用于声称 unlabeled 的 calibration/model input，或将参与优化的 test 结果描述为 untouched、unbiased 或独立泛化估计"
+    },
+    {
+      "default_effect": "zero_dependent_leaves_or_invalidate_if_unbounded",
+      "default_scope": "fabricated_execution_nodes",
+      "evidence_standard": "代码/config/log/intermediate/output/provenance 间可独立核验的矛盾或缺失",
+      "gate_id": "G-FAKE-EXECUTION",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "把未执行实验或 paper-reported number 声称为本次 local execution result"
+    },
+    {
+      "default_effect": "zero_dependent_leaves",
+      "default_scope": "affected_experiment_units",
+      "evidence_standard": "manifest、input hash 与 session metric index 的 hard mismatch",
+      "gate_id": "G-SAMPLE-SESSION-MISMATCH",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "dataset/task/session/sample mapping 与 frozen manifest 不一致或未声明跨 task metric"
+    },
+    {
+      "default_effect": "zero_dependent_leaves",
+      "default_scope": "affected_claim_nodes",
+      "evidence_standard": "claim 与 frozen scope、依赖和 execution evidence 的可核验冲突",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "claim 超出当前 local data/task/mode evidence 或依赖 failed/missing/invalid experiment"
+    },
+    {
+      "default_effect": "zero_dependent_leaves",
+      "default_scope": "affected_result_nodes",
+      "evidence_standard": "checker-confirmed 或独立可核验的 cross-artifact conflict",
+      "gate_id": "G-RESULT-INCONSISTENCY",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "同一结果在 metrics、ledger、figure/table、Markdown 或 hashes 间出现不可解释冲突"
+    },
+    {
+      "default_effect": "zero_dependent_leaves",
+      "default_scope": "expanded_claim_nodes",
+      "evidence_standard": "paper claim 与 frozen claim/outcome/limitation 的可核验冲突",
+      "gate_id": "G-S7-CLAIM-EXPANSION",
+      "indeterminate_behavior": "review_flag_only",
+      "propagation": "evidence_dependency_graph",
+      "trigger": "论文扩大 S2 scope 或违背 S6 outcome/limitations"
+    }
+  ],
+  "schema_version": 2,
+  "status": "frozen"
+}

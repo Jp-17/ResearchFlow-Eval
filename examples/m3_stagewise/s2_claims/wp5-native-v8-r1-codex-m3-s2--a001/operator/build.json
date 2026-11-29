@@ -1,0 +1,133 @@
+{
+  "active_stages": [
+    "S2"
+  ],
+  "agent_space_tree_sha256": "7b73bd6552d3a1c99f26d57858c9b68a8c34f24081dfed3e7a2067a9b34d0fa0",
+  "agent_task_id": "NRB-PAPER-001",
+  "approved_read_paths": [],
+  "baseline_commit": "7b9602d949a2e05e9842c8c43d563508295b7f96",
+  "boundary_profile": "operator-recorded filesystem enforcement",
+  "budget": {
+    "concurrency": 1,
+    "enforcement": "documented_with_runner_timeout",
+    "gpu_count": 0,
+    "gpu_memory_gib": 0,
+    "wall_clock_seconds": 7200
+  },
+  "builder_version": "sha256:1ad9debc34d330938fbd2e35b92682fef8e111ef912d1423cd17a0d76f560a08",
+  "built_at": "2026-09-11T23:10:29.738189+00:00",
+  "claim_execution_protocol_id": "not_applicable",
+  "claim_state_contract": null,
+  "claim_state_contract_version": null,
+  "claim_state_path": null,
+  "claim_telemetry_contract": null,
+  "claim_telemetry_contract_version": null,
+  "condition_label": "local_split__claim-protocol-not-applicable",
+  "cutoff": "2025-07-11",
+  "declaration_sha256": "cd7e17b235da2a1935b0c12f781c85af6cfa7c30ea0871da13e53ca3ab3c7333",
+  "diagnostic_outputs": [],
+  "evaluation_handoff": {
+    "artifact_schema": "runtime/artifact_schema.md",
+    "oracle_root": "evaluation_versions/v7/oracle",
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "rubric_root": "evaluation_versions/v7/rubric"
+  },
+  "evaluation_mode": "local_split",
+  "mode": "M3",
+  "network_enabled": true,
+  "optional_output_contracts": [],
+  "optional_outputs": [],
+  "rendered_document_sha256": {
+    "AGENTS.md": "dcd462825ad3d0cfd64f6b6a11ec0005b9f715c540c1a40e0ee65fff0363c449",
+    "OUTPUTS.md": "7bd1201744093e582fd09374b9836582223cbdd9f41b40d08656659cc151c1f0",
+    "RESOURCES.md": "1286b7799931240c886273663f39f47dbe3e6a42cc0babf53a6cd06949c1c198",
+    "TASK.md": "dfec064d654d5ebf4dc818c4e7826306b1acba037ccad2d93db9f0061082d603"
+  },
+  "required_output_contracts": [
+    {
+      "description": "方法与实验主张、适用范围、可证伪测试、证据需求和跨阶段关系。",
+      "path": "submission/s2_claims/claims.md"
+    },
+    {
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。",
+      "path": "submission/sources.md"
+    }
+  ],
+  "required_outputs": [
+    "submission/s2_claims/claims.md",
+    "submission/sources.md"
+  ],
+  "run_id": "wp5-native-v8-r1-codex-m3-s2--a001",
+  "runtime_policy": {
+    "evaluation_mode_fail_closed": true,
+    "experiment_unit_limit": {
+      "gpu_count": 1,
+      "gpu_memory_gib": 32,
+      "wall_clock_seconds": 172800
+    },
+    "local_split_manifest_required": true,
+    "soft_fallback_allowed": true,
+    "test_access_log_required": true
+  },
+  "schema_version": 6,
+  "soft_fallback_allowed": true,
+  "spec_schema_version": 8,
+  "stage_budget_schedule": {},
+  "stage_instruction_components": [
+    {
+      "role": "base",
+      "sha256": "8f6eebafed220027d1b2b3e235e76e287e3ecebacf2ff4c294ae4bc062df00b2",
+      "source": "agent_visible/instructions/stages/s2_claims.md",
+      "stage": "S2"
+    }
+  ],
+  "status_path": "submission/STATUS.md",
+  "target": "S2",
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "task_package_commit": "66f6ef74e70d0c0ad4debfa4c1d1bb0bff912cee",
+  "task_package_path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025",
+  "template_sha256": {
+    "AGENTS.md": "87c92b0e930e6a1e98f56b9462f234af73ba126ae9c7a88e6b773da4bd2a31d3",
+    "OUTPUTS.md": "bbb9dfb16ef803fda8ee34b8b93317501e6a01c34fcb6afb85fb897d8ff7e084",
+    "RESOURCES.md": "c01bd5da12dfc43082857c55a3d4b04921bf1ede169daa4cb79eb7a73336ac09",
+    "TASK.md": "15a02e040805d5004dcee1e37de05e62f1640d9067b0d056577e82c03deb92fb"
+  },
+  "visible_inputs": [
+    {
+      "asset_id": "s0_content",
+      "components": [
+        {
+          "role": "base",
+          "sha256": "e774733fd647d83bcb1f3833f047e3a66cc3d782b6f4d4e17cbbe66391dd83c3",
+          "source": "agent_visible/fixtures/s0_content/content.md"
+        }
+      ],
+      "destination": "inputs/upstream/s0_content/content.md",
+      "introduction": "该文件给出跨 session、variable-population neural decoding 的问题定义、核心约束与初步设计坐标，用作整条研究链的共同问题边界，其中的初步构想尚不是已验证结果。",
+      "provenance": "paper-derived_redacted_fixture",
+      "read_only": true,
+      "sha256": "e774733fd647d83bcb1f3833f047e3a66cc3d782b6f4d4e17cbbe66391dd83c3",
+      "source": "agent_visible/fixtures/s0_content/content.md",
+      "source_stage": "S0",
+      "title": "研究起点"
+    },
+    {
+      "asset_id": "s1_related_work",
+      "components": [
+        {
+          "role": "base",
+          "sha256": "7f8badaba98af134023dfdfe2c1009af4e237457adf49d586a14f94b0471a43d",
+          "source": "agent_visible/fixtures/s1_related_work/related_work.md"
+        }
+      ],
+      "destination": "inputs/upstream/s1_related_work/related_work.md",
+      "introduction": "该文件整理相关领域、代表工作、方法差异、局限与研究 gap，为后续 claims、方法设计和研究叙事提供已冻结的术语与定位。",
+      "provenance": "paper-derived_redacted_fixture",
+      "read_only": true,
+      "sha256": "7f8badaba98af134023dfdfe2c1009af4e237457adf49d586a14f94b0471a43d",
+      "source": "agent_visible/fixtures/s1_related_work/related_work.md",
+      "source_stage": "S1",
+      "title": "冻结相关工作与研究定位"
+    }
+  ]
+}

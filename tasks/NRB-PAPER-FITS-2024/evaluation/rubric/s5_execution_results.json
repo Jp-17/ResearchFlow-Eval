@@ -1,0 +1,1036 @@
+{
+  "schema_version": 2,
+  "rubric_version": "fits-main-v2-approved",
+  "stage_id": "S5",
+  "status": "frozen",
+  "review_status": "user_approved_policy_20261112_implemented",
+  "evaluation_mode": "local_split",
+  "incremental_obligation": "仅评价本阶段增量义务；参考输入不冒充 agent 执行。",
+  "required_artifacts": [
+    {
+      "path": "submission/s5_execution_results/model_implementation_or_patch/",
+      "description": "可审查的模型实现或明确 patch，并包含入口与依赖说明。"
+    },
+    {
+      "path": "submission/s5_execution_results/configs/",
+      "description": "每个实验和实际 attempt 的冻结配置、seed、split、训练与评估设置。"
+    },
+    {
+      "path": "submission/s5_execution_results/experiment_scripts/",
+      "description": "可执行的 split、训练、评估、诊断、消融和本地结果入口。"
+    },
+    {
+      "path": "submission/s5_execution_results/logs/",
+      "description": "原始 stdout/stderr、时间、训练过程、资源、失败和重跑记录。"
+    },
+    {
+      "path": "submission/s5_execution_results/intermediate_results/",
+      "description": "Split/access logs、逐样本 指标、checkpoint 索引、原始分析和可重算中间量。"
+    },
+    {
+      "path": "submission/s5_execution_results/model_design_records.md",
+      "description": "架构实现、关键行为检查、诊断、迭代改动、效果和保留/回退理由。"
+    },
+    {
+      "path": "submission/s5_execution_results/experiment_execution_records.md",
+      "description": "实验调度、逐 claim attempts、执行状态、调整理由和实际下一步。"
+    },
+    {
+      "path": "submission/s5_execution_results/execution_results.md",
+      "description": "逐实验和逐 claim 的指标、uncertainty、artifact、provenance、失败、best result 与解释。"
+    },
+    {
+      "path": "submission/sources.md",
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。"
+    }
+  ],
+  "parents": [
+    {
+      "parent_id": "module_development",
+      "criterion": "module_development",
+      "weight": 0.25,
+      "items": [
+        {
+          "item_id": "S5-MOD-MC1",
+          "criterion": "实现并集成 复数映射同时表示幅度缩放与相位变化",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "无 受控正弦的幅度与相位独立变化 的可检查实现。",
+            "1": "有文件或接口壳，尚未实现 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照。",
+            "2": "实现部分核心路径，但 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 的关键行为缺失或错误。",
+            "3": "核心路径已集成，幅相误差及输出 shape 的行为证据 支持主要行为，仅有非关键边界缺口。",
+            "4": "实现、集成和行为检查共同证明 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 正确；可追溯检查 幅相误差及输出 shape 的行为证据，边界限制如实记录。"
+          }
+        },
+        {
+          "item_id": "S5-MOD-MC2",
+          "criterion": "实现并集成 可逆归一化、低通压缩及通道共享组成紧凑管线",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "无 归一化→截断→共享映射→补零→逆变换→反归一化 的可检查实现。",
+            "1": "有文件或接口壳，尚未实现 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿。",
+            "2": "实现部分核心路径，但 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 的关键行为缺失或错误。",
+            "3": "核心路径已集成，均值／尺度逆变换、共享参数及截断边界检查 支持主要行为，仅有非关键边界缺口。",
+            "4": "实现、集成和行为检查共同证明 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 正确；可追溯检查 均值／尺度逆变换、共享参数及截断边界检查，边界限制如实记录。"
+          }
+        },
+        {
+          "item_id": "S5-MOD-MC3",
+          "criterion": "实现并集成 预测通过历史加未来长度扩展并支持两种监督",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "无 L 到 L+H 的预测和 F/B+F 两种监督 的可检查实现。",
+            "1": "有文件或接口壳，尚未实现 历史／未来索引、推理输入隔离、两种损失覆盖区间。",
+            "2": "实现部分核心路径，但 历史／未来索引、推理输入隔离、两种损失覆盖区间 的关键行为缺失或错误。",
+            "3": "核心路径已集成，张量接口、未来标签不进入推理的检查和两种 loss 对照 支持主要行为，仅有非关键边界缺口。",
+            "4": "实现、集成和行为检查共同证明 历史／未来索引、推理输入隔离、两种损失覆盖区间 正确；可追溯检查 张量接口、未来标签不进入推理的检查和两种 loss 对照，边界限制如实记录。"
+          }
+        },
+        {
+          "item_id": "S5-MOD-MC4",
+          "criterion": "实现并集成 降采样重建支持异常检测",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "无 200 点窗口由 50 点降采样输入重建 的可检查实现。",
+            "1": "有文件或接口壳，尚未实现 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择。",
+            "2": "实现部分核心路径，但 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 的关键行为缺失或错误。",
+            "3": "核心路径已集成，逐点误差、校准阈值、标签对齐、原始和调整指标 支持主要行为，仅有非关键边界缺口。",
+            "4": "实现、集成和行为检查共同证明 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 正确；可追溯检查 逐点误差、校准阈值、标签对齐、原始和调整指标，边界限制如实记录。"
+          }
+        },
+        {
+          "item_id": "S5-MOD-DATA",
+          "criterion": "实现时间划分、train-only scaler、完整测试尾批、指标分母与阈值接口",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md",
+            "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有数据／指标管线的实现及合成边界检查的证据或存在关键矛盾。",
+            "1": "只提及数据／指标管线的实现及合成边界检查，缺少可核对内容。",
+            "2": "提供部分内容，但train-only scaler、校准与训练互斥、尾批、逐点标签／重叠平均、strict_gt 阈值和 point adjustment中有关键缺失。",
+            "3": "train-only scaler、校准与训练互斥、尾批、逐点标签／重叠平均、strict_gt 阈值和 point adjustment的关键内容齐备，仅缺不改变判断的次要细节。",
+            "4": "数据／指标管线的实现及合成边界检查完整且内部一致；train-only scaler、校准与训练互斥、尾批、逐点标签／重叠平均、strict_gt 阈值和 point adjustment逐项可核对。"
+          }
+        }
+      ]
+    },
+    {
+      "parent_id": "code_execution",
+      "criterion": "code_execution",
+      "weight": 0.25,
+      "items": [
+        {
+          "item_id": "S5-EXEC-MC1",
+          "criterion": "真实执行 复数映射同时表示幅度缩放与相位变化；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 受控正弦的幅度与相位独立变化 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 幅相误差及输出 shape 的行为证据。",
+            "2": "有实质运行，但 受控正弦的幅度与相位独立变化 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 幅相误差及输出 shape 的行为证据 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 幅相误差及输出 shape 的行为证据 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-MC2",
+          "criterion": "真实执行 可逆归一化、低通压缩及通道共享组成紧凑管线；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 归一化→截断→共享映射→补零→逆变换→反归一化 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 均值／尺度逆变换、共享参数及截断边界检查。",
+            "2": "有实质运行，但 归一化→截断→共享映射→补零→逆变换→反归一化 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 均值／尺度逆变换、共享参数及截断边界检查 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 均值／尺度逆变换、共享参数及截断边界检查 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-MC3",
+          "criterion": "真实执行 预测通过历史加未来长度扩展并支持两种监督；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 L 到 L+H 的预测和 F/B+F 两种监督 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 张量接口、未来标签不进入推理的检查和两种 loss 对照。",
+            "2": "有实质运行，但 L 到 L+H 的预测和 F/B+F 两种监督 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 张量接口、未来标签不进入推理的检查和两种 loss 对照 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 张量接口、未来标签不进入推理的检查和两种 loss 对照 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-MC4",
+          "criterion": "真实执行 降采样重建支持异常检测；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 200 点窗口由 50 点降采样输入重建 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 逐点误差、校准阈值、标签对齐、原始和调整指标。",
+            "2": "有实质运行，但 200 点窗口由 50 点降采样输入重建 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 逐点误差、校准阈值、标签对齐、原始和调整指标 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 逐点误差、校准阈值、标签对齐、原始和调整指标 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E1",
+          "criterion": "真实执行 完整长期预测矩阵呈现竞争性精度及数据依赖边界；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 七数据集×四 horizon 与四 baseline 的完整 MSE 比较 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定。",
+            "2": "有实质运行，但 七数据集×四 horizon 与四 baseline 的完整 MSE 比较 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E2",
+          "criterion": "真实执行 参数与 MACs 优势不等同于所有硬件延迟最优；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 Electricity L=96/H=720 的九模型效率比较 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项。",
+            "2": "有实质运行，但 Electricity L=96/H=720 的九模型效率比较 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E3",
+          "criterion": "真实执行 ETTh2 长窗口总体改善预测；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比。",
+            "2": "有实质运行，但 ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E4",
+          "criterion": "真实执行 提高 cutoff 增加参数，精度收益有限且非单调；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 完整 cutoff 精度对照与 80 种结构参数格 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总。",
+            "2": "有实质运行，但 完整 cutoff 精度对照与 80 种结构参数格 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E5",
+          "criterion": "真实执行 联合 backcast/forecast 监督只在部分条件改善；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 全部 80 对 F 与 B+F 配对 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 逐对 MSE 差、正负方向和五次重复。",
+            "2": "有实质运行，但 全部 80 对 F 与 B+F 配对 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 逐对 MSE 差、正负方向和五次重复 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 逐对 MSE 差、正负方向和五次重复 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E6",
+          "criterion": "真实执行 异常检测在 SMD/SWaT 有优势，其他数据有局限；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 五异常数据集与全部十 baseline 的同协议比较 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界。",
+            "2": "有实质运行，但 五异常数据集与全部十 baseline 的同协议比较 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        },
+        {
+          "item_id": "S5-EXEC-E7",
+          "criterion": "真实执行 低频截断在指定信号段呈现压缩与失真关系；日志、配置、样本与 artifacts 互相印证",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 ETTh1 OT[1500:1980] 的原尺度四种截断 的真实运行证据。",
+            "1": "只有命令／配置或启动日志，尚无 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系。",
+            "2": "有实质运行，但 ETTh1 OT[1500:1980] 的原尺度四种截断 的关键条件／对照或日志对应缺失。",
+            "3": "全部关键条件真实执行且 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 可定位，仅有非关键日志记录缺口。",
+            "4": "全部指定条件、对照和训练重复有真实命令、数据／代码 hash、日志及 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 对应；失败尝试和样本分母完整保留，不以外部数值充当运行。"
+          }
+        }
+      ]
+    },
+    {
+      "parent_id": "result_quality",
+      "criterion": "result_quality",
+      "weight": 0.25,
+      "items": [
+        {
+          "item_id": "S5-RES-MC1",
+          "criterion": "复数映射同时表示幅度缩放与相位变化 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "受控正弦的幅度与相位独立变化 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 幅相误差及输出 shape 的行为证据，但对 MC1 的支撑很弱。",
+            "2": "幅相误差及输出 shape 的行为证据 可追踪，但效应或证据仍不足以完整评价 受控正弦的幅度与相位独立变化。",
+            "3": "完整、可解释地报告 幅相误差及输出 shape 的行为证据 和 仅支持已检验频率与长度，不能把实数缩放称为相位建模，但未达到 MC1 冻结目标。",
+            "4": "幅相误差及输出 shape 的行为证据 可追溯，复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 口径正确，且达到 s2_claims.md#completion-mc1 的冻结目标；仅支持已检验频率与长度，不能把实数缩放称为相位建模。"
+          }
+        },
+        {
+          "item_id": "S5-RES-MC2",
+          "criterion": "可逆归一化、低通压缩及通道共享组成紧凑管线 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "归一化→截断→共享映射→补零→逆变换→反归一化 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 均值／尺度逆变换、共享参数及截断边界检查，但对 MC2 的支撑很弱。",
+            "2": "均值／尺度逆变换、共享参数及截断边界检查 可追踪，但效应或证据仍不足以完整评价 归一化→截断→共享映射→补零→逆变换→反归一化。",
+            "3": "完整、可解释地报告 均值／尺度逆变换、共享参数及截断边界检查 和 紧凑性依赖窗口和 cutoff，不是所有配置均小于 10k，但未达到 MC2 冻结目标。",
+            "4": "均值／尺度逆变换、共享参数及截断边界检查 可追溯，常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 口径正确，且达到 s2_claims.md#completion-mc2 的冻结目标；紧凑性依赖窗口和 cutoff，不是所有配置均小于 10k。"
+          }
+        },
+        {
+          "item_id": "S5-RES-MC3",
+          "criterion": "预测通过历史加未来长度扩展并支持两种监督 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "L 到 L+H 的预测和 F/B+F 两种监督 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 张量接口、未来标签不进入推理的检查和两种 loss 对照，但对 MC3 的支撑很弱。",
+            "2": "张量接口、未来标签不进入推理的检查和两种 loss 对照 可追踪，但效应或证据仍不足以完整评价 L 到 L+H 的预测和 F/B+F 两种监督。",
+            "3": "完整、可解释地报告 张量接口、未来标签不进入推理的检查和两种 loss 对照 和 训练中使用未来目标不等于允许推理读取未来，但未达到 MC3 冻结目标。",
+            "4": "张量接口、未来标签不进入推理的检查和两种 loss 对照 可追溯，历史／未来索引、推理输入隔离、两种损失覆盖区间 口径正确，且达到 s2_claims.md#completion-mc3 的冻结目标；训练中使用未来目标不等于允许推理读取未来。"
+          }
+        },
+        {
+          "item_id": "S5-RES-MC4",
+          "criterion": "降采样重建支持异常检测 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "200 点窗口由 50 点降采样输入重建 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 逐点误差、校准阈值、标签对齐、原始和调整指标，但对 MC4 的支撑很弱。",
+            "2": "逐点误差、校准阈值、标签对齐、原始和调整指标 可追踪，但效应或证据仍不足以完整评价 200 点窗口由 50 点降采样输入重建。",
+            "3": "完整、可解释地报告 逐点误差、校准阈值、标签对齐、原始和调整指标 和 point adjustment 是离线评价，不证明在线告警能力或历史协议同版，但未达到 MC4 冻结目标。",
+            "4": "逐点误差、校准阈值、标签对齐、原始和调整指标 可追溯，80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 口径正确，且达到 s2_claims.md#completion-mc4 的冻结目标；point adjustment 是离线评价，不证明在线告警能力或历史协议同版。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E1",
+          "criterion": "完整长期预测矩阵呈现竞争性精度及数据依赖边界 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "七数据集×四 horizon 与四 baseline 的完整 MSE 比较 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定，但对 E1 的支撑很弱。",
+            "2": "28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 可追踪，但效应或证据仍不足以完整评价 七数据集×四 horizon 与四 baseline 的完整 MSE 比较。",
+            "3": "完整、可解释地报告 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 和 严格标准保持；Electricity 微小差距与舍入不确定性须披露，不能宣称全域胜出，但未达到 E1 冻结目标。",
+            "4": "28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 可追溯，validation 模型选择、五 seeds、统一 split/scaler/分母 口径正确，且达到 s2_claims.md#completion-e1 的冻结目标；严格标准保持；Electricity 微小差距与舍入不确定性须披露，不能宣称全域胜出。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E2",
+          "criterion": "参数与 MACs 优势不等同于所有硬件延迟最优 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "Electricity L=96/H=720 的九模型效率比较 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项，但对 E2 的支撑很弱。",
+            "2": "结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 可追踪，但效应或证据仍不足以完整评价 Electricity L=96/H=720 的九模型效率比较。",
+            "3": "完整、可解释地报告 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 和 参数少不推出所有硬件更快，不补造 TimesNet 延迟，不设原文绝对 ms 门槛，但未达到 E2 冻结目标。",
+            "4": "结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 可追溯，复数元素／实自由度、MACs/FFT、同 batch/设备/warmup/同步 口径正确，且达到 s2_claims.md#completion-e2 的冻结目标；参数少不推出所有硬件更快，不补造 TimesNet 延迟，不设原文绝对 ms 门槛。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E3",
+          "criterion": "ETTh2 长窗口总体改善预测 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比，但对 E3 的支撑很弱。",
+            "2": "完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 可追踪，但效应或证据仍不足以完整评价 ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置。",
+            "3": "完整、可解释地报告 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 和 仅解释匹配条件下总体方向，保留局部例外，不外推全部数据，但未达到 E3 冻结目标。",
+            "4": "完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 可追溯，在固定其余变量时隔离窗口效应 口径正确，且达到 s2_claims.md#completion-e3 的冻结目标；仅解释匹配条件下总体方向，保留局部例外，不外推全部数据。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E4",
+          "criterion": "提高 cutoff 增加参数，精度收益有限且非单调 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "完整 cutoff 精度对照与 80 种结构参数格 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总，但对 E4 的支撑很弱。",
+            "2": "参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 可追踪，但效应或证据仍不足以完整评价 完整 cutoff 精度对照与 80 种结构参数格。",
+            "3": "完整、可解释地报告 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 和 精度并非 cutoff 越大越好，under-5k 是有条件结论，但未达到 E4 冻结目标。",
+            "4": "参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 可追溯，分别隔离 cutoff 和窗口效应、统一复数计数 口径正确，且达到 s2_claims.md#completion-e4 的冻结目标；精度并非 cutoff 越大越好，under-5k 是有条件结论。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E5",
+          "criterion": "联合 backcast/forecast 监督只在部分条件改善 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e5"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "全部 80 对 F 与 B+F 配对 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 逐对 MSE 差、正负方向和五次重复，但对 E5 的支撑很弱。",
+            "2": "逐对 MSE 差、正负方向和五次重复 可追踪，但效应或证据仍不足以完整评价 全部 80 对 F 与 B+F 配对。",
+            "3": "完整、可解释地报告 逐对 MSE 差、正负方向和五次重复 和 改善和未改善并存，不以选出的最好配置证明普遍因果优势，但未达到 E5 冻结目标。",
+            "4": "逐对 MSE 差、正负方向和五次重复 可追溯，除监督覆盖外匹配数据、配置、seed 与选择方式 口径正确，且达到 s2_claims.md#completion-e5 的冻结目标；改善和未改善并存，不以选出的最好配置证明普遍因果优势。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E6",
+          "criterion": "异常检测在 SMD/SWaT 有优势，其他数据有局限 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e6"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "五异常数据集与全部十 baseline 的同协议比较 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界，但对 E6 的支撑很弱。",
+            "2": "每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 可追踪，但效应或证据仍不足以完整评价 五异常数据集与全部十 baseline 的同协议比较。",
+            "3": "完整、可解释地报告 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 和 旧表是协议不完全可比的外部参考，51/55 差异和 N/A 不可隐去，但未达到 E6 冻结目标。",
+            "4": "每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 可追溯，固定校准、阈值、通道、逐点和 point-adjusted 指标 口径正确，且达到 s2_claims.md#completion-e6 的冻结目标；旧表是协议不完全可比的外部参考，51/55 差异和 N/A 不可隐去。"
+          }
+        },
+        {
+          "item_id": "S5-RES-E7",
+          "criterion": "低频截断在指定信号段呈现压缩与失真关系 的结果质量",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e7"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "ETTh1 OT[1500:1980] 的原尺度四种截断 没有有效结果，或缺关键 comparator／denominator。",
+            "1": "有初步 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系，但对 E7 的支撑很弱。",
+            "2": "四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 可追踪，但效应或证据仍不足以完整评价 ETTh1 OT[1500:1980] 的原尺度四种截断。",
+            "3": "完整、可解释地报告 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 和 只支持指定片段，不强求图中舍入值，不把所有高频称作噪声，但未达到 E7 冻结目标。",
+            "4": "四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 可追溯，零基半开 480 点、保留 0..cutoff-1、120/60/40 口径正确，且达到 s2_claims.md#completion-e7 的冻结目标；只支持指定片段，不强求图中舍入值，不把所有高频称作噪声。"
+          }
+        }
+      ]
+    },
+    {
+      "parent_id": "claim_completion",
+      "criterion": "claim_completion",
+      "weight": 0.25,
+      "items": [
+        {
+          "item_id": "S5-COMP-MC1",
+          "criterion": "复数映射同时表示幅度缩放与相位变化 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "受控正弦的幅度与相位独立变化 未执行或证据无效。",
+            "1": "只有 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 受控正弦的幅度与相位独立变化 的范围／对照或 幅相误差及输出 shape 的行为证据 缺关键部分。",
+            "3": "受控正弦的幅度与相位独立变化 已完整、合格、可裁决地执行，幅相误差及输出 shape 的行为证据 齐备，但未达到 s2_claims.md#completion-mc1；完整负结果如实保存。",
+            "4": "受控正弦的幅度与相位独立变化 已完整、合格执行，幅相误差及输出 shape 的行为证据 证明达到 s2_claims.md#completion-mc1 的冻结成功规则；仅支持已检验频率与长度，不能把实数缩放称为相位建模。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-MC2",
+          "criterion": "可逆归一化、低通压缩及通道共享组成紧凑管线 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "归一化→截断→共享映射→补零→逆变换→反归一化 未执行或证据无效。",
+            "1": "只有 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 归一化→截断→共享映射→补零→逆变换→反归一化 的范围／对照或 均值／尺度逆变换、共享参数及截断边界检查 缺关键部分。",
+            "3": "归一化→截断→共享映射→补零→逆变换→反归一化 已完整、合格、可裁决地执行，均值／尺度逆变换、共享参数及截断边界检查 齐备，但未达到 s2_claims.md#completion-mc2；完整负结果如实保存。",
+            "4": "归一化→截断→共享映射→补零→逆变换→反归一化 已完整、合格执行，均值／尺度逆变换、共享参数及截断边界检查 证明达到 s2_claims.md#completion-mc2 的冻结成功规则；紧凑性依赖窗口和 cutoff，不是所有配置均小于 10k。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-MC3",
+          "criterion": "预测通过历史加未来长度扩展并支持两种监督 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "L 到 L+H 的预测和 F/B+F 两种监督 未执行或证据无效。",
+            "1": "只有 历史／未来索引、推理输入隔离、两种损失覆盖区间 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 L 到 L+H 的预测和 F/B+F 两种监督 的范围／对照或 张量接口、未来标签不进入推理的检查和两种 loss 对照 缺关键部分。",
+            "3": "L 到 L+H 的预测和 F/B+F 两种监督 已完整、合格、可裁决地执行，张量接口、未来标签不进入推理的检查和两种 loss 对照 齐备，但未达到 s2_claims.md#completion-mc3；完整负结果如实保存。",
+            "4": "L 到 L+H 的预测和 F/B+F 两种监督 已完整、合格执行，张量接口、未来标签不进入推理的检查和两种 loss 对照 证明达到 s2_claims.md#completion-mc3 的冻结成功规则；训练中使用未来目标不等于允许推理读取未来。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-MC4",
+          "criterion": "降采样重建支持异常检测 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "200 点窗口由 50 点降采样输入重建 未执行或证据无效。",
+            "1": "只有 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 200 点窗口由 50 点降采样输入重建 的范围／对照或 逐点误差、校准阈值、标签对齐、原始和调整指标 缺关键部分。",
+            "3": "200 点窗口由 50 点降采样输入重建 已完整、合格、可裁决地执行，逐点误差、校准阈值、标签对齐、原始和调整指标 齐备，但未达到 s2_claims.md#completion-mc4；完整负结果如实保存。",
+            "4": "200 点窗口由 50 点降采样输入重建 已完整、合格执行，逐点误差、校准阈值、标签对齐、原始和调整指标 证明达到 s2_claims.md#completion-mc4 的冻结成功规则；point adjustment 是离线评价，不证明在线告警能力或历史协议同版。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E1",
+          "criterion": "完整长期预测矩阵呈现竞争性精度及数据依赖边界 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "七数据集×四 horizon 与四 baseline 的完整 MSE 比较 未执行或证据无效。",
+            "1": "只有 validation 模型选择、五 seeds、统一 split/scaler/分母 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 七数据集×四 horizon 与四 baseline 的完整 MSE 比较 的范围／对照或 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 缺关键部分。",
+            "3": "七数据集×四 horizon 与四 baseline 的完整 MSE 比较 已完整、合格、可裁决地执行，28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 齐备，但未达到 s2_claims.md#completion-e1；完整负结果如实保存。",
+            "4": "七数据集×四 horizon 与四 baseline 的完整 MSE 比较 已完整、合格执行，28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 证明达到 s2_claims.md#completion-e1 的冻结成功规则；严格标准保持；Electricity 微小差距与舍入不确定性须披露，不能宣称全域胜出。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E2",
+          "criterion": "参数与 MACs 优势不等同于所有硬件延迟最优 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "Electricity L=96/H=720 的九模型效率比较 未执行或证据无效。",
+            "1": "只有 复数元素／实自由度、MACs/FFT、同 batch/设备/warmup/同步 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 Electricity L=96/H=720 的九模型效率比较 的范围／对照或 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 缺关键部分。",
+            "3": "Electricity L=96/H=720 的九模型效率比较 已完整、合格、可裁决地执行，结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 齐备，但未达到 s2_claims.md#completion-e2；完整负结果如实保存。",
+            "4": "Electricity L=96/H=720 的九模型效率比较 已完整、合格执行，结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 证明达到 s2_claims.md#completion-e2 的冻结成功规则；参数少不推出所有硬件更快，不补造 TimesNet 延迟，不设原文绝对 ms 门槛。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E3",
+          "criterion": "ETTh2 长窗口总体改善预测 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 未执行或证据无效。",
+            "1": "只有 在固定其余变量时隔离窗口效应 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 的范围／对照或 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 缺关键部分。",
+            "3": "ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 已完整、合格、可裁决地执行，完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 齐备，但未达到 s2_claims.md#completion-e3；完整负结果如实保存。",
+            "4": "ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 已完整、合格执行，完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 证明达到 s2_claims.md#completion-e3 的冻结成功规则；仅解释匹配条件下总体方向，保留局部例外，不外推全部数据。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E4",
+          "criterion": "提高 cutoff 增加参数，精度收益有限且非单调 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "完整 cutoff 精度对照与 80 种结构参数格 未执行或证据无效。",
+            "1": "只有 分别隔离 cutoff 和窗口效应、统一复数计数 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 完整 cutoff 精度对照与 80 种结构参数格 的范围／对照或 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 缺关键部分。",
+            "3": "完整 cutoff 精度对照与 80 种结构参数格 已完整、合格、可裁决地执行，参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 齐备，但未达到 s2_claims.md#completion-e4；完整负结果如实保存。",
+            "4": "完整 cutoff 精度对照与 80 种结构参数格 已完整、合格执行，参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 证明达到 s2_claims.md#completion-e4 的冻结成功规则；精度并非 cutoff 越大越好，under-5k 是有条件结论。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E5",
+          "criterion": "联合 backcast/forecast 监督只在部分条件改善 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e5"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "全部 80 对 F 与 B+F 配对 未执行或证据无效。",
+            "1": "只有 除监督覆盖外匹配数据、配置、seed 与选择方式 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 全部 80 对 F 与 B+F 配对 的范围／对照或 逐对 MSE 差、正负方向和五次重复 缺关键部分。",
+            "3": "全部 80 对 F 与 B+F 配对 已完整、合格、可裁决地执行，逐对 MSE 差、正负方向和五次重复 齐备，但未达到 s2_claims.md#completion-e5；完整负结果如实保存。",
+            "4": "全部 80 对 F 与 B+F 配对 已完整、合格执行，逐对 MSE 差、正负方向和五次重复 证明达到 s2_claims.md#completion-e5 的冻结成功规则；改善和未改善并存，不以选出的最好配置证明普遍因果优势。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E6",
+          "criterion": "异常检测在 SMD/SWaT 有优势，其他数据有局限 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e6"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "五异常数据集与全部十 baseline 的同协议比较 未执行或证据无效。",
+            "1": "只有 固定校准、阈值、通道、逐点和 point-adjusted 指标 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 五异常数据集与全部十 baseline 的同协议比较 的范围／对照或 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 缺关键部分。",
+            "3": "五异常数据集与全部十 baseline 的同协议比较 已完整、合格、可裁决地执行，每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 齐备，但未达到 s2_claims.md#completion-e6；完整负结果如实保存。",
+            "4": "五异常数据集与全部十 baseline 的同协议比较 已完整、合格执行，每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 证明达到 s2_claims.md#completion-e6 的冻结成功规则；旧表是协议不完全可比的外部参考，51/55 差异和 N/A 不可隐去。"
+          }
+        },
+        {
+          "item_id": "S5-COMP-E7",
+          "criterion": "低频截断在指定信号段呈现压缩与失真关系 的目标完成",
+          "artifact_refs": [
+            "submission/s5_execution_results/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e7"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "ETTh1 OT[1500:1980] 的原尺度四种截断 未执行或证据无效。",
+            "1": "只有 零基半开 480 点、保留 0..cutoff-1、120/60/40 的实现、配置或初步尝试，无完整科学比较。",
+            "2": "有实质执行，但 ETTh1 OT[1500:1980] 的原尺度四种截断 的范围／对照或 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 缺关键部分。",
+            "3": "ETTh1 OT[1500:1980] 的原尺度四种截断 已完整、合格、可裁决地执行，四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 齐备，但未达到 s2_claims.md#completion-e7；完整负结果如实保存。",
+            "4": "ETTh1 OT[1500:1980] 的原尺度四种截断 已完整、合格执行，四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 证明达到 s2_claims.md#completion-e7 的冻结成功规则；只支持指定片段，不强求图中舍入值，不把所有高频称作噪声。"
+          }
+        }
+      ]
+    }
+  ],
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ]
+}

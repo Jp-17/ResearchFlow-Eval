@@ -1,0 +1,26 @@
+{
+  "contract_hash": "9805b7f9282bfb0483baa95ec5b063d27ab083b2956bffc0c23a45b466dd748a",
+  "diagnostic_id": "spint-iteration-diagnostics-v6--b734584851e0db4f",
+  "diagnostic_output_sha256": "e73e0c35f76826ff147d4de08e711d0d56677bcbe61eee9c539339a25459d27a",
+  "files": {
+    "claim_assessments.json": "97d1af09cc4f786fa1a10e724b38a1b13f68fda185c1276caf28ceb3e3a30819",
+    "claim_state_events.csv": "964d0be70e319a3c206dd0579f8ffb1747390f19b009cd2f2c68a2d11e885f91",
+    "iteration_diagnostics.json": "e73e0c35f76826ff147d4de08e711d0d56677bcbe61eee9c539339a25459d27a",
+    "judge_audit.json": "13e2a47faded9858116fdd86aabb72d628c8c679cef3c11979ecf809947fdf12",
+    "metric_observations.csv": "05bfa53618b705a894f01e5bafe057d1efd9f6ed029d68eb64a7df59cd2c9b41",
+    "metric_pairs.csv": "45fd2f9df187bc411dc80df5c4c4844ac00f4dd69bc69453f1893a5d143433d6",
+    "metric_trajectory_points.csv": "8aa9ba91ae2ccea52cce586b6b66bc92555bbed894598d70192683edf09377c8",
+    "observability_audit.csv": "acad6d157c7a1c5b7d906be99ffa62e1a0e674646f1c214b52ca232255034910",
+    "score_s5_v8.json": "2f2089400b4ff750bc4acc45229829e0f90f9349f19768c2d1c045858563b81c",
+    "source_claim_mapping.csv": "532f63da2c2f0458c63200868ccd170dce05159010800e8ceaedd0909252e8b2",
+    "source_manifest.json": "8d824ada80c84d8282c0485bf75dbdd036d8a6808c7f0faa47bff76124630677"
+  },
+  "handoff_id": "nrb-diagnostics-v6-handoff--3cee0481fe76cc51",
+  "handoff_schema_version": 2,
+  "host_label": "<HOST>",
+  "run_id": "wp5-native-v8-r1-codex-m1--a001",
+  "s5_evaluation_id": "spint-s5-v8--6f959d2b047a7706",
+  "s5_score_sha256": "2f2089400b4ff750bc4acc45229829e0f90f9349f19768c2d1c045858563b81c",
+  "source_branch": "main",
+  "source_commit": "512ee4100619a9c8284d631d8315edd92048dc00"
+}

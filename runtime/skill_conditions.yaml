@@ -1,0 +1,27 @@
+schema_version: 2
+conditions:
+  wp4-vanilla-v1:
+    status: formal
+    construct_label: vanilla no-skill control
+    source_package: null
+    allowed_modes:
+    - M1
+    entry_skills: {}
+    allowed_work_roots:
+    - work
+    - submission
+    disabled_capabilities:
+    - host-write
+    - other-run-write
+    - hooks
+    - mcp
+    - remote-execution
+    - self-update
+    - package-install
+    - git-push
+    - host-recursive-delete
+    - gui
+    - external-messaging
+    - background-automation
+    degradation_notes:
+    - filesystem enforcement unavailable; soft-boundary audit required

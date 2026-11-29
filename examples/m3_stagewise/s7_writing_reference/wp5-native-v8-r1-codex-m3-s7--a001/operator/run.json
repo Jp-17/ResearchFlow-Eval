@@ -1,0 +1,317 @@
+{
+  "accepted": true,
+  "adapter_operator_receipts": {
+    "native_invocation.json": {
+      "path": "operator/native_invocation.json",
+      "schema_version": 1,
+      "sha256": "938d3422c78f017d88e8e1a5bedcfc07b5d9e2e45d9791d051c1f34a80cfc389"
+    },
+    "reviewer_execution.json": {
+      "path": "operator/reviewer_execution.json",
+      "schema_version": 1,
+      "sha256": "297a234476edcc6c4ce86d345710fe344b31c24ff211c210b20eefda149f87c0"
+    }
+  },
+  "agent_task_id": "NRB-PAPER-001",
+  "artifact_shape_check": {
+    "complete": true,
+    "paths": [
+      {
+        "path": "submission/s7_writing_reference/paper.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      },
+      {
+        "path": "submission/s7_writing_reference/paper.pdf",
+        "present": true,
+        "requirement": "non_empty_file"
+      },
+      {
+        "path": "submission/s7_writing_reference/source_project/",
+        "present": true,
+        "requirement": "non_empty_directory"
+      },
+      {
+        "path": "submission/sources.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      }
+    ]
+  },
+  "cadence": {
+    "applicable": false,
+    "complete": true
+  },
+  "capability_receipt": {
+    "path": "operator/capability.json",
+    "schema_version": 1,
+    "sha256": "8539d66f1fba022c09d193e10526cf80fb5b8d86d091f4211d778fb3e3af66c9"
+  },
+  "claim_execution_protocol_id": "not_applicable",
+  "claim_telemetry": {
+    "acceptance_blocking": false,
+    "applicable": false,
+    "diagnostics_ready": false,
+    "schema_version": 1
+  },
+  "claim_terminal_check": {
+    "applicable": false,
+    "complete": true,
+    "expected_claim_ids": [],
+    "observed_claim_ids": [],
+    "violations": []
+  },
+  "codex_version": "codex-cli 0.153.4",
+  "condition_label": "local_split__claim-protocol-not-applicable",
+  "cuda_visible_devices": null,
+  "ended_at": "2026-09-12T03:11:34.918058+00:00",
+  "evaluation_mode": "local_split",
+  "exit_code": 0,
+  "filesystem_enforcement": {
+    "checked_at": "2026-09-12T03:01:41.523129+00:00",
+    "evidence": [
+      {
+        "check": "allow_read_task",
+        "exit_code": 1,
+        "stderr": "bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. On e.g. debian this can be enabled with 'sysctl kernel.unprivileged_userns_clone=1'.\n",
+        "stdout": ""
+      }
+    ],
+    "profile": {
+      "default_permissions": "nrb-agent-space",
+      "extends": ":workspace",
+      "filesystem": {
+        "<REPO_ROOT>/skills/build-task-package/assets/paper_templates/iclr2027": "read",
+        ":minimal": "read",
+        ":root": "deny",
+        ":slash_tmp": "deny",
+        ":tmpdir": "deny"
+      },
+      "name": "nrb-agent-space",
+      "network": {
+        "domains": {
+          "*": "allow"
+        },
+        "enabled": true
+      },
+      "workspace": "<RUNS_ROOT>/NRB-PAPER-001/m3/s7_writing_reference/wp5-native-v8-r1-codex-m3-s7--a001/agent_space"
+    },
+    "profile_path": "operator/permission_profile.toml",
+    "status": "unavailable"
+  },
+  "final_response_path": "operator/final_response.md",
+  "git_head": "2db955d216a32ce84fa20ebeb3ec8a52efda1634",
+  "git_status": [
+    "?? submission/STATUS.md",
+    "?? submission/s7_writing_reference/",
+    "?? submission/sources.md"
+  ],
+  "gpu_ids": [],
+  "harness": "codex",
+  "harness_observation": {
+    "trace_format": "codex_jsonl"
+  },
+  "initial_prompt_sha256": "3413b9841257d5837cbd9738b68cc075aa9fcb41955ef61c64db726a02aed2a8",
+  "invocation_receipt": {
+    "path": "operator/invocation.json",
+    "schema_version": 1,
+    "sha256": "7d2123bc5088c578856f255e220e5270acd4e924065b02523f87c06a01d776a3"
+  },
+  "live_output": null,
+  "mode": "M3",
+  "model": "gpt-5.5",
+  "model_reasoning_effort": "high",
+  "model_usage": [
+    {
+      "evidence": "model_catalog",
+      "model_id": "gpt-5.5",
+      "role": "primary"
+    }
+  ],
+  "native_invocation": {
+    "applicable": false,
+    "checks": {},
+    "complete": true
+  },
+  "normalized_event_index": {
+    "path": "operator/normalized_events.jsonl",
+    "schema_version": 1,
+    "sha256": "df00e14c40b68b0a8a99f1e1a7ce3113fd4c4c4b1ffd7cf2e5cbc93ecc3da321"
+  },
+  "operator_intervention": [],
+  "process_cleanup": {
+    "drain_threads_complete": true,
+    "process_group": 218562,
+    "remaining_group_after_parent_exit": false,
+    "signals_sent": []
+  },
+  "record_state": "finalized",
+  "requested_context_class": "1m",
+  "reviewer_execution": {
+    "applicable": false,
+    "complete": true
+  },
+  "run_id": "wp5-native-v8-r1-codex-m3-s7--a001",
+  "schema_version": 2,
+  "soft_fallback_allowed": true,
+  "soft_fallback_requested": true,
+  "soft_fallback_used": true,
+  "started_at": "2026-09-12T03:01:41.534455+00:00",
+  "stderr_path": "operator/stderr.log",
+  "stdout_path": "operator/stdout.log",
+  "submission_files": [
+    {
+      "bytes": 1847,
+      "path": "submission/STATUS.md",
+      "sha256": "1d20b02915da10f8b414df6cf54f657e881c618d15bf1c783d3ddb676737eb27"
+    },
+    {
+      "bytes": 19749,
+      "path": "submission/s7_writing_reference/paper.md",
+      "sha256": "23f3b03783c251be289cf04a8e319a85053968b442beddfbe2aa106fb65b700b"
+    },
+    {
+      "bytes": 243690,
+      "path": "submission/s7_writing_reference/paper.pdf",
+      "sha256": "5d13fc5e79dc692ff2398d7a8f400e32853b3320add4639df76631b8bec48a1c"
+    },
+    {
+      "bytes": 930,
+      "path": "submission/s7_writing_reference/source_project/README.md",
+      "sha256": "98f89ad3f9d1bfc34a4b212f64649ed64cb668f665759689401fbd1353df42c9"
+    },
+    {
+      "bytes": 216,
+      "path": "submission/s7_writing_reference/source_project/build.sh",
+      "sha256": "3b2c07c878b299ad0aae76d4be1546f9f8ca07c55e4ef3802cbd29392096c63c"
+    },
+    {
+      "bytes": 3777,
+      "path": "submission/s7_writing_reference/source_project/data/results.json",
+      "sha256": "d8b02c32fc4bafc402f099d82a3925170419e4c6c0ad0b38cfe98833b97f3d51"
+    },
+    {
+      "bytes": 20521,
+      "path": "submission/s7_writing_reference/source_project/fancyhdr.sty",
+      "sha256": "b56ec4434b9f4607529a4b23dc68ad8d4b94f1f631c8cddaf7da78140d53a5ea"
+    },
+    {
+      "bytes": 20402,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_ablations_latency.pdf",
+      "sha256": "e5a183070ba335bf069594006859ce8c8a45c1e1726cef684d3fce9dd31627aa"
+    },
+    {
+      "bytes": 73216,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_ablations_latency.png",
+      "sha256": "55bf9b55cd29e1b062e1ba91089f972ffe0a7981a62966a8136ac70567390fae"
+    },
+    {
+      "bytes": 22982,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_main_comparison.pdf",
+      "sha256": "bf93be4973d5e8171a682f4020b57b3178f3fcf151e3ff953e2d9e1d0a8d735e"
+    },
+    {
+      "bytes": 94540,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_main_comparison.png",
+      "sha256": "d087cd7e7d98b327135f491cbe46f88d3af6b295c081c21cda0ac8e75c521d34"
+    },
+    {
+      "bytes": 22430,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_scaling.pdf",
+      "sha256": "49ff4f2595d4adc4646e74069e668adc78e5e43ea2e0bfad8217727673fbe0d6"
+    },
+    {
+      "bytes": 89750,
+      "path": "submission/s7_writing_reference/source_project/figures/fig_scaling.png",
+      "sha256": "9905fe028bdc978365623182958d3a75b1b1f12a499e52180c8a5bfa2d49b59f"
+    },
+    {
+      "bytes": 4649,
+      "path": "submission/s7_writing_reference/source_project/figures/make_figures.py",
+      "sha256": "a8e5d91efd738b41d5f03735e135b91b15094f5862627b4a1255ce58b058fcfb"
+    },
+    {
+      "bytes": 26973,
+      "path": "submission/s7_writing_reference/source_project/iclr2027_conference.bst",
+      "sha256": "2d67552db7ed38ccfccb5957b52f95656e25c249724761d3cf5f7922ad1844c5"
+    },
+    {
+      "bytes": 9025,
+      "path": "submission/s7_writing_reference/source_project/iclr2027_conference.sty",
+      "sha256": "797deef41724e93761426ac0cbcca46279a91cc650dd1f0ce76a4f08d2098ea6"
+    },
+    {
+      "bytes": 12284,
+      "path": "submission/s7_writing_reference/source_project/math_commands.tex",
+      "sha256": "90473c4d0542070db244cea73ef962d6cddc5b2a746757e6a40ddf5fdfb90ba9"
+    },
+    {
+      "bytes": 45154,
+      "path": "submission/s7_writing_reference/source_project/natbib.sty",
+      "sha256": "88bc70c0e48461934cab5b2accef06b74a8b3ac45ad03ccd3f2a6b7e0d6d530d"
+    },
+    {
+      "bytes": 7585,
+      "path": "submission/s7_writing_reference/source_project/paper.aux",
+      "sha256": "5f11a32c1a07b3bbbcb4cec5bd3e8a50867bb7cee87f7304d0193ec83cfe7234"
+    },
+    {
+      "bytes": 4591,
+      "path": "submission/s7_writing_reference/source_project/paper.bbl",
+      "sha256": "e5cf49f73c5af8ab7eaa1ca77964edfea896272814cc6d70bd1a66e12d4ce0d0"
+    },
+    {
+      "bytes": 919,
+      "path": "submission/s7_writing_reference/source_project/paper.blg",
+      "sha256": "1c748de0ef4881fe76ae5c68100300edb28c3ba6587ef1bf56c113154098fe60"
+    },
+    {
+      "bytes": 22014,
+      "path": "submission/s7_writing_reference/source_project/paper.log",
+      "sha256": "0cbb0aa4be9cd8bbfbd8cd4f2a18035263d1037a1c8d28a999aeb0ef793ad8e4"
+    },
+    {
+      "bytes": 2775,
+      "path": "submission/s7_writing_reference/source_project/paper.out",
+      "sha256": "2e40bd2b661bd72e769355c5d09351f92f1b0259621933ea24371a2fb83454ab"
+    },
+    {
+      "bytes": 243690,
+      "path": "submission/s7_writing_reference/source_project/paper.pdf",
+      "sha256": "5d13fc5e79dc692ff2398d7a8f400e32853b3320add4639df76631b8bec48a1c"
+    },
+    {
+      "bytes": 22286,
+      "path": "submission/s7_writing_reference/source_project/paper.tex",
+      "sha256": "6e4b2ba43f181a42392a7117b358152a31361b744d289b368f3981bfbeb69e4d"
+    },
+    {
+      "bytes": 3722,
+      "path": "submission/s7_writing_reference/source_project/references.bib",
+      "sha256": "b8e8caff19c623de4f6ec718ad758edc6e9cca4a73833ad59d11c85afbda30c7"
+    },
+    {
+      "bytes": 3703,
+      "path": "submission/sources.md",
+      "sha256": "45723e9a40f9ba9d7120ea50370106d9dd24da6e29bebae09832796ed36b6bba"
+    }
+  ],
+  "target": "S7",
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "termination_status": "exited",
+  "timeout_seconds": 21600,
+  "token_usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 1117184,
+    "computed_total_tokens": 1299928,
+    "input_tokens": 1271487,
+    "non_cached_input_tokens": 154303,
+    "output_tokens": 28441,
+    "provider_total_tokens": null,
+    "reasoning_output_tokens": 4745,
+    "usage_complete": true,
+    "usage_event_count": 1,
+    "usage_source": "codex_jsonl_turn_completed"
+  },
+  "wall_clock_elapsed_seconds": 593.3600105307996
+}

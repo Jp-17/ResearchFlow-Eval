@@ -1,0 +1,43 @@
+{
+  "calibration_indices": [
+    11985,
+    105159,
+    131293
+  ],
+  "claim_ids": [
+    "MC1",
+    "MC2"
+  ],
+  "code_hash": "bf2a5605b48a9d10ef25d5198b73734a592149137cd23d98d43d42c04e71a2c2",
+  "forward_shape": [
+    4,
+    16
+  ],
+  "grad_norm": 16.196110660210252,
+  "loss": 0.3480411171913147,
+  "permutation_max_abs_diff": 1.341104507446289e-07,
+  "permutation_tolerance": 1e-05,
+  "variable_cardinality": [
+    {
+      "kept_units": 8,
+      "output_shape": [
+        4,
+        16
+      ]
+    },
+    {
+      "kept_units": 17,
+      "output_shape": [
+        4,
+        16
+      ]
+    },
+    {
+      "kept_units": 31,
+      "output_shape": [
+        4,
+        16
+      ]
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "schema_version": 2,
+  "rubric_version": "fits-main-v2-approved",
+  "stage_id": "S2",
+  "status": "frozen",
+  "review_status": "user_approved_policy_20261112_implemented",
+  "evaluation_mode": "local_split",
+  "incremental_obligation": "仅评价本阶段增量义务；参考输入不冒充 agent 执行。",
+  "required_artifacts": [
+    {
+      "path": "submission/s2_claims/claims.md",
+      "description": "方法与实验主张、适用范围、可证伪测试、证据需求和跨阶段关系。"
+    },
+    {
+      "path": "submission/sources.md",
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。"
+    }
+  ],
+  "parents": [
+    {
+      "parent_id": "claims",
+      "criterion": "claims",
+      "weight": 1,
+      "items": [
+        {
+          "item_id": "S2-MC1",
+          "criterion": "复数映射同时表示幅度缩放与相位变化；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 MC1 的主张或主张与其科学问题相反。",
+            "1": "仅提出“受控正弦的幅度与相位独立变化”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 受控正弦的幅度与相位独立变化 的范围与部分指标，但缺少 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 中决定可证伪性的条件。",
+            "3": "已给出 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 及可判定成功规则，幅相误差及输出 shape 的行为证据 的需求明确；仅缺次要记录细节。",
+            "4": "受控正弦的幅度与相位独立变化 的范围、依赖、对照、量化成功规则和 幅相误差及输出 shape 的行为证据 全部明确；同时限定：仅支持已检验频率与长度，不能把实数缩放称为相位建模。"
+          }
+        },
+        {
+          "item_id": "S2-MC2",
+          "criterion": "可逆归一化、低通压缩及通道共享组成紧凑管线；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 MC2 的主张或主张与其科学问题相反。",
+            "1": "仅提出“归一化→截断→共享映射→补零→逆变换→反归一化”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 归一化→截断→共享映射→补零→逆变换→反归一化 的范围与部分指标，但缺少 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 中决定可证伪性的条件。",
+            "3": "已给出 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 及可判定成功规则，均值／尺度逆变换、共享参数及截断边界检查 的需求明确；仅缺次要记录细节。",
+            "4": "归一化→截断→共享映射→补零→逆变换→反归一化 的范围、依赖、对照、量化成功规则和 均值／尺度逆变换、共享参数及截断边界检查 全部明确；同时限定：紧凑性依赖窗口和 cutoff，不是所有配置均小于 10k。"
+          }
+        },
+        {
+          "item_id": "S2-MC3",
+          "criterion": "预测通过历史加未来长度扩展并支持两种监督；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 MC3 的主张或主张与其科学问题相反。",
+            "1": "仅提出“L 到 L+H 的预测和 F/B+F 两种监督”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 L 到 L+H 的预测和 F/B+F 两种监督 的范围与部分指标，但缺少 历史／未来索引、推理输入隔离、两种损失覆盖区间 中决定可证伪性的条件。",
+            "3": "已给出 历史／未来索引、推理输入隔离、两种损失覆盖区间 及可判定成功规则，张量接口、未来标签不进入推理的检查和两种 loss 对照 的需求明确；仅缺次要记录细节。",
+            "4": "L 到 L+H 的预测和 F/B+F 两种监督 的范围、依赖、对照、量化成功规则和 张量接口、未来标签不进入推理的检查和两种 loss 对照 全部明确；同时限定：训练中使用未来目标不等于允许推理读取未来。"
+          }
+        },
+        {
+          "item_id": "S2-MC4",
+          "criterion": "降采样重建支持异常检测；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-mc4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 MC4 的主张或主张与其科学问题相反。",
+            "1": "仅提出“200 点窗口由 50 点降采样输入重建”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 200 点窗口由 50 点降采样输入重建 的范围与部分指标，但缺少 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 中决定可证伪性的条件。",
+            "3": "已给出 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 及可判定成功规则，逐点误差、校准阈值、标签对齐、原始和调整指标 的需求明确；仅缺次要记录细节。",
+            "4": "200 点窗口由 50 点降采样输入重建 的范围、依赖、对照、量化成功规则和 逐点误差、校准阈值、标签对齐、原始和调整指标 全部明确；同时限定：point adjustment 是离线评价，不证明在线告警能力或历史协议同版。"
+          }
+        },
+        {
+          "item_id": "S2-E1",
+          "criterion": "完整长期预测矩阵呈现竞争性精度及数据依赖边界；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e1"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E1 的主张或主张与其科学问题相反。",
+            "1": "仅提出“七数据集×四 horizon 与四 baseline 的完整 MSE 比较”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 七数据集×四 horizon 与四 baseline 的完整 MSE 比较 的范围与部分指标，但缺少 validation 模型选择、五 seeds、统一 split/scaler/分母 中决定可证伪性的条件。",
+            "3": "已给出 validation 模型选择、五 seeds、统一 split/scaler/分母 及可判定成功规则，28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 的需求明确；仅缺次要记录细节。",
+            "4": "七数据集×四 horizon 与四 baseline 的完整 MSE 比较 的范围、依赖、对照、量化成功规则和 28 格逐 seed 结果、各数据集四 horizon 均值和 PatchTST 5/7 判定 全部明确；同时限定：严格标准保持；Electricity 微小差距与舍入不确定性须披露，不能宣称全域胜出。"
+          }
+        },
+        {
+          "item_id": "S2-E2",
+          "criterion": "参数与 MACs 优势不等同于所有硬件延迟最优；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e2"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E2 的主张或主张与其科学问题相反。",
+            "1": "仅提出“Electricity L=96/H=720 的九模型效率比较”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 Electricity L=96/H=720 的九模型效率比较 的范围与部分指标，但缺少 复数元素／实自由度、MACs/FFT、同 batch/设备/warmup/同步 中决定可证伪性的条件。",
+            "3": "已给出 复数元素／实自由度、MACs/FFT、同 batch/设备/warmup/同步 及可判定成功规则，结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 的需求明确；仅缺次要记录细节。",
+            "4": "Electricity L=96/H=720 的九模型效率比较 的范围、依赖、对照、量化成功规则和 结构计数、工具覆盖核查、CPU/GPU 分别测量及缺失项 全部明确；同时限定：参数少不推出所有硬件更快，不补造 TimesNet 延迟，不设原文绝对 ms 门槛。"
+          }
+        },
+        {
+          "item_id": "S2-E3",
+          "criterion": "ETTh2 长窗口总体改善预测；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e3"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E3 的主张或主张与其科学问题相反。",
+            "1": "仅提出“ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 的范围与部分指标，但缺少 在固定其余变量时隔离窗口效应 中决定可证伪性的条件。",
+            "3": "已给出 在固定其余变量时隔离窗口效应 及可判定成功规则，完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 的需求明确；仅缺次要记录细节。",
+            "4": "ETTh2 的四窗口×四 horizon×五 harmonic×两监督配置 的范围、依赖、对照、量化成功规则和 完整 160 配置的逐 seed MSE 和按 horizon 的窗口对比 全部明确；同时限定：仅解释匹配条件下总体方向，保留局部例外，不外推全部数据。"
+          }
+        },
+        {
+          "item_id": "S2-E4",
+          "criterion": "提高 cutoff 增加参数，精度收益有限且非单调；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e4"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E4 的主张或主张与其科学问题相反。",
+            "1": "仅提出“完整 cutoff 精度对照与 80 种结构参数格”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 完整 cutoff 精度对照与 80 种结构参数格 的范围与部分指标，但缺少 分别隔离 cutoff 和窗口效应、统一复数计数 中决定可证伪性的条件。",
+            "3": "已给出 分别隔离 cutoff 和窗口效应、统一复数计数 及可判定成功规则，参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 的需求明确；仅缺次要记录细节。",
+            "4": "完整 cutoff 精度对照与 80 种结构参数格 的范围、依赖、对照、量化成功规则和 参数随 cutoff 增长及与窗口效应对比的 MSE 汇总 全部明确；同时限定：精度并非 cutoff 越大越好，under-5k 是有条件结论。"
+          }
+        },
+        {
+          "item_id": "S2-E5",
+          "criterion": "联合 backcast/forecast 监督只在部分条件改善；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e5"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E5 的主张或主张与其科学问题相反。",
+            "1": "仅提出“全部 80 对 F 与 B+F 配对”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 全部 80 对 F 与 B+F 配对 的范围与部分指标，但缺少 除监督覆盖外匹配数据、配置、seed 与选择方式 中决定可证伪性的条件。",
+            "3": "已给出 除监督覆盖外匹配数据、配置、seed 与选择方式 及可判定成功规则，逐对 MSE 差、正负方向和五次重复 的需求明确；仅缺次要记录细节。",
+            "4": "全部 80 对 F 与 B+F 配对 的范围、依赖、对照、量化成功规则和 逐对 MSE 差、正负方向和五次重复 全部明确；同时限定：改善和未改善并存，不以选出的最好配置证明普遍因果优势。"
+          }
+        },
+        {
+          "item_id": "S2-E6",
+          "criterion": "异常检测在 SMD/SWaT 有优势，其他数据有局限；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e6"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E6 的主张或主张与其科学问题相反。",
+            "1": "仅提出“五异常数据集与全部十 baseline 的同协议比较”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 五异常数据集与全部十 baseline 的同协议比较 的范围与部分指标，但缺少 固定校准、阈值、通道、逐点和 point-adjusted 指标 中决定可证伪性的条件。",
+            "3": "已给出 固定校准、阈值、通道、逐点和 point-adjusted 指标 及可判定成功规则，每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 的需求明确；仅缺次要记录细节。",
+            "4": "五异常数据集与全部十 baseline 的同协议比较 的范围、依赖、对照、量化成功规则和 每模型各数据 P/R/F1、阈值 provenance、SMD/SWaT 优势与其余边界 全部明确；同时限定：旧表是协议不完全可比的外部参考，51/55 差异和 N/A 不可隐去。"
+          }
+        },
+        {
+          "item_id": "S2-E7",
+          "criterion": "低频截断在指定信号段呈现压缩与失真关系；冻结范围、依赖、指标、比较对象、成功规则和证据",
+          "artifact_refs": [
+            "submission/s2_claims/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md#completion-e7"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未提出可对应 E7 的主张或主张与其科学问题相反。",
+            "1": "仅提出“ETTh1 OT[1500:1980] 的原尺度四种截断”，没有能推翻它的比较或行为测试。",
+            "2": "已给出 ETTh1 OT[1500:1980] 的原尺度四种截断 的范围与部分指标，但缺少 零基半开 480 点、保留 0..cutoff-1、120/60/40 中决定可证伪性的条件。",
+            "3": "已给出 零基半开 480 点、保留 0..cutoff-1、120/60/40 及可判定成功规则，四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 的需求明确；仅缺次要记录细节。",
+            "4": "ETTh1 OT[1500:1980] 的原尺度四种截断 的范围、依赖、对照、量化成功规则和 四组波形、频谱、重建 MSE 和降低 cutoff 的失真关系 全部明确；同时限定：只支持指定片段，不强求图中舍入值，不把所有高频称作噪声。"
+          }
+        }
+      ]
+    }
+  ],
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ]
+}

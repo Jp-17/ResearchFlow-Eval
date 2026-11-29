@@ -1,0 +1,16 @@
+{
+  "acceptance_blocking": false,
+  "contract_version": 1,
+  "event_path": "submission/s5_execution_results/claim_events.jsonl",
+  "metric_claim_ids": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "protocol_id": "claim-telemetry-contract/v1",
+  "recorder_command": "python3 inputs/runtime/record_claim_event.py record",
+  "validator_command": "python3 inputs/runtime/record_claim_event.py validate"
+}

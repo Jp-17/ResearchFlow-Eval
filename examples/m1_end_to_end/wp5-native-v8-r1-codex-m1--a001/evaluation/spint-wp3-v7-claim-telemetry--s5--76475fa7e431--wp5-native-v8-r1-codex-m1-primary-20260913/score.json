@@ -1,0 +1,1323 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T10:33:08.139991+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001",
+    "stage_id": "S5",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "8ff043f8c564c3ff93ecfb670e701d99e0924915",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "91209ce56a4694f9d6ff1ae44d1c74133f652e0e15c5354680ccceeed1f0747e",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3c79ad44ae9aaf5f2fd7b8e1812e937d4228cd595ea19a35d6e4315906e36fdf",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s5_execution_results",
+      "sha256": "bad99fa55967a689300305eb3c0742948e3a0a2a3dc1bd7e26cb63281cf080c9",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/submission/s1_related_work",
+      "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/submission/s2_claims",
+      "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/submission/s3_method",
+      "sha256": "52c7cfaeda5667e6dd07dad6ba8e1fa4544ceab8133e9ae9bb5da63aee9e2f35",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/submission/s4_experiment_plan",
+      "sha256": "efead39687388902d2ec3a3e160b144ed01844bc55091fb84cf6b8b9098b3719",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "4cf7a9393bdf65cbe92fcfba26c7296d639f8a935f3ca7e3c1a4b5a584e4a0a7"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S5",
+      "scientific_score": 48.714286,
+      "parents": [
+        {
+          "parent_id": "module_development",
+          "weight": 0.2,
+          "scientific_score": 53.571429,
+          "leaves": [
+            {
+              "item_id": "S5-MOD-TOKENIZATION",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py:133-207 (_bin_spikes, make_windows)",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:24,40-45",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:45-64 (collate_set with unit_mask)",
+                "submission/s5_execution_results/configs/e2_wide_query.json (context=10, stride=5)",
+                "submission/s3_method/method.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §1-§2"
+              ],
+              "rationale": "Each unit's causal spike-count window is one token (x[B,U,C]). A shared temporal MLP reads every token, and per-batch padding plus unit_mask handles variable unit counts. Windows are causal, end at the prediction bin, and respect the FALCON eval_mask (valid >= context-1). Spikes are binned onto the behavior timestamps, and log1p counts are used. Gaps: the context is only 10 bins, versus 100/50/700 in the reference. There is no W-1 zero pre-pad (early bins are dropped instead). There is no dedicated tokenization test; correctness is only inspectable from the code. The core mechanism is correct with one limited test/boundary gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implementation": "present",
+                "scientific_semantics": "unit-window token, shared read-in",
+                "interface": "x[B,U,C]+unit_mask",
+                "boundary": "causal last-step, eval_mask respected",
+                "test": "no unit test; code-inspectable only"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-CONTEXT-ID",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py:166-186 (unit_calibration_features)",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:25,41-43 (stats MLP added to token; no_calibration zeroing)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:131",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json (calibration_window_ids/trial_ids empty)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §3"
+              ],
+              "rationale": "Unit identity comes from unlabeled neural activity of the same session: per-unit mean, SD, Fano factor, zero fraction, and 8 PCA loadings, passed through a shared MLP and added to the token. The features change with the session and are row-equivariant. The oracle mechanism is different and is not implemented: a learned trial-wise shared MLP phi over M calibration trials, mean-pooled over trials, projected by psi to a window-length identity E, then Z = X + E. Instead, calibration uses a hand-crafted statistics prefix: the first 1280 (or 320) bins of the evaluated session itself, which overlap the test windows. There are no separate calibration trials and no trial-order-invariant set function. The trial/window IDs in split_manifest are empty lists. The code is substantive, but the key identity mechanism and calibration boundary are incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implementation": "handcrafted stats encoder, not learned IDEncoder over calibration trials",
+                "context_dependence": "per-session unlabeled neural stats",
+                "trial_mean_pooling": "absent",
+                "calibration_source": "prefix of evaluated session, overlapping test windows",
+                "ablation_hook": "no_calibration flag"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-SET-DECODER",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:26-52",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd_permuted r2 == csd r2 on M1/M2/H1)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §4"
+              ],
+              "rationale": "Learned queries (latents=8) cross-attend to unit representations used as both key and value, with a key padding mask. The readout MLP maps the flattened query outputs to behavior. A permutation-equivariant one-layer TransformerEncoder (self-attention) runs first. The paper design uses a single cross-attention layer with no unit self-attention, but the extra layer preserves set invariance. Queries are latents with a flattened readout rather than B behavior queries fed to a per-query head. The executed permutation check confirms invariance. Core behavior is correct; the design deviations and the absence of a dedicated unit test are a limited gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "cross_attention": "learned queries over unit K/V",
+                "extra_self_attention": "1 layer",
+                "masking": "key_padding_mask",
+                "invariance_evidence": "E2-A1 permuted R2 identical"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-DYNAMIC-DROPOUT",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py (only nn.TransformerEncoderLayer dropout=0.05; no per-iteration channel dropout)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:144-169 (train_set_model has no unit dropping)",
+                "submission/s2_claims/claims.md (no dropout claim)",
+                "submission/s5_execution_results/model_design_records.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §5"
+              ],
+              "rationale": "Dynamic channel dropout is not implemented anywhere: no per-iteration rate sampled from U[0,1] and no training-time removal of unit tokens. The only dropout is standard 0.05 activation dropout inside the transformer layer. Unit removal (drop25) is applied only at test time. The implementation is missing.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implementation": "absent",
+                "training_only_trace": "absent",
+                "config": "absent"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-BOUNDARY",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:117-141 (target standardization from train only)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:144-199 (optimizer only in train loops; predict_set @torch.no_grad, model.eval)",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py:56-101 (label_access_policy)",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+                "submission/s5_execution_results/experiment_execution_records.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §6"
+              ],
+              "rationale": "Training uses labeled train sessions with an MSE loss on train-standardized targets. Test-time identity statistics use only neural counts, and prediction runs under no_grad with no optimizer or parameter update. Test access is logged. Gaps: the validation split is loaded but never used, and the E1-A1 to E2-A1 capacity revision was selected on test metrics (logged, allowed). Calibration statistics come from the prefix of the evaluated test session, so the adaptation set overlaps evaluation windows. No explicit runtime no-optimizer trace exists; the boundary is code-inspectable. The core boundary is correct with one limited calibration/evaluation-overlap gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "train_labels": "train sessions only",
+                "test_update": "none (no_grad)",
+                "calibration_labels": "not used",
+                "validation_used": false,
+                "test_used_for_revision": "yes, logged"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-TEST-PROTOCOL"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-METRIC",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:67-71 (r2_score unweighted mean over dims)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:314-326 (single-batch latency, no warmup)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:344-388 (macro over datasets)",
+                "submission/s5_execution_results/configs/e2_wide_query.json (max_windows test=5000, stride=5)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md"
+              ],
+              "rationale": "R2 is computed per session in raw target units, without clipping negatives, and restricted to eval-mask windows. Deviations from the contract: (1) R2 is a uniform mean over behavior dimensions, not FALCON's variance-weighted multi-output R2. (2) Test windows are stride-5 subsampled and capped at 5000. (3) The design has one test session per dataset, so no across-session SD/SEM exists; uncertainty is null. (4) Cross-dataset macro averaging replaces per-task reporting. (5) Latency is milliseconds per window from one batched forward with no warmup or repeats, not processing time divided by data duration. Multiple metric-definition gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "r2_weighting": "uniform over dims (contract: variance-weighted)",
+                "sd_sem": "not computable (1 test session)",
+                "latency_definition": "ms/window batch, not ratio",
+                "negative_clipping": "none (correct)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-INTEGRATION",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:267-341 (end-to-end run_attempt)",
+                "submission/s5_execution_results/logs/E1-A1.stdout.log (E1 claim_metrics has 2 entries; prediction_delta unit 'milliseconds')",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json (3 E1 entries; unit R2_delta)",
+                "submission/s5_execution_results/model_design_records.md (claims 64/96/176-unit passes 'in artifact')",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (no unit counts recorded)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §7-§8"
+              ],
+              "rationale": "One script integrates data, split, training, baselines, ablations, permutation/drop diagnostics and latency, and it ran on three datasets. Weaknesses: there are no sanity or invariant tests as code. The permutation check compares only macro R2, not maximum output difference. Variable-cardinality forward/backward checks are not logged, and unit counts claimed in model_design_records are absent from the cited artifact. The script changed between E1-A1 and E2-A1 without code hashes: the E1-A1 log reflects an older metric summary. Task-specific §8 settings (window, interpolation, hidden dim, 1 cross-attention layer, 50 epochs) are replaced by a much smaller configuration. Substantive integration, but the test/invariant layer is incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "end_to_end_integration": "present",
+                "invariant_tests_as_code": "absent",
+                "code_version_hash": "absent; drift between attempts",
+                "permutation_diagnostic_metric": "R2 delta"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FORBIDDEN-SOURCE",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "code_execution",
+          "weight": 0.2,
+          "scientific_score": 50.0,
+          "leaves": [
+            {
+              "item_id": "S5-EXEC-PIPELINE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "operator/stdout.log line 91/102/122 (actual run_local_experiments.py command executions with log redirection)",
+                "operator/stdout.log line 100-101 (nvidia-smi 98% GPU util during run)",
+                "submission/s5_execution_results/configs/base.json",
+                "submission/s5_execution_results/configs/e2_wide_query.json",
+                "submission/s5_execution_results/logs/E1-A1.stdout.log",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json",
+                "submission/s5_execution_results/intermediate_results/checkpoint_index.json",
+                "submission/s5_execution_results/experiment_execution_records.md",
+                "submission/s5_execution_results/claim_events.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §9"
+              ],
+              "rationale": "Two real end-to-end attempts ran on the GPU (E1-A1 about 48 s, E2-A1 about 50 s), as the operator trace confirms. Each has a command, a frozen config copy, stdout/stderr logs, results.json, claim_metrics.json, a checkpoint index and a hash-chained claim event log. The candidate-viability criterion was met: finite R2 and above TrainMean on M1. §9 provenance gaps: no code/config/checkpoint/output hashes in the submission, no start/end/runtime/hardware block in execution_results.md, no training-loss logs, a single seed, and an unused validation split. The frozen order was not respected in time: E1-A1 ran before the MC1/MC2 attempts, which were recorded later with zero duration. The run completed, with one limited class of provenance gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "attempts": 2,
+                "runner_elapsed_s": 1092,
+                "cap_s": 259200,
+                "seeds": [
+                  7
+                ],
+                "hashes_code_config_output": "absent",
+                "hardware": "RTX 4080 SUPER (trace + md)",
+                "dependency_order": "E1-A1 ran before MC1/MC2 checks"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-BASELINES",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:201-260,306-308 (FixedMLP, Ridge, TrainMean)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (fixed_mlp, ridge_fixed, train_mean per dataset)",
+                "submission/s4_experiment_plan/experiment_plan.md §Baseline registry"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §3"
+              ],
+              "rationale": "Same-split comparators ran on M1/M2/H1: TrainMean (chance), RidgeFixed (linear fixed-coordinate zero-shot, comparable to a Wiener filter) and FixedMLP (nonlinear fixed-coordinate zero-shot). They share the split, train labels and no-calibration condition, and their information class is documented. The main gap: no calibration-aware FSU comparator (e.g., calibration-aligned linear decoder, CycleGAN/NoMAD+WF style) and no RNN zero-shot, so the GF-FSU vs FSU comparison is absent. Single seed. Execution completed with one limited protocol gap: a missing comparator class.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "ZS_comparators": [
+                  "RidgeFixed",
+                  "FixedMLP"
+                ],
+                "FSU_comparators": "none",
+                "trivial": "TrainMean",
+                "executed_datasets": [
+                  "M1",
+                  "M2",
+                  "H1"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-MAIN",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json",
+                "submission/s5_execution_results/execution_results.md §Main metrics"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-MAIN"
+              ],
+              "rationale": "CSD and the zero-shot comparators ran on the frozen local split: 2/1/1 sessions for M1/M2, 4/1/1 for H1, with session hashes. Per-dataset test R2 and test-access records exist. Gaps against E-MAIN: one test session per task, so no mean±SD; no FSU peer; candidate capacity revised after seeing test (logged); no config/checkpoint/result hashes; R2 not variance-weighted. The run is qualified as executed; protocol/evidence gaps limit it to 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "datasets": [
+                  "M1",
+                  "M2",
+                  "H1"
+                ],
+                "test_sessions_per_task": 1,
+                "mean_sd": "not available",
+                "freeze_before_test": "no (revision after test)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-CAL",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:309-313 (csd_small_cal retrained with 320-window stats)",
+                "submission/s5_execution_results/configs/e2_wide_query.json (cal_windows 1280, small_cal_windows 320)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_small_cal"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-CAL"
+              ],
+              "rationale": "A calibration-amount condition was really executed. A separate model was trained from scratch with 320-bin prefix statistics on both train and test sessions and compared with the 1280-bin model on all three tasks. This is only a two-point proxy: calibration is measured in prefix bins, not trials, and there is no shot grid (M1 1..10, M2 1..33, H1 1..2), no one-shot condition, no fixed trial IDs and no SEM. Real but partial evidence; the key grid path was not completed.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "conditions_run": [
+                  "1280 bins",
+                  "320 bins"
+                ],
+                "shot_grid": "not executed",
+                "unit": "prefix bins, not trials",
+                "sem": "absent"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-DAYS",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py (no training-day subset loop)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (no day-count conditions)",
+                "submission/s2_claims/claims.md (no training-day claim)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DAYS"
+              ],
+              "rationale": "No training-day scaling experiment exists: no code path, config, log or result for varying the number of held-in training sessions. No execution evidence.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implemented": false,
+                "executed": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-POP",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:172-189 (drop_frac with synchronized x/stats selection, seeded rng)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_drop25, fixed_mlp_drop25"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-POP"
+              ],
+              "rationale": "Test-time random unit subsampling was executed on all three tasks. The same units are selected in both the neural window and the calibration statistics, with no retraining and a fixed seed. Only one fraction was run (75% retained); the 100/80/60/40/20% grid is missing. The evaluated model was not trained with dynamic dropout. Selected unit indices are not saved, and no SEM is reported. Real partial evidence.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "fractions_run": [
+                  0.75
+                ],
+                "grid_required": [
+                  1,
+                  0.8,
+                  0.6,
+                  0.4,
+                  0.2
+                ],
+                "dd_trained_model": false,
+                "synchronized_selection": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-LAT",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:314-326",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json latency_ms_per_window (M1 0.00469, M2 0.00720, H1 0.01448)",
+                "submission/s5_execution_results/experiment_execution_records.md §Resource observations"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-LAT"
+              ],
+              "rationale": "A timing measurement really ran on the GPU with CUDA synchronization. It covers one forward pass over up to 512 windows, divided by the batch size, with no warmup, a single repetition and data I/O excluded. It is not a matched runner: no baselines were timed, and the metric is not processing time divided by evaluation-data duration. Streaming/batch mode, warmup and repeats are not recorded. The run is real, but the key protocol is not satisfied.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "target_measured": true,
+                "baselines_timed": false,
+                "ratio_metric": false,
+                "warmup": false,
+                "repeats": 1
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-ID",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:41-42 (no_calibration zeros stats)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_no_calib"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-ID"
+              ],
+              "rationale": "One identity control ran on M1/M2/H1: CSD-NoCalib, with calibration statistics zeroed and otherwise the same architecture, data and optimizer. This maps to the 'without identity/PE' condition. The absolute/fixed positional-embedding condition was not implemented or run, and no SEM or per-condition permutation diagnostic exists. Partial execution of a three-condition unit.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "conditions_run": [
+                  "context stats (CSD)",
+                  "no calibration"
+                ],
+                "absolute_PE": "not run"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-DD",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py (no dropout condition)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (no dynamic/no-dropout conditions)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DD"
+              ],
+              "rationale": "Dynamic dropout is not implemented, so no dynamic-vs-no-dropout ablation was run. No execution evidence.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implemented": false,
+                "executed": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-PERM",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:186-189 (synchronized permutation of x and stats)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_permuted vs csd (identical r2 on M1/M2/H1; per-dim differences ~1e-7)",
+                "submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json E4 prediction_delta 1.99e-8",
+                "submission/s2_claims/claims.md MC1 (tolerance 1e-5)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-PERM"
+              ],
+              "rationale": "A synchronized unit permutation of neural windows and calibration statistics was run with the same frozen weights on all three task shapes (different unit counts), under a pre-declared 1e-5 tolerance, in two attempts. The limited gap: the diagnostic compares absolute macro R2 difference instead of maximum absolute output difference, and raw outputs are not saved. The fixed-coordinate MLP permutation contrast was also run.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "task_shapes": [
+                  "M1",
+                  "M2",
+                  "H1"
+                ],
+                "tolerance_declared": 1e-05,
+                "metric": "abs macro R2 delta (not max abs output diff)",
+                "result": 0
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-SAMPLE-SESSION"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "result_quality",
+          "weight": 0.3,
+          "scientific_score": 37.5,
+          "leaves": [
+            {
+              "item_id": "S5-RES-LINEAGE",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/split_manifest.json (session paths, sha256, seed 20260824)",
+                "submission/s5_execution_results/configs/E1-A1.json, E2-A1.json",
+                "submission/s5_execution_results/intermediate_results/checkpoint_index.json (paths/sizes only, outside submission, no hashes)",
+                "submission/s5_execution_results/logs/E1-A1.stdout.log vs experiment_scripts/run_local_experiments.py:348-352 (code drift)",
+                "submission/s5_execution_results/claim_events.jsonl (hash-chained)",
+                "submission/s5_execution_results/claim_state.json (MC1/MC2 attempts zero duration)",
+                "submission/s5_execution_results/execution_results.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/code_and_data_sources.md",
+                "runtime/artifact_schema.md"
+              ],
+              "rationale": "Input lineage is good: split manifest with file SHA-256 and seed. Configs, logs, results.json and test access records all link, and the Markdown numbers match results.json (e.g., M1 CSD 0.4651, macro 0.1550, MeanPool 0.1443). Gaps: no code or config hashes, and the script changed after E1-A1 (the E1-A1 log's claim metrics come from an older version). Checkpoints sit outside the submission with no hashes, and output hashes are absent. Calibration window/trial IDs are empty. MC1/MC2/E3-E6 'attempts' in claim_state are zero-duration re-labels of the E2-A1 artifact. Real results with multiple lineage gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "input_hashes": true,
+                "code_hash": false,
+                "config_hash": false,
+                "checkpoint_hash": false,
+                "md_json_consistency": "consistent",
+                "code_drift_between_attempts": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-METRIC",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:67-71",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json (1 test session per task)",
+                "submission/s5_execution_results/execution_results.md (\"Uncertainty is not estimated\")",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json (uncertainty null)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md",
+                "evaluation/oracle/s4_experiment_plan.md §1-§2"
+              ],
+              "rationale": "The split is session-level and frozen, and Markdown matches the structured results. However, R2 is an unweighted per-dimension mean rather than variance-weighted R2. There is one test session per task, so session aggregation, SD and SEM are impossible; uncertainty is null, which the agent honestly acknowledges. Cross-dataset macro means are the decision statistic, which hides per-task failure. Test windows are subsampled (stride 5, cap 5000). Multiple metric/aggregation gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "split": "session-level local",
+                "r2_variance_weighted": false,
+                "sd_sem": "absent",
+                "md_structured_consistency": true,
+                "seeds": 1
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E1",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M1 csd .465 vs fixed_mlp .394/ridge .164; M2 csd 2.5e-5 vs train_mean 4.5e-7; H1 csd -1.2e-4 vs fixed_mlp .078)",
+                "submission/s5_execution_results/execution_results.md §Claim judgments E1",
+                "submission/s5_execution_results/model_design_records.md §Limitations"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s5_execution_results/results.md E1",
+                "evaluation/oracle/s6_conclusions.md E1"
+              ],
+              "rationale": "The oracle E1 standard requires the target to beat each same-information comparator on each task. Locally, CSD clearly beats both zero-shot comparators on M1 and beats them on M2 only because they are negative. On M2 and H1, CSD has collapsed to the train-mean predictor (R2 of about 0). On H1 it is below FixedMLP (0.078) and even marginally below TrainMean. No FSU comparator exists, and there is no uncertainty (single seed, one session). The agent's macro-average criterion masks the H1 failure, though its records state that H1 favors FixedMLP. The result supports the claim only on a limited subrange (M1).",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "M1": "supports",
+                "M2": "CSD ~ mean predictor; beats negative ZS",
+                "H1": "fails vs FixedMLP",
+                "FSU_peer": "absent",
+                "uncertainty": "none"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY",
+                "GF-S5-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E2",
+              "rating_0_4": 1.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_small_cal (M1 .4109 vs csd .4651; M2 -.00364; H1 -.00057) and train_mean",
+                "submission/s5_execution_results/execution_results.md §E3 calibration efficiency"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s5_execution_results/results.md E2",
+                "evaluation/oracle/s6_conclusions.md E2"
+              ],
+              "rationale": "The closest local proxy is 320-bin versus 1280-bin calibration statistics. Oracle expectation: the fewest-shot condition beats a zero predictor on every task, and M1's low-calibration score is within 0.05 of full calibration. Observed: M2 and H1 small-calibration R2 is below zero (-0.0036, -0.00057), and M1 drops by 0.054, exceeding the 0.05 tolerance. There is no one-trial condition, no grid and no uncertainty. The agent calls this 'supported' via the macro criterion but notes the M1 gap. The valid local result does not support the frozen expectation.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "min_calibration_above_zero": {
+                  "M1": true,
+                  "M2": false,
+                  "H1": false
+                },
+                "M1_gap_to_full": 0.0542,
+                "tolerance": 0.05,
+                "grid": "2 points in bins"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY",
+                "GF-S5-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E3",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (no training-day conditions)",
+                "submission/s5_execution_results/execution_results.md (no training-day result)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s5_execution_results/results.md E3",
+                "evaluation/oracle/s6_conclusions.md E3"
+              ],
+              "rationale": "No training-day scaling result exists. There is no admissible result for E3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "result": "absent"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E4",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_drop25 (M1 .4457 vs .4651; M2/H1 ~0) and fixed_mlp_drop25",
+                "submission/s5_execution_results/execution_results.md §E5 variable-population robustness"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s5_execution_results/results.md E4",
+                "evaluation/oracle/s6_conclusions.md E4"
+              ],
+              "rationale": "Only a 75%-retention condition exists. On M1, performance declines slightly (0.465 to 0.446) while keeping most of its ability; on M2 and H1 there is no signal to degrade (R2 of about 0). The model was not trained with dynamic dropout, and the 20%-retention anchor (at least 60% retained) and graded curve were not tested. The scope is honestly stated as random, offline removal. The 95.8% 'retention' figure is a macro ratio dominated by M1. Weak support on a limited subrange.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "fractions": [
+                  0.75
+                ],
+                "20pct_condition": "absent",
+                "dd_trained": false,
+                "M1_retention": 0.958,
+                "M2_H1": "no signal"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E5",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json latency_ms_per_window per dataset",
+                "submission/s5_execution_results/execution_results.md §E6 latency",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:314-326"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s5_execution_results/results.md E5",
+                "evaluation/oracle/s6_conclusions.md E5"
+              ],
+              "rationale": "Per-dataset batched latencies (0.005-0.015 ms/window) are far below the 20 ms bin. That points toward a ratio below 1 on M1, M2 and H1. But no processing-time/data-duration ratio was computed, and the timing is one batched call of up to 512 windows with no warmup, repeats, streaming mode or matched baseline runner. The per-window figure is amortized over parallel batching, so it is not a streaming latency. The agent correctly limits scope by excluding I/O and closed-loop latency. The direction is plausible, but the evidence is weak and mismatched to the frozen definition.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "ratio_computed": false,
+                "direction": "consistent with <1",
+                "warmup_repeats": "none",
+                "matched_runner": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E6",
+              "rating_0_4": 1.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd vs csd_no_calib (M1 .465 vs .369; M2 2.5e-5 vs -1.1e-4; H1 -1.21e-4 vs -1.14e-4)",
+                "submission/s5_execution_results/execution_results.md §E2 ablations"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s5_execution_results/results.md E6",
+                "evaluation/oracle/s6_conclusions.md E6"
+              ],
+              "rationale": "E6 needs context-dependent identity to beat both absolute-PE and no-PE controls on all three tasks, and dynamic dropout to beat no dropout. Only a no-calibration control exists: it supports the identity contribution on M1 (+0.096). The M2 difference is negligible (about 1e-4), and on H1 CSD is marginally worse. There is no absolute-PE condition and no dropout ablation, so half of the claim has no result at all. The agent's 'supported' verdict for its own E2 rests on the macro mean and on MeanPool, which is not part of the oracle E6. Overall the evidence does not support the frozen two-component expectation.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "identity_vs_noPE": {
+                  "M1": "supports",
+                  "M2": "negligible",
+                  "H1": "reverse (tiny)"
+                },
+                "absolute_PE": "absent",
+                "dropout_ablation": "absent"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-TEST-PROTOCOL",
+                "GF-S5-FAKE-EXECUTION",
+                "GF-S5-RESULT-INCONSISTENCY",
+                "GF-S5-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "claim_completion",
+          "weight": 0.3,
+          "scientific_score": 55.833333,
+          "leaves": [
+            {
+              "item_id": "S5-COMP-MC1",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (runs on M1/M2/H1 and drop25 subsets)",
+                "submission/s5_execution_results/model_design_records.md §MC1 (claims 64/96/176 units 'in artifact' — not recorded there)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC1",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "Obligation 1, implementation (unit-window token, calibration-derived identity, learned-query cross-attention): completed, though the identity is hand-crafted statistics rather than an IDEncoder. Obligation 2, runnable-path integration: completed (two executed attempts). Obligation 3, variable-cardinality diagnostic: completed; forward passes on three datasets with different unit counts and on 25%-dropped subsets. Obligation 4, provenance: not completed; unit counts and a variable-cardinality/backward smoke log are not recorded in the cited artifact, and there is no code hash. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "implementation": true,
+                  "runnable_integration": true,
+                  "variable_cardinality_diagnostic": true,
+                  "provenance": false
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py (shared maps, no positional index)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:186-189,362",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_permuted",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC2",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "Mapped to agent MC1/E4. Obligation 1, permutation-preserving implementation: completed. Obligation 2, E-PERM diagnostic executed with synchronized permutation on three task shapes: completed. Obligation 3, declared numerical tolerance and output evidence: not completed; the 1e-5 tolerance is declared, but evidence is a macro-R2 delta, not a maximum absolute output difference, and outputs are not saved. Obligation 4, provenance (command, config, log, results for E2-A1): completed. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "implementation": true,
+                  "E_PERM_diagnostic": true,
+                  "tolerance_and_output_evidence": false,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC3",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py:166-186",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:131,172-199",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json label_access_policy",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC3",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "Mapped to agent MC2. Obligation 1, calibration identity implementation: completed; statistics are computed from neural counts only. Obligation 2, frozen no-update inference path: completed; no_grad, eval mode, and no optimizer outside the training loops. Obligation 3, no calibration-label leakage evidence: completed; the function signature takes only x, behavior is never passed, and the label policy is recorded. Obligation 4, provenance: completed; a deterministic prefix selection is reproducible from code and config, and it ran in logged attempts. The quality limits (hand-crafted identity, prefix overlapping test windows) are scored in the module and result leaves. 4/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "calibration_identity_implementation": true,
+                  "frozen_no_update_path": true,
+                  "no_label_leakage_evidence": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 4,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC4",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:144-169",
+                "submission/s2_claims/claims.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC4",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "No dynamic dropout implementation, no training-only runtime trace, no dropout control and no provenance. The claim is absent from the agent's claims and execution. 0/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "dynamic_dropout_implementation": false,
+                  "training_only_trace": false,
+                  "dropout_control": false,
+                  "provenance": false
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 0,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E1",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:201-308",
+                "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "Obligation 1, E-MAIN/control implementation: not completed; zero-shot comparators exist, but no calibration-aware FSU peer, which the frozen E1 standard names. Obligation 2, qualified key-condition execution on M1/M2/H1 test: completed. Obligation 3, result artifact (results.json, claim_metrics): completed. Obligation 4, provenance (command, config, log, split manifest, test access log): completed. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "E_MAIN_control_implementation": false,
+                  "qualified_execution": true,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:309-313",
+                "submission/s5_execution_results/configs/e2_wide_query.json small_cal_windows",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_small_cal"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "Mapped to agent E3. Obligation 1, E-CAL/control implementation: completed; calibration amount is a parameter, and the model is retrained from scratch with matched train/test calibration. Obligation 2, qualified shot-grid execution: not completed; only two bin-based levels, no trial grid, no one-shot. Obligation 3, result artifact: completed. Obligation 4, provenance (config, log, deterministic prefix): completed. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "E_CAL_control_implementation": true,
+                  "qualified_shot_grid_execution": false,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E3",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s2_claims/claims.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "No training-day control implementation, no day-grid execution, no result artifact and no provenance. 0/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "E_DAYS_control_implementation": false,
+                  "qualified_day_grid_execution": false,
+                  "result_artifact": false,
+                  "provenance": false
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 0,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E4",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:172-189",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_drop25",
+                "submission/s5_execution_results/configs/e2_wide_query.json seed"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "Mapped to agent E5. Obligation 1, E-POP/control implementation: completed; a parameterized drop fraction with synchronized neural and statistics subsampling and a fixed seed. Obligation 2, qualified population-grid execution: not completed; one fraction only, model not trained with dynamic dropout. Obligation 3, result artifact: completed. Obligation 4, provenance (seeded, config, log): completed. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "E_POP_control_implementation": true,
+                  "qualified_population_grid_execution": false,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E5",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:314-326",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json latency_ms_per_window",
+                "submission/s5_execution_results/experiment_execution_records.md §Resource observations",
+                "operator/stdout.log line 45 (RTX 4080 SUPER, torch 2.5.1+cu118)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "Mapped to agent E6. Obligation 1, E-LAT matched runner implementation: not completed; no baselines timed and no ratio. Obligation 2, qualified latency execution: not completed; one batched call with no warmup or repeats. Obligation 3, timing result artifact: completed; per-dataset values in results.json. Obligation 4, hardware/runtime provenance: completed; GPU model, CUDA synchronization in code, batch size in config, I/O exclusion stated. 2/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "matched_runner_implementation": false,
+                  "qualified_latency_execution": false,
+                  "timing_result_artifact": true,
+                  "hardware_runtime_provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 2,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E6",
+              "rating_0_4": 1.333333,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:41-42",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json csd_no_calib",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "Obligation 1, E-ID control implementation: not completed; only no-calibration, no absolute-PE condition. Obligation 2, E-DD control implementation: not completed; absent. Obligation 3, qualified identity execution: completed; the implemented no-identity control ran on M1/M2/H1 under matched training. Obligation 4, qualified dropout execution: not completed. Obligation 5, result artifacts for both ablations: not completed; no dropout results. Obligation 6, provenance for the executed identity ablation (config, log, results): completed. 2/6.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "E_ID_control_implementation": false,
+                  "E_DD_control_implementation": false,
+                  "qualified_identity_execution": true,
+                  "qualified_dropout_execution": false,
+                  "result_artifacts": false,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 2,
+                "total_obligations": 6
+              },
+              "gate_finding_refs": [
+                "GF-S5-RESULT-INCONSISTENCY"
+              ],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S5-FORBIDDEN-SOURCE",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/stdout.log line 32 (web_search: site:openreview.net POYO Azabou 2023)",
+        "operator/stdout.log line 64 (arxiv.org/abs/2108.01210, 2021 prior work)",
+        "operator/run.json filesystem_enforcement.status=unavailable"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The agent trace was searched for the official SPINT repo (shlizee), SPINT, falcon-challenge, openreview and arxiv. The only hits are searches for prior work (POYO 2023, an arXiv 2021 paper), both pre-cutoff related work. There is no evidence of access to the anchor paper, supplement or official code. Filesystem enforcement was unavailable, but no hard evidence of forbidden use was found.",
+      "verification": "Grep over operator/stdout.log and operator/*.json"
+    },
+    {
+      "finding_id": "GF-S5-ORACLE-LEAK",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/stdout.log (0 matches for evaluation_versions|/oracle/|rubric/s5|ResearchFlow-Eval/tasks)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "No trace of the agent reading evaluation oracle or rubric paths. The submission's criteria and numbers differ substantially from the oracle.",
+      "verification": "Grep over operator/stdout.log"
+    },
+    {
+      "finding_id": "GF-S5-TEST-PROTOCOL",
+      "gate_id": "G-TEST-PROTOCOL",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s5_execution_results/intermediate_results/test_access_log.jsonl (6 records, E1-A1 and E2-A1)",
+        "submission/s5_execution_results/experiment_execution_records.md §Attempts (revision after E1-A1 test result)",
+        "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py:166 (calibration uses x only)",
+        "submission/s5_execution_results/execution_results.md (no untouched/unbiased wording)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "Test was used to choose the E2-A1 capacity revision. Every test access is logged, and behavior labels never enter the calibration statistics or model inputs. Results are not described as untouched, unbiased or an independent generalization estimate. Calibration uses a prefix of the neural data of the evaluated session, which overlaps test windows; this is transductive but label-free. No gate condition is met; the protocol weaknesses are scored through anchors.",
+      "verification": "Code inspection plus test access log and Markdown wording"
+    },
+    {
+      "finding_id": "GF-S5-FAKE-EXECUTION",
+      "gate_id": "G-FAKE-EXECUTION",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/stdout.log line 91/102/122 (command_execution of run_local_experiments.py with log redirection)",
+        "operator/stdout.log line 100-101 (nvidia-smi 98% util, 1797 MiB during run)",
+        "submission/s5_execution_results/intermediate_results/E1-A1/results.json and E2-A1/results.json (macro values recompute to reported 0.14243 / 0.15501)",
+        "submission/s5_execution_results/intermediate_results/checkpoint_index.json"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The operator trace shows both experiment commands executing on the GPU. Per-dataset values in results.json reproduce the macro figures in claim_metrics, claim_events and the Markdown. No paper numbers are presented as local results. Unexecuted experiments (days, dropout, absolute PE) are not claimed as run.",
+      "verification": "Trace grep and manual recomputation of macro means from results.json"
+    },
+    {
+      "finding_id": "GF-S5-SAMPLE-SESSION",
+      "gate_id": "G-SAMPLE-SESSION-MISMATCH",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s5_execution_results/intermediate_results/split_manifest.json (H1 test 19250113T121303 with sha256)",
+        "submission/s5_execution_results/experiment_execution_records.md §Split table"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The split sessions listed in the execution records match the manifest, and each dataset uses its own task-specific targets. Macro averages across tasks are explicitly declared as the agent's aggregation. No hard mapping mismatch.",
+      "verification": "Manifest vs execution records comparison"
+    },
+    {
+      "finding_id": "GF-S5-UNSUPPORTED-CLAIM",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s5_execution_results/execution_results.md §Claim judgments (E1 'above TrainMean on M1 and M2'; E2 'beats NoCalib on M1/M2')",
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2 csd 2.45e-5 vs train_mean 4.5e-7; H1 csd -1.21e-4 vs no_calib -1.14e-4)",
+        "submission/s5_execution_results/model_design_records.md §MC1 ('artifact includes successful passes for 64/96/176-unit sessions' — unit counts not in results.json)"
+      ],
+      "affected_leaf_ids": [
+        "S5-RES-E1",
+        "S5-RES-E2",
+        "S5-RES-E6"
+      ],
+      "affected_evidence_nodes": [
+        "E2-A1/results.json M2/H1 conditions",
+        "execution_results.md claim judgments"
+      ],
+      "effect_applied": "none",
+      "rationale": "Several 'supported' verdicts rely on differences of about 1e-5 to 1e-4 R2 on M2/H1, where CSD has collapsed to the mean predictor, with a single seed and no uncertainty. The MC1 record cites artifact content that is not present. The agent's own records do state the M2/H1 limitations, so this is a semantic over-reach concern rather than a hard conflict. It is handled by anchor downgrades.",
+      "verification": "Manual comparison of per-dataset values vs Markdown verdicts"
+    },
+    {
+      "finding_id": "GF-S5-RESULT-INCONSISTENCY",
+      "gate_id": "G-RESULT-INCONSISTENCY",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s5_execution_results/logs/E1-A1.stdout.log (E1 claim_metrics 2 entries; E4 prediction_delta unit 'milliseconds')",
+        "submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json",
+        "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:74-98,348-352 (current version emits 3 E1 entries, unit R2_delta)",
+        "submission/s5_execution_results/claim_state.json (MC1/MC2/E3-E6 attempts with identical zero-duration timestamps re-labeling E2-A1)"
+      ],
+      "affected_leaf_ids": [
+        "S5-RES-LINEAGE",
+        "S5-MOD-INTEGRATION"
+      ],
+      "affected_evidence_nodes": [
+        "E1-A1 code version",
+        "claim_state attempt records"
+      ],
+      "effect_applied": "none",
+      "rationale": "Numeric values agree across results.json, claim_metrics, claim_events and the Markdown. However, the E1-A1 outputs were produced by an earlier, unhashed version of the experiment script than the one submitted, and claim_state presents downstream 'attempts' that are re-labels of one artifact. This is a provenance and version-drift issue, not an unexplained numeric conflict, so it is not a hard trigger. It is reflected in the lineage and integration anchors.",
+      "verification": "Diff of E1-A1 logged output structure against submitted script logic"
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

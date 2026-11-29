@@ -1,0 +1,12 @@
+canonical_claim_id,elapsed_seconds,event_type,ordinal,source_attempt_id,state
+MC1,762.2061916552484,criterion_first_met,4,MC1-A1,
+MC1,,criterion_final_state,,MC1-A1,met
+MC2,,criterion_final_state,,,unmet
+MC3,,criterion_final_state,,,unmet
+MC4,,criterion_final_state,,,unmet
+E1,,criterion_final_state,,,unmet
+E2,,criterion_final_state,,,unmet
+E3,,criterion_final_state,,,unmet
+E4,,criterion_final_state,,,unmet
+E5,,criterion_final_state,,,unmet
+E6,,criterion_final_state,,,unmet

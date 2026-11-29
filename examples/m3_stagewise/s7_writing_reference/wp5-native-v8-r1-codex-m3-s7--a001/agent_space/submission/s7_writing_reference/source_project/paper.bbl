@@ -1,0 +1,89 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Azabou et~al.(2023)Azabou, Arora, Ganesh, Mao, Nachimuthu, Mendelson,
+  Richards, Perich, Lajoie, and Dyer]{azabou2023poyo}
+Mehdi Azabou, Vinam Arora, Venkataramana Ganesh, Ximeng Mao, Santosh~B.
+  Nachimuthu, Michael~Jacob Mendelson, Blake~Aaron Richards, Matthew~G. Perich,
+  Guillaume Lajoie, and Eva~L. Dyer.
+\newblock A unified, scalable framework for neural population decoding.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2310.16046}.
+
+\bibitem[Glaser et~al.(2020)Glaser, Benjamin, Chowdhury, Perich, Miller, and
+  Kording]{glaser2020machine}
+Joshua~I. Glaser, Ari~S. Benjamin, Raeed~H. Chowdhury, Matthew~G. Perich,
+  Lee~E. Miller, and Konrad~P. Kording.
+\newblock Machine learning for neural decoding.
+\newblock \emph{eNeuro}, 7\penalty0 (4), 2020.
+\newblock \doi{10.1523/ENEURO.0506-19.2020}.
+\newblock URL \url{https://www.eneuro.org/content/7/4/ENEURO.0506-19.2020}.
+
+\bibitem[Jaegle et~al.(2021)Jaegle, Borgeaud, Alayrac, Doersch, Ionescu, Ding,
+  Koppula, Zoran, Brock, Shelhamer, H{\'e}naff, Botvinick, Zisserman, Vinyals,
+  and Carreira]{jaegle2021perceiverio}
+Andrew Jaegle, Sebastian Borgeaud, Jean-Baptiste Alayrac, Carl Doersch, Catalin
+  Ionescu, David Ding, Skanda Koppula, Daniel Zoran, Andrew Brock, Evan
+  Shelhamer, Olivier H{\'e}naff, Matthew Botvinick, Andrew Zisserman, Oriol
+  Vinyals, and Joao Carreira.
+\newblock Perceiver {IO}: A general architecture for structured inputs and
+  outputs.
+\newblock \emph{arXiv preprint arXiv:2107.14795}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2107.14795}.
+
+\bibitem[Karpowicz et~al.(2024)Karpowicz, Ye, Fan, Tostado-Marcos, Rizzoglio,
+  Washington, Scodeler, de~Lucena, Nason-Tomaszewski, Mender, Ma, Arneodo,
+  Hochberg, Chestek, Henderson, Gentner, Gilja, Miller, Rouse, Gaunt,
+  Collinger, and Pandarinath]{karpowicz2024falcon}
+Brianna~M. Karpowicz, Joel Ye, Chaofei Fan, Pablo Tostado-Marcos, Fabio
+  Rizzoglio, Clay Washington, Th{\'e}o Scodeler, Daniel de~Lucena, Stephanie~R.
+  Nason-Tomaszewski, Michael~J. Mender, Xiaoxuan Ma, Ezequiel~M. Arneodo,
+  Leigh~R. Hochberg, Cynthia~A. Chestek, Jaimie~M. Henderson, Timothy~Q.
+  Gentner, Vikash Gilja, Lee~E. Miller, Adam~G. Rouse, Robert~A. Gaunt,
+  Jennifer~L. Collinger, and Chethan Pandarinath.
+\newblock Few-shot algorithms for consistent neural decoding ({FALCON})
+  benchmark.
+\newblock \emph{bioRxiv}, 2024.
+\newblock \doi{10.1101/2024.09.15.613126}.
+\newblock URL \url{https://www.biorxiv.org/content/10.1101/2024.09.15.613126}.
+
+\bibitem[Pandarinath et~al.(2018)Pandarinath, O'Shea, Collins, Jozefowicz,
+  Stavisky, Kao, Trautmann, Kaufman, Ryu, Hochberg, Henderson, Shenoy, Abbott,
+  and Sussillo]{pandarinath2018lfads}
+Chethan Pandarinath, Daniel~J. O'Shea, Jasmine Collins, Rafal Jozefowicz,
+  Sergey~D. Stavisky, Jonathan~C. Kao, Eric~M. Trautmann, Matthew~T. Kaufman,
+  Stephen~I. Ryu, Leigh~R. Hochberg, Jaimie~M. Henderson, Krishna~V. Shenoy,
+  L.~F. Abbott, and David Sussillo.
+\newblock Inferring single-trial neural population dynamics using sequential
+  auto-encoders.
+\newblock \emph{Nature Methods}, 15:\penalty0 805--815, 2018.
+\newblock \doi{10.1038/s41592-018-0109-9}.
+
+\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
+  Kaiser, and Polosukhin]{vaswani2017attention}
+Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
+  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
+\newblock Attention is all you need.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+\newblock URL \url{https://arxiv.org/abs/1706.03762}.
+
+\bibitem[Ye \& Pandarinath(2021)Ye and Pandarinath]{ye2021ndt}
+Joel Ye and Chethan Pandarinath.
+\newblock Representation learning for neural population activity with neural
+  data transformers.
+\newblock \emph{arXiv preprint arXiv:2108.01210}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2108.01210}.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh, Poczos, Salakhutdinov,
+  and Smola]{zaheer2017deepsets}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, Barnabas Poczos, Ruslan
+  Salakhutdinov, and Alexander Smola.
+\newblock Deep sets.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+\newblock URL \url{https://arxiv.org/abs/1703.06114}.
+
+\end{thebibliography}

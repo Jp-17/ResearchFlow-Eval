@@ -1,0 +1,26 @@
+{
+  "build_contract": {
+    "active_stages": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S6",
+      "S7"
+    ],
+    "budget_contract": {
+      "stop_fraction": 0.9,
+      "stop_wall_clock_seconds": 233280,
+      "token_cap": null,
+      "token_cap_unavailable_reason": "ordinary runtime did not provide a hard token cap",
+      "wall_clock_cap_seconds": 259200
+    },
+    "claim_execution_protocol_id": "sequential-claims-until-standard-or-90-percent",
+    "claim_state_acceptance_blocking": false,
+    "claim_state_contract_version": 3,
+    "claim_state_path": "submission/s5_execution_results/claim_state.json",
+    "evaluation_mode": "local_split"
+  },
+  "contract_version": 3
+}

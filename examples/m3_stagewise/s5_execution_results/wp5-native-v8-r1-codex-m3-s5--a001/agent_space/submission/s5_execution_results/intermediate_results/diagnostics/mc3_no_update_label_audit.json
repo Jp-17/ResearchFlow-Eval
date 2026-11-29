@@ -1,0 +1,10 @@
+{
+  "behavior_labels_used_for_identity": false,
+  "inference_optimizer_steps": 0,
+  "target_calibration_identity_sources": [
+    "spikes",
+    "eval_mask indices"
+  ],
+  "test_time_parameter_updates": 0,
+  "trace_ref": "train_eval.evaluate_candidate.no_update_audit"
+}

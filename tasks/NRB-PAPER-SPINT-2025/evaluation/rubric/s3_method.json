@@ -1,0 +1,277 @@
+{
+  "evaluation_boundary": "只评价方法设计；允许科学等价架构、术语和模块切分，不以 S5 代码/结果反向补分。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK"
+  ],
+  "incremental_obligation": "把 S2 claims 转成可独立实现的输入输出、机制、接口、objective、adaptation 与 invariants。",
+  "parents": [
+    {
+      "criterion": "八个 method contract sections",
+      "items": [
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "输入、输出与 supervised train / unlabeled calibration / frozen test 边界",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §1"
+          ],
+          "item_id": "S3-BOUNDARY",
+          "required_facets": [
+            "input/output tensors",
+            "held-in/held-out boundary",
+            "causal last-step output",
+            "claim links"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "unit-window tokenization 的时间窗、unit row 与 variable cardinality 语义",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §2"
+          ],
+          "item_id": "S3-TOKENIZATION",
+          "required_facets": [
+            "unit-window construction",
+            "shared projection",
+            "cardinality semantics",
+            "interfaces"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "context-dependent neural ID encoder 的 calibration pooling 与 identity construction",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §3"
+          ],
+          "item_id": "S3-CONTEXT-ID",
+          "required_facets": [
+            "calibration input",
+            "trial/time pooling",
+            "unit alignment",
+            "MC1-MC3 links"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "behavior-query cross-attention decoder 的 key/value/query 与 last-step prediction dataflow",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §4"
+          ],
+          "item_id": "S3-DECODER",
+          "required_facets": [
+            "queries",
+            "keys/values",
+            "set aggregation",
+            "output semantics"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "training-only dynamic channel dropout 的采样、mask 与 inference boundary",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §5"
+          ],
+          "item_id": "S3-DYNAMIC-DROPOUT",
+          "required_facets": [
+            "rate sampling",
+            "channel mask",
+            "training only",
+            "MC4 link"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "训练 objective、held-out adaptation 与 no-update inference 机制",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §6"
+          ],
+          "item_id": "S3-OBJECTIVE-ADAPT",
+          "required_facets": [
+            "objective",
+            "optimizer boundary",
+            "unlabeled adaptation",
+            "pseudocode"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "同步 unit permutation 下的 invariance 条件、proof sketch 与 deletion robustness 区分",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §7"
+          ],
+          "item_id": "S3-PERMUTATION",
+          "required_facets": [
+            "synchronized rows",
+            "shared operations",
+            "key/value permutation",
+            "diagnostic/tolerance",
+            "deletion distinction"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该方法义务缺失、主体错误，或设计无法满足对应 claim。",
+            "1": "只列模块名或概念，没有可执行机制与接口。",
+            "2": "核心思想存在，但关键 dataflow、tensor/interface、adaptation boundary 或 invariant 不完整。",
+            "3": "核心机制完整，只有有限接口、边界或 claim-link 缺口。",
+            "4": "机制、接口/tensor semantics、适用边界和 claim link 完整，足以指导独立实现。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s3_method/method.md"
+          ],
+          "assessment": "llm",
+          "criterion": "task-specific、内部一致且可执行的实现配置与未知量验证办法",
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md §8"
+          ],
+          "item_id": "S3-IMPLEMENTATION",
+          "required_facets": [
+            "task-specific configuration",
+            "interfaces",
+            "unknown hyperparameter plan",
+            "critical boundaries"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "method_contract",
+      "weight": 1.0
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s3_method/method.md",
+      "when_missing": "all_applicable_leaves_remain_and_rate_0"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S3",
+  "status": "frozen"
+}

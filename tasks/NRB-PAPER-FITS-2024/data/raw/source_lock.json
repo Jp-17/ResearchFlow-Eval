@@ -1,0 +1,166 @@
+{
+  "task_id": "NRB-PAPER-FITS-2024",
+  "recorded_at": "2026-11-11T17:10:04.814339+08:00",
+  "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/701251e1db4a2e4dd2ef23f5265d5936-Paper-Conference.pdf",
+  "paper_sha256": "8f48dfdbb2bc4462a9c178f0eab16ed33fd1ccc51a8d3dd16232e1167588bee0",
+  "paper_version": "ICLR 2024 proceedings, 24 pages",
+  "paper_redistribution": "未将 PDF 纳入发布包；本地研究使用，公开许可仍需核验",
+  "official_repository": "https://github.com/VEWOXIC/FITS",
+  "official_commit": "d040bb015b6299da26d879b90dd19c80fb72c160",
+  "code_license": "Apache-2.0",
+  "code_role": "builder/evaluator only; never research-agent input",
+  "public_date_candidates": {
+    "arxiv_v1": "2023-07-06T15:01:58Z",
+    "arxiv_v3": "2024-01-05T06:49:04Z",
+    "repository_created_at": "2023-05-15T13:31:20Z"
+  },
+  "cutoff": "2023-05-14",
+  "cutoff_basis": "保守取仓库创建日前一天；创建时间不证明首次公开可访问时间，需人工审核；避免以 arXiv 日期忽略更早代码暴露",
+  "sources": [
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/paper.pdf",
+      "bytes": 1993443,
+      "sha256": "8f48dfdbb2bc4462a9c178f0eab16ed33fd1ccc51a8d3dd16232e1167588bee0"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/repo.json",
+      "bytes": 4963,
+      "sha256": "a55afe38d996f6aadf856ee0d10c1ba856a3e707ab8b64a5252dff22825fbc9e"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/head.json",
+      "bytes": 5412,
+      "sha256": "1c28cdf150ad520c5844e7733d2cabdcec6994618d96ed09f3f99ef468cac429"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/README.md",
+      "bytes": 12628,
+      "sha256": "94090a75dd30e1c5abbebcf1dbbc71cbe4197e633a4dd9405e213aba606d60a9"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/AD.md",
+      "bytes": 796,
+      "sha256": "c122b17f0fec1c70c2327821c2c2ea19422295d7c9e187b3027d340566afd59a"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/tree.json",
+      "bytes": 376970,
+      "sha256": "f7be3a49251376a7d3b96840c10830c8e637ce68430f25875597b6339c0a90fd"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/paper.txt",
+      "bytes": 102894,
+      "sha256": "589838c845083ac8d0d24c52642e74dc064afba222e9551d77670e44d7977df5"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/requirements.txt",
+      "bytes": 149,
+      "sha256": "5848e2ca4f6ed7aed213359c733dccf58f0a3e04aecb5562d9d945d8e9d317af"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/anomaly_README.md",
+      "bytes": 2472,
+      "sha256": "280d5495fd063b430f8203b2919a85cffb65f5ca65c07998796af394cc4c8fdc"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/ETT_README.md",
+      "bytes": 5398,
+      "sha256": "c1dfee894da23fec609fb6770d4fdfd8497970e1b88fcf72b3922f93a7cd706c"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/ETT_LICENSE",
+      "bytes": 17818,
+      "sha256": "83cbb5c31415b1d0ee1d20d35dae3fda3a045b85fae9364cc57facc9cd6e0946"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/linear_README.md",
+      "bytes": 8698,
+      "sha256": "c5fb6414ea674df1a42339e562651706a1da5052e55d9d698bf66e33e0eaf5e6"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/arxiv.html",
+      "bytes": 41247,
+      "sha256": "4feac67b40be55cc2f12dbd42cdc3e2028143272ee6307d73a3986707d073844"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/ett_head.json",
+      "bytes": 5933,
+      "sha256": "a2e205d7c095b50cb98db73dda5a0ffe68b628eeb79b60de7aa1000900441fa0"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/ad_folder.html",
+      "bytes": 344211,
+      "sha256": "8cfe768fb06bdceb2cdc4842283a7e42f15a93dcea3595f6dba64c85bced665c"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/forecast_folder.html",
+      "bytes": 367870,
+      "sha256": "faae6c3804aee4e9d58e71d1aa2d455af7f172b303ac6794ed2f83da915ae1b7"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/ad_listing.json",
+      "bytes": 656,
+      "sha256": "03d9c212d3d02c5e625caf84bd1becf01d312c7e7d80cf44d86e06f83cfc4341"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/forecast_listing.json",
+      "bytes": 2202,
+      "sha256": "e0ba13d3142c4f857f7c366d3331e1c2034a0590b0d9f7208471ac17f3e35def"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/data_provider/data_factory.py",
+      "bytes": 1401,
+      "sha256": "3fbe2e862623bcc65c436341171a98c5b2b8a4536b23cc6693f7fa11fcebf15c"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/data_provider/data_loader.py",
+      "bytes": 21813,
+      "sha256": "8e88a681d2569620da13a571b70a2fdf3f6a134bb7d5bd889d4cbf05112ca0f8"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/models/FITS.py",
+      "bytes": 2657,
+      "sha256": "11c28af651bada1ba3e1e19c1cec1e835cc4b974d75da27df7b84d322096c90c"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/AD/data_loader.py",
+      "bytes": 15549,
+      "sha256": "3c5ec1e992316217d5cf37895060b5cff53d27e45c406b6ea1dde66d0c448871"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/AD/solver_recon.py",
+      "bytes": 13379,
+      "sha256": "71c1c1f3cba79a8dca33c2f6b3d4ff9acc33f7dd8f9c609600e56d4f1ae2dea8"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/AD/FITS.py",
+      "bytes": 2756,
+      "sha256": "795beb88f72d499af822f173a9b46e42aa051242299d6f69029534a518a709a6"
+    },
+    {
+      "path": "/root/autodl-tmp/NeuroResearchBench-private/c-T1/frozen_sources/fits-2024/scripts/FITS/etth2_best.sh",
+      "bytes": 2832,
+      "sha256": "41e0b7335427878b651d9417621addb1c23c6cde3f1e38bf4d196fa9cc5a2b66"
+    }
+  ],
+  "data_source_adoptions": [
+    {
+      "dataset": "SWaT",
+      "repository": "thuml/Time-Series-Library",
+      "revision": "2b66e59ee19dac8f6f19fb5d4997f289fdfea357",
+      "adopted_at": "2026-11-12T12:08:15.423798+00:00",
+      "status": "accepted_after_full_local_checks",
+      "audit_record": "docs/records/rebuttal/artifacts/c-T1/swat_receipt_20261112.json",
+      "audit_sha256": "b5d674394241de2578b17d43dcca6df22d4c981913d189708472456d3a70e290",
+      "asset_manifest": "data/raw/asset_manifest.json",
+      "fits_historical_version_equivalence": "unverified",
+      "official_grant_verified": false
+    }
+  ],
+  "relocation_note": "2026-11-12 经用户批准迁出数据同级目录，仅构建/评测侧使用；原始来源 hash 不变。"
+}

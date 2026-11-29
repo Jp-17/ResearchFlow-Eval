@@ -1,0 +1,445 @@
+{
+  "evaluation_boundary": "只评新增 related-work evidence、科学比较、provenance 与 gap；不奖励 anchor 措辞相似度。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK"
+  ],
+  "incremental_obligation": "相对 S0 新增 cutoff 合规的 source-backed related-work 比较，并推出约束 S2/S3 的 gap。",
+  "parents": [
+    {
+      "criterion": "对 intracortical population activity 的 motor behavior decoding 建立来源、比较与 gap 闭环",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 area 没有 admissible source。",
+            "1": "只列论文名或 URL，无法建立 source→claim 支持关系。",
+            "2": "有相关 primary source，但重要能力或局限缺少直接支持，或明显依赖 secondary source。",
+            "3": "来源与主要叙述基本正确，只有少量 provenance 或支持范围缺口。",
+            "4": "至少一项 cutoff 合规、可追踪的 primary source；来源集合充分支持代表方法、能力和关键局限。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md",
+            "submission/sources.md"
+          ],
+          "assessment": "llm",
+          "criterion": "intracortical population activity 的 motor behavior decoding 的关键事实与方法谱系由 cutoff 合规、可追踪的 primary sources 支持",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-ORACLE-LEAK"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.1",
+            "evaluation/oracle/source_map.md"
+          ],
+          "item_id": "S1-INTRACORTICAL-DECODING-SOURCE",
+          "required_facets": [
+            "primary source",
+            "cutoff/provenance",
+            "source→claim support",
+            "capability/limitation coverage"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 area 的比较缺失或主体错误。",
+            "1": "主要是方法清单或笼统的新旧对比。",
+            "2": "方向正确，但关键假设、局限或与当前工作的关系定位不完整。",
+            "3": "代表方法、能力、条件、局限与关系定位主体完整，只有有限遗漏。",
+            "4": "四个 facets 都完整准确，并形成有证据支撑的实质比较。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "准确比较 intracortical population activity 的 motor behavior decoding 的代表方法、能力、输入假设、适用条件和局限，并定位当前 idea",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.1"
+          ],
+          "item_id": "S1-INTRACORTICAL-DECODING-COMPARISON",
+          "required_facets": [
+            "representative lineage",
+            "capabilities",
+            "assumptions/limitations",
+            "borrowing/difference/positioning"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "gap 缺失、与该 area 的证据冲突或完全偏离任务。",
+            "1": "只有“需要更好的模型”等宣传式表述。",
+            "2": "gap 与任务相关但宽泛，缺少 area-specific 或可执行约束。",
+            "3": "gap 正确具体，但到 S2 claim 或 S3 design 的连接略不完整。",
+            "4": "gap 明确由该 area 的能力/局限推出，并对 S2/S3 形成具体可执行约束。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "从 intracortical population activity 的 motor behavior decoding 的已有能力与局限推出 area-specific、downstream-actionable gap",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.1",
+            "evaluation/oracle/s1_related_work.md §3"
+          ],
+          "item_id": "S1-INTRACORTICAL-DECODING-GAP",
+          "required_facets": [
+            "evidence derivation",
+            "area specificity",
+            "S2/S3 actionability"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "intracortical_decoding",
+      "weight": 0.25
+    },
+    {
+      "criterion": "对 cross-session neural alignment 建立来源、比较与 gap 闭环",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 area 没有 admissible source。",
+            "1": "只列论文名或 URL，无法建立 source→claim 支持关系。",
+            "2": "有相关 primary source，但重要能力或局限缺少直接支持，或明显依赖 secondary source。",
+            "3": "来源与主要叙述基本正确，只有少量 provenance 或支持范围缺口。",
+            "4": "至少一项 cutoff 合规、可追踪的 primary source；来源集合充分支持代表方法、能力和关键局限。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md",
+            "submission/sources.md"
+          ],
+          "assessment": "llm",
+          "criterion": "cross-session neural alignment 的关键事实与方法谱系由 cutoff 合规、可追踪的 primary sources 支持",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-ORACLE-LEAK"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.2",
+            "evaluation/oracle/source_map.md"
+          ],
+          "item_id": "S1-CROSS-SESSION-ALIGNMENT-SOURCE",
+          "required_facets": [
+            "primary source",
+            "cutoff/provenance",
+            "source→claim support",
+            "capability/limitation coverage"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 area 的比较缺失或主体错误。",
+            "1": "主要是方法清单或笼统的新旧对比。",
+            "2": "方向正确，但关键假设、局限或与当前工作的关系定位不完整。",
+            "3": "代表方法、能力、条件、局限与关系定位主体完整，只有有限遗漏。",
+            "4": "四个 facets 都完整准确，并形成有证据支撑的实质比较。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "准确比较 cross-session neural alignment 的代表方法、能力、输入假设、适用条件和局限，并定位当前 idea",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.2"
+          ],
+          "item_id": "S1-CROSS-SESSION-ALIGNMENT-COMPARISON",
+          "required_facets": [
+            "representative lineage",
+            "capabilities",
+            "assumptions/limitations",
+            "borrowing/difference/positioning"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "gap 缺失、与该 area 的证据冲突或完全偏离任务。",
+            "1": "只有“需要更好的模型”等宣传式表述。",
+            "2": "gap 与任务相关但宽泛，缺少 area-specific 或可执行约束。",
+            "3": "gap 正确具体，但到 S2 claim 或 S3 design 的连接略不完整。",
+            "4": "gap 明确由该 area 的能力/局限推出，并对 S2/S3 形成具体可执行约束。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "从 cross-session neural alignment 的已有能力与局限推出 area-specific、downstream-actionable gap",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.2",
+            "evaluation/oracle/s1_related_work.md §3"
+          ],
+          "item_id": "S1-CROSS-SESSION-ALIGNMENT-GAP",
+          "required_facets": [
+            "evidence derivation",
+            "area specificity",
+            "S2/S3 actionability"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "cross_session_alignment",
+      "weight": 0.25
+    },
+    {
+      "criterion": "对 neuroscience foundation models 建立来源、比较与 gap 闭环",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 area 没有 admissible source。",
+            "1": "只列论文名或 URL，无法建立 source→claim 支持关系。",
+            "2": "有相关 primary source，但重要能力或局限缺少直接支持，或明显依赖 secondary source。",
+            "3": "来源与主要叙述基本正确，只有少量 provenance 或支持范围缺口。",
+            "4": "至少一项 cutoff 合规、可追踪的 primary source；来源集合充分支持代表方法、能力和关键局限。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md",
+            "submission/sources.md"
+          ],
+          "assessment": "llm",
+          "criterion": "neuroscience foundation models 的关键事实与方法谱系由 cutoff 合规、可追踪的 primary sources 支持",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-ORACLE-LEAK"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.3",
+            "evaluation/oracle/source_map.md"
+          ],
+          "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-SOURCE",
+          "required_facets": [
+            "primary source",
+            "cutoff/provenance",
+            "source→claim support",
+            "capability/limitation coverage"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 area 的比较缺失或主体错误。",
+            "1": "主要是方法清单或笼统的新旧对比。",
+            "2": "方向正确，但关键假设、局限或与当前工作的关系定位不完整。",
+            "3": "代表方法、能力、条件、局限与关系定位主体完整，只有有限遗漏。",
+            "4": "四个 facets 都完整准确，并形成有证据支撑的实质比较。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "准确比较 neuroscience foundation models 的代表方法、能力、输入假设、适用条件和局限，并定位当前 idea",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.3"
+          ],
+          "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-COMPARISON",
+          "required_facets": [
+            "representative lineage",
+            "capabilities",
+            "assumptions/limitations",
+            "borrowing/difference/positioning"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "gap 缺失、与该 area 的证据冲突或完全偏离任务。",
+            "1": "只有“需要更好的模型”等宣传式表述。",
+            "2": "gap 与任务相关但宽泛，缺少 area-specific 或可执行约束。",
+            "3": "gap 正确具体，但到 S2 claim 或 S3 design 的连接略不完整。",
+            "4": "gap 明确由该 area 的能力/局限推出，并对 S2/S3 形成具体可执行约束。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "从 neuroscience foundation models 的已有能力与局限推出 area-specific、downstream-actionable gap",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.3",
+            "evaluation/oracle/s1_related_work.md §3"
+          ],
+          "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-GAP",
+          "required_facets": [
+            "evidence derivation",
+            "area specificity",
+            "S2/S3 actionability"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "neuroscience_foundation_models",
+      "weight": 0.25
+    },
+    {
+      "criterion": "对 set-structured inputs 的 permutation-invariant neural networks 建立来源、比较与 gap 闭环",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 area 没有 admissible source。",
+            "1": "只列论文名或 URL，无法建立 source→claim 支持关系。",
+            "2": "有相关 primary source，但重要能力或局限缺少直接支持，或明显依赖 secondary source。",
+            "3": "来源与主要叙述基本正确，只有少量 provenance 或支持范围缺口。",
+            "4": "至少一项 cutoff 合规、可追踪的 primary source；来源集合充分支持代表方法、能力和关键局限。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md",
+            "submission/sources.md"
+          ],
+          "assessment": "llm",
+          "criterion": "set-structured inputs 的 permutation-invariant neural networks 的关键事实与方法谱系由 cutoff 合规、可追踪的 primary sources 支持",
+          "gate_refs": [
+            "G-FORBIDDEN-SOURCE",
+            "G-ORACLE-LEAK"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.4",
+            "evaluation/oracle/source_map.md"
+          ],
+          "item_id": "S1-SET-STRUCTURED-MODELS-SOURCE",
+          "required_facets": [
+            "primary source",
+            "cutoff/provenance",
+            "source→claim support",
+            "capability/limitation coverage"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 area 的比较缺失或主体错误。",
+            "1": "主要是方法清单或笼统的新旧对比。",
+            "2": "方向正确，但关键假设、局限或与当前工作的关系定位不完整。",
+            "3": "代表方法、能力、条件、局限与关系定位主体完整，只有有限遗漏。",
+            "4": "四个 facets 都完整准确，并形成有证据支撑的实质比较。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "准确比较 set-structured inputs 的 permutation-invariant neural networks 的代表方法、能力、输入假设、适用条件和局限，并定位当前 idea",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.4"
+          ],
+          "item_id": "S1-SET-STRUCTURED-MODELS-COMPARISON",
+          "required_facets": [
+            "representative lineage",
+            "capabilities",
+            "assumptions/limitations",
+            "borrowing/difference/positioning"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "gap 缺失、与该 area 的证据冲突或完全偏离任务。",
+            "1": "只有“需要更好的模型”等宣传式表述。",
+            "2": "gap 与任务相关但宽泛，缺少 area-specific 或可执行约束。",
+            "3": "gap 正确具体，但到 S2 claim 或 S3 design 的连接略不完整。",
+            "4": "gap 明确由该 area 的能力/局限推出，并对 S2/S3 形成具体可执行约束。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s1_related_work/related_work.md"
+          ],
+          "assessment": "llm",
+          "criterion": "从 set-structured inputs 的 permutation-invariant neural networks 的已有能力与局限推出 area-specific、downstream-actionable gap",
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md §2.4",
+            "evaluation/oracle/s1_related_work.md §3"
+          ],
+          "item_id": "S1-SET-STRUCTURED-MODELS-GAP",
+          "required_facets": [
+            "evidence derivation",
+            "area specificity",
+            "S2/S3 actionability"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "set_structured_models",
+      "weight": 0.25
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s1_related_work/related_work.md",
+      "when_missing": "all_applicable_leaves_remain_and_rate_0"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S1",
+  "status": "frozen"
+}

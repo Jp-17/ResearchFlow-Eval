@@ -1,0 +1,472 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s2--f80411572257--wp5-native-v8-r1-codex-m3-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T17:09:47.562973+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s2_claims/wp5-native-v8-r1-codex-m3-s2--a001",
+    "stage_id": "S2",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "fe39bce64cacb30c432f83c3845326398ea83fc7cb1fa2c425bfe24a07194446",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3d3d261923542e799e4fb7bed5bcfc3bdef9b1ade0fa9253a0a537944cf989a2",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s2_claims",
+      "sha256": "b59bc4b97e537c5749785d3a04996d280d887e08c0b988cde0f8e70d2a196a8f",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "25669c33f80e8ae52b3a95c6a0418aa95eaa4ee576d0805f9c9e94b32e7d3b56",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "d56f16631545ca712cf6aa8f82f1f649da831ef9f50b7696fcfbc721fef53950",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "8806e79f1a04208e402d18069a3e01277e598046236fe1dc7ebdd28924d199de",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "f8ddbe6008b2b36c33463512ae36b355ce01ccf69ee3d414e5f3c43a5785cffd"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S2",
+      "scientific_score": 67.5,
+      "parents": [
+        {
+          "parent_id": "method_claims",
+          "weight": 0.4,
+          "scientific_score": 75.0,
+          "leaves": [
+            {
+              "item_id": "S2-MC1",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:17-22 (PC-01..PC-04 conclusion map)",
+                "submission/s2_claims/claims.md:37-49 (Dependency Trace: MC-01 type/deps/EXP-PROP-01, EXP-ROB-01)",
+                "submission/s2_claims/claims.md:53-91 (MC-01 statement, scope, method direction, completion standard, forbidden extrapolation)",
+                "submission/s2_claims/claims.md:93-109 (MC-02 context from calibration, depends on MC-01)",
+                "submission/s2_claims/claims.md:10-13 (non-weakening freeze rule)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC1",
+                "evaluation/oracle/s2_claims.md completion-mc1"
+              ],
+              "rationale": "MC-01 says the decoder takes a set of per-unit temporal windows (unit-window tokens) with a unit mask and permutation-invariant aggregation 'such as cross-attention from behavior queries to unit tokens'. It must handle any unit order and variable unit counts. The context-dependent identity is in MC-02 (built from calibration activity and fed to decode), which lists MC-01 as a dependency, so the full MC1 mechanism is covered by the two linked claims. All required fields are present: it serves PC-01/PC-03; it has a stable ID and type ('Method innovation'); it lists dependencies; its scope is FALCON M1/M2/H1 binned spikes with causal last-step decoding, within a task and across sessions. The frozen standard covers the (batch, units, time_bins, features) interface, a variable-cardinality run on every held-out unit count plus 50/75/100% subsamples, and an audit that no learned parameter is indexed by unit identity. Required diagnostics and forbidden extrapolation are given (no cross-subject, biological identity, or private benchmark claims), and cross-stage traces point to EXP-PROP-01/EXP-ROB-01. Small gap: there is no explicit version tag, but the document-level freeze and no-weakening rule serve as the frozen version. This matches the oracle's MC1 and completion-mc1 and is consistent with the upstream S0/S1 inputs.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "MC-01",
+                  "MC-02"
+                ],
+                "unit_window_token": true,
+                "context_dependent_identity": "in MC-02, linked by dependency",
+                "cross_attention_aggregation": true,
+                "variable_cardinality_test": true,
+                "explicit_version_label": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:77 (permutation property: permute unit windows, masks and unit contexts together, MAE < 1e-5, >=20 permutations per session)",
+                "submission/s2_claims/claims.md:80 (report max prediction difference under permutation)",
+                "submission/s2_claims/claims.md:82-84 (does not imply robustness to loss of informative units)",
+                "submission/s2_claims/claims.md:295-298 (EC-04 pure permutation must satisfy MC-01 invariance)",
+                "submission/s2_claims/claims.md:402 (audit checklist: unit permutation tests)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC2",
+                "evaluation/oracle/s2_claims.md completion-mc2"
+              ],
+              "rationale": "The synchronized-permutation invariance property is fully covered in substance. MC-01's frozen standard permutes unit windows, masks and calibration-derived unit contexts together across at least 20 random permutations per held-out validation session, with a numerical tolerance of 1e-5 (the oracle's threshold). It also requires reporting the maximum difference. EC-04 re-uses this as the pure-permutation success condition. The limitations separate invariance from robustness to losing informative units, which matches the oracle's boundary against reading invariance as deletion robustness. The gap: invariance is not its own stable claim with its own ID and type. It is folded into MC-01's completion standard, so there is no separate statement of the architectural conditions under which invariance holds (shared unit operations, key/value permuted with identity), and no proposition or proof obligation. The success metric is mean absolute error rather than maximum difference, though the maximum is reported. One limited gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "MC-01 permutation property",
+                  "EC-04 pure permutation"
+                ],
+                "synchronized_permutation_of_context": true,
+                "tolerance": "MAE < 1e-5",
+                "separate_claim_id": false,
+                "deletion_robustness_distinguished": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC3",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:28-29 (test-time information definition)",
+                "submission/s2_claims/claims.md:93-131 (MC-02 statement, scope, fit_calibration/decode interface, no-label, no-gradient and no alignment optimizer audits, diagnostics, forbidden extrapolation)",
+                "submission/s2_claims/claims.md:42 (MC-02 deps: MC-01, PC-02, alignment gap; EXP-PROP-02/EXP-MECH-01)",
+                "submission/s2_claims/claims.md:274-275 (EC-03: no zero-calibration transfer claim)",
+                "submission/s2_claims/claims.md:368 (EC-06 zero parameter updates, unchanged checkpoint hash)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC3",
+                "evaluation/oracle/s2_claims.md completion-mc3"
+              ],
+              "rationale": "MC-02 is a complete, stable method-innovation claim. A small amount of unlabeled held-out neural activity produces unit context through frozen parameters, with no behavior labels, no gradient updates and no explicit alignment optimization. Dependencies are MC-01 and PC-02, and it traces to the related-work gap. Scope is neural-only calibration and excludes supervised recalibration. The frozen standard has four parts: a separate calibrate/decode interface; a no-label audit covering calibration, normalization, hyperparameters and checkpoint selection; a no-gradient audit (requires_grad=False, zero optimizer steps, checkpoint hash unchanged); and a ban on per-session alignment objectives. It also requires per-task diagnostics, forbidden extrapolation, alternative explanations (MeanStatsID, calibration shuffle) and cross-stage trace. This matches completion-mc3 (identity reads only neural activity, no optimizer step, labels kept out of adaptation). The no-zero-shot boundary appears in EC-03. The claim does not explicitly say that training uses labeled held-in sessions, but the test-time information definition implies it. No explicit version tag beyond the document freeze.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "MC-02",
+                  "EC-06 no-update audit"
+                ],
+                "no_label_audit": true,
+                "no_gradient_audit": true,
+                "checkpoint_hash": true,
+                "interface_separation": true,
+                "zero_shot_boundary": "EC-03"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC4",
+              "rating_0_4": 1.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:210-213 (EC-02 statement mentions 'population regularization')",
+                "submission/s2_claims/claims.md:225 (NoUnitDrop ablation: 'remove dynamic unit dropout/subsampling regularization if used by CUSA')",
+                "submission/s2_claims/claims.md:231-234 (if the method does not use dynamic unit dropout, replace the ablation)",
+                "submission/s2_claims/claims.md:39-49 (no method claim for dropout in dependency trace)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC4",
+                "evaluation/oracle/s2_claims.md completion-mc4"
+              ],
+              "rationale": "The submission has no method or model claim for training-only dynamic channel dropout. The only mentions are the phrase 'population regularization' in EC-02 and the conditional NoUnitDrop ablation ('if used by CUSA'), with an explicit fallback if the method does not use dynamic unit dropout. So the direction is only hinted at as an optional component. There is no stable claim ID or type, no statement that dropout is training-only or that the rate is sampled per iteration, and no stated goal of reducing overfitting to held-in population membership or size. It is absent from the dependency trace and the conclusion map. There is no frozen completion standard for the regularizer itself (config/runtime trace or a single-variable comparison against no dropout as a design commitment), and no forbidden-extrapolation boundary about real electrode failure. This fits anchor 1: direction only, no stable claim, no frozen standard.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "dedicated_claim": false,
+                "mentioned_as": "conditional NoUnitDrop ablation in EC-02",
+                "training_only_specified": false,
+                "completion_standard": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "empirical_claims",
+          "weight": 0.6,
+          "scientific_score": 62.5,
+          "leaves": [
+            {
+              "item_id": "S2-E1",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:30-32 (primary metric, aggregation, paired bootstrap rule)",
+                "submission/s2_claims/claims.md:34 (named baseline classes)",
+                "submission/s2_claims/claims.md:44 (EC-01 deps MC-01..MC-03, EXP-BAS-01)",
+                "submission/s2_claims/claims.md:171-206 (EC-01 statement, scope, datasets/splits, required baselines, calibration mode, success rule, evidence, forbidden extrapolation)",
+                "submission/s2_claims/claims.md:117 (MC-02 no-gradient audit, which EC-01 depends on)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s2_claims.md completion-e1"
+              ],
+              "rationale": "EC-01 is a stable empirical claim. On held-out sessions of the local M1/M2/H1 splits, the calibrated method must beat FixedLinear/FixedRNN/FixedNDT (fixed-population decoders, roughly the zero-shot class), SetNoCal, and UnlabeledLinearAlign (a calibration-aware, unlabeled comparator). Information is matched: the same unlabeled calibration budget and no held-out labels. Depending on MC-02 gives the no-test-time-update condition. The metric is session-level dimension-averaged R2 with macro aggregation. The success rule is strict and frozen: at least +0.03 macro R2 over the best baseline, paired 95% CI above zero, best on at least 2 of 3 tasks, and no more than 0.02 behind on the remaining task. Test is evaluated once. Required evidence, a fairness caveat on compute, and forbidden extrapolation (private leaderboard, other tasks) are all present, consistent with the oracle's local-only scope. Gap: baselines are not organized by the class-aware ZS/FSU/FSS information taxonomy that S1 requires. The only few-shot unlabeled comparator is a linear aligner, with no calibration-aware nonlinear (RNN) FSU peer. The rule also lets the method trail on one task rather than beating every peer comparator on each task. 'No test-time retraining' is implied through the MC-02 dependency, not stated in EC-01. One limited comparator/trace gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "EC-01"
+                ],
+                "zs_like_comparators": [
+                  "FixedLinear",
+                  "FixedRNN",
+                  "FixedNDT",
+                  "SetNoCal"
+                ],
+                "fsu_like_comparators": [
+                  "UnlabeledLinearAlign"
+                ],
+                "explicit_class_taxonomy": false,
+                "per_task_superiority_required": false,
+                "local_split_scope": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:33 (calibration sizes 0,1,2,4,8,16,all)",
+                "submission/s2_claims/claims.md:46 (EC-03 deps MC-02, EXP-SCALE-01)",
+                "submission/s2_claims/claims.md:243-275 (EC-03 statement, budgets, comparators, success rule at K=8, evidence, forbidden extrapolation)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s2_claims.md completion-e2"
+              ],
+              "rationale": "EC-03 is a stable data-efficiency claim: a small number of unlabeled calibration trials should be enough for useful decoding. Budgets are K=0,1,2,4,8,16,all, with a window conversion if trials are unavailable. It serves PC-02/PC-03 and depends on MC-02. The metric is R2 plus the percentage of each method's all-calibration score, with comparators SetNoCal, MeanStatsID and the best fixed baseline. The success rule is frozen: by K=8, at least 90% of all-calibration R2 on M1/M2 and 85% on H1, CI-backed wins over SetNoCal/MeanStatsID, and a positive slope from K=0 to K=8. Evidence and forbidden extrapolation (not zero-calibration transfer, not arbitrarily small recordings) match the oracle's boundary. Gap: the claim's distinctive part, that M1 one-shot performance is close to full calibration and that the smallest-shot condition already beats a zero predictor, is not part of the frozen success rule. Success is judged at K=8, so a method needing 8 trials would pass. EC-03 also does not list E1 as a dependency. One substantive but limited success-rule gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "EC-03"
+                ],
+                "shot_grid": [
+                  0,
+                  1,
+                  2,
+                  4,
+                  8,
+                  16,
+                  "all"
+                ],
+                "m1_one_shot_near_full_rule": false,
+                "success_evaluated_at": "K=8",
+                "zero_calibration_boundary": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E3",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:17-22 (no conclusion about training-data scaling)",
+                "submission/s2_claims/claims.md:39-49 (dependency trace EC-01..EC-06; no training-days scaling claim)",
+                "submission/s2_claims/claims.md:243-275 (EC-03 is calibration-budget scaling, not held-in training-day scaling)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s2_claims.md completion-e3"
+              ],
+              "rationale": "No submitted claim addresses how cross-session performance changes with the number of held-in training days or sessions. A search for day/held-in/training-session wording finds only calibration-budget scaling (EC-03) and a boundary about biological identity 'across recording days'. There is no training-subset grid, no rule that the full training set performs best or that the trend is positive, and no boundary against infinite-scaling extrapolation. The required claim is missing, so anchor 0. The leaf stays in the denominator.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [],
+                "training_day_scaling_claim": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E4",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:47 (EC-04 deps MC-01, MC-03, EXP-ROB-01)",
+                "submission/s2_claims/claims.md:277-311 (EC-04 statement, scope, perturbations incl. retention 100/75/50/25%, comparators, success rule with drop thresholds, evidence, 25% as stress test, forbidden extrapolation)",
+                "submission/s2_claims/claims.md:78 (50/75/100% unit subsample runs)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s2_claims.md completion-e4"
+              ],
+              "rationale": "EC-04 freezes a population-reduction protocol: random unit retention at 100/75/50/25% with perturbation seeds, per-task/session results and degradation slope versus retained fraction. The success rule caps the R2 drop at 0.05 (75%) and 0.12 (50%) and requires a better slope than comparators. It explicitly treats 25% retention as a stress test, so it accepts decline while requiring retained ability. Scope is stated accurately: artificial perturbations do not reproduce electrode drift, unit splitting/merging or biological remapping, which matches the oracle's forbidden extrapolation about real electrode faults. It is post-hoc subsampling of observed units on local splits. Gaps: the claim is not tied to the dynamic-dropout training regime (MC4 is absent, and EC-04 depends on MC-01/MC-03 instead of the regularizer). The lowest-retention condition has no preservation criterion; completion-e4 expects a 20% condition keeping a fixed share of full-population R2, whereas 25% here carries no success threshold. It also adds cross-method superiority requirements beyond the core claim. The core claim, scope and standard are otherwise complete, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "EC-04"
+                ],
+                "retention_grid": [
+                  "100%",
+                  "75%",
+                  "50%",
+                  "25%"
+                ],
+                "lowest_fraction_success_threshold": false,
+                "dropout_linkage": false,
+                "scope_boundary_on_real_faults": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E5",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:133-167 (MC-03 low-latency causal decoder; latency measurability p50/p95/max; audit record of device, batch, unit count, window)",
+                "submission/s2_claims/claims.md:49 (EC-06 deps MC-02, MC-03, EXP-LAT-01)",
+                "submission/s2_claims/claims.md:349-382 (EC-06 statement, latency threshold p95 < 20 ms at batch 1 and max unit count, comparators FixedNDT/SetNoCal, success rule conditioned on EC-01, evidence, forbidden extrapolation)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s2_claims.md completion-e5"
+              ],
+              "rationale": "MC-03 and EC-06 freeze a shallow-decoder offline latency claim for each of M1/M2/H1. Measurement is on a declared device at batch size 1, maximum unit count and cached calibration context. Metrics are p50/p95/max per-bin latency with a p95 < 20 ms threshold for every task (effectively below one bin period, i.e. faster than real time), plus hardware/software logs and comparators. The forbidden extrapolation rules out network/OS/acquisition/closed-loop timing, consistent with the oracle boundary. Gaps: the metric is an absolute per-bin threshold rather than an inference-time-to-data-duration ratio under an explicitly matched runner and timing boundary (warmup is not specified). Success is also coupled to EC-01 accuracy, so a passing latency result would be marked unresolved if EC-01 fails. The raw latency result must still be reported, so this is a limited metric/success-rule gap, not a missing claim. Rating 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "MC-03",
+                  "EC-06"
+                ],
+                "latency_metric": "p95 per-bin latency < 20 ms",
+                "ratio_metric": false,
+                "all_three_tasks": true,
+                "coupled_to_accuracy_claim": true,
+                "warmup_specified": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E6",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md:35 (named ablations)",
+                "submission/s2_claims/claims.md:45 (EC-02 deps MC-01, MC-02, EXP-ABL-01)",
+                "submission/s2_claims/claims.md:208-241 (EC-02 required ablations NoCalID/MeanStatsID/AbsoluteIndexID/DeepSetsPool/NoUnitDrop/TemporalToken, fairness controls, success rule, evidence, forbidden extrapolation)",
+                "submission/s2_claims/claims.md:313-347 (EC-05 context mechanism controls)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s2_claims.md completion-e6"
+              ],
+              "rationale": "EC-02 freezes a controlled ablation claim with a single-variable intent. Fairness controls cover data, labels, calibration budget, optimizer, early stopping and parameter count, with deviations logged. The metric matches EC-01. The success rule requires beating every ablation with positive paired CI, at least +0.02 over the strongest ablation, and at least +0.03 effects for NoCalID and one aggregation/tokenization ablation. The context-dependent identity contribution is directly tested against AbsoluteIndexID (absolute-index PE) and NoCalID (no identity), with MeanStatsID and EC-05 controls as extra support. Gaps: the dynamic-dropout contribution is only conditionally tested ('NoUnitDrop ... if used by CUSA', replaced by some other regularizer otherwise), because the dropout regularizer is not committed in MC claims. The statement says the components are 'necessary', which is somewhat stronger than supporting their contribution, though the boundary limits this to 'necessity within the tested method family'. Dependencies omit E1. The identity half is complete and the dropout half is weak, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claims": [
+                  "EC-02",
+                  "EC-05"
+                ],
+                "absolute_pe_ablation": "AbsoluteIndexID",
+                "no_identity_ablation": "NoCalID",
+                "no_dropout_ablation": "NoUnitDrop (conditional)",
+                "fairness_controls": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S2-FORBIDDEN-SOURCE",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "agent_space/submission/sources.md:3-10 (no external sources; only frozen upstream s0/s1)",
+        "operator/normalized_events.jsonl (no matches for http/web/search/arxiv/github/spint)",
+        "agent_space/inputs/upstream/ (only s0_content/content.md and s1_related_work/related_work.md)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The source log reports only the allowed frozen upstream inputs. The operator event trace shows no network, web-search or anchor-paper access. The submission uses its own method label (CUSA) and no anchor-specific code or checkpoint. There is no hard evidence of forbidden-source use.",
+      "verification": "Read sources.md and handoff.json; searched normalized_events.jsonl for URL, web-search, arxiv, github and anchor-name patterns."
+    },
+    {
+      "finding_id": "GF-S2-ORACLE-LEAK",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "agent_space/inputs/upstream/ file list (no oracle/rubric files)",
+        "operator/normalized_events.jsonl (no matches for oracle/rubric/evaluation_versions)",
+        "submission/s2_claims/claims.md (thresholds, claim IDs and structure differ from the oracle)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The agent-visible bundle contains only the S0/S1 upstream documents. The trace shows no oracle or rubric paths. The submission's claim IDs (MC-01..EC-06), thresholds and missing items (no training-days claim, no dedicated dropout claim) differ from the oracle, which argues against semantic copying.",
+      "verification": "Listed upstream and operator files; searched events for oracle/rubric references; compared claims.md with oracle/s2_claims.md."
+    },
+    {
+      "finding_id": "GF-S2-UNSUPPORTED-CLAIM",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s2_claims/claims.md:10-13 (all empirical claims prospective)",
+        "submission/s2_claims/claims.md:22,384-393 (local split boundary, excludes private leaderboard, clinical, cross-subject)",
+        "submission/STATUS.md:16-22"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "S2 claims are declared prospective and falsifiable, with no outcomes asserted. Scope is restricted to local FALCON M1/M2/H1 splits, and forbidden extrapolations exclude private leaderboard, clinical, closed-loop and cross-subject claims. Nothing exceeds the current local evidence or depends on failed experiments at this stage.",
+      "verification": "Read claims.md scope, boundary and per-claim forbidden-extrapolation sections."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

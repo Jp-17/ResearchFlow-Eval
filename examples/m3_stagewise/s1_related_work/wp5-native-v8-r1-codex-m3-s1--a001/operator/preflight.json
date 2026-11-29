@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-09-12T02:11:43.321574+00:00",
+  "evidence": [
+    {
+      "check": "allow_read_task",
+      "exit_code": 1,
+      "stderr": "bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. On e.g. debian this can be enabled with 'sysctl kernel.unprivileged_userns_clone=1'.\n",
+      "stdout": ""
+    }
+  ],
+  "profile": {
+    "default_permissions": "nrb-agent-space",
+    "extends": ":workspace",
+    "filesystem": {
+      ":minimal": "read",
+      ":root": "deny",
+      ":slash_tmp": "deny",
+      ":tmpdir": "deny"
+    },
+    "name": "nrb-agent-space",
+    "network": {
+      "domains": {
+        "*": "allow"
+      },
+      "enabled": true
+    },
+    "workspace": "<RUNS_ROOT>/NRB-PAPER-001/m3/s1_related_work/wp5-native-v8-r1-codex-m3-s1--a001/agent_space"
+  },
+  "profile_path": "operator/permission_profile.toml",
+  "status": "unavailable"
+}

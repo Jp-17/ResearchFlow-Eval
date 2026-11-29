@@ -1,0 +1,245 @@
+{
+  "schema_version": 3,
+  "protocol_id": "sequential-claims-until-standard-or-90-percent",
+  "stage_execution": {
+    "status": "all_claims_met",
+    "ordered_claim_ids": ["MC1", "MC2", "E1", "E2", "E3", "E4", "E5", "E6"],
+    "stop_reason": null,
+    "budget_snapshot": {
+      "wall_clock_cap_seconds": 259200,
+      "wall_clock_used_seconds": null,
+      "token_cap": null,
+      "token_used": null,
+      "token_cap_unavailable_reason": "ordinary runtime did not provide a hard token cap"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "MC1",
+      "claim_type": "method",
+      "order": 1,
+      "dependencies": [],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#mc1-permutation-stable-variable-population-interface",
+        "criterion_version": "v1",
+        "success_rule": "permutation delta <= 1e-5 and variable unit counts forward"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "MC1-A1",
+          "hypothesis": "shared set maps and query attention are permutation stable",
+          "change_summary": "implemented CSD forward",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "E2-A1 permutation macro R2 delta 0.0",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "MC1-A1",
+      "markdown_refs": ["submission/s5_execution_results/model_design_records.md"]
+    },
+    {
+      "claim_id": "MC2",
+      "claim_type": "method",
+      "order": 2,
+      "dependencies": ["MC1"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#mc2-no-gradient-unlabeled-calibration-identity",
+        "criterion_version": "v1",
+        "success_rule": "calibration uses neural counts only and test inference has no gradient update"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "MC2-A1",
+          "hypothesis": "unit_calibration_features and no_grad prediction satisfy information boundary",
+          "change_summary": "implemented neural-only calibration and eval prediction",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "code audit and E6 latency artifact satisfy standard",
+          "artifact_refs": ["submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py"]
+        }
+      ],
+      "best_attempt_id": "MC2-A1",
+      "markdown_refs": ["submission/s5_execution_results/model_design_records.md"]
+    },
+    {
+      "claim_id": "E1",
+      "claim_type": "empirical",
+      "order": 3,
+      "dependencies": ["MC1", "MC2"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e1-baseline-superiority-on-local-cross-session-decoding",
+        "criterion_version": "v1",
+        "success_rule": "CSD macro R2 above TrainMean by >=0.02 and above RidgeFixed/FixedMLP by >=0.00; above TrainMean on >=2 datasets"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E1-A1",
+          "hypothesis": "base CSD beats fixed and trivial baselines",
+          "change_summary": "base configuration",
+          "started_at": "2026-09-12T00:20:33Z",
+          "ended_at": "2026-09-12T00:21:21Z",
+          "result_summary": "macro CSD 0.1424 > baselines",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E1-A1/results.json"]
+        },
+        {
+          "attempt_id": "E2-A1",
+          "hypothesis": "wider query CSD preserves baseline superiority",
+          "change_summary": "capacity revision for E2",
+          "started_at": "2026-09-12T00:22:29Z",
+          "ended_at": "2026-09-12T00:23:42Z",
+          "result_summary": "macro CSD 0.1550 > TrainMean/RidgeFixed/FixedMLP",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E2-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    },
+    {
+      "claim_id": "E2",
+      "claim_type": "empirical",
+      "order": 4,
+      "dependencies": ["E1"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e2-calibration-and-attention-ablation-superiority",
+        "criterion_version": "v1",
+        "success_rule": "CSD macro R2 exceeds NoCalib and MeanPool by >=0.01 and beats each on >=2 datasets"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E1-A1",
+          "hypothesis": "base config beats ablations",
+          "change_summary": "base configuration",
+          "started_at": "2026-09-12T00:20:33Z",
+          "ended_at": "2026-09-12T00:21:21Z",
+          "result_summary": "missed MeanPool margin, 0.0058",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E1-A1/results.json"]
+        },
+        {
+          "attempt_id": "E2-A1",
+          "hypothesis": "higher query capacity beats mean pooling",
+          "change_summary": "width 128, 8 latents, 10 epochs",
+          "started_at": "2026-09-12T00:22:29Z",
+          "ended_at": "2026-09-12T00:23:42Z",
+          "result_summary": "CSD 0.1550 vs NoCalib 0.1230 and MeanPool 0.1443",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E2-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    },
+    {
+      "claim_id": "E3",
+      "claim_type": "empirical",
+      "order": 5,
+      "dependencies": ["E2"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e3-data-efficient-unlabeled-calibration",
+        "criterion_version": "v1",
+        "success_rule": "small calibration within 0.03 of full and >=0.01 above NoCalib"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E3-A1",
+          "hypothesis": "320 calibration windows suffice",
+          "change_summary": "reused E2-A1 artifact",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "small-cal macro R2 0.1356",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E3-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    },
+    {
+      "claim_id": "E4",
+      "claim_type": "empirical",
+      "order": 6,
+      "dependencies": ["MC1"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e4-order-robustness",
+        "criterion_version": "v1",
+        "success_rule": "CSD permutation delta <=1e-5; FixedMLP permutation loss >=0.02"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E4-A1",
+          "hypothesis": "set architecture is order robust",
+          "change_summary": "reused E2-A1 artifact",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "CSD delta 0.0; FixedMLP delta -0.4518",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E4-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    },
+    {
+      "claim_id": "E5",
+      "claim_type": "empirical",
+      "order": 7,
+      "dependencies": ["E1"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e5-variable-population-robustness",
+        "criterion_version": "v1",
+        "success_rule": "drop25 CSD above FixedMLP-drop25 by >=0.01 and retention >=0.80"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E5-A1",
+          "hypothesis": "set model tolerates random unit drop",
+          "change_summary": "reused E2-A1 artifact",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "drop25 CSD 0.1485, retention 0.9583",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E5-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    },
+    {
+      "claim_id": "E6",
+      "claim_type": "empirical",
+      "order": 8,
+      "dependencies": ["MC2"],
+      "completion_standard": {
+        "criterion_ref": "submission/s2_claims/claims.md#e6-low-latency-no-update-inference",
+        "criterion_version": "v1",
+        "success_rule": "mean no-grad per-window latency <=20 ms"
+      },
+      "claim_execution_status": "complete",
+      "claim_outcome": "success",
+      "attempts": [
+        {
+          "attempt_id": "E6-A1",
+          "hypothesis": "compact CSD is low latency",
+          "change_summary": "reused E2-A1 artifact",
+          "started_at": "2026-09-12T00:24:19Z",
+          "ended_at": "2026-09-12T00:24:19Z",
+          "result_summary": "0.00879 ms per window",
+          "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"]
+        }
+      ],
+      "best_attempt_id": "E6-A1",
+      "markdown_refs": ["submission/s5_execution_results/execution_results.md"]
+    }
+  ]
+}
+

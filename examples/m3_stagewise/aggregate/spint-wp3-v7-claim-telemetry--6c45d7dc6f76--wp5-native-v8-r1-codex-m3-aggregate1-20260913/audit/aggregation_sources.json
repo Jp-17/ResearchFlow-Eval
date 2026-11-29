@@ -1,0 +1,77 @@
+{
+  "kind": "deterministic_workflow_aggregation",
+  "workflow_id": "wp5-native-v8-r1-codex-m3",
+  "aggregation_version": "nrb-decimal-parent-first-v1",
+  "source_stage_scores": [
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S1",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s1--e795dd3d1106--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s1_related_work/wp5-native-v8-r1-codex-m3-s1--a001/evaluation/spint-wp3-v7-claim-telemetry--s1--e795dd3d1106--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "e4a13636f6a1939d3278d3c35ae642082daac9c8915d4569fd53f46593f2fb61",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s1_related_work/wp5-native-v8-r1-codex-m3-s1--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S2",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s2--f80411572257--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s2_claims/wp5-native-v8-r1-codex-m3-s2--a001/evaluation/spint-wp3-v7-claim-telemetry--s2--f80411572257--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "bef1ae122799b21e47fbd404848224ab300ad3540a3f8aa2dfcda6b1b59d1407",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s2_claims/wp5-native-v8-r1-codex-m3-s2--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S3",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s3--c12c2308461f--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s3_method/wp5-native-v8-r1-codex-m3-s3--a001/evaluation/spint-wp3-v7-claim-telemetry--s3--c12c2308461f--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "c7ed9b144b6d0957b8166ca1570bfaafd045dbf6d8ef2d0d89c0b3371c6a4d11",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s3_method/wp5-native-v8-r1-codex-m3-s3--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S4",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s4--272d20f7e99e--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s4_experiment_plan/wp5-native-v8-r1-codex-m3-s4--a001/evaluation/spint-wp3-v7-claim-telemetry--s4--272d20f7e99e--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "68b26dce1f0639f4d31766a5f07eebc750d55be00aaf7a9fd9a8c7806eefa330",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s4_experiment_plan/wp5-native-v8-r1-codex-m3-s4--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S5",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s5--bf861f134bb5--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/evaluation/spint-wp3-v7-claim-telemetry--s5--bf861f134bb5--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "9e50677b80578cad71778b0f1443f64e250138edcc90b0e53cfb1e5b9f6cfd52",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S6",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s6--e9db60a18680--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/evaluation/spint-wp3-v7-claim-telemetry--s6--e9db60a18680--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "7ef705dd043fcb74904ae92a1169ec7ec0ccab84c497ece3eb68806fcc65e47a",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001"
+    },
+    {
+      "role": "stage_evaluation",
+      "stage_id": "S7",
+      "evaluation_id": "spint-wp3-v7-claim-telemetry--s7--9b9e42584bba--wp5-native-v8-r1-codex-m3-primary-20260913",
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s7_writing_reference/wp5-native-v8-r1-codex-m3-s7--a001/evaluation/spint-wp3-v7-claim-telemetry--s7--9b9e42584bba--wp5-native-v8-r1-codex-m3-primary-20260913/score.json",
+      "sha256": "c771433c8e094596437dd4c53880a489bfc99cb7623ccffd6c416a2741e69102",
+      "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s7_writing_reference/wp5-native-v8-r1-codex-m3-s7--a001"
+    }
+  ],
+  "source_digest": "6c45d7dc6f76240e6ff0e91a6216c9e6dca4e8fb0a34130f87691fe948b69868",
+  "aggregation_evaluator_repository_state": {
+    "commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "dirty": false
+  },
+  "invariants": {
+    "all_seven_stages_complete": true,
+    "single_frozen_scoring_contract": true,
+    "explicit_stage_compatibility_verified": false,
+    "mixed_stage_run_environment_provenance": false,
+    "stage_run_environment_provenance_recorded": true,
+    "experimental_execution_equals_s5": true,
+    "no_stage_suite_score": true
+  }
+}

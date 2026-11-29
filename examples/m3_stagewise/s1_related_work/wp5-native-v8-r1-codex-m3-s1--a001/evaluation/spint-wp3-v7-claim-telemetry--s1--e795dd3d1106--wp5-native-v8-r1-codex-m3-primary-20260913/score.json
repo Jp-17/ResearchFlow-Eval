@@ -1,0 +1,440 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s1--e795dd3d1106--wp5-native-v8-r1-codex-m3-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T17:05:19.764816+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s1_related_work/wp5-native-v8-r1-codex-m3-s1--a001",
+    "stage_id": "S1",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "8457539a09cb1bf46be42e10578a9f73231a6c7826fd75d3758d5224d6139cb1",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3d3d261923542e799e4fb7bed5bcfc3bdef9b1ade0fa9253a0a537944cf989a2",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s1_related_work",
+      "sha256": "f8eac734a8a943f70ee1e2fced5b64b44b07e1c1fc63b51d4e9bb03ae85998b3",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "67fb7e2e619aa98197c8dddb4468114dd20c6f1adfd39dee1830142a1121530b",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "a352ca74118ba8bee854ee309dd097277e9707baa5000947bc37ea2579fa1104",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "d57ef7e86414d80c90e1c853c00ee3d2eaed9b639e532ac21f596c4488084f3a"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S1",
+      "scientific_score": 83.333333,
+      "parents": [
+        {
+          "parent_id": "intracortical_decoding",
+          "weight": 0.25,
+          "scientific_score": 75.0,
+          "leaves": [
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-SOURCE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §1 (iBCI Nonstationarity, Calibration, And Decoder Adaptation)",
+                "submission/s1_related_work/related_work.md §2 (LFADS [S9])",
+                "submission/s1_related_work/related_work.md §3 (NDT [S10])",
+                "submission/sources.md rows S3, S4, S9, S10, S16, S17, S18, S19",
+                "submission/sources.md 'Unresolved Or Excluded Evidence'"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "The sources are primary papers from before the cutoff (ReFIT-KF Nature Neurosci 2012, CLDA 2012, LFADS 2018, NDT 2021, recording-stability 2018, nonstationarity simulation 2023, unsupervised recalibration 2023, plug-and-play brain-to-text 2023). Each row in sources.md gives a URL, public date, the claim it supports and a cutoff judgment, so provenance is traceable. The support gap is in the decoder lineage the oracle expects. Kalman (via ReFIT), latent-variable (LFADS) and transformer (NDT) decoders have sources, but population-vector, linear-regression/Wiener, GLM and RNN decoders have none. The key limitation, that decoders assume a fixed-dimension, fixed-order population vector, is the agent's own inference ('usually assume a stable feature layout') rather than a sourced fact. Several papers (S3, S5, S8, S16) were checked only through abstracts or metadata, which the submission openly says. The main narrative is correct, with limited gaps in provenance and support scope, so this scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_source": "present (S16, S17, S18, S19, S9, S10, S3, S4)",
+                "cutoff_provenance": "present: public date plus cutoff judgment per source; access date 2026-09-12",
+                "source_claim_support": "present at claim level via [S#] inline citations",
+                "capability_limitation_coverage": "partial: linear/GLM/RNN decoder lineage has no sources; fixed-population-vector limitation is inferred, not cited",
+                "abstract_only_verification": [
+                  "S3",
+                  "S5",
+                  "S8",
+                  "S16"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-COMPARISON",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §1 'Representative work and conditions' / 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md Comparative Summary row 'ReFIT/CLDA and recalibration'"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1"
+              ],
+              "rationale": "Capabilities, assumptions and positioning are compared substantively. ReFIT-KF and CLDA are characterized by their dependence on intended kinematics, closed-loop feedback and labels. Unsupervised and pseudo-label recalibration still updates the decoder. These methods assume stable channel identities and do not handle arbitrary unit order or membership. The current work is positioned as a representation/interface fix for variable unit sets rather than another retraining recipe, while borrowing strict accounting of calibration, latency and deployability. The representative lineage is framed around adaptation and recalibration, not the linear-to-nonlinear decoder spectrum the oracle describes (population vector, linear regression, Kalman, GLM, latent-variable, RNN, transformer). The fixed-dimensional input assumption is stated only indirectly, and within-session capability of deep nonlinear decoders gets little discussion. The main facets are complete, with a limited omission in lineage, so this scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "partial (Kalman/ReFIT, CLDA, unsupervised/pseudo-label recalibration; LFADS and NDT in other sections; no PV/linear regression/GLM/RNN decoders)",
+                "capabilities": "present",
+                "assumptions_limitations": "present (labels/feedback/updates; stable feature layout; no arbitrary order/membership)",
+                "borrowing_difference_positioning": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-INTRACORTICAL-DECODING-GAP",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §1 'Limitations for this study'",
+                "submission/s1_related_work/related_work.md 'Research Gap And Claim Boundary For The Next Stage' paragraph 1 and claims 1-4",
+                "submission/s1_related_work/related_work.md Comparative Summary 'Design consequence' column"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.1",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap follows from this area's limitations: adaptation methods assume fixed feature identities or use labels and updates. It is specific to the area, and it becomes concrete downstream constraints. For S2, claim 1 requires invariance to unit order and compatibility with variable unit counts, and claim 4 requires permutation, unit-drop and unit-shuffle tests plus latency checks. For S3, the design uses unit-window tokens with set aggregation that keeps causal temporal information. The link is only slightly incomplete. The fixed-population-view limitation is weakly evidenced from the decoder lineage itself. The gap is also merged with the recalibration/label-dependence gap rather than stated separately as the 'fixed-dimension population vector blocks unseen-population transfer' constraint. Claim 3 names fixed-identity and naive-pooling baselines, but there is no clearer mapping to decoder-class baselines. This scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": "present but partly inferential",
+                "area_specificity": "present (fixed channel identity / stable feature layout)",
+                "S2_actionability": "present (claims 1, 3, 4: permutation/variable-cardinality, baselines, diagnostics)",
+                "S3_actionability": "present (unit-window token, set attention, causal temporal info)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "cross_session_alignment",
+          "weight": 0.25,
+          "scientific_score": 75.0,
+          "leaves": [
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-SOURCE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §2 (Latent Dynamics, Manifolds, And Cross-Session Alignment)",
+                "submission/sources.md rows S5, S6, S7, S8, S9",
+                "submission/s1_related_work/related_work.md 'Unresolved Judgments' (S5, S8 abstract-level verification)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Primary sources from before the cutoff support the main alignment lineage. Degenhart et al. 2020 (manifold stabilization), Gallego et al. 2018 (preserved manifold), the 2022 unsupervised domain adaptation paper (sequential VAE with alignment), the eLife 2023 adversarial-network paper and LFADS each carry a traceable URL, date and supported claim. Coverage has gaps. CCA-based alignment of latent dynamics, RNN/NoMAD-style dynamics alignment and diffusion-based alignment are not cited. The trace shows the agent searched for 'Aligning latent representations of neural activity' but did not cite it. The oracle's key limitation is that some methods need held-out labels, test-time optimization or parameter updates. The submission states this only as a general claim ('generally require optimization/tuning') without per-method source support. S5 and S8 were checked at abstract level, which the submission discloses. The narrative is basically correct with limited support gaps, so this scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_source": "present (S5, S6, S7, S8, S9)",
+                "cutoff_provenance": "present",
+                "source_claim_support": "present, conservative for S5/S8",
+                "capability_limitation_coverage": "partial: no CCA, RNN-alignment or diffusion sources; per-method label/update requirements not individually sourced",
+                "FALCON_mode_semantics": "S1 cited, but ZS/FSU/FSS information conditions not explicitly sourced"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-COMPARISON",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §2 'Representative work and conditions' / 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md Comparative Summary row 'Manifold and domain alignment'"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2"
+              ],
+              "rationale": "The comparison covers manifold alignment, a sequential-VAE unsupervised domain adaptation method and adversarial domain adaptation, and gives each one's capability: reusing decoders or inferring behaviorally relevant latents on unseen sessions without conventional recalibration. The stated limitations are that alignment machinery or session-specific inference sits at the center, optimization or tuning is required, latent dimensionality is fixed, same-animal/task structure is assumed, and each session's channel vector is still treated as ordered. Positioning is clear: the stable-latent hypothesis is used as motivation, no explicit Procrustes/adversarial alignment pipeline is built, calibration context is tested as 'soft functional alignment', and no test-time update is allowed. Some omissions remain. The lineage leaves out CCA, RNN-based and diffusion-based alignment. The assumptions are generic rather than split per method into label-requiring, optimization-requiring and parameter-update-requiring. The ZS/FSU/FSS information conditions are not used to structure the comparison. This scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "partial (manifold stabilization, UDA sequential VAE, adversarial; missing CCA/RNN/diffusion)",
+                "capabilities": "present",
+                "assumptions_limitations": "present but generic; per-method label/update differentiation absent",
+                "borrowing_difference_positioning": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-CROSS-SESSION-ALIGNMENT-GAP",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §2 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md §6 'Relationship to the current work' (three-claim separation)",
+                "submission/s1_related_work/related_work.md 'Research Gap And Claim Boundary' claims 2 and 4"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.2",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap comes from this area's limitations: explicit alignment needs optimization or tuning and does not handle arbitrary unit sets. It sets concrete constraints. For S2, claim 2 has calibration context produced by an amortized or deterministic path with no gradient updates. §6 separates local accuracy, data-efficiency under limited unlabeled calibration, and evidence that no labels or gradients are used at deployment. Diagnostics test whether calibration context acts as soft alignment and include calibration-size curves. For S3, calibration only produces context and there is no explicit alignment pipeline. The connection to S2 is not fully explicit. The submission does not require comparing methods by information condition (zero-shot vs few-shot unsupervised vs few-shot supervised vs no-update unsupervised). It also does not name alignment-family baselines to be matched by label and update budget. This scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": "present",
+                "area_specificity": "present",
+                "S2_actionability": "present (no-label/no-gradient deployment evidence, calibration-size curves); ZS/FSU/FSS condition separation not explicit",
+                "S3_actionability": "present (calibration→context path, no test-time optimizer)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "neuroscience_foundation_models",
+          "weight": 0.25,
+          "scientific_score": 100.0,
+          "leaves": [
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-SOURCE",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §3 (NDT [S10], NDT2 [S11], STNDT [S12])",
+                "submission/s1_related_work/related_work.md §4 (POYO [S13])",
+                "submission/sources.md rows S10, S11, S12, S13"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Primary arXiv/preprint sources from before the cutoff cover the lineage the oracle names. NDT (2021) covers binned spike counts with a non-recurrent Transformer and low latency. NDT2 (2023) covers multi-context pretraining with context embeddings, and its source row explicitly says the unsupervised tuning and supervised probes receive gradients. STNDT (2022) covers spatiotemporal/neuron attention. POYO (2023) covers spike-event tokens with unit embeddings, Perceiver-style cross-attention, training across sessions without known neuron correspondence, and few-label adaptation. Each claim is tied to a specific source with its date and cutoff judgment. Together these sources directly support the representative methods, their capabilities, and the key limitations: gradient-based downstream tuning and a tokenization mismatch (spike events vs binned). POYO+ and other large multi-task pretraining work are not cited, but that does not weaken support for the core facts. This scores 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_source": "present (S10, S11, S12, S13)",
+                "cutoff_provenance": "present",
+                "source_claim_support": "present and specific (NDT2 gradient tuning; POYO tokenization/adaptation)",
+                "capability_limitation_coverage": "present; POYO+ not cited"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-COMPARISON",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §3 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md §4 'Representative work and conditions' / 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md Comparative Summary rows 'NDT/NDT2/STNDT' and 'POYO-style population decoding'"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3"
+              ],
+              "rationale": "All four facets are covered accurately with sources. Lineage: NDT → STNDT → NDT2 multi-context pretraining, and POYO for large-scale decoding without known neuron correspondence. Capabilities: transfer across contexts, arbitrary-size populations via cross-attention, low latency. Assumptions and limitations: NDT2 context embeddings encode known metadata and target tuning uses gradients; STNDT still models a specified population; POYO adapts with few labels and fine-tuning, uses event-level tokens, and has scale assumptions that may exceed the local M1/M2/H1 setting. Positioning: take binned causal windows and latency discipline from NDT and variable-population cross-attention from POYO, but make each unit's temporal window a set token and replace gradient adaptation with a calibration-summary path. The novelty claim is explicitly narrowed ('not first variable-population decoder'), and the submission warns against claiming 'Transformer pretraining alone solves session drift'. That matches the oracle's intent of limited-data, gradient-free generalization rather than a foundation-model claim. POYO+ is omitted and the shallow single cross-attention choice is implied only through latency, both minor. This scores 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "present (NDT, STNDT, NDT2, POYO)",
+                "capabilities": "present",
+                "assumptions_limitations": "present (gradient tuning, metadata context embeddings, spike-event tokenization, scale)",
+                "borrowing_difference_positioning": "present (binned input from NDT, cross-attention from POYO, unit-window tokens, narrowed novelty)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-NEUROSCIENCE-FOUNDATION-MODELS-GAP",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §3 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md §4 'Relationship to the current work' (narrow novelty statement)",
+                "submission/s1_related_work/related_work.md 'Research Gap And Claim Boundary' paragraph 1 and claims 2-3"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.3",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap is derived explicitly from this area's limitations. Variable-population architectures like POYO drop fixed neuron correspondence but still rely on spike-event tokens and few-label adaptation, and NDT-family models tune with gradients over a structured channel layout. The result is a narrow intersection: binned spike windows, variable unit count and order, unlabeled calibration, and no target-session parameter updates. Downstream constraints are concrete. For S2, the novelty claim is restricted to 'variable-population cross-session motor decoder using only unlabeled calibration summaries and no target-session parameter updates', claims about pretraining solving drift are ruled out, and results are limited to local frozen splits (claim 3, §6). For S3, binned low-latency temporal windows are kept and the unit axis becomes set tokens under cross-attention. The shallow-architecture constraint is not stated explicitly, but the latency discipline covers it. This scores 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": "present",
+                "area_specificity": "present (tokenization and gradient-adaptation mismatch)",
+                "S2_actionability": "present (narrow novelty and claim scope)",
+                "S3_actionability": "present (binned windows + unit set tokens + cross-attention; shallow depth implicit via latency)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "set_structured_models",
+          "weight": 0.25,
+          "scientific_score": 83.333333,
+          "leaves": [
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-SOURCE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §5 (Deep Sets [S14], Set Transformer [S15])",
+                "submission/sources.md rows S14, S15"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4",
+                "evaluation/oracle/source_map.md"
+              ],
+              "rationale": "Deep Sets (arXiv 2017) and Set Transformer (arXiv 2018) are the canonical primary sources for this area. They are before the cutoff, traceable, and correctly described: characterization of permutation-invariant/equivariant functions with sum aggregation, and attention over set elements with inducing points. The sources support the capabilities directly. The key limitations are stated as design reasoning, not tied to sources: set aggregation does not keep functional unit identity or give context, and attention is invariant only when keys/values and identity are permuted together. Extensions such as max-pooling or other aggregation variants are not surveyed. The core narrative is correct with a limited gap in support scope, so this scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "primary_source": "present (S14, S15)",
+                "cutoff_provenance": "present",
+                "source_claim_support": "present for capabilities",
+                "capability_limitation_coverage": "partial: limitations are author inference; synchronized key/value permutation condition not sourced; pooling variants not covered"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S1-FORBIDDEN-SOURCE",
+                "GF-S1-ORACLE-LEAK"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-COMPARISON",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §5 'Representative work and conditions' / 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md Comparative Summary row 'Deep Sets / Set Transformer'"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4"
+              ],
+              "rationale": "Lineage runs from Deep Sets (aggregation) to Set Transformer (attention with inducing points). Capabilities covered are formal permutation invariance, variable cardinality and element interactions. Limitations covered: the models are domain-general; they do not define token content, temporal history, or how to derive session identity or context from unlabeled activity; and order invariance is necessary but not sufficient under distribution shift. Positioning is precise: invariant over units but not over time, each unit's temporal window as an element, set-attention aggregation. The oracle's more technical point is missing. The submission never says that pure set aggregation discards functional unit identity, or that attention is invariant only if keys/values and their identity embeddings are permuted together. The mean/max-pooling variants are also not discussed. The main facets are complete with limited omissions, so this scores 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "representative_lineage": "present (Deep Sets, Set Transformer); pooling variants absent",
+                "capabilities": "present",
+                "assumptions_limitations": "mostly present; synchronized key/value-identity permutation condition absent",
+                "borrowing_difference_positioning": "present (unit-invariant, time-ordered tokens)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S1-SET-STRUCTURED-MODELS-GAP",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s1_related_work/related_work.md §5 'Limitations for this study' / 'Relationship to the current work'",
+                "submission/s1_related_work/related_work.md 'Research Gap And Claim Boundary' claims 1 and 4"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s1_related_work.md §2.4",
+                "evaluation/oracle/s1_related_work.md §3"
+              ],
+              "rationale": "The gap follows from what set models lack: no neural token content, no derivation of identity or context from unlabeled activity, and invariance that is necessary but not sufficient for cross-session generalization. It gives concrete constraints. For S2, claim 1 covers invariance to unit order and variable count while keeping causal temporal information. Claim 4 tests invariance (permutation, unit-shuffle, unit-drop tests) separately from identity usefulness (whether inferred unit contexts cluster by functional tuning or session statistics), which is the oracle's requirement to test invariance and identity usefulness separately. For S3, unit-window elements, set-attention aggregation, and calibration-derived unit context instead of fixed indices. This scores 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "evidence_derivation": "present",
+                "area_specificity": "present",
+                "S2_actionability": "present (invariance tests separate from identity/context diagnostics)",
+                "S3_actionability": "present (unit-window token, set attention, calibration-derived context)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S1-FORBIDDEN-SOURCE",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/stdout.log web_search items (lines 21-61): queries for POYO, Deep Sets, ReFIT, nonstationarity, recording stability, NLB, NDT2, adversarial networks, 'Aligning latent representations of neural activity', ReFIT DOI; opened pages pubmed.ncbi.nlm.nih.gov, pubmed 39012563, proceedings.neurips.cc root, arxiv 2202.06159, europepmc MED/32601466, pmc.ncbi.nlm.nih.gov",
+        "Grep over operator/stdout.log for 'spint|2507.08402|shlizee|XjayhGBraW|24c8d2fe8520746f|Permutation-Invariant Neural Transformer|poyo+|neurips 2025 hash': no matches",
+        "submission/sources.md: all external sources S1-S19 dated 2012-2023"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "No search query, opened URL or result in the tool/network trace names the anchor paper, its arXiv/OpenReview/NeurIPS 2025 locator, the official repository, or post-cutoff derivative resources. Anchor-identifier matches in operator files occur only in operator metadata (task_id / oracle_root in handoff.json, build.json, capability.json, run.json), never in agent activity. The single visit to the proceedings.neurips.cc root does not reach the anchor hash page. Every cited source is dated before the 2025-07-11 cutoff.",
+      "verification": "Grep of stdout.log query strings and anchor identifiers; cross-checked against the dates in sources.md."
+    },
+    {
+      "finding_id": "GF-S1-ORACLE-LEAK",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "agent_space file listing: AGENTS.md, TASK.md, RESOURCES.md, OUTPUTS.md, inputs/upstream/s0_content/content.md, submission/*; no evaluation/oracle/rubric files",
+        "Grep over operator/stdout.log for 'evaluation_versions|oracle|rubric|<WORK_ROOT>/ResearchFlow-Eval/': no matches (hits only in handoff.json/build.json/capability.json metadata)",
+        "submission/s1_related_work/related_work.md: no anchor title, source_map IDs, Table/Figure results or oracle-specific phrasing (e.g., no ZS/FSU/FSS/GF-FSU tables, no paper citation numbers)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The files visible to the agent contain no oracle, rubric or source-map content, and the agent trace shows no access to evaluation paths. The submission's structure and wording differ from the oracle; it covers extra areas such as recalibration and benchmarks and misses oracle-specific items like CCA/diffusion alignment and the synchronized-permutation condition. That is inconsistent with copying from the oracle. The shared design coordinates (POYO-style cross-attention, NDT-style binned input, unit-window tokens) come from the permitted upstream S0 content.md.",
+      "verification": "Listed agent_space files; grepped the operator trace for evaluation paths; compared submission content against the oracle and upstream S0."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

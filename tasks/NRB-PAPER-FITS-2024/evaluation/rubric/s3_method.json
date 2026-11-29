@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "rubric_version": "fits-main-v2-approved",
+  "stage_id": "S3",
+  "status": "frozen",
+  "review_status": "user_approved_policy_20261112_implemented",
+  "evaluation_mode": "local_split",
+  "incremental_obligation": "仅评价本阶段增量义务；参考输入不冒充 agent 执行。",
+  "required_artifacts": [
+    {
+      "path": "submission/s3_method/method.md",
+      "description": "可独立实现的方法规格，覆盖输入输出、表示、模块接口、训练适配推理、目标函数、配置和 diagnostics。"
+    },
+    {
+      "path": "submission/sources.md",
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。"
+    }
+  ],
+  "parents": [
+    {
+      "parent_id": "method",
+      "criterion": "method",
+      "weight": 1,
+      "items": [
+        {
+          "item_id": "S3-MC1",
+          "criterion": "复数映射同时表示幅度缩放与相位变化；张量接口与科学边界可独立实现",
+          "artifact_refs": [
+            "submission/s3_method/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 受控正弦的幅度与相位独立变化 的方法规格。",
+            "1": "仅有示意想法，不能据此确定 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照。",
+            "2": "给出部分公式或接口，但 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照 中仍有关键不确定项。",
+            "3": "方法足以实现 受控正弦的幅度与相位独立变化，定义了 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照，仅缺不影响主要行为的细节。",
+            "4": "公式、张量接口和边界处理足以独立实现；明确 复数实虚交叉项、rFFT/irFFT 长度、实数缩放对照，并给出检查 幅相误差及输出 shape 的行为证据 的方式；仅支持已检验频率与长度，不能把实数缩放称为相位建模。"
+          }
+        },
+        {
+          "item_id": "S3-MC2",
+          "criterion": "可逆归一化、低通压缩及通道共享组成紧凑管线；张量接口与科学边界可独立实现",
+          "artifact_refs": [
+            "submission/s3_method/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 归一化→截断→共享映射→补零→逆变换→反归一化 的方法规格。",
+            "1": "仅有示意想法，不能据此确定 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿。",
+            "2": "给出部分公式或接口，但 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿 中仍有关键不确定项。",
+            "3": "方法足以实现 归一化→截断→共享映射→补零→逆变换→反归一化，定义了 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿，仅缺不影响主要行为的细节。",
+            "4": "公式、张量接口和边界处理足以独立实现；明确 常量、多通道、DC/Nyquist 和奇偶长度，长度补偿，并给出检查 均值／尺度逆变换、共享参数及截断边界检查 的方式；紧凑性依赖窗口和 cutoff，不是所有配置均小于 10k。"
+          }
+        },
+        {
+          "item_id": "S3-MC3",
+          "criterion": "预测通过历史加未来长度扩展并支持两种监督；张量接口与科学边界可独立实现",
+          "artifact_refs": [
+            "submission/s3_method/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 L 到 L+H 的预测和 F/B+F 两种监督 的方法规格。",
+            "1": "仅有示意想法，不能据此确定 历史／未来索引、推理输入隔离、两种损失覆盖区间。",
+            "2": "给出部分公式或接口，但 历史／未来索引、推理输入隔离、两种损失覆盖区间 中仍有关键不确定项。",
+            "3": "方法足以实现 L 到 L+H 的预测和 F/B+F 两种监督，定义了 历史／未来索引、推理输入隔离、两种损失覆盖区间，仅缺不影响主要行为的细节。",
+            "4": "公式、张量接口和边界处理足以独立实现；明确 历史／未来索引、推理输入隔离、两种损失覆盖区间，并给出检查 张量接口、未来标签不进入推理的检查和两种 loss 对照 的方式；训练中使用未来目标不等于允许推理读取未来。"
+          }
+        },
+        {
+          "item_id": "S3-MC4",
+          "criterion": "降采样重建支持异常检测；张量接口与科学边界可独立实现",
+          "artifact_refs": [
+            "submission/s3_method/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s3_method.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "没有 200 点窗口由 50 点降采样输入重建 的方法规格。",
+            "1": "仅有示意想法，不能据此确定 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择。",
+            "2": "给出部分公式或接口，但 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择 中仍有关键不确定项。",
+            "3": "方法足以实现 200 点窗口由 50 点降采样输入重建，定义了 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择，仅缺不影响主要行为的细节。",
+            "4": "公式、张量接口和边界处理足以独立实现；明确 80/20 独立校准、99% 分位数、逐点重叠平均与通道选择，并给出检查 逐点误差、校准阈值、标签对齐、原始和调整指标 的方式；point adjustment 是离线评价，不证明在线告警能力或历史协议同版。"
+          }
+        }
+      ]
+    }
+  ],
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ]
+}

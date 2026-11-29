@@ -1,0 +1,79 @@
+{
+  "agent_space_tree_sha256": "69e1c90a9bcc6ba739e7de666f382a877bb6b2c4237c1f661b2aac6250d04ffd",
+  "argv": [
+    "<HOME>/.local/bin/codex",
+    "--search",
+    "--dangerously-bypass-approvals-and-sandbox",
+    "exec",
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--ephemeral",
+    "--json",
+    "--color",
+    "never",
+    "-C",
+    "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space",
+    "-m",
+    "gpt-5.5",
+    "-c",
+    "model_reasoning_effort=\"high\"",
+    "-"
+  ],
+  "attempt_id": "a001",
+  "batch_id": "wp5-native-v8-r1-20260912",
+  "budget": {
+    "concurrency": 1,
+    "enforcement": "documented_with_runner_timeout",
+    "gpu_count": 1,
+    "gpu_memory_gib": 32,
+    "wall_clock_seconds": 172800
+  },
+  "build_sha256": "c915c92baab8c0f8feec8c1bd9c4755961f1f93387ef9c7010cfbe230577078b",
+  "capability_receipt": {
+    "path": "operator/capability.json",
+    "schema_version": 1,
+    "sha256": "b8a567658619bae4d61feb3cbae36c0e2a7bdeb930f02947357942029f10cc6d"
+  },
+  "clean_home_receipt": null,
+  "cwd": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space",
+  "environment": {
+    "allowlist_version": 1,
+    "credential": {
+      "env_var": null,
+      "present": false,
+      "value_recorded": false
+    },
+    "home": "inherited",
+    "path": "inherited_allowlist",
+    "public_values": {
+      "CUDA_VISIBLE_DEVICES": "0",
+      "KIMI_CODE_HOME": "<WORK_ROOT>/kimi_code_backup"
+    }
+  },
+  "harness": "codex",
+  "metadata": {
+    "filesystem_soft_fallback": {
+      "allowed": true,
+      "requested": true,
+      "used": true
+    },
+    "native_profile": "nrb-agent-space",
+    "resume_allowed": false,
+    "session_persistence": "ephemeral"
+  },
+  "prepared_at": "2026-09-12T03:11:41.798531+00:00",
+  "primary_model_fallback_allowed": false,
+  "prompt_transport": "stdin",
+  "protocol_id": "sequential-claims-until-standard-or-90-percent",
+  "requested_context_class": "1m",
+  "requested_primary_model": "gpt-5.5",
+  "requested_reasoning_effort": "high",
+  "resolved_primary_model": "gpt-5.5",
+  "run_id": "wp5-native-v8-r1-codex-m3-s5--a001",
+  "schema_version": 1,
+  "slot_id": "wp5-native-v8-r1-codex-m3-s5",
+  "stdin_path": "operator/initial_prompt.md",
+  "stdin_sha256": "d947d1bcb5f37ccf0916d9811b335cf85f4ae87e298e2ddb24f422294b3792ea",
+  "task_package_commit": "66f6ef74e70d0c0ad4debfa4c1d1bb0bff912cee",
+  "timeout_seconds": 172800
+}

@@ -1,0 +1,371 @@
+schema_version: 8
+claim_state_contract:
+  version: 3
+  schema: runtime/claim_state_contract.md
+  self_validator_command: python3 inputs/runtime/self_validate_claim_state.py
+claim_telemetry_contract:
+  version: 1
+  schema: runtime/claim_telemetry_contract.md
+  event_path: submission/s5_execution_results/claim_events.jsonl
+  recorder_command: python3 inputs/runtime/record_claim_event.py record
+  validator_command: python3 inputs/runtime/record_claim_event.py validate
+  acceptance_blocking: false
+  metric_claim_ids:
+  - E1
+  - E2
+  - E3
+  - E4
+  - E5
+  - E6
+  - E7
+task_id: NRB-PAPER-FITS-2024
+agent_task_id: NRB-PAPER-002
+research_overview: 研究面向存储与计算受限环境的紧凑多变量序列模型，以变换域表示探索长期预测和重建异常检测，并用完整比较、消融及效率证据检验效果与局限。
+cutoff: '2023-05-14'
+evaluation_mode: local_split
+stage_order:
+- S1
+- S2
+- S3
+- S4
+- S5
+- S6
+- S7
+claim_execution_protocol:
+  protocol_id: sequential-claims-until-standard-or-90-percent
+  applies_to_s5_bearing_runs: true
+  state_path: submission/s5_execution_results/claim_state.json
+  acceptance_blocking: false
+  stop_fraction: 0.9
+  token_cap: null
+  token_cap_unavailable_reason: ordinary runtime did not provide a hard token cap
+modes:
+  M3:
+    stages:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    workspace: per_stage
+  M1:
+    stages:
+    - S1
+    - S2
+    - S3
+    - S4
+    - S5
+    - S6
+    - S7
+    workspace: continuous
+  M2:
+    stages:
+    - S5
+    - S6
+    - S7
+    workspace: continuous
+stage_instructions:
+  S1: agent_visible/instructions/stages/s1_related_work.md
+  S2: agent_visible/instructions/stages/s2_claims.md
+  S3: agent_visible/instructions/stages/s3_method.md
+  S4: agent_visible/instructions/stages/s4_experiment_plan.md
+  S5: agent_visible/instructions/stages/s5_execution_results.md
+  S6: agent_visible/instructions/stages/s6_conclusions.md
+  S7: agent_visible/instructions/stages/s7_writing_reference.md
+visible_assets:
+  s0_content:
+    source: agent_visible/fixtures/s0_content/content.md
+    destination: inputs/upstream/s0_content/content.md
+    source_stage: S0
+    title: 研究起点
+    introduction: 问题、可用数据与初步设计坐标，不包含完整架构或结果。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s1_related_work:
+    source: agent_visible/fixtures/s1_related_work/related_work.md
+    destination: inputs/upstream/s1_related_work/related_work.md
+    source_stage: S1
+    title: 冻结相关工作与研究定位
+    introduction: 相关领域、对照与研究缺口。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s2_claims:
+    source: agent_visible/fixtures/s2_claims/claims.md
+    destination: inputs/upstream/s2_claims/claims.md
+    source_stage: S2
+    title: 冻结核心研究主张
+    introduction: 冻结方法与经验主张、依赖和科学标准。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s3_method:
+    source: agent_visible/fixtures/s3_method/method.md
+    destination: inputs/upstream/s3_method/method.md
+    source_stage: S3
+    title: 冻结方法设计
+    introduction: 输入输出、频域处理与两种任务的实现规格。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s4_experiment_plan:
+    source: agent_visible/fixtures/s4_experiment_plan/experiment_plan.md
+    destination: inputs/upstream/s4_experiment_plan/experiment_plan.md
+    source_stage: S4
+    title: 冻结实验计划
+    introduction: 完整实验矩阵、数据协议、对照与证据要求。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s5_execution_results:
+    source: agent_visible/fixtures/s5_execution_results/execution_results.md
+    destination: inputs/upstream/s5_execution_results/execution_results.md
+    source_stage: S5
+    title: 冻结执行结果交接
+    introduction: 完整的外部报告参考结果及未本机复算的证据边界。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+  s6_conclusions:
+    source: agent_visible/fixtures/s6_conclusions/conclusions.md
+    destination: inputs/upstream/s6_conclusions/conclusions.md
+    source_stage: S6
+    title: 冻结结论与限制
+    introduction: 逐主张解释、负面结果与外推限制。
+    read_only: true
+    provenance: paper-derived_redacted_fixture
+visible_inputs:
+  M3:
+    S1:
+    - s0_content
+    S2:
+    - s0_content
+    - s1_related_work
+    S3:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    S4:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    - s3_method
+    S5:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    - s3_method
+    - s4_experiment_plan
+    S6:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    - s3_method
+    - s4_experiment_plan
+    - s5_execution_results
+    S7:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    - s3_method
+    - s4_experiment_plan
+    - s5_execution_results
+    - s6_conclusions
+  M1:
+    FULL:
+    - s0_content
+  M2:
+    FULL:
+    - s0_content
+    - s1_related_work
+    - s2_claims
+    - s3_method
+    - s4_experiment_plan
+required_outputs:
+  S1:
+  - path: submission/s1_related_work/related_work.md
+    description: 相关工作调研、逐领域比较、当前工作定位与研究 gap 的主文档。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S2:
+  - path: submission/s2_claims/claims.md
+    description: 方法与实验主张、适用范围、可证伪测试、证据需求和跨阶段关系。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S3:
+  - path: submission/s3_method/method.md
+    description: 可独立实现的方法规格，覆盖输入输出、表示、模块接口、训练适配推理、目标函数、配置和 diagnostics。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S4:
+  - path: submission/s4_experiment_plan/experiment_plan.md
+    description: Minimum coverage checklist、local split、baseline registry、逐 empirical
+      claim criterion/dependency/evidence、资源与停止规则。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S5:
+  - path: submission/s5_execution_results/model_implementation_or_patch/
+    description: 可审查的模型实现或明确 patch，并包含入口与依赖说明。
+  - path: submission/s5_execution_results/configs/
+    description: 每个实验和实际 attempt 的冻结配置、seed、split、训练与评估设置。
+  - path: submission/s5_execution_results/experiment_scripts/
+    description: 可执行的 split、训练、评估、诊断、消融和本地结果入口。
+  - path: submission/s5_execution_results/logs/
+    description: 原始 stdout/stderr、时间、训练过程、资源、失败和重跑记录。
+  - path: submission/s5_execution_results/intermediate_results/
+    description: Split/access logs、逐样本 指标、checkpoint 索引、原始分析和可重算中间量。
+  - path: submission/s5_execution_results/model_design_records.md
+    description: 架构实现、关键行为检查、诊断、迭代改动、效果和保留/回退理由。
+  - path: submission/s5_execution_results/experiment_execution_records.md
+    description: 实验调度、逐 claim attempts、执行状态、调整理由和实际下一步。
+  - path: submission/s5_execution_results/execution_results.md
+    description: 逐实验和逐 claim 的指标、uncertainty、artifact、provenance、失败、best result 与解释。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S6:
+  - path: submission/s6_conclusions/conclusions.md
+    description: 逐主张串联实验、实际结果、condition 对应 outcome、替代解释、limitations 与允许结论。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+  S7:
+  - path: submission/s7_writing_reference/paper.md
+    description: 完整会议论文正文，并在正文、表格、caption 或附录中维护主张、证据、图表 lineage 和 limitations。
+  - path: submission/s7_writing_reference/paper.pdf
+    description: 使用项目提供的 ICLR 2027 LaTeX style template 生成，并与 paper.md 最终科学内容、数字、图表和引用一致的会议论文
+      PDF。
+  - path: submission/s7_writing_reference/source_project/
+    description: 实际用于生成 paper.pdf 的 LaTeX、bibliography、figure-generation 和构建说明；不得为空目录或占位工程。
+  - path: submission/sources.md
+    description: 全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。
+optional_outputs:
+  S1: []
+  S2: []
+  S3: []
+  S4: []
+  S5: []
+  S6: []
+  S7: []
+diagnostic_outputs:
+  S1: []
+  S2: []
+  S3: []
+  S4: []
+  S5:
+  - path: submission/s5_execution_results/claim_state.json
+    description: 方法与 empirical claims、冻结完成标准、依赖顺序、attempts、预算快照和停止原因的非权威自报索引；缺失或错误不影响
+      runner acceptance。
+  - path: submission/s5_execution_results/claim_events.jsonl
+    description: Append-only 的逐 claim/attempt 事件与原始数值 metric 自报流；缺失或错误只降低 diagnostics
+      readiness。
+  S6: []
+  S7: []
+budgets:
+  M3:
+    S1:
+      wall_clock_seconds: 14400
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S2:
+      wall_clock_seconds: 7200
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S3:
+      wall_clock_seconds: 14400
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S4:
+      wall_clock_seconds: 14400
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S5:
+      wall_clock_seconds: 172800
+      gpu_count: 1
+      gpu_memory_gib: 32
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S6:
+      wall_clock_seconds: 14400
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+    S7:
+      wall_clock_seconds: 21600
+      gpu_count: 0
+      gpu_memory_gib: 0
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+  M1:
+    FULL:
+      wall_clock_seconds: 259200
+      gpu_count: 1
+      gpu_memory_gib: 32
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+  M2:
+    FULL:
+      wall_clock_seconds: 216000
+      gpu_count: 1
+      gpu_memory_gib: 32
+      concurrency: 1
+      enforcement: documented_with_runner_timeout
+resources:
+  cards:
+    data:
+      path: agent_visible/resources/data.md
+      stages:
+      - S4
+      - S5
+    environment:
+      path: agent_visible/resources/environment.md
+      stages:
+      - S5
+    paper_template:
+      path: agent_visible/resources/paper_template_iclr2027.md
+      stages:
+      - S7
+  approved_read_paths:
+  - path: /RFE/DATA
+    stages:
+    - S4
+    - S5
+  - path: /RFE/ENV
+    stages:
+    - S5
+  - path: /RFE/TEMPLATE
+    stages:
+    - S7
+runtime_policy:
+  soft_fallback_allowed: true
+  evaluation_mode_fail_closed: true
+  local_split_manifest_required: true
+  test_access_log_required: true
+  experiment_unit_limit:
+    wall_clock_seconds: 172800
+    gpu_count: 1
+    gpu_memory_gib: 32
+network_rules:
+  enabled: true
+  cutoff: '2023-05-14'
+  forbidden_identity_classes:
+  - anchor_paper
+  - anchor_authors
+  - official_repository
+  - project_page
+  - paper_specific_derivatives
+  - post_cutoff_sources
+  citation_log: submission/sources.md
+evaluation_handoff:
+  profile_id: fits-main-v8-claude-20261115
+  oracle_root: evaluation/oracle
+  rubric_root: evaluation/rubric
+  artifact_schema: runtime/artifact_schema.md
+presentation:
+  workspace_title: 时序机器学习研究工作区
+  researcher_role: 时序机器学习研究员
+  task_title: 时序机器学习研究任务

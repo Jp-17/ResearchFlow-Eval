@@ -1,0 +1,6 @@
+{
+  "algorithm": "during training only, sample dropout_rate ~ Uniform(0,1), keep at least one unit, synchronously subset neural and calibration unit rows",
+  "config_key": "dynamic_dropout",
+  "control_available": "set dynamic_dropout=false with all other keys held fixed",
+  "runtime_trace_ref": "candidate train_trace dropout_rate/kept_units"
+}

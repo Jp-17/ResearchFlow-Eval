@@ -1,0 +1,32 @@
+{
+  "$id": "nrb://spint/iteration-diagnostics-v6",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "claim_assessments": {
+      "maxItems": 10,
+      "minItems": 10,
+      "type": "array"
+    },
+    "diagnostic_profile_id": {
+      "const": "spint-iteration-diagnostics-v6"
+    },
+    "diagnostic_schema_version": {
+      "const": 6
+    },
+    "metric_registry": {
+      "type": "object"
+    },
+    "source_attempts": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "diagnostic_schema_version",
+    "diagnostic_profile_id",
+    "contract_hash",
+    "claim_assessments",
+    "source_attempts",
+    "metric_registry"
+  ],
+  "type": "object"
+}

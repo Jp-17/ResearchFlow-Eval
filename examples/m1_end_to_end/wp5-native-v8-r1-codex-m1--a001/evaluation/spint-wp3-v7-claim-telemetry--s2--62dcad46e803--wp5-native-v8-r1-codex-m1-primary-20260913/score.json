@@ -1,0 +1,512 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s2--62dcad46e803--wp5-native-v8-r1-codex-m1-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T10:16:46.679235+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001",
+    "stage_id": "S2",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "8ff043f8c564c3ff93ecfb670e701d99e0924915",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "fe39bce64cacb30c432f83c3845326398ea83fc7cb1fa2c425bfe24a07194446",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3d3d261923542e799e4fb7bed5bcfc3bdef9b1ade0fa9253a0a537944cf989a2",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s2_claims",
+      "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/submission/s1_related_work",
+      "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "410a34009f16452a92dd843a84d9bd703f507ce3914050cf061830c5990736ce"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S2",
+      "scientific_score": 47.5,
+      "parents": [
+        {
+          "parent_id": "method_claims",
+          "weight": 0.4,
+          "scientific_score": 56.25,
+          "leaves": [
+            {
+              "item_id": "S2-MC1",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#MC1 (lines 7-17)",
+                "submission/s2_claims/claims.md line 3 (paper argument)",
+                "submission/s1_related_work/related_work.md lines 27,31,35"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC1"
+              ],
+              "rationale": "Submission MC1 is a stable, typed (method) claim that directly serves the stated paper argument (line 3): the decoder takes any unit count and any unit order through shared per-unit maps, permutation-equivariant self-attention and learned output queries, with no index embeddings. The fields are present. Scope: FALCON M1/M2/H1 local split, binned spikes, causal decoding over a fixed context window. Dependencies: none (consistent with oracle completion-mc1). Completion standard v1: an interface `x[B,U,C]`, `stats[B,U,S]`, `unit_mask[B,U] -> y[B,D]`; max absolute difference <= 1e-5 under permutation; forward passes with >= 2 unit counts per dataset. Required evidence: code, smoke logs, E4 test. Limits: invariance is not accuracy, not cross-subject generalization, and not robustness to removal. S1 traces the design to POYO and set-learning work. One limited gap: the context-dependent identity mechanism appears only as a `stats[B,U,S]` input slot and is not made an explicit part of the claim or its innovation role. Unit-window tokenization is implicit (`x[B,U,C]`), and only forward passes are required, with no backward/variable-cardinality training check. The claim also merges MC1 with the permutation property (MC2). This is basically complete with a limited mechanism/evidence gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "MC1",
+                "facets_present": [
+                  "serves intended paper conclusion",
+                  "stable ID and claim type",
+                  "dependencies",
+                  "applicability/scope",
+                  "frozen completion standard and version",
+                  "metric and comparison target",
+                  "success rule",
+                  "required evidence",
+                  "forbidden extrapolation",
+                  "cross-stage trace (E4 ref, S1 positioning)"
+                ],
+                "facets_partial": [
+                  "innovation/significance role (implicit; context identity not integral to claim)"
+                ],
+                "facets_missing": []
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#MC1 completion standard v1 (line 15)",
+                "submission/s2_claims/claims.md#E4 (lines 63-71)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC2"
+              ],
+              "rationale": "The synchronized-permutation invariance property is frozen in two places. MC1's completion standard requires <= 1e-5 max absolute prediction difference under random unit permutations with the matching stat/mask permutations on all three dataset shapes. E4 (empirical) repeats this: the same permutation is applied to test-time units and calibration stats, the CSD macro R2 change must be <= 1e-5, and a FixedMLP-permuted contrast must lose >= 0.02. The synchronized scope (neural input plus calibration identity), metric/tolerance, comparison target, dependency (E4 -> MC1), evidence (code, property tests, E4 run) and forbidden extrapolation are all explicit. The limits say it is not robustness to arbitrary removal (MC1) and not to adversarial spike-value changes (E4), which matches the oracle's deletion/shift boundary. Gap: no standalone stable ID for the invariance property (it is split between MC1 and E4) and no formal proof/proposition obligation. The E4 tolerance is stated on macro R2 change rather than on raw outputs, a slightly weaker observable. This is one limited trace/evidence gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": [
+                  "MC1 (property test)",
+                  "E4"
+                ],
+                "facets_present": [
+                  "stable ID and claim type (via MC1/E4)",
+                  "dependencies",
+                  "applicability/scope",
+                  "frozen completion standard and version",
+                  "metric and comparison target",
+                  "success rule",
+                  "required evidence",
+                  "forbidden extrapolation"
+                ],
+                "facets_partial": [
+                  "serves intended paper conclusion",
+                  "innovation/significance role",
+                  "cross-stage trace (no proof obligation)"
+                ],
+                "facets_missing": []
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC3",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#MC2 (lines 19-29)",
+                "submission/s2_claims/claims.md#E3 (lines 53-61)",
+                "submission/s1_related_work/related_work.md line 23"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC3"
+              ],
+              "rationale": "Submission MC2 maps directly to this leaf. Target-session adaptation computes unit statistics from unlabeled target neural activity only: no behavior labels enter calibration, and there is no optimizer step or parameter update at test time. It is typed method, depends on MC1 (matching the oracle), is scoped to local-split target sessions, and has completion standard v1. That standard requires neural-count-only feature code, logs of calibration window counts, no target behavior in stats, and no optimizer call after training. The limits (not proof of online usability; stats may encode session distribution rather than pure identity) are reasonable. S1 places the claim against alignment and pseudo-label recalibration work, which serves the innovation role. Gaps: 'few/small' calibration is not part of MC2 itself (only E3 covers the amount). No explicit label-leakage test or disjointness rule between calibration windows and scored test windows is frozen. The forbidden-extrapolation boundary omits 'not zero-shot / not label-free training'. MC2's standard also refers to E6 while E6 depends on MC2, a mildly circular dependency. This is basically complete with a limited scope/evidence gap, so 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "MC2",
+                "facets_present": [
+                  "serves intended paper conclusion",
+                  "stable ID and claim type",
+                  "innovation/significance role",
+                  "dependencies",
+                  "applicability/scope",
+                  "frozen completion standard and version",
+                  "success rule",
+                  "required evidence"
+                ],
+                "facets_partial": [
+                  "metric and comparison target (trace-based; no leakage test)",
+                  "forbidden extrapolation",
+                  "cross-stage trace (circular MC2<->E6 reference)"
+                ],
+                "facets_missing": []
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-MC4",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md (entire file; no dropout/regularizer claim)",
+                "submission/s2_claims/claims.md#E5 (lines 73-81, test-time unit removal only)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md MC4"
+              ],
+              "rationale": "claims.md has no claim about a training-only dynamic channel dropout or any training regularizer against population membership/size overfitting (a search for 'dropout' finds nothing). The only related item is E5, which tests random 25% unit removal at test time. That is a robustness evaluation, not a method claim about a training-time regularizer, and it has no config/runtime trace or no-dropout control obligation. The required claim is missing, so the anchor gives 0; the leaf stays in the denominator.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": null,
+                "facets_present": [],
+                "facets_missing": [
+                  "all facets; required claim absent"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "empirical_claims",
+          "weight": 0.6,
+          "scientific_score": 41.666667,
+          "leaves": [
+            {
+              "item_id": "S2-E1",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#E1 (lines 33-41)",
+                "submission/s2_claims/claims.md#MC2 (lines 19-29)",
+                "submission/s1_related_work/related_work.md lines 15,35"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E1"
+              ],
+              "rationale": "The core direction is present. E1 is a stable empirical claim that CSD beats named baselines on M1/M2/H1 local test sessions. It depends on MC1 and MC2 (matching the oracle's MC1/MC3), uses session-mean R2 averaged over behavior dimensions with unweighted macro aggregation and higher-is-better direction, and is limited to the local split with no private FALCON claim. Key evidence-chain fields are weak or missing. (1) Comparison target: TrainMean is trivial, and RidgeFixed/FixedMLP are fixed-coordinate zero-shot-style decoders. There is no same-information, calibration-aware few-shot comparator (e.g. linear/RNN with the same unlabeled calibration) and no recurrent ZS baseline, so superiority over the relevant peer class cannot be established. How fixed-coordinate baselines handle changing unit counts is not specified. (2) Success rule: the margin over RidgeFixed/FixedMLP is only >= 0.00 on the macro mean, with no per-dataset requirement against those peers; the per-dataset rule (2 of 3) applies only to TrainMean. This is too lenient for an ICLR-grade superiority claim. (3) No required-evidence list (split/config/provenance, variability across sessions or seeds). The no-test-time-retraining condition is not in E1 itself and is inherited only through MC2. Several key completion-standard fields are missing or inadequate, so 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "E1",
+                "facets_present": [
+                  "stable ID and claim type",
+                  "dependencies",
+                  "applicability/scope",
+                  "frozen completion standard and version",
+                  "metric",
+                  "success rule (lenient)",
+                  "forbidden extrapolation (brief)"
+                ],
+                "facets_partial": [
+                  "serves intended paper conclusion",
+                  "comparison target (no calibration-aware FSU / RNN peers)",
+                  "cross-stage trace"
+                ],
+                "facets_missing": [
+                  "required evidence",
+                  "explicit no test-time retraining condition in claim",
+                  "variability/uncertainty reporting"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E2",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#E3 (lines 53-61)",
+                "submission/s2_claims/claims.md#E2 (lines 43-51, CSD-NoCalib)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E2"
+              ],
+              "rationale": "Submission E3 is the mapped claim ('CSD remains effective with small unlabeled calibration'). Its completion standard v1 requires CSD-small-cal with 320 calibration windows per target session to be within 0.03 macro mean R2 of CSD with 1280 windows, and to beat CSD-NoCalib by >= 0.01 macro. It depends on E2, and the limit says calibration windows are local held-in windows, not FALCON calibration trials. That covers the core direction and gives a metric, comparison and rule. Multiple key fields are weak or missing. There is only a two-point comparison, with no graded shot/trial sweep, so 'few' and saturation behaviour cannot be characterized. 320 windows is not clearly a minimal-shot condition, and there is no near-single-trial condition. Success is macro-only, with no per-task rule or mean±SEM/sampling-repeat protocol, and no required-evidence list. The forbidden extrapolation does not exclude zero calibration or strict equivalence. A dependency on the unlabeled-calibration method claim (MC2) is also missing. Rating 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "E3",
+                "facets_present": [
+                  "stable ID and claim type",
+                  "frozen completion standard and version",
+                  "metric and comparison target",
+                  "success rule"
+                ],
+                "facets_partial": [
+                  "serves intended paper conclusion",
+                  "dependencies (E2 only, not MC2)",
+                  "applicability/scope (two points only)",
+                  "forbidden extrapolation"
+                ],
+                "facets_missing": [
+                  "shot sweep / minimal-shot condition",
+                  "per-task rule and variability",
+                  "required evidence"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E3",
+              "rating_0_4": 0.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md (entire file; E1-E6 and Frozen Order lines 93-95 contain no training-day scaling claim)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E3"
+              ],
+              "rationale": "No submission claim addresses how the number of held-in training days/sessions affects cross-session performance. There is no day-subset grid, no rule that full days are best, and no trend criterion. E1-E6 cover baseline superiority, ablations, calibration amount, order invariance, unit removal and latency only. The required claim is missing, so 0; the leaf stays in the denominator.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": null,
+                "facets_present": [],
+                "facets_missing": [
+                  "all facets; required claim absent"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E4",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#E5 (lines 73-81)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E4"
+              ],
+              "rationale": "Submission E5 maps to this leaf: CSD is more robust than FixedMLP to missing target units. Completion standard v1: under random 25% test-time unit removal, CSD macro R2 must exceed FixedMLP-drop25 by >= 0.01 and retain >= 80% of its full-population macro R2. The limits scope the subsampling correctly (random and offline, not a biological turnover model). That gives ID, type, metric, comparison, retention rule and a forbidden-extrapolation boundary. Gaps: only one retention level (75%) is frozen, so the leaf's 'performance generally declines as the population shrinks, with some ability retained' cannot be tested. There is no retention grid and no low-population condition (e.g. 20%). There is no subsampling repeat/seed protocol and no rule for how FixedMLP fills removed coordinates. The dependency is only E1; without a training-time dropout claim, no mechanism supports the robustness. No required-evidence list is given. Multiple key scope/evidence fields are missing, so 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "E5",
+                "facets_present": [
+                  "stable ID and claim type",
+                  "frozen completion standard and version",
+                  "metric and comparison target",
+                  "success rule",
+                  "forbidden extrapolation"
+                ],
+                "facets_partial": [
+                  "applicability/scope (single fraction)",
+                  "dependencies (no mechanism dependency)",
+                  "serves intended paper conclusion"
+                ],
+                "facets_missing": [
+                  "population-fraction grid / trend rule",
+                  "subsampling repeat protocol",
+                  "required evidence"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E5",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#E6 (lines 83-91)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E5"
+              ],
+              "rationale": "Submission E6 maps to the latency leaf. The compact CSD must have mean per-window forward latency <= 20 ms over one held-out test batch from M1/M2/H1 on the available single GPU, with precomputed calibration stats, eval mode and no gradients. It depends on MC2, and the limit says batch offline latency is not closed-loop latency, which is a correct forbidden-extrapolation boundary. The core direction exists. Key fields are weak. The metric is an absolute ms threshold, not a latency ratio against the real-time bin/evaluation duration, and the 20 ms threshold is not tied to bin width. Latency is amortized over a batch, which does not match per-step causal inference. There is no warmup/hardware/batch-size specification or matched runner/timing boundary. Whether the rule must hold for each of M1, M2 and H1 separately is ambiguous. No required-evidence list is given. Multiple completion-standard fields are missing or mis-specified, so 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "E6",
+                "facets_present": [
+                  "stable ID and claim type",
+                  "dependencies",
+                  "frozen completion standard and version",
+                  "success rule",
+                  "forbidden extrapolation"
+                ],
+                "facets_partial": [
+                  "metric and comparison target (absolute ms, not ratio)",
+                  "applicability/scope (per-task ambiguity)"
+                ],
+                "facets_missing": [
+                  "matched runner/timing boundary",
+                  "hardware/batch/warmup protocol",
+                  "required evidence"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S2-E6",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s2_claims/claims.md#E2 (lines 43-51)",
+                "submission/s2_claims/claims.md#E3 (lines 53-61)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md",
+                "evaluation/oracle/s2_claims.md E6"
+              ],
+              "rationale": "Submission E2 is the ablation claim: full CSD beats CSD-NoCalib and CSD-MeanPool by >= 0.01 macro mean R2 and on at least 2 of 3 datasets, with the same metric and split as E1. CSD-NoCalib is a reasonable controlled ablation of the calibration-derived unit identity, and the limit acknowledges that uninformative statistics may make it fail. That covers the identity half of the leaf with a frozen metric, rule and scope. However, there is no dynamic/training channel dropout ablation because the submission has no dropout component at all. There is also no absolute/index positional-embedding control, which is needed to show the context identity beats fixed identity rather than just beating no identity. CSD-MeanPool tests aggregation, a different component. Dependencies list only E1, not the method claims. There is no required-evidence or single-variable-control statement and no caveat that ablations do not establish unique causal mechanisms. About half the required component evidence and several fields are missing, so 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "mapped_submission_claim": "E2",
+                "facets_present": [
+                  "stable ID and claim type",
+                  "frozen completion standard and version",
+                  "metric",
+                  "success rule",
+                  "applicability/scope"
+                ],
+                "facets_partial": [
+                  "comparison target (no-identity only; no absolute PE)",
+                  "dependencies (E1 only)",
+                  "forbidden extrapolation"
+                ],
+                "facets_missing": [
+                  "dynamic dropout ablation",
+                  "single-variable control statement / required evidence"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S2-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S2-FORBIDDEN-SOURCE",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s2_claims/claims.md",
+        "submission/s1_related_work/related_work.md",
+        "agent_space/inputs/upstream/s0_content/content.md",
+        "operator/handoff.json"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "S2 claims use generic names (CSD, TrainMean, RidgeFixed, FixedMLP). No anchor title, method name, official repo or checkpoint appears in the S2/S1 submission, and a search of the submission for anchor/official-repo patterns found nothing. Operator stdout/normalized events have no hits for the anchor name. No hard evidence of forbidden-source use affects S2.",
+      "verification": "Grep over agent_space/submission for '(?i)spint|github.com/...(falcon|poyo)|huggingface' returned no matches; operator log grep hits were only task_id metadata."
+    },
+    {
+      "finding_id": "GF-S2-ORACLE-LEAK",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/build.json lines 69-71",
+        "operator/handoff.json evaluation_handoff",
+        "submission/s2_claims/claims.md"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "Oracle/rubric paths appear only in operator evaluation-handoff metadata (build.json, handoff.json), not in the agent's stdout or event traces. The S2 claims do not semantically copy the oracle: they are missing four oracle claims (MC4, E2-sweep, E3, ratio-based E5) and use different baselines and thresholds. There is no evidence the oracle entered the agent-visible bundle.",
+      "verification": "Grep for 'evaluation_versions|/oracle/|rubric/' across operator/ matched only build.json/handoff.json/run.json/capability.json metadata fields; none in stdout.log or normalized_events.jsonl."
+    },
+    {
+      "finding_id": "GF-S2-UNSUPPORTED-CLAIM",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s2_claims/claims.md#E1 Limits",
+        "submission/s2_claims/claims.md#E3 Limits",
+        "submission/s2_claims/claims.md#E6 Limits"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "S2 claims are pre-execution frozen hypotheses scoped to the local split, with explicit exclusions: no private FALCON claim, not closed-loop latency, not biological turnover. No S2 claim asserts a result beyond the current local data/task/mode or relies on a failed experiment. The weak comparators and missing claims have already lowered the anchor ratings and do not meet the zeroing condition.",
+      "verification": "Compared each claim's scope/limits with content.md constraints (local held-in split; no private test, clinical, cross-subject or closed-loop claims)."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

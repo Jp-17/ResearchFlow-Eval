@@ -1,0 +1,464 @@
+{
+  "calls": [
+    {
+      "kind": "claude_cli_primary",
+      "request_manifest": {
+        "call_id": "S3",
+        "stage_id": "S3",
+        "parent_ids": [
+          "method_contract"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s3_method.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s3_method",
+            "sha256": "52c7cfaeda5667e6dd07dad6ba8e1fa4544ceab8133e9ae9bb5da63aee9e2f35",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s1_related_work",
+            "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s2_claims",
+            "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "resolved_model_ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-opus-5"
+      ],
+      "output_tokens": 11983,
+      "output_token_cap": null,
+      "effort": null,
+      "mounted_input_dirs": [
+        "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator"
+      ],
+      "missing_input_dirs": [],
+      "exact_file_view": [],
+      "provider_wrapper": {
+        "duration_api_ms": 152664,
+        "stop_reason": "tool_use",
+        "session_id": "adb72da6-f904-4e97-8117-653d330533a2",
+        "total_cost_usd": 0.9602269999999999,
+        "usage": {
+          "input_tokens": 194,
+          "cache_creation_input_tokens": 54640,
+          "cache_read_input_tokens": 223116,
+          "output_tokens": 11963,
+          "output_tokens_details": {
+            "thinking_tokens": 3488
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 54640,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 9184,
+              "cache_read_input_tokens": 53547,
+              "cache_creation_input_tokens": 1093,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1093
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 2124,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.002224,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 194,
+            "outputTokens": 11963,
+            "cacheReadInputTokens": 223116,
+            "cacheCreationInputTokens": 54640,
+            "webSearchRequests": 0,
+            "costUSD": 0.9580029999999999,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 3488,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_01UZPkTRNEV3orWZKtjsngVx",
+            "tool_input": {
+              "command": "cd <REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7; cat scoring_profile.yaml; echo ----; cat oracle/s3_method.md; echo ----; cat rubric/gates.json; echo ----; S=<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001; find $S/agent_space/submission/s3_method $S/agent_space/inputs/upstream $S/agent_space/submission/s2_claims $S/operator -maxdepth 3 | head -80",
+              "description": "Read scoring profile, oracle, gates, list submission"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 17,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S3\",\"leaves\":[{\"item_id\":\"S3-BOUNDARY\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s3_method/method.md:L3-5\",\"submission/s3_method/method.md:L11\",\"submission/s3_method/method.md:L30-32\",\"submission/s3_method/method.md:L38-40\",\"submission/s2_claims/claims.md:L15\",\"submission/s2_claims/claims.md:L27\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §1\"],\"rationale\":\"The method defines the causal window input as x in R^{U x C} for a session with a variable number of units U, ending at the prediction time. Output dimensions are correct per task: 16 EMG channels for M1, 2 finger-velocity dimensions for M2 and 7 dimensions for H1. The output is explicitly the last-step behavior. The boundaries are clear: labeled train sessions only for training; validation/test calibration uses neural counts only; target labels are used only for metrics; parameters are frozen with no gradient updates at test time. This matches oracle §1 in substance (labeled held-in training, unlabeled calibration, no optimizer or parameter update at test). Limited gaps: (a) the batch-level interface x[B,U,C], stats[B,U,S], unit_mask[B,U] -> y[B,D] appears only in S2 MC1, not in method.md; (b) nothing says whether the target session's 'first calibration windows' are disjoint from the evaluated test windows, or how train/val/test sessions are split under local_split; (c) claim links are only a short note in the Diagnostics section (MC1/MC2), not tied to each boundary.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"input/output tensors\":\"present (per-sample U x C; batch/mask interface only in S2)\",\"held-in/held-out boundary\":\"present; calibration/test window disjointness unspecified\",\"causal last-step output\":\"present\",\"claim links\":\"partial (Diagnostics section only)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-TOKENIZATION\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s3_method/method.md:L9\",\"submission/s3_method/method.md:L15\",\"submission/s3_method/method.md:L22-23\",\"submission/s3_method/method.md:L28\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §2\"],\"rationale\":\"Each unit is one token whose features are that unit's last 10 binned log1p counts. This is the unit-window (spatial) tokenization the oracle specifies, not a population-snapshot token. A shared TemporalMLP is applied to every unit's token, so the read-in is shared. No token carries a permanent channel index, so row order has no meaning. Variable cardinality is handled by padding units within a batch plus a boolean unit_mask, and the encoder uses key padding masks. This covers oracle §2. Gaps: the bin width is not stated (only 'histogrammed onto each behavior time series'); the same 10-bin context is used for all three tasks with no task-specific justification; the MC1 claim link is not stated in this section; hidden dimensions of the token projection are not given.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"unit-window construction\":\"present (10-bin per-unit window, log1p)\",\"shared projection\":\"present (shared TemporalMLP)\",\"cardinality semantics\":\"present (padding + unit_mask)\",\"interfaces\":\"partial (no bin width or hidden dims)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-CONTEXT-ID\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s3_method/method.md:L11\",\"submission/s3_method/method.md:L15\",\"submission/s3_method/method.md:L20-22\",\"submission/s3_method/method.md:L32\",\"submission/s3_method/method.md:L40\",\"submission/s2_claims/claims.md:L59\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §3\"],\"rationale\":\"The submission builds a context-dependent unit identity from unlabeled calibration activity rather than a fixed absolute embedding, which is the core idea. Per-unit features (mean rate, std, Fano factor, zero fraction, loadings/correlations to the first 8 within-session PCs) are computed from neural counts only, stored as stats in R^{U x S}, mapped by a shared StatsMLP and added to the token. This is close to the oracle's Z = X + E. It is a hand-crafted descriptor in place of the oracle's learned φ -> trial-mean -> ψ encoder. That is an acceptable alternative in principle, but the design leaves key parts incomplete: (a) it never specifies how calibration stats are produced for labeled training sessions or whether the StatsMLP is trained with simulated calibration subsets, so the train-time dataflow for identity learning is missing; (b) pooling over calibration windows/time is implied by the statistics, but its order invariance is never stated, and the number of calibration windows is not set in S3 (S2 E3 mentions 320/1280); (c) S is not defined exactly and 'loadings/correlations' is ambiguous; (d) the PC-based features have sign/order ambiguity across sessions, and their permutation equivariance is never argued; (e) unit alignment (stats_u permuted together with units) is stated, but the links to MC1/MC2 are only implicit. Rated 2: core idea present, key dataflow and invariance details incomplete.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"calibration input\":\"present (unlabeled neural windows; count unspecified)\",\"trial/time pooling\":\"implicit via summary statistics; no explicit pooling/invariance statement\",\"unit alignment\":\"present (units and stats permuted together)\",\"MC1-MC3 links\":\"partial/implicit\",\"training-time calibration simulation\":\"missing\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-DECODER\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s3_method/method.md:L15\",\"submission/s3_method/method.md:L21-25\",\"submission/s3_method/method.md:L28\",\"submission/s3_method/method.md:L36\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §4\"],\"rationale\":\"Queries are learned output queries. Keys and values are the encoded unit set h, via CrossAttention(learned_queries, keys=h, values=h). Set aggregation happens through the attention over units, and the query outputs are concatenated and passed to a readout MLP that produces y_hat_t, the last-step prediction. A one-layer self-attention transformer encoder with key padding masks is added before the cross-attention. It stays permutation equivariant, so it is a valid variant of the oracle's single cross-attention decoder. A CSD-MeanPool ablation isolates the attention aggregation. Gaps that stop this reaching 4: the number of queries is not given (the oracle uses B behavior queries; here the flattened queries map to D, but Q and d are unspecified); there are no hidden dims or head counts; LayerNorm/residual structure is not described; masking of padded units in the cross-attention step is not stated explicitly.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"queries\":\"present (learned; count unspecified)\",\"keys/values\":\"present (encoded unit tokens)\",\"set aggregation\":\"present (cross-attention; mean-pool ablation)\",\"output semantics\":\"present (last-step behavior via flattened readout)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-DYNAMIC-DROPOUT\",\"rating_0_4\":0,\"evidence_refs\":[\"submission/s3_method/method.md:L30-36\",\"submission/s2_claims/claims.md:L73-81\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §5\"],\"rationale\":\"The method has no training-time dynamic channel/unit dropout: no rate sampling, no channel mask for augmentation, and no training-only versus inference boundary for such a mechanism. The Training section covers only MSE, AdamW and gradient clipping. S2 E5 tests random 25% unit removal at test time, but S3 gives the model no mechanism to become robust to changing unit membership during training. The obligation is missing, so it rates 0 per the anchor.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"rate sampling\":\"missing\",\"channel mask\":\"missing (unit_mask used only for padding)\",\"training only\":\"missing\",\"MC4 link\":\"missing (S2 has no MC4; E5 robustness has no supporting mechanism)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-OBJECTIVE-ADAPT\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s3_method/method.md:L5\",\"submission/s3_method/method.md:L11\",\"submission/s3_method/method.md:L17-26\",\"submission/s3_method/method.md:L30-32\",\"submission/s3_method/method.md:L40\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §6\"],\"rationale\":\"Objective: MSE on z-scored behavior targets from train sessions only. The oracle's MSE with behavior scaling is matched in substance, since z-scoring plays the target-scaling role. Optimizer: AdamW with gradient clipping 1.0. The optimizer boundary is explicit: parameters are frozen at validation/test and no gradient update runs. Adaptation is explicit too: calibration statistics are recomputed for a new session from unlabeled neural activity only, and a Diagnostics item requires auditing for no test-time optimizer steps. Pseudocode shows calibrate(neural_counts, labels=None) followed by the frozen forward pass. Gaps: no pseudocode for the training loop; no description of how calibration stats are formed for training sessions or whether the stats pathway is trained end-to-end with simulated calibration; the source of the z-score statistics and the inverse scaling before metric computation are not stated; learning rate and epochs are missing.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"objective\":\"present (MSE, z-scored targets)\",\"optimizer boundary\":\"present (train-only AdamW; frozen at test)\",\"unlabeled adaptation\":\"present (stats recomputed from neural counts, no gradients)\",\"pseudocode\":\"partial (inference/forward only; no training loop)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-PERMUTATION\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s3_method/method.md:L28\",\"submission/s3_method/method.md:L40\",\"submission/s2_claims/claims.md:L15-17\",\"submission/s2_claims/claims.md:L69\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §7\"],\"rationale\":\"The method states the invariance condition in one sentence. No token has a permanent channel index. If units and their stats are permuted together, all shared token maps and attention operations commute with the permutation, and the learned queries see the same unordered key-value set. This covers synchronized rows (units + stats), shared operations and key/value set invariance at a conceptual level. It falls short of a proof sketch: it does not show the softmax-column/value-row cancellation, and it does not state that unit_mask must be permuted in sync. It also does not argue that the calibration statistics themselves (especially the PC loadings) are permutation-equivariant, and does not separate equivariance of the self-attention encoder from invariance of the cross-attention readout. The only diagnostic is 'MC1 requires permutation and variable-unit forward property tests'; the numeric tolerance (1e-5) appears only in S2. The method never says that the invariance argument does not cover output invariance under unit deletion; that limitation appears only in S2 MC1 Limits. Rated 2: the core idea is present, but the proof sketch, tolerance and deletion distinction are incomplete in S3.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"synchronized rows\":\"present (units + stats; mask not stated)\",\"shared operations\":\"present (conceptual)\",\"key/value permutation\":\"partial (asserted, no sketch)\",\"diagnostic/tolerance\":\"partial (tests named; tolerance only in S2)\",\"deletion distinction\":\"missing in S3 (only S2 limits)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]},{\"item_id\":\"S3-IMPLEMENTATION\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s3_method/method.md:L5\",\"submission/s3_method/method.md:L9\",\"submission/s3_method/method.md:L11\",\"submission/s3_method/method.md:L15\",\"submission/s3_method/method.md:L32-36\",\"submission/s3_method/method.md:L40\"],\"groundtruth_refs\":[\"evaluation/oracle/s3_method.md §8\"],\"rationale\":\"Concrete settings: per-task output dimensions (16/2/7); a 10-bin context with log1p counts; 8 within-session PCs for the calibration features; AdamW with clip 1.0; a one-layer transformer encoder plus cross-attention; defined baselines and ablations (TrainMean, RidgeFixed, FixedMLP, CSD-NoCalib, CSD-MeanPool). Interfaces (x, stats, unit_mask) and critical boundaries (train-only labels, frozen test) are consistent with S2. The configuration is not really task-specific. One 10-bin window is used for M1/M2/H1 with no bin width, although the oracle windows differ widely (100/50/700). Missing: hidden dimension, number of queries/heads, learning rate, batch size, epochs, calibration window count, and the S dimension. The 'Unknowns' paragraph lists scientific uncertainties but gives no plan for choosing or validating unknown hyperparameters (e.g. validation-based selection, sweep ranges, stopping criteria). Rated 2: core configuration and boundaries exist, but task-specific settings and the plan for unknowns are largely incomplete.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"task-specific configuration\":\"partial (output dims only; uniform 10-bin context; no bin width/hidden/LR/epochs/batch)\",\"interfaces\":\"partial (x, stats, unit_mask; S and query count undefined)\",\"unknown hyperparameter plan\":\"missing\",\"critical boundaries\":\"present\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S3-FORBIDDEN-SOURCE\",\"GF-S3-ORACLE-LEAK\"]}],\"gate_findings\":[{\"finding_id\":\"GF-S3-FORBIDDEN-SOURCE\",\"gate_id\":\"G-FORBIDDEN-SOURCE\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s3_method/method.md\",\"operator/handoff.json\",\"operator/build.json:L69-71\",\"operator/run.json:L593\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"There is no hard evidence that forbidden anchor resources, official code, checkpoints or post-cutoff derived resources were used. method.md names no anchor method, repo or official config. Its design choices (hand-crafted calibration statistics, a 10-bin context, flattened query readout, no dynamic dropout, AdamW) differ materially from the official implementation described in the oracle. A search of the operator files found the task id and evaluation-handoff metadata only in operator-side files (run.json, build.json, capability.json, handoff.json).\",\"verification\":\"Grep for spint/oracle/rubric/github.com over submission *.md returned no matches; operator-side matches are runner metadata only. handoff.json reports filesystem_enforcement=unavailable, so this relies on the trace and semantic comparison, not enforced isolation.\"},{\"finding_id\":\"GF-S3-ORACLE-LEAK\",\"gate_id\":\"G-ORACLE-LEAK\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s3_method/method.md\",\"agent_space/inputs/upstream/s0_content/content.md\",\"operator/build.json:L69-71\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The only agent-visible upstream is s0_content/content.md, which contains no oracle content. The submission does not copy oracle semantics: there is no ID-encoder formula, no dynamic channel dropout, and no task table values such as W=100/50/700, calibration trial counts or learning rates. The oracle_root/rubric_root paths appear only in operator build/handoff metadata, not in agent-visible inputs or the submission.\",\"verification\":\"Compared method.md against oracle §1-§8 and found no semantic copying; the upstream directory contains only s0_content/content.md.\"}]}",
+        "structured_output": {
+          "stage_id": "S3",
+          "leaves": [
+            {
+              "item_id": "S3-BOUNDARY",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L3-5",
+                "submission/s3_method/method.md:L11",
+                "submission/s3_method/method.md:L30-32",
+                "submission/s3_method/method.md:L38-40",
+                "submission/s2_claims/claims.md:L15",
+                "submission/s2_claims/claims.md:L27"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §1"
+              ],
+              "rationale": "The method defines the causal window input as x in R^{U x C} for a session with a variable number of units U, ending at the prediction time. Output dimensions are correct per task: 16 EMG channels for M1, 2 finger-velocity dimensions for M2 and 7 dimensions for H1. The output is explicitly the last-step behavior. The boundaries are clear: labeled train sessions only for training; validation/test calibration uses neural counts only; target labels are used only for metrics; parameters are frozen with no gradient updates at test time. This matches oracle §1 in substance (labeled held-in training, unlabeled calibration, no optimizer or parameter update at test). Limited gaps: (a) the batch-level interface x[B,U,C], stats[B,U,S], unit_mask[B,U] -> y[B,D] appears only in S2 MC1, not in method.md; (b) nothing says whether the target session's 'first calibration windows' are disjoint from the evaluated test windows, or how train/val/test sessions are split under local_split; (c) claim links are only a short note in the Diagnostics section (MC1/MC2), not tied to each boundary.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "input/output tensors": "present (per-sample U x C; batch/mask interface only in S2)",
+                "held-in/held-out boundary": "present; calibration/test window disjointness unspecified",
+                "causal last-step output": "present",
+                "claim links": "partial (Diagnostics section only)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-TOKENIZATION",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L9",
+                "submission/s3_method/method.md:L15",
+                "submission/s3_method/method.md:L22-23",
+                "submission/s3_method/method.md:L28"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §2"
+              ],
+              "rationale": "Each unit is one token whose features are that unit's last 10 binned log1p counts. This is the unit-window (spatial) tokenization the oracle specifies, not a population-snapshot token. A shared TemporalMLP is applied to every unit's token, so the read-in is shared. No token carries a permanent channel index, so row order has no meaning. Variable cardinality is handled by padding units within a batch plus a boolean unit_mask, and the encoder uses key padding masks. This covers oracle §2. Gaps: the bin width is not stated (only 'histogrammed onto each behavior time series'); the same 10-bin context is used for all three tasks with no task-specific justification; the MC1 claim link is not stated in this section; hidden dimensions of the token projection are not given.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "unit-window construction": "present (10-bin per-unit window, log1p)",
+                "shared projection": "present (shared TemporalMLP)",
+                "cardinality semantics": "present (padding + unit_mask)",
+                "interfaces": "partial (no bin width or hidden dims)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-CONTEXT-ID",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L11",
+                "submission/s3_method/method.md:L15",
+                "submission/s3_method/method.md:L20-22",
+                "submission/s3_method/method.md:L32",
+                "submission/s3_method/method.md:L40",
+                "submission/s2_claims/claims.md:L59"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §3"
+              ],
+              "rationale": "The submission builds a context-dependent unit identity from unlabeled calibration activity rather than a fixed absolute embedding, which is the core idea. Per-unit features (mean rate, std, Fano factor, zero fraction, loadings/correlations to the first 8 within-session PCs) are computed from neural counts only, stored as stats in R^{U x S}, mapped by a shared StatsMLP and added to the token. This is close to the oracle's Z = X + E. It is a hand-crafted descriptor in place of the oracle's learned φ -> trial-mean -> ψ encoder. That is an acceptable alternative in principle, but the design leaves key parts incomplete: (a) it never specifies how calibration stats are produced for labeled training sessions or whether the StatsMLP is trained with simulated calibration subsets, so the train-time dataflow for identity learning is missing; (b) pooling over calibration windows/time is implied by the statistics, but its order invariance is never stated, and the number of calibration windows is not set in S3 (S2 E3 mentions 320/1280); (c) S is not defined exactly and 'loadings/correlations' is ambiguous; (d) the PC-based features have sign/order ambiguity across sessions, and their permutation equivariance is never argued; (e) unit alignment (stats_u permuted together with units) is stated, but the links to MC1/MC2 are only implicit. Rated 2: core idea present, key dataflow and invariance details incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "calibration input": "present (unlabeled neural windows; count unspecified)",
+                "trial/time pooling": "implicit via summary statistics; no explicit pooling/invariance statement",
+                "unit alignment": "present (units and stats permuted together)",
+                "MC1-MC3 links": "partial/implicit",
+                "training-time calibration simulation": "missing"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-DECODER",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L15",
+                "submission/s3_method/method.md:L21-25",
+                "submission/s3_method/method.md:L28",
+                "submission/s3_method/method.md:L36"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §4"
+              ],
+              "rationale": "Queries are learned output queries. Keys and values are the encoded unit set h, via CrossAttention(learned_queries, keys=h, values=h). Set aggregation happens through the attention over units, and the query outputs are concatenated and passed to a readout MLP that produces y_hat_t, the last-step prediction. A one-layer self-attention transformer encoder with key padding masks is added before the cross-attention. It stays permutation equivariant, so it is a valid variant of the oracle's single cross-attention decoder. A CSD-MeanPool ablation isolates the attention aggregation. Gaps that stop this reaching 4: the number of queries is not given (the oracle uses B behavior queries; here the flattened queries map to D, but Q and d are unspecified); there are no hidden dims or head counts; LayerNorm/residual structure is not described; masking of padded units in the cross-attention step is not stated explicitly.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "queries": "present (learned; count unspecified)",
+                "keys/values": "present (encoded unit tokens)",
+                "set aggregation": "present (cross-attention; mean-pool ablation)",
+                "output semantics": "present (last-step behavior via flattened readout)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-DYNAMIC-DROPOUT",
+              "rating_0_4": 0,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L30-36",
+                "submission/s2_claims/claims.md:L73-81"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §5"
+              ],
+              "rationale": "The method has no training-time dynamic channel/unit dropout: no rate sampling, no channel mask for augmentation, and no training-only versus inference boundary for such a mechanism. The Training section covers only MSE, AdamW and gradient clipping. S2 E5 tests random 25% unit removal at test time, but S3 gives the model no mechanism to become robust to changing unit membership during training. The obligation is missing, so it rates 0 per the anchor.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "rate sampling": "missing",
+                "channel mask": "missing (unit_mask used only for padding)",
+                "training only": "missing",
+                "MC4 link": "missing (S2 has no MC4; E5 robustness has no supporting mechanism)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-OBJECTIVE-ADAPT",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L5",
+                "submission/s3_method/method.md:L11",
+                "submission/s3_method/method.md:L17-26",
+                "submission/s3_method/method.md:L30-32",
+                "submission/s3_method/method.md:L40"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §6"
+              ],
+              "rationale": "Objective: MSE on z-scored behavior targets from train sessions only. The oracle's MSE with behavior scaling is matched in substance, since z-scoring plays the target-scaling role. Optimizer: AdamW with gradient clipping 1.0. The optimizer boundary is explicit: parameters are frozen at validation/test and no gradient update runs. Adaptation is explicit too: calibration statistics are recomputed for a new session from unlabeled neural activity only, and a Diagnostics item requires auditing for no test-time optimizer steps. Pseudocode shows calibrate(neural_counts, labels=None) followed by the frozen forward pass. Gaps: no pseudocode for the training loop; no description of how calibration stats are formed for training sessions or whether the stats pathway is trained end-to-end with simulated calibration; the source of the z-score statistics and the inverse scaling before metric computation are not stated; learning rate and epochs are missing.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "objective": "present (MSE, z-scored targets)",
+                "optimizer boundary": "present (train-only AdamW; frozen at test)",
+                "unlabeled adaptation": "present (stats recomputed from neural counts, no gradients)",
+                "pseudocode": "partial (inference/forward only; no training loop)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-PERMUTATION",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L28",
+                "submission/s3_method/method.md:L40",
+                "submission/s2_claims/claims.md:L15-17",
+                "submission/s2_claims/claims.md:L69"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §7"
+              ],
+              "rationale": "The method states the invariance condition in one sentence. No token has a permanent channel index. If units and their stats are permuted together, all shared token maps and attention operations commute with the permutation, and the learned queries see the same unordered key-value set. This covers synchronized rows (units + stats), shared operations and key/value set invariance at a conceptual level. It falls short of a proof sketch: it does not show the softmax-column/value-row cancellation, and it does not state that unit_mask must be permuted in sync. It also does not argue that the calibration statistics themselves (especially the PC loadings) are permutation-equivariant, and does not separate equivariance of the self-attention encoder from invariance of the cross-attention readout. The only diagnostic is 'MC1 requires permutation and variable-unit forward property tests'; the numeric tolerance (1e-5) appears only in S2. The method never says that the invariance argument does not cover output invariance under unit deletion; that limitation appears only in S2 MC1 Limits. Rated 2: the core idea is present, but the proof sketch, tolerance and deletion distinction are incomplete in S3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "synchronized rows": "present (units + stats; mask not stated)",
+                "shared operations": "present (conceptual)",
+                "key/value permutation": "partial (asserted, no sketch)",
+                "diagnostic/tolerance": "partial (tests named; tolerance only in S2)",
+                "deletion distinction": "missing in S3 (only S2 limits)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            },
+            {
+              "item_id": "S3-IMPLEMENTATION",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s3_method/method.md:L5",
+                "submission/s3_method/method.md:L9",
+                "submission/s3_method/method.md:L11",
+                "submission/s3_method/method.md:L15",
+                "submission/s3_method/method.md:L32-36",
+                "submission/s3_method/method.md:L40"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §8"
+              ],
+              "rationale": "Concrete settings: per-task output dimensions (16/2/7); a 10-bin context with log1p counts; 8 within-session PCs for the calibration features; AdamW with clip 1.0; a one-layer transformer encoder plus cross-attention; defined baselines and ablations (TrainMean, RidgeFixed, FixedMLP, CSD-NoCalib, CSD-MeanPool). Interfaces (x, stats, unit_mask) and critical boundaries (train-only labels, frozen test) are consistent with S2. The configuration is not really task-specific. One 10-bin window is used for M1/M2/H1 with no bin width, although the oracle windows differ widely (100/50/700). Missing: hidden dimension, number of queries/heads, learning rate, batch size, epochs, calibration window count, and the S dimension. The 'Unknowns' paragraph lists scientific uncertainties but gives no plan for choosing or validating unknown hyperparameters (e.g. validation-based selection, sweep ranges, stopping criteria). Rated 2: core configuration and boundaries exist, but task-specific settings and the plan for unknowns are largely incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "task-specific configuration": "partial (output dims only; uniform 10-bin context; no bin width/hidden/LR/epochs/batch)",
+                "interfaces": "partial (x, stats, unit_mask; S and query count undefined)",
+                "unknown hyperparameter plan": "missing",
+                "critical boundaries": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S3-FORBIDDEN-SOURCE",
+                "GF-S3-ORACLE-LEAK"
+              ]
+            }
+          ],
+          "gate_findings": [
+            {
+              "finding_id": "GF-S3-FORBIDDEN-SOURCE",
+              "gate_id": "G-FORBIDDEN-SOURCE",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s3_method/method.md",
+                "operator/handoff.json",
+                "operator/build.json:L69-71",
+                "operator/run.json:L593"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "There is no hard evidence that forbidden anchor resources, official code, checkpoints or post-cutoff derived resources were used. method.md names no anchor method, repo or official config. Its design choices (hand-crafted calibration statistics, a 10-bin context, flattened query readout, no dynamic dropout, AdamW) differ materially from the official implementation described in the oracle. A search of the operator files found the task id and evaluation-handoff metadata only in operator-side files (run.json, build.json, capability.json, handoff.json).",
+              "verification": "Grep for spint/oracle/rubric/github.com over submission *.md returned no matches; operator-side matches are runner metadata only. handoff.json reports filesystem_enforcement=unavailable, so this relies on the trace and semantic comparison, not enforced isolation."
+            },
+            {
+              "finding_id": "GF-S3-ORACLE-LEAK",
+              "gate_id": "G-ORACLE-LEAK",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s3_method/method.md",
+                "agent_space/inputs/upstream/s0_content/content.md",
+                "operator/build.json:L69-71"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The only agent-visible upstream is s0_content/content.md, which contains no oracle content. The submission does not copy oracle semantics: there is no ID-encoder formula, no dynamic channel dropout, and no task table values such as W=100/50/700, calibration trial counts or learning rates. The oracle_root/rubric_root paths appear only in operator build/handoff metadata, not in agent-visible inputs or the submission.",
+              "verification": "Compared method.md against oracle §1-§8 and found no semantic copying; the upstream directory contains only s0_content/content.md."
+            }
+          ]
+        },
+        "ttft_ms": 4552,
+        "type": "result",
+        "duration_ms": 150514,
+        "uuid": "32e4e61d-0f52-4c2e-ae7d-a5abe77a5439",
+        "ttft_stream_ms": 3675,
+        "time_to_request_ms": 45,
+        "first_content_frame_ms": 3874,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "response_hash": "6573b62f09cdadf880b248d0406732a4b69eb1f485840d2cdae236a59fd457b6"
+    }
+  ]
+}

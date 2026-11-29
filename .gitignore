@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+node_modules/
+.local/
+.env
+.env.*
+!.env.example
+auth.json
+.credentials.json
+*.partial
+# Research payloads and generated runs are local resources.
+/data/
+/runs/
+*.nwb
+*.h5
+*.pt
+*.pth
+*.ckpt
+.DS_Store

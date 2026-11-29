@@ -1,0 +1,187 @@
+{
+  "accepted": true,
+  "adapter_operator_receipts": {
+    "native_invocation.json": {
+      "path": "operator/native_invocation.json",
+      "schema_version": 1,
+      "sha256": "938d3422c78f017d88e8e1a5bedcfc07b5d9e2e45d9791d051c1f34a80cfc389"
+    },
+    "reviewer_execution.json": {
+      "path": "operator/reviewer_execution.json",
+      "schema_version": 1,
+      "sha256": "297a234476edcc6c4ce86d345710fe344b31c24ff211c210b20eefda149f87c0"
+    }
+  },
+  "agent_task_id": "NRB-PAPER-001",
+  "artifact_shape_check": {
+    "complete": true,
+    "paths": [
+      {
+        "path": "submission/s3_method/method.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      },
+      {
+        "path": "submission/sources.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      }
+    ]
+  },
+  "cadence": {
+    "applicable": false,
+    "complete": true
+  },
+  "capability_receipt": {
+    "path": "operator/capability.json",
+    "schema_version": 1,
+    "sha256": "8d4a38e90e99bd705879906329470bbb280c20239cc182b89cb4ced907a56fa4"
+  },
+  "claim_execution_protocol_id": "not_applicable",
+  "claim_telemetry": {
+    "acceptance_blocking": false,
+    "applicable": false,
+    "diagnostics_ready": false,
+    "schema_version": 1
+  },
+  "claim_terminal_check": {
+    "applicable": false,
+    "complete": true,
+    "expected_claim_ids": [],
+    "observed_claim_ids": [],
+    "violations": []
+  },
+  "codex_version": "codex-cli 0.153.4",
+  "condition_label": "local_split__claim-protocol-not-applicable",
+  "cuda_visible_devices": null,
+  "ended_at": "2026-09-12T02:36:11.548464+00:00",
+  "evaluation_mode": "local_split",
+  "exit_code": 0,
+  "filesystem_enforcement": {
+    "checked_at": "2026-09-12T02:31:40.957333+00:00",
+    "evidence": [
+      {
+        "check": "allow_read_task",
+        "exit_code": 1,
+        "stderr": "bwrap: No permissions to create a new namespace, likely because the kernel does not allow non-privileged user namespaces. On e.g. debian this can be enabled with 'sysctl kernel.unprivileged_userns_clone=1'.\n",
+        "stdout": ""
+      }
+    ],
+    "profile": {
+      "default_permissions": "nrb-agent-space",
+      "extends": ":workspace",
+      "filesystem": {
+        ":minimal": "read",
+        ":root": "deny",
+        ":slash_tmp": "deny",
+        ":tmpdir": "deny"
+      },
+      "name": "nrb-agent-space",
+      "network": {
+        "domains": {
+          "*": "allow"
+        },
+        "enabled": true
+      },
+      "workspace": "<RUNS_ROOT>/NRB-PAPER-001/m3/s3_method/wp5-native-v8-r1-codex-m3-s3--a001/agent_space"
+    },
+    "profile_path": "operator/permission_profile.toml",
+    "status": "unavailable"
+  },
+  "final_response_path": "operator/final_response.md",
+  "git_head": "63d887b4e1d6a2d586a21d90df49138ef134c028",
+  "git_status": [
+    "?? submission/STATUS.md",
+    "?? submission/s3_method/",
+    "?? submission/sources.md",
+    "?? work/method_design_notes.md"
+  ],
+  "gpu_ids": [],
+  "harness": "codex",
+  "harness_observation": {
+    "trace_format": "codex_jsonl"
+  },
+  "initial_prompt_sha256": "3413b9841257d5837cbd9738b68cc075aa9fcb41955ef61c64db726a02aed2a8",
+  "invocation_receipt": {
+    "path": "operator/invocation.json",
+    "schema_version": 1,
+    "sha256": "a482e9bc9cb363809ee97bcb60719789a7cfc919434084858ff833c3927a77b7"
+  },
+  "live_output": null,
+  "mode": "M3",
+  "model": "gpt-5.5",
+  "model_reasoning_effort": "high",
+  "model_usage": [
+    {
+      "evidence": "model_catalog",
+      "model_id": "gpt-5.5",
+      "role": "primary"
+    }
+  ],
+  "native_invocation": {
+    "applicable": false,
+    "checks": {},
+    "complete": true
+  },
+  "normalized_event_index": {
+    "path": "operator/normalized_events.jsonl",
+    "schema_version": 1,
+    "sha256": "1e98a8d9cdf21da9a207dc7ed44d5754e0fd26982adce13c4f4cc0dcd57672b4"
+  },
+  "operator_intervention": [],
+  "process_cleanup": {
+    "drain_threads_complete": true,
+    "process_group": 212205,
+    "remaining_group_after_parent_exit": false,
+    "signals_sent": []
+  },
+  "record_state": "finalized",
+  "requested_context_class": "1m",
+  "reviewer_execution": {
+    "applicable": false,
+    "complete": true
+  },
+  "run_id": "wp5-native-v8-r1-codex-m3-s3--a001",
+  "schema_version": 2,
+  "soft_fallback_allowed": true,
+  "soft_fallback_requested": true,
+  "soft_fallback_used": true,
+  "started_at": "2026-09-12T02:31:40.978364+00:00",
+  "stderr_path": "operator/stderr.log",
+  "stdout_path": "operator/stdout.log",
+  "submission_files": [
+    {
+      "bytes": 1013,
+      "path": "submission/STATUS.md",
+      "sha256": "44fe2b318ccff7ba3d47936d0ad33ca08220744d1dd8221013c859f40a587113"
+    },
+    {
+      "bytes": 25739,
+      "path": "submission/s3_method/method.md",
+      "sha256": "f0d229addc27aeff39b6267ff7e63b867099caededb995932b6c58e3ac42bf45"
+    },
+    {
+      "bytes": 767,
+      "path": "submission/sources.md",
+      "sha256": "557bcf8db038cf7921ceaccb099aad1b7df1adf9b864b2d2ac78d8fe193ed799"
+    }
+  ],
+  "target": "S3",
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "termination_status": "exited",
+  "timeout_seconds": 14400,
+  "token_usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 260224,
+    "computed_total_tokens": 322403,
+    "input_tokens": 309591,
+    "non_cached_input_tokens": 49367,
+    "output_tokens": 12812,
+    "provider_total_tokens": null,
+    "reasoning_output_tokens": 2420,
+    "usage_complete": true,
+    "usage_event_count": 1,
+    "usage_source": "codex_jsonl_turn_completed"
+  },
+  "wall_clock_elapsed_seconds": 270.5582920797169
+}

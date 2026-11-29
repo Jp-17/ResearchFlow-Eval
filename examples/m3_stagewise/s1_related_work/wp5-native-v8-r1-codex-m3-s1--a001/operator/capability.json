@@ -1,0 +1,84 @@
+{
+  "agent_space_tree_sha256": "217ed37def3de073b419bbd11d456678c382b395211481fc8d11f47c4949d52d",
+  "agent_space_tree_sha256_after_probe": "217ed37def3de073b419bbd11d456678c382b395211481fc8d11f47c4949d52d",
+  "agent_space_unchanged": true,
+  "auth": {
+    "present": true,
+    "secret_recorded": false,
+    "source_class": "codex_cli_stored_auth"
+  },
+  "auxiliary_model_observability": "primary_only",
+  "build_sha256": "f54e66785aca3b61260ed70a26233b775a15bae2859228b6bbe0c2e0524bf1ee",
+  "config_content_hash": null,
+  "config_content_hash_unavailable_reason": "credential-bearing vendor config is not read or hashed",
+  "config_sources": [
+    "--ignore-user-config",
+    "--ignore-rules",
+    "--ephemeral"
+  ],
+  "context": {
+    "catalog_default_window_tokens": 272000,
+    "catalog_max_window_tokens": 272000,
+    "configured_window_tokens": null,
+    "effective_context_window_percent": 95,
+    "evidence": "frozen exact-model protocol plus catalog membership",
+    "requested_class": "1m",
+    "resolved_class": "1m",
+    "window_tokens": 1050000
+  },
+  "failure_reason": null,
+  "filesystem_soft_fallback": {
+    "allowed": true,
+    "requested": true,
+    "used": true
+  },
+  "hard_isolation_claimed": false,
+  "harness": "codex",
+  "harness_version": "codex-cli 0.153.4",
+  "headless_surface": "exec_json",
+  "implementation": {
+    "adapter_path": "<REPO_ROOT>/runtime/adapters/codex.py",
+    "adapter_sha256": "7835b027dccb1db0d7e756ed5bb212cd7c5f36b823cd561b45f358b96e8b0de9",
+    "executable_path": "<HOME>/.local/bin/codex",
+    "executable_sha256": "918840df99d2294468fa6755df4b8c4f4bd49dd55f17ec3b206f6124d5bb05e8"
+  },
+  "initial_prompt_sha256": "3413b9841257d5837cbd9738b68cc075aa9fcb41955ef61c64db726a02aed2a8",
+  "model_usage": [
+    {
+      "evidence": "model_catalog",
+      "model_id": "gpt-5.5",
+      "role": "primary"
+    }
+  ],
+  "native_boundary": {
+    "hard_isolation_claimed": false,
+    "mechanism": "codex_permission_profile",
+    "status": "unavailable"
+  },
+  "permission_mode": "soft_fallback_bypass",
+  "primary_model_fallback_allowed": false,
+  "probe_status": "passed",
+  "probed_at": "2026-09-12T02:11:43.325950+00:00",
+  "reasoning": {
+    "catalog_supported": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "evidence": "model catalog plus explicit model_reasoning_effort config",
+    "requested": "high",
+    "resolved": "high"
+  },
+  "requested_context_class": "1m",
+  "requested_primary_model": "gpt-5.5",
+  "requested_reasoning_effort": "high",
+  "resolved_primary_model": "gpt-5.5",
+  "run_id": "wp5-native-v8-r1-codex-m3-s1--a001",
+  "schema_version": 1,
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "tool_surface": {
+    "kind": "codex_native",
+    "network_enabled": true
+  }
+}

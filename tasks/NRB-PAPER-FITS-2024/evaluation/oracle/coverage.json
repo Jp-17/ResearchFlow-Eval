@@ -1,0 +1,79 @@
+{
+  "included": [
+    {
+      "source_id": "method",
+      "claim_ids": [
+        "MC1",
+        "MC2",
+        "MC3",
+        "MC4"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s3_method.md"
+    },
+    {
+      "source_id": "F3",
+      "claim_ids": [
+        "E7"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T1",
+      "claim_ids": [
+        "E1"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T2",
+      "claim_ids": [
+        "E1"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T3",
+      "claim_ids": [
+        "E2"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T4",
+      "claim_ids": [
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T5",
+      "claim_ids": [
+        "E4"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    },
+    {
+      "source_id": "T6",
+      "claim_ids": [
+        "E6"
+      ],
+      "status": "included",
+      "result_ref": "evaluation/oracle/s5_execution_results/paper_reported_tables.json"
+    }
+  ],
+  "excluded": [
+    "appendix-only M4",
+    "appendix-only synthetic AD",
+    "appendix-only other-data case studies"
+  ],
+  "scope_authority": "2026-11-11 user decision; main displayed evidence"
+}

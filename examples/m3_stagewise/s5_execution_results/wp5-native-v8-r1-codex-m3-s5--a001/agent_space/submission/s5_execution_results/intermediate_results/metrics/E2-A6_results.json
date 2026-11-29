@@ -1,0 +1,790 @@
+{
+  "attempt_id": "E2-A6",
+  "claim_id": "E2",
+  "m1_full_calibration": 0.3642352955959991,
+  "m1_one_shot": 0.29464292211053267,
+  "min_gt_zero": {
+    "H1": true,
+    "M1": true,
+    "M2": true
+  },
+  "rows": [
+    {
+      "calibration_indices": [
+        98388
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_1shot_M1_candidate.pt",
+      "condition": "candidate_1_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_1_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.6695218568705141,
+          0.5363032561843816,
+          0.3479313182628566,
+          0.3198659154769522,
+          0.6608231757261194,
+          0.4475840436586801,
+          0.6902730428274206,
+          0.6333491029904245,
+          0.4449803217807293,
+          -0.8276659005104883,
+          0.07273550686447794,
+          -0.34952151906000295,
+          0.530383901382866,
+          -0.09936716992517236,
+          0.35259439370401,
+          -0.18592265513897588
+        ],
+        "r2_variance_weighted": 0.29464292211053267,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_1_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 1,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        76977,
+        98388
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_2shot_M1_candidate.pt",
+      "condition": "candidate_2_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_2_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.7375579255201806,
+          0.6064333649841014,
+          0.4867589675360392,
+          0.34533583112801725,
+          0.7560357166470084,
+          0.5239912741775492,
+          0.7458187347434752,
+          0.6667665205333033,
+          0.4629693904648585,
+          -1.1481532577332074,
+          0.10974016183217428,
+          -0.20191470076416396,
+          0.5660830003003023,
+          -0.05558232074422653,
+          0.418566734271296,
+          -0.3248805844748297
+        ],
+        "r2_variance_weighted": 0.33671702478938614,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_2_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 2,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        76976,
+        98387,
+        108004,
+        142739
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_4shot_M1_candidate.pt",
+      "condition": "candidate_4_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_4_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.7504065842732102,
+          0.632424442840834,
+          0.5126936755943805,
+          0.4096724905565934,
+          0.8140932327374091,
+          0.5451777224822596,
+          0.7991693941384228,
+          0.6540249566934645,
+          0.49289571771687224,
+          -1.5549034115120839,
+          0.23894610325137366,
+          -0.09447765160325772,
+          0.5504249676378846,
+          -0.0016799140613241725,
+          0.4367176688796237,
+          -0.3887012658225544
+        ],
+        "r2_variance_weighted": 0.36064685732366164,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_4_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 4,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        17433,
+        76975,
+        98386,
+        108003,
+        142738,
+        162897
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_6shot_M1_candidate.pt",
+      "condition": "candidate_6_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_6_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.8067839868581974,
+          0.6919345113005257,
+          0.6435877551662732,
+          0.4072505984418713,
+          0.8882519413134492,
+          0.5674731967392226,
+          0.8741475446955501,
+          0.6795602115330474,
+          0.531396922856602,
+          -1.7486635448695163,
+          0.3532807186251187,
+          0.006985802254221518,
+          0.6029516542229354,
+          0.005274251012691411,
+          0.4590483778982498,
+          -0.3974529810747165
+        ],
+        "r2_variance_weighted": 0.41279503690392105,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_6_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 6,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        17433,
+        22872,
+        54162,
+        76975,
+        98385,
+        108002,
+        142736,
+        162895
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_8shot_M1_candidate.pt",
+      "condition": "candidate_8_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_8_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.7138311506786927,
+          0.6049356298328603,
+          0.468733247877977,
+          0.38730457787022665,
+          0.7811853132010604,
+          0.5218904385029097,
+          0.7768211699723289,
+          0.6636390825571923,
+          0.49826581951346394,
+          -1.2941092289586011,
+          0.20249419807514846,
+          -0.09165983007881784,
+          0.5284247778427064,
+          -0.01106117047278743,
+          0.40528634977714995,
+          -0.26609828858401796
+        ],
+        "r2_variance_weighted": 0.3613795372297375,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_8_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 8,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        17433,
+        22872,
+        54161,
+        76974,
+        98384,
+        105331,
+        108000,
+        125077,
+        142735,
+        162893
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_10shot_M1_candidate.pt",
+      "condition": "candidate_10_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M1_10_shot.json",
+      "metrics": {
+        "n_samples": 252,
+        "r2_raw": [
+          0.7328367069352848,
+          0.6003134335499014,
+          0.4715126832488117,
+          0.396864714508549,
+          0.7944394793721298,
+          0.523817046337641,
+          0.7923093791036894,
+          0.6600121575360548,
+          0.5030881831362641,
+          -1.5532733308783677,
+          0.24812549372048687,
+          -0.0534787386699247,
+          0.5418520248687156,
+          0.005781170323782336,
+          0.42232771853304396,
+          -0.3225739613154779
+        ],
+        "r2_variance_weighted": 0.3642352955959991,
+        "variance_weights": [
+          0.03935129774081675,
+          0.02311701837168625,
+          0.05345211733179331,
+          0.0013555766040463108,
+          0.12103039834004119,
+          0.08076452343523387,
+          0.11684436473675992,
+          0.006238338962877397,
+          0.09124780279686881,
+          0.017630716985922064,
+          0.037999038365364515,
+          0.10760764192164328,
+          0.1328524357572685,
+          0.061645370172531536,
+          0.0016197685936313493,
+          0.10724358988351501
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M1_test_candidate_10_shot_predictions.npz",
+      "session_id": "M1-20120924",
+      "shots": 10,
+      "split": "test",
+      "task": "M1",
+      "zero_predictor_r2": -1.559324580008624
+    },
+    {
+      "calibration_indices": [
+        16980
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_1shot_M2_candidate.pt",
+      "condition": "candidate_1_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_1_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.13652211247288792,
+          0.17830662636742534
+        ],
+        "r2_variance_weighted": 0.08855188628725828,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_1_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 1,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        3087,
+        4087,
+        13385,
+        16976,
+        18784,
+        24729,
+        27523
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_7shot_M2_candidate.pt",
+      "condition": "candidate_7_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_7_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.16652935290303272,
+          0.3376766701366377
+        ],
+        "r2_variance_weighted": 0.19393223082185707,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_7_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 7,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        2976,
+        3087,
+        4086,
+        8975,
+        11544,
+        13382,
+        14658,
+        16973,
+        18153,
+        18780,
+        21853,
+        24725,
+        27518
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_13shot_M2_candidate.pt",
+      "condition": "candidate_13_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_13_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.45474283297521323,
+          0.26002505336811654
+        ],
+        "r2_variance_weighted": 0.05625138869979701,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_13_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 13,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        2975,
+        3086,
+        4086,
+        8974,
+        11402,
+        11542,
+        13380,
+        14655,
+        16970,
+        18149,
+        18777,
+        18974,
+        21848,
+        24720,
+        27305,
+        27513,
+        28699,
+        30807,
+        30814
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_19shot_M2_candidate.pt",
+      "condition": "candidate_19_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_19_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.18040051579880245,
+          0.23339727669807386
+        ],
+        "r2_variance_weighted": 0.11542738154773863,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_19_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 19,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        2975,
+        3085,
+        3141,
+        4085,
+        5051,
+        5104,
+        7675,
+        8972,
+        11400,
+        11539,
+        13377,
+        14652,
+        16966,
+        18146,
+        18773,
+        18971,
+        21683,
+        21844,
+        24715,
+        27300,
+        27508,
+        28693,
+        30086,
+        30801,
+        30808
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_25shot_M2_candidate.pt",
+      "condition": "candidate_25_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_25_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.1690880657549425,
+          0.14195725699363881
+        ],
+        "r2_variance_weighted": 0.05328113358988886,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_25_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 25,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        2906,
+        2974,
+        3085,
+        3140,
+        4084,
+        4916,
+        5049,
+        5102,
+        7673,
+        8970,
+        9448,
+        11397,
+        11430,
+        11536,
+        13374,
+        14648,
+        15897,
+        16962,
+        18141,
+        18768,
+        18966,
+        20273,
+        21677,
+        21839,
+        23016,
+        24709,
+        27293,
+        27500,
+        28686,
+        30078,
+        30338,
+        30793,
+        30800
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_33shot_M2_candidate.pt",
+      "condition": "candidate_33_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_M2_33_shot.json",
+      "metrics": {
+        "n_samples": 218,
+        "r2_raw": [
+          -0.4084332913466928,
+          0.1983223786890953
+        ],
+        "r2_variance_weighted": 0.02534199050460864,
+        "variance_weights": [
+          0.28509068267014925,
+          0.7149093173298507
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/M2_test_candidate_33_shot_predictions.npz",
+      "session_id": "M2-2020-10-20",
+      "shots": 33,
+      "split": "test",
+      "task": "M2",
+      "zero_predictor_r2": -0.027132697144706595
+    },
+    {
+      "calibration_indices": [
+        14691
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_H1_1shot_H1_candidate.pt",
+      "condition": "candidate_1_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_H1_1_shot.json",
+      "metrics": {
+        "n_samples": 2500,
+        "r2_raw": [
+          -0.004344574865090101,
+          -0.013889502103686224,
+          -0.005106898979996943,
+          -0.0017074923851057022,
+          -0.0002858645879153521,
+          -0.0001316994970943508,
+          0.00026205434108006465
+        ],
+        "r2_variance_weighted": -0.0004264910917334771,
+        "variance_weights": [
+          0.004911885982468096,
+          0.01291813894786024,
+          0.011036250733035538,
+          0.07269599221201203,
+          0.33311818871490295,
+          0.24927602910360458,
+          0.31604351430611644
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/H1_test_candidate_1_shot_predictions.npz",
+      "session_id": "H1-19250115",
+      "shots": 1,
+      "split": "test",
+      "task": "H1",
+      "zero_predictor_r2": -0.0004604056086771955
+    },
+    {
+      "calibration_indices": [
+        14690,
+        19592
+      ],
+      "checkpoint": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_H1_2shot_H1_candidate.pt",
+      "condition": "candidate_2_shot",
+      "config_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/configs/E2-A6_H1_2_shot.json",
+      "metrics": {
+        "n_samples": 2500,
+        "r2_raw": [
+          -0.004058732869882897,
+          -0.01444458986262731,
+          -0.005261284077522799,
+          -0.0015618164158752723,
+          -0.000247729095842697,
+          -7.264887033930911e-05,
+          0.0001309650271894558
+        ],
+        "r2_variance_weighted": -0.0004373779384147576,
+        "variance_weights": [
+          0.004911885982468096,
+          0.01291813894786024,
+          0.011036250733035538,
+          0.07269599221201203,
+          0.33311818871490295,
+          0.24927602910360458,
+          0.31604351430611644
+        ]
+      },
+      "no_update_audit": {
+        "behavior_labels_used_for_calibration": false,
+        "model_training_mode": false,
+        "optimizer_steps_after_inference": 0,
+        "optimizer_steps_before_inference": 0
+      },
+      "prediction_ref": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/submission/s5_execution_results/intermediate_results/predictions/H1_test_candidate_2_shot_predictions.npz",
+      "session_id": "H1-19250115",
+      "shots": 2,
+      "split": "test",
+      "task": "H1",
+      "zero_predictor_r2": -0.0004604056086771955
+    }
+  ],
+  "shot_grid": {
+    "H1": [
+      1,
+      2
+    ],
+    "M1": [
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "M2": [
+      1,
+      7,
+      13,
+      19,
+      25,
+      33
+    ]
+  },
+  "success": false
+}

@@ -1,0 +1,21 @@
+{
+  "asset_tree_sha256_excluding_manifest": "25a1d21b4ac21bae536c7029d6cc7a754e0a236bb2714568695746f91d2f45e0",
+  "asset_tree_sha256_exclusions": [
+    "release_manifest.json",
+    "diagnostics/contract_manifest.json"
+  ],
+  "claim_completion_rule": "direct_goal_aware_anchor_v1",
+  "external_evaluation_requires_user_approval": true,
+  "fully_closed_active": false,
+  "profile_id": "spint-wp3-v8-goal-aware-claims",
+  "profile_sha256": "cea284a843e235ee323376112e2ee6403c93ccc86e6435396627ba7cfc361d0a",
+  "release_status": "frozen",
+  "s5_parent_weights": {
+    "claim_completion": 0.25,
+    "code_execution": 0.25,
+    "module_development": 0.25,
+    "result_quality": 0.25
+  },
+  "s5_scored_leaf_count": 37,
+  "scored_leaf_count": 99
+}

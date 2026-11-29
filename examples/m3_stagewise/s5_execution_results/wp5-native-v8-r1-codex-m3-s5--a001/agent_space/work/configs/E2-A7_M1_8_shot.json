@@ -1,0 +1,16 @@
+{
+  "batch_size": 96,
+  "candidate_steps": 1500,
+  "dynamic_dropout": true,
+  "eval_samples_per_session": 2500,
+  "hidden_dim": 128,
+  "identity_mode": "context",
+  "identity_scale": 0.05,
+  "lr": 0.001,
+  "ridge_alpha": 25.0,
+  "rnn_steps": 500,
+  "seed": 17,
+  "shots": 8,
+  "train_samples_per_session": 5000,
+  "window": 16
+}

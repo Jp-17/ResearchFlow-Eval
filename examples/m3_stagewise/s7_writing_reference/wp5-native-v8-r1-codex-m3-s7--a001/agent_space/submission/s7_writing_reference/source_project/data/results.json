@@ -1,0 +1,59 @@
+{
+  "provenance": {
+    "upstream_results": "inputs/upstream/s5_execution_results/execution_results.md",
+    "upstream_conclusions": "inputs/upstream/s6_conclusions/conclusions.md",
+    "attributes": {
+      "reference": "paper-reported or upstream-handoff result; not newly executed in s7",
+      "approximate": "center trend manually reviewed upstream; not exact machine output",
+      "exact": "frozen exact value in upstream handoff",
+      "negative": "result constrains or weakens an otherwise stronger claim"
+    }
+  },
+  "main_reference_private": [
+    {"method": "Wiener Filter", "class": "OR", "m1": 0.53, "m1_sd": 0.04, "m2": 0.26, "m2_sd": 0.03, "h1": 0.21, "h1_sd": 0.04},
+    {"method": "RNN", "class": "OR", "m1": 0.75, "m1_sd": 0.05, "m2": 0.56, "m2_sd": 0.04, "h1": 0.44, "h1_sd": 0.13},
+    {"method": "NDT2 Multi", "class": "OR", "m1": 0.78, "m1_sd": 0.04, "m2": 0.58, "m2_sd": 0.04, "h1": 0.63, "h1_sd": 0.08},
+    {"method": "NDT2 Multi", "class": "FSS", "m1": 0.59, "m1_sd": 0.07, "m2": 0.43, "m2_sd": 0.08, "h1": 0.52, "h1_sd": 0.04},
+    {"method": "Wiener Filter", "class": "ZS", "m1": 0.34, "m1_sd": 0.06, "m2": 0.06, "m2_sd": 0.04, "h1": 0.16, "h1_sd": 0.03},
+    {"method": "RNN", "class": "ZS", "m1": -0.60, "m1_sd": 0.45, "m2": -0.07, "m2_sd": 0.23, "h1": 0.09, "h1_sd": 0.18},
+    {"method": "CycleGAN + WF", "class": "FSU", "m1": 0.43, "m1_sd": 0.04, "m2": 0.22, "m2_sd": 0.06, "h1": 0.12, "h1_sd": 0.06},
+    {"method": "NoMAD + WF", "class": "FSU", "m1": 0.49, "m1_sd": 0.03, "m2": 0.20, "m2_sd": 0.10, "h1": 0.13, "h1_sd": 0.10},
+    {"method": "GF-FSU set decoder", "class": "GF-FSU", "m1": 0.66, "m1_sd": 0.07, "m2": 0.26, "m2_sd": 0.13, "h1": 0.29, "h1_sd": 0.15}
+  ],
+  "calibration_approx": {
+    "M1": {"shots": [1, 2, 4, 6, 8, 10], "r2": [0.65, 0.66, 0.66, 0.65, 0.66, 0.67]},
+    "M2": {"shots": [1, 7, 13, 19, 25, 33], "r2": [0.07, 0.17, 0.19, 0.19, 0.18, 0.26]},
+    "H1": {"shots": [1, 2], "r2": [0.25, 0.29]}
+  },
+  "days_approx": {
+    "M1": {"days": [1, 2, 3, 4], "r2": [0.59, 0.63, 0.64, 0.67]},
+    "M2": {"days": [1, 2, 3, 4], "r2": [0.00, 0.07, 0.13, 0.25]},
+    "H1": {"days": [1, 2, 3, 4, 5, 6], "r2": [0.04, 0.11, 0.18, 0.23, 0.25, 0.29]}
+  },
+  "population_approx": {
+    "M1": {"fractions": [100, 80, 60, 40, 20], "r2": [0.68, 0.67, 0.64, 0.60, 0.52], "exact_indices": [4]},
+    "M2": {"fractions": [100, 80, 60, 40, 20], "r2": [0.25, 0.16, 0.09, 0.04, -0.01]},
+    "H1": {"fractions": [100, 80, 60, 40, 20], "r2": [0.29, 0.27, 0.23, 0.19, 0.10]}
+  },
+  "latency_reference": [
+    {"method": "Wiener Filter", "class": "OR", "m1": 0.06, "m2": 0.08, "h1": 0.14},
+    {"method": "RNN", "class": "OR", "m1": 0.04, "m2": 0.04, "h1": 0.08},
+    {"method": "NDT2 Multi", "class": "OR", "m1": 0.15, "m2": 0.10, "h1": 2.29},
+    {"method": "NDT2 Multi", "class": "FSS", "m1": 0.13, "m2": 0.10, "h1": 0.30},
+    {"method": "Wiener Filter", "class": "ZS", "m1": 0.06, "m2": 0.08, "h1": 0.15},
+    {"method": "RNN", "class": "ZS", "m1": 0.03, "m2": 0.01, "h1": 0.02},
+    {"method": "CycleGAN + WF", "class": "FSU", "m1": 0.07, "m2": 0.09, "h1": 0.16},
+    {"method": "NoMAD + WF", "class": "FSU", "m1": 0.99, "m2": 0.91, "h1": 1.03},
+    {"method": "GF-FSU set decoder", "class": "GF-FSU", "m1": 0.13, "m2": 0.13, "h1": 0.14}
+  ],
+  "identity_ablation_approx": [
+    {"task": "M1", "context_id": 0.56, "absolute_pe": -0.27, "no_pe": -0.18},
+    {"task": "M2", "context_id": 0.15, "absolute_pe": -0.74, "no_pe": -0.19},
+    {"task": "H1", "context_id": 0.18, "absolute_pe": 0.00, "no_pe": 0.09}
+  ],
+  "dropout_ablation_approx": [
+    {"task": "M1", "dynamic_dropout": 0.65, "no_dropout": 0.54},
+    {"task": "M2", "dynamic_dropout": 0.25, "no_dropout": 0.11},
+    {"task": "H1", "dynamic_dropout": 0.29, "no_dropout": 0.18}
+  ]
+}

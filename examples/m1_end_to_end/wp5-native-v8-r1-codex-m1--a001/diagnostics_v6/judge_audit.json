@@ -1,0 +1,246 @@
+{
+  "approval_receipt": {
+    "contract_hash": "9805b7f9282bfb0483baa95ec5b063d27ab083b2956bffc0c23a45b466dd748a",
+    "deterministic_error_rule": "schema, validator, contract, hash, evidence, or model-resolution error stops the queue; no retry",
+    "redacted": "operator approval and budget record redacted from the public supplement",
+    "retry_rule": "at most one same-request retry for provider/429/infrastructure failure only"
+  },
+  "exact_file_view": [
+    {
+      "sha256": "8e330fa0b38b12881a5496cadcaf0b9e854e3834a24347e3ab9903fed329b3d2",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/claim_events.jsonl",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0000/claim_events.jsonl"
+    },
+    {
+      "sha256": "4e6be904212bca827b79a761bbf08ecb50e7f2caba5ca9a8e7d68003acaa4f43",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/claim_state.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0001/claim_state.json"
+    },
+    {
+      "sha256": "3f7c096fc4fa0f7a35decb9721bd6f51958c3b2aaa05fdd7447fdc6f57fb622a",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/E1-A1.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0002/E1-A1.json"
+    },
+    {
+      "sha256": "5acffc81d65e03bf5c6fb8a24d06227c0078c1ae6f37f0110c1115e92523150b",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/E2-A1.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0003/E2-A1.json"
+    },
+    {
+      "sha256": "3f7c096fc4fa0f7a35decb9721bd6f51958c3b2aaa05fdd7447fdc6f57fb622a",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/base.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0004/base.json"
+    },
+    {
+      "sha256": "5acffc81d65e03bf5c6fb8a24d06227c0078c1ae6f37f0110c1115e92523150b",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/e2_wide_query.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0005/e2_wide_query.json"
+    },
+    {
+      "sha256": "3633840c699e951ee55f8639fcb96c91b0523dd7a6233ad7ca93b31a4eb7e068",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/execution_results.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+    },
+    {
+      "sha256": "6b21360c5680e42e2cd25d23a3f6aadb916a1c881dfe297229aafd65a5690391",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_execution_records.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0007/experiment_execution_records.md"
+    },
+    {
+      "sha256": "75840d260f207ede75463eb4e48e634d3932c03ea2161ea7dc19a9ebfc8a9cf7",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/README.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0008/README.md"
+    },
+    {
+      "sha256": "a6d96a4169065143536c84598afa34c80c44d17824c34cfe68da7f7e804699b3",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/generate_figures.py",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0009/generate_figures.py"
+    },
+    {
+      "sha256": "69ce4ac80004c48124e05a628d1798b1d306ff50e6beac321305d1492e6840d2",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/run_local_experiments.py",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+    },
+    {
+      "sha256": "417b748c8dd8d399d533015bf3e8083ec59831c90796e67ea1cd2354589ac363",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0011/claim_metrics.json"
+    },
+    {
+      "sha256": "0c73398183cbb4328e1bc517a4d8eb9f6ab0c3f4f37c2774d10bcc265408d0e1",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0012/results.json"
+    },
+    {
+      "sha256": "0d15311cedc1224401664967b029d374a435a6ae19261a4bac2fa6e6badbd779",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+    },
+    {
+      "sha256": "2a39d2fad8d518741a07e682fceddbca0f08b5f67b05279580a143fa56c9b865",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+    },
+    {
+      "sha256": "e43d44317fe071bff265e1434a7dd0bb7926ae061b02132a0268ebb756dc6c15",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/checkpoint_index.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0015/checkpoint_index.json"
+    },
+    {
+      "sha256": "2265eeacf9a745ceb9014987d6470a523b441f9cb0628035d591f6729aa11b1a",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/split_manifest.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0016/split_manifest.json"
+    },
+    {
+      "sha256": "93e480621a99c5c12ae16cf665d43034bf0f04177bb2e734e023b7395767dab1",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0017/test_access_log.jsonl"
+    },
+    {
+      "sha256": "aa7f4de773da6e64fb5a2e0f6ffbe7730dccbba0d773067e232ae07d1749bafb",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E1-A1.stderr.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0018/E1-A1.stderr.log"
+    },
+    {
+      "sha256": "dac32f4d6dfb11357eec127dc18cce3e1780f845753f9f0dfa7806c261084e98",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E1-A1.stdout.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0019/E1-A1.stdout.log"
+    },
+    {
+      "sha256": "aa7f4de773da6e64fb5a2e0f6ffbe7730dccbba0d773067e232ae07d1749bafb",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E2-A1.stderr.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0020/E2-A1.stderr.log"
+    },
+    {
+      "sha256": "b25254a38799f2d17e2bc307567e59b384d16841b0d791b73f118c6930f49e49",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E2-A1.stdout.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0021/E2-A1.stdout.log"
+    },
+    {
+      "sha256": "73cf38cf6c4248f1496fb8941c21994a249fd26245b8c312d2d8d767203546fe",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_design_records.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0022/model_design_records.md"
+    },
+    {
+      "sha256": "7f0dcaf37ce9b727ac093047dab8cd9230793600afba58379a6b2e364d609a16",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/README.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0023/README.md"
+    },
+    {
+      "sha256": "62edfda3e15e7b3c9fb243cd725a8284fe1122769cedc1b32c693bc1e83b6d07",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/__init__.py",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0024/__init__.py"
+    },
+    {
+      "sha256": "1c50fbeac2a9f2934f41ac61acbd1fcf0bd436ff7faeab21e1fc643bfe9ac316",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0025/data.py"
+    },
+    {
+      "sha256": "f40d5dd9b117dd44e16ae8af05f8767cd77961bb08b512fb9067d3ee4e7d3c6e",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py"
+    },
+    {
+      "sha256": "0b9303c5a2a9df8785e2a574cd79fb0da23c6fefc0865a6ac28da13696f5675d",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/claim_telemetry.jsonl",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0027/claim_telemetry.jsonl"
+    },
+    {
+      "sha256": "165376cb5fac132c01a3029f82467acf1987dc8947716005b2505dd2c672f1f6",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/claim_telemetry_summary.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0028/claim_telemetry_summary.json"
+    },
+    {
+      "sha256": "20ea7d9c0907a344bc447cd0c45b56be91e80893436fba1654b680187c54e928",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/normalized_events.jsonl",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0029/normalized_events.jsonl"
+    },
+    {
+      "sha256": "078936c20e8ba683bfa31a2f8f36ae0c94d97e9f02ce1d0e4d5a4857d6a2a390",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/run.json",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0030/run.json"
+    },
+    {
+      "sha256": "d035caaf064ac0cb1ba09efc346de70a5249b91b4819a9b0f59fd5a33a546118",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/stderr.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0031/stderr.log"
+    },
+    {
+      "sha256": "ac67937cb99864feccfef7a7f1377698a0f4ddc09c35c8817863702e58136bc8",
+      "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/stdout.log",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0032/stdout.log"
+    },
+    {
+      "sha256": "c7f1c3bf8ef9907829c0907802266455f9693ac8c04944a439756a9765a3ebc5",
+      "source_path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v8/oracle/s2_claims.md",
+      "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0033/s2_claims.md"
+    }
+  ],
+  "expected_model_id": "claude-opus-5",
+  "formal_packet_binding": {
+    "condition": "codex_gpt55",
+    "inline_manifest_sha256": "f363b68ce49523fd74a4673b46c178b12b8989d79cc959aabac936ca878406a4",
+    "input_manifest_sha256": "3af4d1893571a939ade87f8b5276e1ca2313fab159678ee36740bc377dd7e295",
+    "materialization_audit_sha256": "6a0b79ca11dd0816981b56b310da77ba737191f3049394350538306bdb16c231",
+    "materialized_judge_payload_sha256": "0296282f6ef7ca8d9037fc534d3fba2ef5a4d862408fd1a7a80e7161fddc620b",
+    "packet_id": "nrb-s5-v8-diagnostics-v6-preapproval-20260919-r7",
+    "packet_sha256": "f7c812f8af08a7c7450ad13bb77aecf7d3cf09fc72681c31e8e09c0b027e2454",
+    "persisted_provider_audit_sha256": "980461ddcac88b47b2b722c1c5c7614faf651063520bd6a487627e795e62d8cb",
+    "persisted_response_sha256": "0cce6a9008b07e6d3db14bdf79d887c1222015d6c0d106b864c316ef3c42eb78",
+    "run_id": "wp5-native-v8-r1-codex-m1--a001",
+    "wp": "WP5"
+  },
+  "kind": "claude_cli_primary_v6",
+  "model_usage": {
+    "claude-opus-5": {
+      "cacheCreationInputTokens": 59514,
+      "cacheReadInputTokens": 121934,
+      "canonicalModel": "claude-opus-5",
+      "contextWindow": 1000000,
+      "costBasis": "list",
+      "costUSD": 0.9452219999999999,
+      "inputTokens": 8,
+      "maxOutputTokens": 128000,
+      "outputTokens": 11563,
+      "provider": "firstParty",
+      "thinkingTokens": 5130,
+      "webSearchRequests": 0
+    }
+  },
+  "output_token_observation_complete": true,
+  "output_tokens": 11563,
+  "provider_duration_api_ms": 117294,
+  "provider_duration_ms": 118906,
+  "provider_num_turns": 11,
+  "requested_model": "opus",
+  "resolved_model_ids": [
+    "claude-opus-5"
+  ],
+  "response_hash": "a06853bcaf6f96ed0958fe32dae4fcc0edbe98c070785a839b0df7d41a7a7a9d",
+  "security_profile": "restricted_exact_view_read_only_v1",
+  "standard_leaf_materialization": {
+    "normalized_integral_float_ratings": 17,
+    "provider_response_sha256": "0cce6a9008b07e6d3db14bdf79d887c1222015d6c0d106b864c316ef3c42eb78",
+    "reused_leaf_count": 17,
+    "reused_parent_ids": [
+      "module_development",
+      "code_execution"
+    ],
+    "rubric_item_sha256": {
+      "code_execution": "391061797c3e2801fb513968f86d93d1ce47eacf23cf4d5f462f018867161b15",
+      "module_development": "f43112681474a296f6943d1874bb97f30567678f01396cfb1f5d3ea4eb7a84a3"
+    },
+    "source_evaluation_id": "spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913",
+    "source_evaluation_status": "complete",
+    "source_rubric_path": "tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s5_execution_results.json",
+    "source_rubric_sha256": "91209ce56a4694f9d6ff1ae44d1c74133f652e0e15c5354680ccceeed1f0747e",
+    "source_score_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/evaluation/spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913/score.json",
+    "source_score_sha256": "63cd9c35e547d9ee955993d37d2372daf286e9ff86ec60d8f638801c8c3c93b0",
+    "strategy": "reuse_frozen_v7_unchanged_module_code_leaves_v1",
+    "target_rubric_path": "tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v8/rubric/s5_execution_results.json",
+    "target_rubric_sha256": "fe3f5d44c387e38de55d4435b377f7e409aca513a4cecf6e615cba93352034e3"
+  },
+  "stderr": "strict mode: missing type \"array\" for keyword \"maxItems\" at \"#/properties/claim_assessments/items/allOf/0/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"minItems\" at \"#/properties/claim_assessments/items/allOf/1/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"maxItems\" at \"#/properties/claim_assessments/items/allOf/2/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"contains\" at \"#/properties/claim_assessments/items/allOf/3/if/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"contains\" at \"#/properties/claim_assessments/items/allOf/4/if/properties/unmet_reasons\" (strictTypes)\n",
+  "total_cost_usd": "0.9452219999999999"
+}

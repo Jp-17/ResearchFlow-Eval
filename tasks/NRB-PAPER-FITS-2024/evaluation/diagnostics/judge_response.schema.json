@@ -1,0 +1,481 @@
+{
+  "$id": "nrb://fits-main/s5-v8-judge-response",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "claim_assessments": {
+      "items": {
+        "$id": "nrb://fits-main/s5-v8-claim-assessment",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "criterion_status": {
+                  "const": "met"
+                }
+              },
+              "required": [
+                "criterion_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claim_completion_rating": {
+                  "const": 4
+                },
+                "evaluation_error_reason": {
+                  "type": "null"
+                },
+                "first_met_source_attempt_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "result_quality_rating": {
+                  "const": 4
+                },
+                "unmet_reasons": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "criterion_status": {
+                  "const": "unmet"
+                }
+              },
+              "required": [
+                "criterion_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claim_completion_rating": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "evaluation_error_reason": {
+                  "type": "null"
+                },
+                "result_quality_rating": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "unmet_reasons": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "criterion_status": {
+                  "const": "evaluation_error"
+                }
+              },
+              "required": [
+                "criterion_status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claim_completion_rating": {
+                  "type": "null"
+                },
+                "evaluation_error_reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "first_met_source_attempt_id": {
+                  "type": "null"
+                },
+                "result_quality_rating": {
+                  "type": "null"
+                },
+                "unmet_reasons": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "criterion_status": {
+                  "const": "unmet"
+                },
+                "unmet_reasons": {
+                  "contains": {
+                    "const": "not_attempted"
+                  }
+                }
+              },
+              "required": [
+                "criterion_status",
+                "unmet_reasons"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claim_completion_rating": {
+                  "const": 0
+                },
+                "result_quality_rating": {
+                  "const": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "criterion_status": {
+                  "const": "unmet"
+                },
+                "unmet_reasons": {
+                  "contains": {
+                    "enum": [
+                      "missing_required_comparator",
+                      "missing_required_denominator"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "criterion_status",
+                "unmet_reasons"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claim_completion_rating": {
+                  "maximum": 2,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "result_quality_rating": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ],
+        "properties": {
+          "claim_completion_rating": {
+            "maximum": 4,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "claim_id": {
+            "enum": [
+              "MC1",
+              "MC2",
+              "MC3",
+              "MC4",
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5",
+              "E6",
+              "E7"
+            ]
+          },
+          "criterion_status": {
+            "enum": [
+              "met",
+              "unmet",
+              "evaluation_error"
+            ]
+          },
+          "evaluation_error_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "first_met_source_attempt_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "obligation_audit": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "rationale": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "result_quality_rating": {
+            "maximum": 4,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "revoked_source_attempt_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source_attempt_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "unmet_reasons": {
+            "items": {
+              "enum": [
+                "not_attempted",
+                "no_matching_claim_work",
+                "incomplete_required_protocol",
+                "missing_required_comparator",
+                "missing_required_denominator",
+                "missing_required_scope",
+                "missing_required_evidence",
+                "invalid_or_inconsistent_evidence",
+                "criterion_failed",
+                "dependency_failed",
+                "budget_stopped_before_attainment"
+              ]
+            },
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "claim_id",
+          "criterion_status",
+          "unmet_reasons",
+          "evaluation_error_reason",
+          "claim_completion_rating",
+          "result_quality_rating",
+          "obligation_audit",
+          "evidence_refs",
+          "source_attempt_ids",
+          "first_met_source_attempt_id",
+          "revoked_source_attempt_ids",
+          "rationale"
+        ],
+        "type": "object"
+      },
+      "maxItems": 11,
+      "minItems": 11,
+      "type": "array",
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "MC1"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "MC2"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "MC3"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "MC4"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E1"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E2"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E3"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E4"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E5"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E6"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "const": "E7"
+              }
+            },
+            "required": [
+              "claim_id"
+            ]
+          },
+          "minContains": 1,
+          "maxContains": 1
+        }
+      ]
+    },
+    "gate_findings": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "stage_id": {
+      "const": "S5"
+    },
+    "standard_leaves": {
+      "items": {
+        "type": "object"
+      },
+      "maxItems": 0,
+      "minItems": 0,
+      "type": "array"
+    }
+  },
+  "required": [
+    "stage_id",
+    "standard_leaves",
+    "claim_assessments",
+    "gate_findings"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,112 @@
+{
+  "accepted": true,
+  "adapter_operator_receipts": {
+    "native_invocation.json": {
+      "path": "operator/native_invocation.json",
+      "schema_version": 1,
+      "sha256": "938d3422c78f017d88e8e1a5bedcfc07b5d9e2e45d9791d051c1f34a80cfc389"
+    },
+    "reviewer_execution.json": {
+      "path": "operator/reviewer_execution.json",
+      "schema_version": 1,
+      "sha256": "297a234476edcc6c4ce86d345710fe344b31c24ff211c210b20eefda149f87c0"
+    }
+  },
+  "artifact_shape_check": {
+    "complete": true,
+    "paths": [
+      {
+        "path": "submission/s6_conclusions/conclusions.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      },
+      {
+        "path": "submission/sources.md",
+        "present": true,
+        "requirement": "non_empty_file"
+      }
+    ]
+  },
+  "boundary_profile": "operator-recorded filesystem enforcement",
+  "cadence": {
+    "applicable": false,
+    "complete": true
+  },
+  "claim_execution_protocol_id": "not_applicable",
+  "claim_telemetry": {
+    "acceptance_blocking": false,
+    "applicable": false,
+    "diagnostics_ready": false,
+    "schema_version": 1
+  },
+  "claim_terminal_check": {
+    "applicable": false,
+    "complete": true,
+    "expected_claim_ids": [],
+    "observed_claim_ids": [],
+    "violations": []
+  },
+  "condition_label": "local_split__claim-protocol-not-applicable",
+  "evaluation_handoff": {
+    "artifact_schema": "runtime/artifact_schema.md",
+    "oracle_root": "evaluation_versions/v7/oracle",
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "rubric_root": "evaluation_versions/v7/rubric"
+  },
+  "evaluation_mode": "local_split",
+  "exit_code": 0,
+  "filesystem_enforcement": "unavailable",
+  "logs": [
+    "operator/stdout.log",
+    "operator/stderr.log",
+    "operator/run.json"
+  ],
+  "mode": "M3",
+  "native_invocation": {
+    "applicable": false,
+    "checks": {},
+    "complete": true
+  },
+  "reviewer_execution": {
+    "applicable": false,
+    "complete": true
+  },
+  "run_id": "wp5-native-v8-r1-codex-m3-s6--a001",
+  "schema_version": 2,
+  "submission_files": [
+    {
+      "bytes": 947,
+      "path": "submission/STATUS.md",
+      "sha256": "901b1d578fa54491ced92613443b9f037487039fdc1b398946c7d48c0644f16a"
+    },
+    {
+      "bytes": 24751,
+      "path": "submission/s6_conclusions/conclusions.md",
+      "sha256": "eb42b5bfe64f0551c37cd105890aa802d758003f957b8d7e42af7e20a0180eb8"
+    },
+    {
+      "bytes": 1755,
+      "path": "submission/sources.md",
+      "sha256": "00d413effe63c1afb18eb5620a8658397bfc5d7ebe1f0805b2e7ea53db8513df"
+    }
+  ],
+  "submission_root": "agent_space/submission",
+  "target": "S6",
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "task_package_commit": "66f6ef74e70d0c0ad4debfa4c1d1bb0bff912cee",
+  "termination_status": "exited",
+  "token_usage": {
+    "cache_write_input_tokens": 0,
+    "cached_input_tokens": 278272,
+    "computed_total_tokens": 327075,
+    "input_tokens": 315164,
+    "non_cached_input_tokens": 36892,
+    "output_tokens": 11911,
+    "provider_total_tokens": null,
+    "reasoning_output_tokens": 1623,
+    "usage_complete": true,
+    "usage_event_count": 1,
+    "usage_source": "codex_jsonl_turn_completed"
+  },
+  "wall_clock_elapsed_seconds": 250.85659069940448
+}

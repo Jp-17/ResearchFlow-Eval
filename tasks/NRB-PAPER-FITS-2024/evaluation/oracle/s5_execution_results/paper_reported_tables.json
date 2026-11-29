@@ -1,0 +1,3629 @@
+{
+  "evidence_kind": "paper-reported",
+  "local_execution": false,
+  "source_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/701251e1db4a2e4dd2ef23f5265d5936-Paper-Conference.pdf",
+  "source_sha256": "8f48dfdbb2bc4462a9c178f0eab16ed33fd1ccc51a8d3dd16232e1167588bee0",
+  "tables": {
+    "T1": {
+      "locator": "PDF p.7 Table 1",
+      "rows": [
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.385",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.413",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.440",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.456",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.274",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.338",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.367",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.391",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.292",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.330",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.365",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.419",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.163",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.219",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.276",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.368",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.384",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.443",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.446",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.504",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.282",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.350",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.414",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.588",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.301",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.335",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.371",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.426",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.171",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.237",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.294",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.426",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.375",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.427",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.459",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.484",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.340",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.433",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.508",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.480",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.362",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.393",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.442",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.483",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.189",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.256",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.326",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.437",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.384",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.436",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.491",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.521",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.340",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.402",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.452",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.462",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.338",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.374",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.410",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.478",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.187",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.249",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.321",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.408",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.372",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.404",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.427",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.424",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.271",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.331",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.354",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.377",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.303",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.337",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.366",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.415",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.162",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.216",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.268",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.348",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "0.003",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "0.009",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "0.013",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh1",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.032",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "0.003",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "0.007",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "0.013",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.014",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "-0.011",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "-0.007",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "-0.001",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm1",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.004",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "0.001",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "0.003",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "0.008",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "ETTm2",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.020",
+          "metric": "IMP"
+        }
+      ]
+    },
+    "T2": {
+      "locator": "PDF p.7 Table 2",
+      "rows": [
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.151",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.195",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.249",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.321",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.129",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.149",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.166",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.210",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "PatchTST",
+          "value": "0.366",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "PatchTST",
+          "value": "0.388",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "PatchTST",
+          "value": "0.398",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "PatchTST",
+          "value": "0.457",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.174",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.217",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.262",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.332",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.140",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.153",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.169",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.204",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "DLinear",
+          "value": "0.413",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "DLinear",
+          "value": "0.423",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "DLinear",
+          "value": "0.437",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "DLinear",
+          "value": "0.466",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.246",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.292",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.378",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.447",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.188",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.197",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.212",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.244",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "FEDformer",
+          "value": "0.573",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "FEDformer",
+          "value": "0.611",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "FEDformer",
+          "value": "0.621",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "FEDformer",
+          "value": "0.630",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.172",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.219",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.280",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.365",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.168",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.184",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.198",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.220",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "TimesNet",
+          "value": "0.593",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "TimesNet",
+          "value": "0.617",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "TimesNet",
+          "value": "0.629",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "TimesNet",
+          "value": "0.640",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.143",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.186",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.236",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.307",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.134",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.149",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.165",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.203",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "FITS",
+          "value": "0.385",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "FITS",
+          "value": "0.397",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "FITS",
+          "value": "0.410",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "FITS",
+          "value": "0.448",
+          "metric": "MSE"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "STD",
+          "value": "0.000",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "STD",
+          "value": "0.001",
+          "metric": "STD"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "0.008",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "0.009",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "0.013",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Weather",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.014",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "-0.005",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "0.000",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "0.001",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Electricity",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.001",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 96,
+          "series": "IMP",
+          "value": "-0.019",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 192,
+          "series": "IMP",
+          "value": "-0.009",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 336,
+          "series": "IMP",
+          "value": "-0.012",
+          "metric": "IMP"
+        },
+        {
+          "dataset": "Traffic",
+          "horizon": 720,
+          "series": "IMP",
+          "value": "0.009",
+          "metric": "IMP"
+        }
+      ]
+    },
+    "T3": {
+      "locator": "PDF p.7 Table 3",
+      "conditions": {
+        "dataset": "Electricity",
+        "lookback": 96,
+        "horizon": 720,
+        "hardware_details": "not fully reported in main text"
+      },
+      "rows": [
+        {
+          "model": "TimesNet",
+          "parameters": "301.7M",
+          "MACs": "1226.49G",
+          "inference_ms": null,
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "Pyraformer",
+          "parameters": "241.4M",
+          "MACs": "0.80G",
+          "inference_ms": "3.4",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "Informer",
+          "parameters": "14.38M",
+          "MACs": "3.93G",
+          "inference_ms": "49.3",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "Autoformer",
+          "parameters": "14.91M",
+          "MACs": "4.41G",
+          "inference_ms": "164.1",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "FiLM",
+          "parameters": "14.91M",
+          "MACs": "5.97G",
+          "inference_ms": "123.0",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "FEDformer",
+          "parameters": "20.68M",
+          "MACs": "4.41G",
+          "inference_ms": "40.5",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "PatchTST",
+          "parameters": "1.5M",
+          "MACs": "5.07G",
+          "inference_ms": "3.3",
+          "cpu_inference_ms": null
+        },
+        {
+          "model": "DLinear",
+          "parameters": "139.7K",
+          "MACs": "40M",
+          "inference_ms": "0.4",
+          "cpu_inference_ms": "3.05"
+        },
+        {
+          "model": "FITS",
+          "parameters": "4.5K–10K",
+          "MACs": "1.6M–8.9M",
+          "inference_ms": "0.6",
+          "cpu_inference_ms": "2.55"
+        }
+      ]
+    },
+    "T4": {
+      "locator": "PDF p.8 Table 4",
+      "rows": [
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.293889"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.291371"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.290314"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.288107"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.279141"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.276635"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.275600"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.274817"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.293242"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.291333"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.289803"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.287171"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.278128"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.275723"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.273972"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.273567"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.292438"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.290559"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.288541"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.286174"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.277293"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.274494"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.272384"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.272031"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.292387"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.290369"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.288530"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.285527"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.276594"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.274042"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.272085"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.271719"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.292517"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.290466"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.287814"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.285384"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.275930"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.273883"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.271312"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.271028"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.379401"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.377047"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.361995"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.359322"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.337767"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.336419"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.334493"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.334621"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.379080"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.376874"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.360790"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.358059"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.337391"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.335736"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.333573"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.333758"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.378816"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.376472"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.360524"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.357973"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.336085"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.334531"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.332310"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.332475"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.378529"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.376429"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.360234"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.357533"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.336286"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.334475"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.332122"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.332281"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.378581"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.376481"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.360049"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.357478"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.335526"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.333846"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.331421"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.331667"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.419131"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.417096"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.391167"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.388905"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.360300"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.359665"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.356390"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.356319"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.419264"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.416645"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.389740"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.387614"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.359802"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.359291"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.355825"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.355972"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.419237"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.416085"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.389790"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.387815"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.358774"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.358096"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.354695"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.354880"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.418985"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.416009"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.388972"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.387115"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.358652"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.358093"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.354805"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.354794"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.418359"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.416369"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.388943"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.387183"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.358011"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.357432"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.354055"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.354205"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.420888"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.418226"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.405711"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.404412"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.387592"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.386235"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.379710"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.380367"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.420441"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.418290"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.404405"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.403520"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.386570"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.385907"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.379501"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.380132"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.420404"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.417756"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.404631"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.403425"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.386556"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.384828"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.378209"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.378890"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.419888"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.417725"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.403562"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.402755"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.385489"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.384758"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.378227"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.378810"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "F",
+          "MSE": "0.419376"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 90,
+          "supervision": "B+F",
+          "MSE": "0.417854"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "F",
+          "MSE": "0.403643"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 180,
+          "supervision": "B+F",
+          "MSE": "0.402616"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "F",
+          "MSE": "0.384709"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 360,
+          "supervision": "B+F",
+          "MSE": "0.383960"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "F",
+          "MSE": "0.377463"
+        },
+        {
+          "dataset": "ETTh2",
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 720,
+          "supervision": "B+F",
+          "MSE": "0.378101"
+        }
+      ]
+    },
+    "T5": {
+      "locator": "PDF p.8 Table 5",
+      "datasets": [
+        "ETTh1",
+        "ETTh2"
+      ],
+      "rows": [
+        {
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 90,
+          "parameters": 703
+        },
+        {
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 180,
+          "parameters": 1053
+        },
+        {
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 360,
+          "parameters": 2279
+        },
+        {
+          "horizon": 96,
+          "harmonic": 2,
+          "lookback": 720,
+          "parameters": 5913
+        },
+        {
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 90,
+          "parameters": 1035
+        },
+        {
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 180,
+          "parameters": 1820
+        },
+        {
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 360,
+          "parameters": 4307
+        },
+        {
+          "horizon": 96,
+          "harmonic": 3,
+          "lookback": 720,
+          "parameters": 12064
+        },
+        {
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 90,
+          "parameters": 1431
+        },
+        {
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 180,
+          "parameters": 2752
+        },
+        {
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 360,
+          "parameters": 6975
+        },
+        {
+          "horizon": 96,
+          "harmonic": 4,
+          "lookback": 720,
+          "parameters": 20385
+        },
+        {
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 90,
+          "parameters": 1922
+        },
+        {
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 180,
+          "parameters": 3876
+        },
+        {
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 360,
+          "parameters": 10374
+        },
+        {
+          "horizon": 96,
+          "harmonic": 5,
+          "lookback": 720,
+          "parameters": 31042
+        },
+        {
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 90,
+          "parameters": 2450
+        },
+        {
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 180,
+          "parameters": 5192
+        },
+        {
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 360,
+          "parameters": 14338
+        },
+        {
+          "horizon": 96,
+          "harmonic": 6,
+          "lookback": 720,
+          "parameters": 43734
+        },
+        {
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 90,
+          "parameters": 1064
+        },
+        {
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 180,
+          "parameters": 1431
+        },
+        {
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 360,
+          "parameters": 2752
+        },
+        {
+          "horizon": 192,
+          "harmonic": 2,
+          "lookback": 720,
+          "parameters": 6643
+        },
+        {
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 90,
+          "parameters": 1564
+        },
+        {
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 180,
+          "parameters": 2450
+        },
+        {
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 360,
+          "parameters": 5192
+        },
+        {
+          "horizon": 192,
+          "harmonic": 3,
+          "lookback": 720,
+          "parameters": 13520
+        },
+        {
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 90,
+          "parameters": 2187
+        },
+        {
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 180,
+          "parameters": 3698
+        },
+        {
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 360,
+          "parameters": 8475
+        },
+        {
+          "horizon": 192,
+          "harmonic": 4,
+          "lookback": 720,
+          "parameters": 22815
+        },
+        {
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 90,
+          "parameters": 2914
+        },
+        {
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 180,
+          "parameters": 5253
+        },
+        {
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 360,
+          "parameters": 12558
+        },
+        {
+          "horizon": 192,
+          "harmonic": 5,
+          "lookback": 720,
+          "parameters": 34694
+        },
+        {
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 90,
+          "parameters": 3710
+        },
+        {
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 180,
+          "parameters": 7021
+        },
+        {
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 360,
+          "parameters": 17334
+        },
+        {
+          "horizon": 192,
+          "harmonic": 6,
+          "lookback": 720,
+          "parameters": 48856
+        },
+        {
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 90,
+          "parameters": 1615
+        },
+        {
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 180,
+          "parameters": 1998
+        },
+        {
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 360,
+          "parameters": 3483
+        },
+        {
+          "horizon": 336,
+          "harmonic": 2,
+          "lookback": 720,
+          "parameters": 7665
+        },
+        {
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 90,
+          "parameters": 2392
+        },
+        {
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 180,
+          "parameters": 3395
+        },
+        {
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 360,
+          "parameters": 6608
+        },
+        {
+          "horizon": 336,
+          "harmonic": 3,
+          "lookback": 720,
+          "parameters": 15704
+        },
+        {
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 90,
+          "parameters": 3321
+        },
+        {
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 180,
+          "parameters": 5160
+        },
+        {
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 360,
+          "parameters": 10725
+        },
+        {
+          "horizon": 336,
+          "harmonic": 4,
+          "lookback": 720,
+          "parameters": 26460
+        },
+        {
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 90,
+          "parameters": 4402
+        },
+        {
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 180,
+          "parameters": 7293
+        },
+        {
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 360,
+          "parameters": 15834
+        },
+        {
+          "horizon": 336,
+          "harmonic": 5,
+          "lookback": 720,
+          "parameters": 40006
+        },
+        {
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 90,
+          "parameters": 5600
+        },
+        {
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 180,
+          "parameters": 9794
+        },
+        {
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 360,
+          "parameters": 21828
+        },
+        {
+          "horizon": 336,
+          "harmonic": 6,
+          "lookback": 720,
+          "parameters": 56539
+        },
+        {
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 90,
+          "parameters": 3078
+        },
+        {
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 180,
+          "parameters": 3510
+        },
+        {
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 360,
+          "parameters": 5418
+        },
+        {
+          "horizon": 720,
+          "harmonic": 2,
+          "lookback": 720,
+          "parameters": 10512
+        },
+        {
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 90,
+          "parameters": 4554
+        },
+        {
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 180,
+          "parameters": 5950
+        },
+        {
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 360,
+          "parameters": 10266
+        },
+        {
+          "horizon": 720,
+          "harmonic": 3,
+          "lookback": 720,
+          "parameters": 21424
+        },
+        {
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 90,
+          "parameters": 6318
+        },
+        {
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 180,
+          "parameters": 9030
+        },
+        {
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 360,
+          "parameters": 16650
+        },
+        {
+          "horizon": 720,
+          "harmonic": 4,
+          "lookback": 720,
+          "parameters": 36180
+        },
+        {
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 90,
+          "parameters": 8370
+        },
+        {
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 180,
+          "parameters": 12750
+        },
+        {
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 360,
+          "parameters": 24570
+        },
+        {
+          "horizon": 720,
+          "harmonic": 5,
+          "lookback": 720,
+          "parameters": 54780
+        },
+        {
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 90,
+          "parameters": 10710
+        },
+        {
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 180,
+          "parameters": 17110
+        },
+        {
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 360,
+          "parameters": 34026
+        },
+        {
+          "horizon": 720,
+          "harmonic": 6,
+          "lookback": 720,
+          "parameters": 77224
+        }
+      ]
+    },
+    "T6": {
+      "locator": "PDF p.9 Table 6",
+      "rows": [
+        {
+          "dataset": "SMD",
+          "series": "FITS",
+          "value": "99.95",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "TimesNet",
+          "value": "85.81",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "Anomaly Transformer",
+          "value": "92.33",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "THOC",
+          "value": "84.99",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "OmniAnomaly",
+          "value": "85.22",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "Stationary Transformer",
+          "value": "84.72",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "DGHL",
+          "value": null,
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "OCSVM",
+          "value": "56.19",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "IForest",
+          "value": "53.64",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "LightTS",
+          "value": "82.53",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "DLinear",
+          "value": "77.1",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMD",
+          "series": "IMP",
+          "value": "7.62",
+          "metric": "IMP_percentage_points"
+        },
+        {
+          "dataset": "PSM",
+          "series": "FITS",
+          "value": "93.96",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "TimesNet",
+          "value": "97.47",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "Anomaly Transformer",
+          "value": "97.89",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "THOC",
+          "value": "98.54",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "OmniAnomaly",
+          "value": "80.83",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "Stationary Transformer",
+          "value": "97.29",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "DGHL",
+          "value": null,
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "OCSVM",
+          "value": "70.67",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "IForest",
+          "value": "83.48",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "LightTS",
+          "value": "97.15",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "DLinear",
+          "value": "93.55",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "PSM",
+          "series": "IMP",
+          "value": "-3.93",
+          "metric": "IMP_percentage_points"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "FITS",
+          "value": "98.9",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "TimesNet",
+          "value": "91.74",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "Anomaly Transformer",
+          "value": "94.07",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "THOC",
+          "value": "85.13",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "OmniAnomaly",
+          "value": "82.83",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "Stationary Transformer",
+          "value": "79.88",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "DGHL",
+          "value": "87.47",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "OCSVM",
+          "value": "47.23",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "IForest",
+          "value": "47.02",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "LightTS",
+          "value": "93.33",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "DLinear",
+          "value": "87.52",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SWaT",
+          "series": "IMP",
+          "value": "4.83",
+          "metric": "IMP_percentage_points"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "FITS",
+          "value": "70.74",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "TimesNet",
+          "value": "71.52",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "Anomaly Transformer",
+          "value": "96.69",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "THOC",
+          "value": "90.68",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "OmniAnomaly",
+          "value": "86.92",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "Stationary Transformer",
+          "value": "71.09",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "DGHL",
+          "value": "96.38",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "OCSVM",
+          "value": "56.34",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "IForest",
+          "value": "55.53",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "LightTS",
+          "value": "69.21",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "DLinear",
+          "value": "69.26",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "SMAP",
+          "series": "IMP",
+          "value": "-25.95",
+          "metric": "IMP_percentage_points"
+        },
+        {
+          "dataset": "MSL",
+          "series": "FITS",
+          "value": "78.12",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "TimesNet",
+          "value": "85.15",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "Anomaly Transformer",
+          "value": "93.59",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "THOC",
+          "value": "89.69",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "OmniAnomaly",
+          "value": "87.67",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "Stationary Transformer",
+          "value": "77.5",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "DGHL",
+          "value": "94.08",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "OCSVM",
+          "value": "70.82",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "IForest",
+          "value": "66.45",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "LightTS",
+          "value": "78.95",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "DLinear",
+          "value": "84.88",
+          "metric": "F1_percent"
+        },
+        {
+          "dataset": "MSL",
+          "series": "IMP",
+          "value": "-15.96",
+          "metric": "IMP_percentage_points"
+        }
+      ]
+    }
+  },
+  "figure3": {
+    "locator": "PDF p.5 Figure 3",
+    "dataset": "ETTh1",
+    "channel": "OT",
+    "segment": "1500–1980, length 480; exact index convention requires review",
+    "period": 24,
+    "base_frequency_index": 20,
+    "rows": [
+      {
+        "cutoff": null,
+        "MSE": "0.0000"
+      },
+      {
+        "cutoff": 120,
+        "MSE": "0.0727"
+      },
+      {
+        "cutoff": 60,
+        "MSE": "0.1660"
+      },
+      {
+        "cutoff": 40,
+        "MSE": "0.4296"
+      }
+    ]
+  }
+}

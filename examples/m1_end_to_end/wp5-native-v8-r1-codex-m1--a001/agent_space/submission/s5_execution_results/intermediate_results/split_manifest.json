@@ -1,0 +1,272 @@
+{
+  "data_root_alias": "<DATA_ROOT>/NRB-PAPER-001",
+  "datasets": {
+    "H1": {
+      "source_files_sorted": [
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250101T111740.nwb",
+          "session_id": "19250101T111740"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250101T112404.nwb",
+          "session_id": "19250101T112404"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250108T110520.nwb",
+          "session_id": "19250108T110520"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250108T111022.nwb",
+          "session_id": "19250108T111022"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250108T111455.nwb",
+          "session_id": "19250108T111455"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250113T120811.nwb",
+          "session_id": "19250113T120811"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250113T121303.nwb",
+          "session_id": "19250113T121303"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250115T110633.nwb",
+          "session_id": "19250115T110633"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250115T111328.nwb",
+          "session_id": "19250115T111328"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250119T113543.nwb",
+          "session_id": "19250119T113543"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250119T114045.nwb",
+          "session_id": "19250119T114045"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250120T115044.nwb",
+          "session_id": "19250120T115044"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250120T115537.nwb",
+          "session_id": "19250120T115537"
+        }
+      ],
+      "split": {
+        "test": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250113T121303.nwb",
+            "session_id": "19250113T121303",
+            "sha256": "29d01954747e028dc8b91f82ece28ef11b95a1a33ab3a57e55eb5f967706419f",
+            "size_bytes": 5567825
+          }
+        ],
+        "train": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250119T114045.nwb",
+            "session_id": "19250119T114045",
+            "sha256": "a9548924522750f6217409a9797b37389d22c9a0fe3ef145b87343192ff7d6ac",
+            "size_bytes": 5997093
+          },
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250115T110633.nwb",
+            "session_id": "19250115T110633",
+            "sha256": "ed0760aaa946e42f8ad812d3aef7f5faf66b21b5f2804aa77574c7f7ee853451",
+            "size_bytes": 5944811
+          },
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250115T111328.nwb",
+            "session_id": "19250115T111328",
+            "sha256": "022956ab01c8cb645e19327ba3457f2a065b30dd402bb4541e51c684d6a46e20",
+            "size_bytes": 6858862
+          },
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250120T115044.nwb",
+            "session_id": "19250120T115044",
+            "sha256": "34e0f0d229942516aec6148d2deaf0bbeabda3d10b86cd889fedf0563366c084",
+            "size_bytes": 6725140
+          }
+        ],
+        "validation": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000954/sub-HumanPitt-held-in-calib/sub-HumanPitt-held-in-calib_ses-19250119T113543.nwb",
+            "session_id": "19250119T113543",
+            "sha256": "f176ad4e1221843a94b67f87e0676bbcb83b7b1f5e49a58b2ae1d85b30e445d6",
+            "size_bytes": 6153697
+          }
+        ]
+      },
+      "split_counts": {
+        "test": 1,
+        "train": 4,
+        "validation": 1
+      }
+    },
+    "M1": {
+      "source_files_sorted": [
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+          "session_id": "20120924"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+          "session_id": "20120926"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+          "session_id": "20120927"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+          "session_id": "20120928"
+        }
+      ],
+      "split": {
+        "test": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120924_behavior+ecephys.nwb",
+            "session_id": "20120924",
+            "sha256": "63ee25782c62ff2275dcfbdcaa56552ec4c26fcde00f5a74e5be54785b5c25eb",
+            "size_bytes": 73077382
+          }
+        ],
+        "train": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120926_behavior+ecephys.nwb",
+            "session_id": "20120926",
+            "sha256": "9c72512308194b93cc19b51733514eb9721152ffe4dd357ee93aabd4be5caa91",
+            "size_bytes": 80268327
+          },
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120927_behavior+ecephys.nwb",
+            "session_id": "20120927",
+            "sha256": "2d2fdc9be5ccb7a47969894ff1da43a994da11bfff298353f94d489c4af37b3a",
+            "size_bytes": 78481526
+          }
+        ],
+        "validation": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000941/sub-MonkeyL-held-in-calib/sub-MonkeyL-held-in-calib_ses-20120928_behavior+ecephys.nwb",
+            "session_id": "20120928",
+            "sha256": "96e7f078c6acb89b802b6241a36b9c9e2d04df82c180a63354fd3f7e74357254",
+            "size_bytes": 68337100
+          }
+        ]
+      },
+      "split_counts": {
+        "test": 1,
+        "train": 2,
+        "validation": 1
+      }
+    },
+    "M2": {
+      "source_files_sorted": [
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run1_behavior+ecephys.nwb",
+          "session_id": "2020-10-19-Run1"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+          "session_id": "2020-10-19-Run2"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+          "session_id": "2020-10-20-Run1"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+          "session_id": "2020-10-20-Run2"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+          "session_id": "2020-10-27-Run1"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run2_behavior+ecephys.nwb",
+          "session_id": "2020-10-27-Run2"
+        },
+        {
+          "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+          "session_id": "2020-10-28-Run1"
+        }
+      ],
+      "split": {
+        "test": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+            "session_id": "2020-10-20-Run1",
+            "sha256": "757cf61bdbbdad4faaf363a7c6fc570ee3b7815bfa0359cad35cab4447f2fb49",
+            "size_bytes": 1879943059
+          }
+        ],
+        "train": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+            "session_id": "2020-10-28-Run1",
+            "sha256": "45a41f15110a8c950f2439cddfa0c207179cfa97d1035c7b1776d2b3dba1c601",
+            "size_bytes": 2137463302
+          },
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+            "session_id": "2020-10-27-Run1",
+            "sha256": "f7a8e1288bf1fa225ba8cde85f969d6e5547d937fbb69f531580bec9c8c4f1e0",
+            "size_bytes": 1470730520
+          }
+        ],
+        "validation": [
+          {
+            "calibration_trial_ids": [],
+            "calibration_window_ids": [],
+            "path": "<DATA_ROOT>/NRB-PAPER-001/000953/sub-MonkeyN-held-in-calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+            "session_id": "2020-10-19-Run2",
+            "sha256": "fdacf9f9cc55c5b778e5f7ae6c8014520cde038ef6f0dedb5e95ce2c51b0c677",
+            "size_bytes": 2407211257
+          }
+        ]
+      },
+      "split_counts": {
+        "test": 1,
+        "train": 2,
+        "validation": 1
+      }
+    }
+  },
+  "evaluation_mode": "local_split",
+  "label_access_policy": {
+    "calibration": "neural_activity_only",
+    "private_evaluation": "not_used",
+    "train_behavior": "allowed_for_training",
+    "validation_test_behavior": "metrics_and_diagnostics_only"
+  },
+  "seed": 20260824
+}

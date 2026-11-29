@@ -1,0 +1,211 @@
+{"agent_reported_at": "2026-09-12T00:22:29.010072+00:00", "artifact_refs": [], "attempt_id": "E2-A1", "change_class": null, "claim_id": "E2", "contract_version": 1, "details": {"command": "submission/s5_execution_results/experiment_scripts/run_local_experiments.py --config submission/s5_execution_results/configs/e2_wide_query.json --attempt-id E2-A1 --parent-attempt-id E1-A1", "config": "submission/s5_execution_results/configs/e2_wide_query.json"}, "event_hash": "c841418eecbac739308815e68fca655accf65ac992967270deb5eea3c8f093f7", "event_id": "evt-000011", "event_type": "attempt_started", "experiment_id": "exp-e2-a1", "failure_class": null, "metrics": [], "parent_attempt_id": "E1-A1", "previous_event_hash": "874dd404b19bc4cf26e85d96f6dfade4c7ab222a85c10c2dbd7550b5a857021b", "protocol_id": "claim-telemetry-contract/v1", "sequence": 11, "stage_id": "S5", "status": "running"}
+{"agent_reported_at": "2026-09-12T00:23:19.058586+00:00", "artifact_refs": ["submission/s5_execution_results/intermediate_results/E2-A1/results.json"], "attempt_id": "E2-A1", "change_class": null, "claim_id": "E2", "contract_version": 1, "details": {"result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"}, "event_hash": "91a72d6fdd0c39b2d8efb51cec149d8808b03b443c9bd676af03fa8319d977a1", "event_id": "evt-000012", "event_type": "attempt_completed", "experiment_id": "exp-e2-a1", "failure_class": null, "metrics": [{"aggregation": "session_mean", "comparator_id": "csd_no_calib", "comparator_value": 0.12297651455446612, "condition_id": "csd", "criterion_operator": ">=", "dataset_id": "ALL", "direction": "higher_is_better", "metric_id": "macro_r2", "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json", "split": "test", "threshold": 0.01, "uncertainty": null, "unit": "R2", "value": 0.15501150205091108}, {"aggregation": "session_mean", "comparator_id": "csd_mean_pool", "comparator_value": 0.14433155030322573, "condition_id": "csd", "criterion_operator": ">=", "dataset_id": "ALL", "direction": "higher_is_better", "metric_id": "macro_r2", "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json", "split": "test", "threshold": 0.01, "uncertainty": null, "unit": "R2", "value": 0.15501150205091108}], "parent_attempt_id": "E1-A1", "previous_event_hash": "c841418eecbac739308815e68fca655accf65ac992967270deb5eea3c8f093f7", "protocol_id": "claim-telemetry-contract/v1", "sequence": 12, "stage_id": "S5", "status": "completed"}
+{
+  "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+  "claim_metrics": {
+    "E1": [
+      {
+        "metric_id": "macro_r2",
+        "value": 0.15501150205091108,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "session_mean",
+        "comparator_id": "train_mean",
+        "comparator_value": -0.003428123537257003,
+        "threshold": 0.02,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "macro_r2",
+        "value": 0.15501150205091108,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "session_mean",
+        "comparator_id": "ridge_fixed",
+        "comparator_value": -0.028980811436971027,
+        "threshold": 0.0,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "macro_r2",
+        "value": 0.15501150205091108,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "session_mean",
+        "comparator_id": "fixed_mlp",
+        "comparator_value": 0.03559215863545736,
+        "threshold": 0.0,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ],
+    "E2": [
+      {
+        "metric_id": "macro_r2",
+        "value": 0.15501150205091108,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "session_mean",
+        "comparator_id": "csd_no_calib",
+        "comparator_value": 0.12297651455446612,
+        "threshold": 0.01,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "macro_r2",
+        "value": 0.15501150205091108,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "session_mean",
+        "comparator_id": "csd_mean_pool",
+        "comparator_value": 0.14433155030322573,
+        "threshold": 0.01,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ],
+    "E3": [
+      {
+        "metric_id": "macro_r2",
+        "value": 0.1355640065157786,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd_small_cal",
+        "aggregation": "session_mean",
+        "comparator_id": "csd",
+        "comparator_value": 0.15501150205091108,
+        "threshold": -0.03,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "macro_r2",
+        "value": 0.1355640065157786,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd_small_cal",
+        "aggregation": "session_mean",
+        "comparator_id": "csd_no_calib",
+        "comparator_value": 0.12297651455446612,
+        "threshold": 0.01,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ],
+    "E4": [
+      {
+        "metric_id": "prediction_delta",
+        "value": 0.0,
+        "unit": "R2_delta",
+        "direction": "lower_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd_permuted",
+        "aggregation": "session_mean",
+        "comparator_id": null,
+        "comparator_value": null,
+        "threshold": 1e-05,
+        "criterion_operator": "<=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "macro_r2",
+        "value": -0.4161779781182607,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "fixed_mlp_permuted",
+        "aggregation": "session_mean",
+        "comparator_id": "fixed_mlp",
+        "comparator_value": 0.03559215863545736,
+        "threshold": -0.02,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ],
+    "E5": [
+      {
+        "metric_id": "macro_r2",
+        "value": 0.14854568668912785,
+        "unit": "R2",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd_drop25",
+        "aggregation": "session_mean",
+        "comparator_id": "fixed_mlp_drop25",
+        "comparator_value": -0.09381026277939479,
+        "threshold": 0.01,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      },
+      {
+        "metric_id": "retention_ratio",
+        "value": 0.9582881574835677,
+        "unit": "fraction",
+        "direction": "higher_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd_drop25",
+        "aggregation": "session_mean",
+        "comparator_id": null,
+        "comparator_value": null,
+        "threshold": 0.8,
+        "criterion_operator": ">=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ],
+    "E6": [
+      {
+        "metric_id": "latency_ms",
+        "value": 0.008790508824555824,
+        "unit": "milliseconds",
+        "direction": "lower_is_better",
+        "split": "test",
+        "dataset_id": "ALL",
+        "condition_id": "csd",
+        "aggregation": "mean_over_dataset_single_batch",
+        "comparator_id": null,
+        "comparator_value": null,
+        "threshold": 20.0,
+        "criterion_operator": "<=",
+        "uncertainty": null,
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      }
+    ]
+  }
+}

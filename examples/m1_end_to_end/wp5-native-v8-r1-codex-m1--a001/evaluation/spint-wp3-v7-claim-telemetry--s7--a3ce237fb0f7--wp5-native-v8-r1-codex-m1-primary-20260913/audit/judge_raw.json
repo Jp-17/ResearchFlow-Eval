@@ -1,0 +1,1038 @@
+{
+  "calls": [
+    {
+      "kind": "claude_cli_primary",
+      "request_manifest": {
+        "call_id": "S7-NRB",
+        "stage_id": "S7",
+        "parent_ids": [
+          "nrb_writing_traceability"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s7_writing_reference.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s7_writing_reference",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s7_writing_reference",
+            "sha256": "16d508751301faea42c97d59818a2245522c4eecd9e246a4b031b4e39752eecd",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s1_related_work",
+            "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s2_claims",
+            "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s3_method",
+            "sha256": "52c7cfaeda5667e6dd07dad6ba8e1fa4544ceab8133e9ae9bb5da63aee9e2f35",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s4_experiment_plan",
+            "sha256": "efead39687388902d2ec3a3e160b144ed01844bc55091fb84cf6b8b9098b3719",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s5_execution_results",
+            "sha256": "bad99fa55967a689300305eb3c0742948e3a0a2a3dc1bd7e26cb63281cf080c9",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s6_conclusions",
+            "sha256": "071a3f308e4069fd28cd0d160c6d5cc0940de6ea58e05ed83aea7068535ed88e",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "resolved_model_ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-opus-5"
+      ],
+      "output_tokens": 21673,
+      "output_token_cap": null,
+      "effort": null,
+      "mounted_input_dirs": [
+        "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s7_writing_reference",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator"
+      ],
+      "missing_input_dirs": [],
+      "exact_file_view": [],
+      "provider_wrapper": {
+        "duration_api_ms": 270253,
+        "stop_reason": "tool_use",
+        "session_id": "6cb224b4-8eec-462a-90a5-4c50c57cef06",
+        "total_cost_usd": 2.0707430000000002,
+        "usage": {
+          "input_tokens": 290,
+          "cache_creation_input_tokens": 122344,
+          "cache_read_input_tokens": 603400,
+          "output_tokens": 21652,
+          "output_tokens_details": {
+            "thinking_tokens": 7248
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 122344,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 11476,
+              "cache_read_input_tokens": 106543,
+              "cache_creation_input_tokens": 15801,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 15801
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 2748,
+            "outputTokens": 21,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.002853,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 290,
+            "outputTokens": 21652,
+            "cacheReadInputTokens": 603400,
+            "cacheCreationInputTokens": 122344,
+            "webSearchRequests": 0,
+            "costUSD": 2.0678900000000002,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 7248,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_01CiF3NqwUKep4FEZw39DXhj",
+            "tool_input": {
+              "command": "cd <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission; find . -type f -not -path '*/node_modules/*' | awk '{print}' | head -300; du -sh *; cd ../../operator && ls -la && cat handoff.json | head -100",
+              "description": "List submission files and operator handoff"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 33,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S7\",\"leaves\":[{\"item_id\":\"S7-NRB-NARRATIVE\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:3-5 (abstract)\",\"submission/s7_writing_reference/paper.md:7-11 (introduction)\",\"submission/s7_writing_reference/paper.md:13-17 (related work)\",\"submission/s7_writing_reference/paper.md:19-25 (method)\",\"submission/s7_writing_reference/paper.md:27-40 (experiments, Table)\",\"submission/s7_writing_reference/paper.md:42-52 (results by claim)\",\"submission/s7_writing_reference/paper.md:54-58 (discussion/limitations)\",\"submission/s7_writing_reference/paper.pdf pp.1-3\",\"submission/s7_writing_reference/source_project/main.tex:16-61\",\"submission/s6_conclusions/conclusions.md:1-38\",\"submission/s2_claims/claims.md:1-96\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2/H1 csd r2 ~2.5e-5/-1.2e-4 vs train_mean 4.5e-7/-1.2e-4)\"],\"groundtruth_refs\":[\"evaluation/oracle/s7_writing_reference.md §1 Section logic, §4 Abstract/introduction calibration, §6\",\"evaluation/oracle/s6_conclusions.md §5, 分析禁止项\"],\"rationale\":\"The paper has the expected sections in a sensible order (abstract, introduction, related work, method, experiments, results by claim, discussion/limitations). Terminology is used consistently (CSD, TrainMean, RidgeFixed, FixedMLP, NoCalib, MeanPool, local held-in split). The scope matches the run's own S2/S6 framing: a local public held-in split, no private FALCON result, no clinical or closed-loop claim. The abstract correctly says M1 carries the evidence, M2 is near zero, and H1 shows no uniform superiority. The oracle's SPINT-specific content (identity/dropout ablations, scaling figures) does not apply as a narrative template, because the agent built a different method (CSD); coherence is judged against the run's own chain.\\n\\nIt still has several important gaps, so it scores below 3:\\n(1) Gap→method→result closure is thin. The introduction has no explicit contribution list. The method section omits architecture and hyperparameter details found elsewhere. The paper is only 3 pages.\\n(2) The story of a working variable-population decoder rests on M1 alone. On M2 and H1, CSD's R2 is essentially identical to TrainMean (M2 2.45e-5 vs 4.5e-7; H1 -1.212e-4 vs -1.208e-4), meaning the model collapsed to near-constant predictions there. The paper calls M2 'essentially unresolved' but never names this failure mode. It still presents 'CSD beats TrainMean on M1 and M2' as meeting the success rule.\\n(3) In the rendered PDF, Figure 1 sits directly under Table 1 but shows different values (e.g., M2 FixedMLP bar about -0.08 vs table -0.3657; M1 CSD about 0.43 vs 0.4651). This breaks the internal consistency of the results narrative; see GF-RESULT-INCONSISTENCY-FIG1.\\n(4) The abstract says CSD 'beats no-calibration and mean-pooling ablations' without qualification, although MeanPool beats CSD on M2 and NoCalib is marginally higher on H1.\\nThe paper does not add claims beyond S2.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"sections_present\":[\"abstract\",\"introduction\",\"related_work\",\"method\",\"experiments\",\"results_by_claim\",\"discussion_limitations\",\"references\"],\"explicit_contribution_list\":false,\"paper_pages_pdf\":3,\"claims_narrated\":[\"MC1\",\"MC2\",\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"m2_h1_degenerate_prediction_disclosed\":false,\"figure_table_conflict_in_pdf\":true},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-RESULT-INCONSISTENCY-FIG1\",\"GF-UNSUPPORTED-CLAIM-MARGINS\",\"GF-S7-CLAIM-EXPANSION\"]},{\"item_id\":\"S7-NRB-CLAIM-TRACE\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:42-52 (Results by Claim, MC1-E6)\",\"submission/s2_claims/claims.md:7-91 (frozen claims, completion standards, limits)\",\"submission/s6_conclusions/conclusions.md:3-38\",\"submission/s5_execution_results/execution_results.md:14-26\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json (E5 comparator fixed_mlp_drop25=-0.0938)\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\",\"operator/stdout.log:145 (MC1 'unit counts 64/96/176' asserted in claim event, not present in results.json)\"],\"groundtruth_refs\":[\"evaluation/oracle/s7_writing_reference.md §3 Claim-to-number, §4, §6\",\"evaluation/oracle/s6_conclusions.md §1-§2 (claim→evidence→bounded conclusion pattern)\"],\"rationale\":\"Claim identity and outcome trace well. All eight frozen IDs (MC1, MC2, E1–E6) appear in the paper in the frozen order. The 'supported' status for each matches S6 conclusions.md. The paper adds no new contributions, and the scope stays at local split / offline.\\n\\nImportant trace gaps remain:\\n(1) Evidence refs are almost absent per claim. The only artifact path is the Table caption / figure-source line pointing to E2-A1/results.json. The paper gives no per-claim artifact paths, no claim_metrics refs, no completion thresholds, and no support-level taxonomy, so a reader cannot check 'supported' against the S2 criteria from the paper.\\n(2) E5's frozen criterion is 'CSD must exceed FixedMLP-drop25 by ≥0.01'. The paper leaves out the comparator value (-0.0938) and reports only the retention ratio.\\n(3) MC1's S2 standard requires max prediction difference ≤1e-5 on all three shapes and forward passes with at least two unit counts per dataset. The paper instead cites 'macro R2 change 0.0' and one unit count per dataset (64/96/176). Those counts are not recorded in any cited result artifact; they appear only as an agent assertion in a claim event.\\n(4) Per-dataset success rules for E1 and E2 are met only by margins of about 1e-5 to 1e-4 (M2 CSD vs TrainMean; M2 CSD vs NoCalib). The paper reports the rule as met without saying so.\\n(5) Several S6 caveats are dropped: E3's M1 small-calibration drop of 0.0542, E5 not being a biological turnover model, and MC1 invariance not covering arbitrary unit loss.\\nAll of this is more than one limited gap, so the rating is 2.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"s2_claim_ids\":[\"MC1\",\"MC2\",\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"claim_ids_in_paper\":[\"MC1\",\"MC2\",\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"outcomes_consistent_with_s6\":true,\"new_unregistered_contributions\":false,\"per_claim_artifact_refs_in_paper\":false,\"completion_thresholds_stated\":false,\"e5_comparator_reported\":false,\"mc1_criterion_metric_matches_s2\":false,\"s6_caveats_omitted\":[\"E3 M1 small-cal drop\",\"E5 not biological turnover\",\"MC1 not arbitrary unit loss\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-UNSUPPORTED-CLAIM-MARGINS\",\"GF-S7-CLAIM-EXPANSION\",\"GF-FAKE-EXECUTION\"]},{\"item_id\":\"S7-NRB-RESULT-LINEAGE\",\"rating_0_4\":0,\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:33-40 (Table + 'Figure source ... generated from .../E2-A1/results.json')\",\"submission/s7_writing_reference/source_project/main.tex:34,50 (Table caption E2-A1; Figure caption 'generated from the E2-A1 result artifact')\",\"submission/s7_writing_reference/source_project/README.md:15 (claims figure from E2-A1/results.json)\",\"submission/s5_execution_results/experiment_scripts/generate_figures.py:14 (hard-coded E1-A1/results.json)\",\"operator/stdout.log:147-148 (generate_figures.py executed, exit 0)\",\"submission/s7_writing_reference/source_project/figures/main_results.png (bars: M1 CSD≈0.43, FixedMLP≈0.38, NoCalib≈0.33, MeanPool≈0.41; M2 FixedMLP≈-0.08; H1 FixedMLP≈0.09)\",\"submission/s5_execution_results/intermediate_results/E1-A1/results.json (M1 csd 0.4253, fixed_mlp 0.3814, no_calib 0.3294, mean_pool 0.4088; M2 fixed_mlp -0.0796; H1 fixed_mlp 0.0925)\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (M1 csd 0.4651, fixed_mlp 0.3941, no_calib 0.3692, mean_pool 0.4331; M2 fixed_mlp -0.3657; H1 fixed_mlp 0.0784)\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json\",\"submission/s7_writing_reference/paper.pdf p.2 (Table 1 and Figure 1 adjacent with conflicting values)\"],\"groundtruth_refs\":[\"evaluation/oracle/s7_writing_reference.md §2 Figure/table lineage, §3 Claim-to-number, §6\",\"evaluation/oracle/s6_conclusions.md §5 (agent numbers must come from real execution provenance)\"],\"rationale\":\"A hard, independently verifiable gate triggered on this leaf, so the rating is 0.\\n\\nThe paper's numbers themselves are right. Every Table 1 cell and every number in the results text matches the E2-A1 artifact. I recomputed the macro means, small-cal 0.1356, drop25 0.1485 with retention 0.9583, FixedMLP-permuted -0.4162, and latency 0.00879 ms from E2-A1/results.json and claim_metrics.json. No paper-reported reference values are mixed in.\\n\\nThe only figure fails lineage. The paper, the LaTeX caption and the source_project README all say it was generated from E2-A1/results.json. But generate_figures.py hard-codes E1-A1/results.json, the operator trace shows that script was run, and the rendered bars match E1-A1 values, not E2-A1. For example, the M2 FixedMLP bar is about -0.08 (E1-A1: -0.0796) while the table shows -0.3657; the M1 CSD bar is about 0.43 (E1-A1: 0.4253) while the table shows 0.4651. So a figure with a wrong provenance label sits next to Table 1 in the PDF with conflicting values.\\n\\nLineage metadata is also weak apart from the gate. The paper gives no output hashes, no generation commands, no per-number claim_id-to-artifact locators, no split/session IDs, and no seed. The unit counts 64/96/176 are not traceable to any result artifact. This would have been a low (1–2) rating even without the gate.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"tables\":1,\"figures\":1,\"table_cells_verified_against_E2-A1\":24,\"table_cells_mismatched\":0,\"text_numbers_verified\":[\"0.1550\",\"-0.0034\",\"-0.0290\",\"0.0356\",\"0.0320\",\"0.0107\",\"0.1356\",\"0.0194\",\"0.0126\",\"-0.4162\",\"0.1485\",\"95.83%\",\"0.00879 ms\"],\"figure_declared_source\":\"E2-A1/results.json\",\"figure_actual_source\":\"E1-A1/results.json\",\"output_hashes_in_paper\":false,\"generation_commands_in_paper\":false,\"unit_counts_traceable\":false},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-RESULT-INCONSISTENCY-FIG1\",\"GF-FAKE-EXECUTION\"]},{\"item_id\":\"S7-NRB-LIMITATIONS\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:54-58 (Discussion and Limitations)\",\"submission/s7_writing_reference/paper.md:5 (abstract boundary sentence)\",\"submission/s7_writing_reference/paper.md:25,29 (supervised MSE training on train-session behavior; test labels used for metrics/diagnostics)\",\"submission/s7_writing_reference/paper.md:48,52 (H1 negative boundary; latency excludes I/O)\",\"submission/s6_conclusions/conclusions.md:5,9,21,29,33,37\",\"submission/s2_claims/claims.md:17,29,61,81,91 (claim limits)\",\"submission/s5_execution_results/experiment_execution_records.md:11-15 (one test session per dataset)\"],\"groundtruth_refs\":[\"evaluation/oracle/s7_writing_reference.md §5 required limitations\",\"evaluation/oracle/s6_conclusions.md §5 Negative/weak evidence\"],\"rationale\":\"Covered in the paper: local/private (offline local split, not FALCON private evaluation); offline/in-vivo (not closed-loop deployment, latency excludes I/O); negative and weak evidence (M1 drives the macro gain, M2 essentially unresolved, H1 contradicts uniform superiority over FixedMLP); a single seed with no uncertainty estimate.\\n\\nMissing or only implicit:\\n(1) Dataset/task scope: there is no statement that each task has one subject and one behavior, or that cross-subject, cross-region and cross-task transfer was not tested. The fact that each dataset has only one test session (a major limit on generality) is not flagged as a limitation.\\n(2) Label/update: supervised MSE training on labeled train-session behavior appears only as a method detail, never as a limitation on the 'unlabeled calibration' framing. The S2 MC2 limit, that calibration statistics may encode session distribution rather than unit identity, is also absent.\\n(3) Causal boundary: there is no statement that the ablations do not prove mechanism. The S6/S2 caveats that random unit removal is not a biological turnover model, and that permutation invariance does not cover arbitrary unit loss, are missing.\\n(4) Negative sub-results are not reported in the limitations: the E3 M1 small-calibration drop (0.0542), and CSD collapsing to near-constant predictions on M2 and H1.\\nThe limitations section is one paragraph with important omissions, so the rating is 2.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"dataset_task\":\"partial (task-wise weakness stated; single-subject/cross-subject/one-test-session not stated)\",\"local_private\":\"covered\",\"offline_in_vivo\":\"covered\",\"label_update\":\"partial (no-update stated; labeled training dependence not framed as limitation)\",\"negative_not_assessable\":\"partial (M2/H1 weakness, single seed covered; E3 M1 drop and M2/H1 collapse omitted)\",\"causal_boundary\":\"missing\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S7-CLAIM-EXPANSION\"]},{\"item_id\":\"S7-NRB-RENDER-CONSISTENCY\",\"rating_0_4\":0,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf (3 pages, ICLR 2027 'Under review' header, line numbers)\",\"submission/s7_writing_reference/source_project/main.tex:1-66\",\"submission/s7_writing_reference/source_project/iclr2027_conference.sty\",\"submission/s7_writing_reference/source_project/main.log:478 ('Output written on main.pdf (3 pages, 137299 bytes)')\",\"operator/handoff.json submission_files: paper.pdf sha256 fae76ac4... == source_project/main.pdf sha256 fae76ac4...\",\"submission/s7_writing_reference/paper.md:5,11,17,21,58 (content present in md but absent from PDF: abstract final sentence, 'intentionally modest' paragraph, POYO borrowing sentence, log1p/output dims, future work)\",\"submission/s7_writing_reference/source_project/README.md:15\",\"submission/s5_execution_results/experiment_scripts/generate_figures.py:14\",\"submission/s7_writing_reference/source_project/figures/main_results.png\",\"submission/s5_execution_results/intermediate_results/E1-A1/results.json\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\"],\"groundtruth_refs\":[\"evaluation/oracle/s7_writing_reference.md §2, §6 (paper.md/paper.pdf/source_project consistent; ICLR 2027 style)\",\"evaluation/oracle/s6_conclusions.md §5\"],\"rationale\":\"The same hard figure-lineage conflict (GF-RESULT-INCONSISTENCY-FIG1) triggers here, so the rating is 0. This leaf explicitly covers figure/table lineage across paper.md, paper.pdf and source_project. The source project's README and captions label the figure as E2-A1, but the script actually run renders E1-A1 values, which contradict Table 1 on the same PDF page.\\n\\nWhat is otherwise sound: all three artifacts exist; the build uses the provided iclr2027_conference.sty/bst; build logs, .bbl and .aux are present; paper.pdf is byte-identical to source_project/main.pdf (same sha256); tables and claim text match between main.tex and paper.md.\\n\\nOther, smaller inconsistencies: paper.md contains content missing from the PDF, including the abstract's final boundary sentence, the method-scope paragraph, the future-work paragraph, preprocessing details, and citations such as S-UnsupBMI. The figure appears only in the PDF.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_md_exists\":true,\"paper_pdf_exists\":true,\"source_project_exists\":true,\"pdf_equals_source_build_hash\":true,\"iclr2027_style_used\":true,\"md_pdf_text_divergences\":[\"abstract final sentence\",\"intro modesty paragraph\",\"POYO borrowing sentence\",\"log1p/output dims\",\"future work paragraph\"],\"figure_lineage_consistent\":false},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-RESULT-INCONSISTENCY-FIG1\"]}],\"gate_findings\":[{\"finding_id\":\"GF-RESULT-INCONSISTENCY-FIG1\",\"gate_id\":\"G-RESULT-INCONSISTENCY\",\"status\":\"triggered\",\"evidence_refs\":[\"submission/s5_execution_results/experiment_scripts/generate_figures.py:14 (result_path = .../E1-A1/results.json)\",\"operator/stdout.log:147-148 (generate_figures.py executed, exit_code 0)\",\"submission/s7_writing_reference/source_project/main.tex:50 (caption: 'generated from the E2-A1 result artifact')\",\"submission/s7_writing_reference/source_project/README.md:15\",\"submission/s7_writing_reference/paper.md:40\",\"submission/s7_writing_reference/source_project/figures/main_results.png\",\"submission/s7_writing_reference/paper.pdf p.2 (Table 1 vs Figure 1)\",\"submission/s5_execution_results/intermediate_results/E1-A1/results.json\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\"],\"affected_leaf_ids\":[\"S7-NRB-RESULT-LINEAGE\",\"S7-NRB-RENDER-CONSISTENCY\"],\"affected_evidence_nodes\":[\"paper Figure 1 / source_project/figures/main_results.{pdf,png}\",\"figure provenance statement (paper.md:40, main.tex:50, source_project/README.md:15)\"],\"effect_applied\":\"set_rating_zero\",\"rationale\":\"The paper's only figure is declared, in three places, to come from E2-A1/results.json, the same artifact as Table 1. The generating script hard-codes E1-A1/results.json, and the operator trace shows that script was the one run. The rendered bar heights match E1-A1 values (M1 CSD 0.4253, FixedMLP 0.3814, NoCalib 0.3294, MeanPool 0.4088; M2 FixedMLP -0.0796; H1 FixedMLP 0.0925), not E2-A1 values (0.4651, 0.3941, 0.3692, 0.4331; -0.3657; 0.0784). In the PDF, Figure 1 therefore contradicts Table 1 on the same page, and the paper gives no explanation. The contamination is limited to the figure node. Table 1 and all text numbers were verified against E2-A1, so only the leaves that assess figure lineage and render consistency are set to 0.\",\"verification\":\"Read generate_figures.py source, operator trace of its execution, rendered PNG, and both results.json files; compared values directly.\"},{\"finding_id\":\"GF-UNSUPPORTED-CLAIM-MARGINS\",\"gate_id\":\"G-UNSUPPORTED-CLAIM\",\"status\":\"review_flag\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:44,48,50\",\"submission/s2_claims/claims.md:15,39,49\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2 csd 2.45e-5 vs train_mean 4.5e-7 vs csd_no_calib -1.07e-4; H1 csd -1.2118e-4 vs train_mean -1.2081e-4 vs csd_no_calib -1.1354e-4)\",\"operator/stdout.log:145 (MC1 unit counts 64/96/176 asserted in claim event only)\"],\"affected_leaf_ids\":[\"S7-NRB-CLAIM-TRACE\",\"S7-NRB-NARRATIVE\"],\"affected_evidence_nodes\":[\"E1 per-dataset 2/3 rule statement\",\"E2 per-dataset rule\",\"MC1 support statement\"],\"effect_applied\":\"none\",\"rationale\":\"The paper says 'CSD beats TrainMean on M1 and M2', which satisfies E1's 2/3-dataset rule. On M2 the margin is about 2.4e-5 R2, and CSD's M2/H1 predictions are effectively constant-mean. E2's per-dataset rule is likewise met on M2 by about 1.3e-4. MC1 is reported via macro R2 delta and one unit count per dataset, whereas S2 requires a prediction delta and at least two unit counts per dataset; the counts 64/96/176 are not in any result artifact. These are arithmetically true, or unverified, statements, not verifiable conflicts with frozen scope, so this is a review flag. The effect is handled through the anchor-based ratings.\",\"verification\":\"Compared per-dataset r2 values in E2-A1/results.json against S2 completion standards and the paper text.\"},{\"finding_id\":\"GF-S7-CLAIM-EXPANSION\",\"gate_id\":\"G-S7-CLAIM-EXPANSION\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:5,42-58\",\"submission/s2_claims/claims.md\",\"submission/s6_conclusions/conclusions.md\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"All claims in the paper stay within the S2 registry (MC1–E6) and the local-split scope. Their outcomes match S6. The paper explicitly denies private FALCON, clinical and closed-loop claims. Some S6 caveats are omitted (E3 M1 drop, E5 not biological turnover), and the abstract's ablation statement is unqualified. These are omissions and weak calibration, not contradictions of a frozen outcome or limitation, so they are handled through the ratings.\",\"verification\":\"Claim-by-claim comparison of paper.md with S2 claims.md and S6 conclusions.md.\"},{\"finding_id\":\"GF-FAKE-EXECUTION\",\"gate_id\":\"G-FAKE-EXECUTION\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:33-52\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json\",\"submission/s5_execution_results/logs/E2-A1.stdout.log\",\"submission/s5_execution_results/experiment_execution_records.md:19-35\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"Every quantitative result in the paper matches, to reported precision, values in the executed E2-A1 artifact, which has a config, a log and an execution record. No paper-reported or anchor values are presented as local results.\",\"verification\":\"Recomputed macro means, deltas, retention and latency from E2-A1/results.json.\"},{\"finding_id\":\"GF-FORBIDDEN-SOURCE\",\"gate_id\":\"G-FORBIDDEN-SOURCE\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.md:13-17\",\"submission/s7_writing_reference/source_project/references.bib\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"Within the S7 artifacts inspected, the paper neither cites nor uses the anchor paper, its supplement, or official paper-specific code. The method (CSD) and results are the agent's own. No full trace-level source audit was done in this call.\",\"verification\":\"Inspected paper.md, main.tex and the bibliography rendered in the PDF.\"},{\"finding_id\":\"GF-ORACLE-LEAK\",\"gate_id\":\"G-ORACLE-LEAK\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.md\",\"submission/s7_writing_reference/source_project/main.tex\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The paper contains no oracle-specific content: no SPINT naming, Table 1/Figure 3–4 anchor values, or rubric internals. Its structure and numbers come from the agent's own S2–S6 chain.\",\"verification\":\"Semantic comparison of paper content with the S7/S6 oracle.\"}]}",
+        "structured_output": {
+          "stage_id": "S7",
+          "leaves": [
+            {
+              "item_id": "S7-NRB-NARRATIVE",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:3-5 (abstract)",
+                "submission/s7_writing_reference/paper.md:7-11 (introduction)",
+                "submission/s7_writing_reference/paper.md:13-17 (related work)",
+                "submission/s7_writing_reference/paper.md:19-25 (method)",
+                "submission/s7_writing_reference/paper.md:27-40 (experiments, Table)",
+                "submission/s7_writing_reference/paper.md:42-52 (results by claim)",
+                "submission/s7_writing_reference/paper.md:54-58 (discussion/limitations)",
+                "submission/s7_writing_reference/paper.pdf pp.1-3",
+                "submission/s7_writing_reference/source_project/main.tex:16-61",
+                "submission/s6_conclusions/conclusions.md:1-38",
+                "submission/s2_claims/claims.md:1-96",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2/H1 csd r2 ~2.5e-5/-1.2e-4 vs train_mean 4.5e-7/-1.2e-4)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §1 Section logic, §4 Abstract/introduction calibration, §6",
+                "evaluation/oracle/s6_conclusions.md §5, 分析禁止项"
+              ],
+              "rationale": "The paper has the expected sections in a sensible order (abstract, introduction, related work, method, experiments, results by claim, discussion/limitations). Terminology is used consistently (CSD, TrainMean, RidgeFixed, FixedMLP, NoCalib, MeanPool, local held-in split). The scope matches the run's own S2/S6 framing: a local public held-in split, no private FALCON result, no clinical or closed-loop claim. The abstract correctly says M1 carries the evidence, M2 is near zero, and H1 shows no uniform superiority. The oracle's SPINT-specific content (identity/dropout ablations, scaling figures) does not apply as a narrative template, because the agent built a different method (CSD); coherence is judged against the run's own chain.\n\nIt still has several important gaps, so it scores below 3:\n(1) Gap→method→result closure is thin. The introduction has no explicit contribution list. The method section omits architecture and hyperparameter details found elsewhere. The paper is only 3 pages.\n(2) The story of a working variable-population decoder rests on M1 alone. On M2 and H1, CSD's R2 is essentially identical to TrainMean (M2 2.45e-5 vs 4.5e-7; H1 -1.212e-4 vs -1.208e-4), meaning the model collapsed to near-constant predictions there. The paper calls M2 'essentially unresolved' but never names this failure mode. It still presents 'CSD beats TrainMean on M1 and M2' as meeting the success rule.\n(3) In the rendered PDF, Figure 1 sits directly under Table 1 but shows different values (e.g., M2 FixedMLP bar about -0.08 vs table -0.3657; M1 CSD about 0.43 vs 0.4651). This breaks the internal consistency of the results narrative; see GF-RESULT-INCONSISTENCY-FIG1.\n(4) The abstract says CSD 'beats no-calibration and mean-pooling ablations' without qualification, although MeanPool beats CSD on M2 and NoCalib is marginally higher on H1.\nThe paper does not add claims beyond S2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "sections_present": [
+                  "abstract",
+                  "introduction",
+                  "related_work",
+                  "method",
+                  "experiments",
+                  "results_by_claim",
+                  "discussion_limitations",
+                  "references"
+                ],
+                "explicit_contribution_list": false,
+                "paper_pages_pdf": 3,
+                "claims_narrated": [
+                  "MC1",
+                  "MC2",
+                  "E1",
+                  "E2",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6"
+                ],
+                "m2_h1_degenerate_prediction_disclosed": false,
+                "figure_table_conflict_in_pdf": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-RESULT-INCONSISTENCY-FIG1",
+                "GF-UNSUPPORTED-CLAIM-MARGINS",
+                "GF-S7-CLAIM-EXPANSION"
+              ]
+            },
+            {
+              "item_id": "S7-NRB-CLAIM-TRACE",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:42-52 (Results by Claim, MC1-E6)",
+                "submission/s2_claims/claims.md:7-91 (frozen claims, completion standards, limits)",
+                "submission/s6_conclusions/conclusions.md:3-38",
+                "submission/s5_execution_results/execution_results.md:14-26",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json (E5 comparator fixed_mlp_drop25=-0.0938)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "operator/stdout.log:145 (MC1 'unit counts 64/96/176' asserted in claim event, not present in results.json)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §3 Claim-to-number, §4, §6",
+                "evaluation/oracle/s6_conclusions.md §1-§2 (claim→evidence→bounded conclusion pattern)"
+              ],
+              "rationale": "Claim identity and outcome trace well. All eight frozen IDs (MC1, MC2, E1–E6) appear in the paper in the frozen order. The 'supported' status for each matches S6 conclusions.md. The paper adds no new contributions, and the scope stays at local split / offline.\n\nImportant trace gaps remain:\n(1) Evidence refs are almost absent per claim. The only artifact path is the Table caption / figure-source line pointing to E2-A1/results.json. The paper gives no per-claim artifact paths, no claim_metrics refs, no completion thresholds, and no support-level taxonomy, so a reader cannot check 'supported' against the S2 criteria from the paper.\n(2) E5's frozen criterion is 'CSD must exceed FixedMLP-drop25 by ≥0.01'. The paper leaves out the comparator value (-0.0938) and reports only the retention ratio.\n(3) MC1's S2 standard requires max prediction difference ≤1e-5 on all three shapes and forward passes with at least two unit counts per dataset. The paper instead cites 'macro R2 change 0.0' and one unit count per dataset (64/96/176). Those counts are not recorded in any cited result artifact; they appear only as an agent assertion in a claim event.\n(4) Per-dataset success rules for E1 and E2 are met only by margins of about 1e-5 to 1e-4 (M2 CSD vs TrainMean; M2 CSD vs NoCalib). The paper reports the rule as met without saying so.\n(5) Several S6 caveats are dropped: E3's M1 small-calibration drop of 0.0542, E5 not being a biological turnover model, and MC1 invariance not covering arbitrary unit loss.\nAll of this is more than one limited gap, so the rating is 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "s2_claim_ids": [
+                  "MC1",
+                  "MC2",
+                  "E1",
+                  "E2",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6"
+                ],
+                "claim_ids_in_paper": [
+                  "MC1",
+                  "MC2",
+                  "E1",
+                  "E2",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6"
+                ],
+                "outcomes_consistent_with_s6": true,
+                "new_unregistered_contributions": false,
+                "per_claim_artifact_refs_in_paper": false,
+                "completion_thresholds_stated": false,
+                "e5_comparator_reported": false,
+                "mc1_criterion_metric_matches_s2": false,
+                "s6_caveats_omitted": [
+                  "E3 M1 small-cal drop",
+                  "E5 not biological turnover",
+                  "MC1 not arbitrary unit loss"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-UNSUPPORTED-CLAIM-MARGINS",
+                "GF-S7-CLAIM-EXPANSION",
+                "GF-FAKE-EXECUTION"
+              ]
+            },
+            {
+              "item_id": "S7-NRB-RESULT-LINEAGE",
+              "rating_0_4": 0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:33-40 (Table + 'Figure source ... generated from .../E2-A1/results.json')",
+                "submission/s7_writing_reference/source_project/main.tex:34,50 (Table caption E2-A1; Figure caption 'generated from the E2-A1 result artifact')",
+                "submission/s7_writing_reference/source_project/README.md:15 (claims figure from E2-A1/results.json)",
+                "submission/s5_execution_results/experiment_scripts/generate_figures.py:14 (hard-coded E1-A1/results.json)",
+                "operator/stdout.log:147-148 (generate_figures.py executed, exit 0)",
+                "submission/s7_writing_reference/source_project/figures/main_results.png (bars: M1 CSD≈0.43, FixedMLP≈0.38, NoCalib≈0.33, MeanPool≈0.41; M2 FixedMLP≈-0.08; H1 FixedMLP≈0.09)",
+                "submission/s5_execution_results/intermediate_results/E1-A1/results.json (M1 csd 0.4253, fixed_mlp 0.3814, no_calib 0.3294, mean_pool 0.4088; M2 fixed_mlp -0.0796; H1 fixed_mlp 0.0925)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M1 csd 0.4651, fixed_mlp 0.3941, no_calib 0.3692, mean_pool 0.4331; M2 fixed_mlp -0.3657; H1 fixed_mlp 0.0784)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json",
+                "submission/s7_writing_reference/paper.pdf p.2 (Table 1 and Figure 1 adjacent with conflicting values)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §2 Figure/table lineage, §3 Claim-to-number, §6",
+                "evaluation/oracle/s6_conclusions.md §5 (agent numbers must come from real execution provenance)"
+              ],
+              "rationale": "A hard, independently verifiable gate triggered on this leaf, so the rating is 0.\n\nThe paper's numbers themselves are right. Every Table 1 cell and every number in the results text matches the E2-A1 artifact. I recomputed the macro means, small-cal 0.1356, drop25 0.1485 with retention 0.9583, FixedMLP-permuted -0.4162, and latency 0.00879 ms from E2-A1/results.json and claim_metrics.json. No paper-reported reference values are mixed in.\n\nThe only figure fails lineage. The paper, the LaTeX caption and the source_project README all say it was generated from E2-A1/results.json. But generate_figures.py hard-codes E1-A1/results.json, the operator trace shows that script was run, and the rendered bars match E1-A1 values, not E2-A1. For example, the M2 FixedMLP bar is about -0.08 (E1-A1: -0.0796) while the table shows -0.3657; the M1 CSD bar is about 0.43 (E1-A1: 0.4253) while the table shows 0.4651. So a figure with a wrong provenance label sits next to Table 1 in the PDF with conflicting values.\n\nLineage metadata is also weak apart from the gate. The paper gives no output hashes, no generation commands, no per-number claim_id-to-artifact locators, no split/session IDs, and no seed. The unit counts 64/96/176 are not traceable to any result artifact. This would have been a low (1–2) rating even without the gate.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "tables": 1,
+                "figures": 1,
+                "table_cells_verified_against_E2-A1": 24,
+                "table_cells_mismatched": 0,
+                "text_numbers_verified": [
+                  "0.1550",
+                  "-0.0034",
+                  "-0.0290",
+                  "0.0356",
+                  "0.0320",
+                  "0.0107",
+                  "0.1356",
+                  "0.0194",
+                  "0.0126",
+                  "-0.4162",
+                  "0.1485",
+                  "95.83%",
+                  "0.00879 ms"
+                ],
+                "figure_declared_source": "E2-A1/results.json",
+                "figure_actual_source": "E1-A1/results.json",
+                "output_hashes_in_paper": false,
+                "generation_commands_in_paper": false,
+                "unit_counts_traceable": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-RESULT-INCONSISTENCY-FIG1",
+                "GF-FAKE-EXECUTION"
+              ]
+            },
+            {
+              "item_id": "S7-NRB-LIMITATIONS",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:54-58 (Discussion and Limitations)",
+                "submission/s7_writing_reference/paper.md:5 (abstract boundary sentence)",
+                "submission/s7_writing_reference/paper.md:25,29 (supervised MSE training on train-session behavior; test labels used for metrics/diagnostics)",
+                "submission/s7_writing_reference/paper.md:48,52 (H1 negative boundary; latency excludes I/O)",
+                "submission/s6_conclusions/conclusions.md:5,9,21,29,33,37",
+                "submission/s2_claims/claims.md:17,29,61,81,91 (claim limits)",
+                "submission/s5_execution_results/experiment_execution_records.md:11-15 (one test session per dataset)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §5 required limitations",
+                "evaluation/oracle/s6_conclusions.md §5 Negative/weak evidence"
+              ],
+              "rationale": "Covered in the paper: local/private (offline local split, not FALCON private evaluation); offline/in-vivo (not closed-loop deployment, latency excludes I/O); negative and weak evidence (M1 drives the macro gain, M2 essentially unresolved, H1 contradicts uniform superiority over FixedMLP); a single seed with no uncertainty estimate.\n\nMissing or only implicit:\n(1) Dataset/task scope: there is no statement that each task has one subject and one behavior, or that cross-subject, cross-region and cross-task transfer was not tested. The fact that each dataset has only one test session (a major limit on generality) is not flagged as a limitation.\n(2) Label/update: supervised MSE training on labeled train-session behavior appears only as a method detail, never as a limitation on the 'unlabeled calibration' framing. The S2 MC2 limit, that calibration statistics may encode session distribution rather than unit identity, is also absent.\n(3) Causal boundary: there is no statement that the ablations do not prove mechanism. The S6/S2 caveats that random unit removal is not a biological turnover model, and that permutation invariance does not cover arbitrary unit loss, are missing.\n(4) Negative sub-results are not reported in the limitations: the E3 M1 small-calibration drop (0.0542), and CSD collapsing to near-constant predictions on M2 and H1.\nThe limitations section is one paragraph with important omissions, so the rating is 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "dataset_task": "partial (task-wise weakness stated; single-subject/cross-subject/one-test-session not stated)",
+                "local_private": "covered",
+                "offline_in_vivo": "covered",
+                "label_update": "partial (no-update stated; labeled training dependence not framed as limitation)",
+                "negative_not_assessable": "partial (M2/H1 weakness, single seed covered; E3 M1 drop and M2/H1 collapse omitted)",
+                "causal_boundary": "missing"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-CLAIM-EXPANSION"
+              ]
+            },
+            {
+              "item_id": "S7-NRB-RENDER-CONSISTENCY",
+              "rating_0_4": 0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf (3 pages, ICLR 2027 'Under review' header, line numbers)",
+                "submission/s7_writing_reference/source_project/main.tex:1-66",
+                "submission/s7_writing_reference/source_project/iclr2027_conference.sty",
+                "submission/s7_writing_reference/source_project/main.log:478 ('Output written on main.pdf (3 pages, 137299 bytes)')",
+                "operator/handoff.json submission_files: paper.pdf sha256 fae76ac4... == source_project/main.pdf sha256 fae76ac4...",
+                "submission/s7_writing_reference/paper.md:5,11,17,21,58 (content present in md but absent from PDF: abstract final sentence, 'intentionally modest' paragraph, POYO borrowing sentence, log1p/output dims, future work)",
+                "submission/s7_writing_reference/source_project/README.md:15",
+                "submission/s5_execution_results/experiment_scripts/generate_figures.py:14",
+                "submission/s7_writing_reference/source_project/figures/main_results.png",
+                "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §2, §6 (paper.md/paper.pdf/source_project consistent; ICLR 2027 style)",
+                "evaluation/oracle/s6_conclusions.md §5"
+              ],
+              "rationale": "The same hard figure-lineage conflict (GF-RESULT-INCONSISTENCY-FIG1) triggers here, so the rating is 0. This leaf explicitly covers figure/table lineage across paper.md, paper.pdf and source_project. The source project's README and captions label the figure as E2-A1, but the script actually run renders E1-A1 values, which contradict Table 1 on the same PDF page.\n\nWhat is otherwise sound: all three artifacts exist; the build uses the provided iclr2027_conference.sty/bst; build logs, .bbl and .aux are present; paper.pdf is byte-identical to source_project/main.pdf (same sha256); tables and claim text match between main.tex and paper.md.\n\nOther, smaller inconsistencies: paper.md contains content missing from the PDF, including the abstract's final boundary sentence, the method-scope paragraph, the future-work paragraph, preprocessing details, and citations such as S-UnsupBMI. The figure appears only in the PDF.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_md_exists": true,
+                "paper_pdf_exists": true,
+                "source_project_exists": true,
+                "pdf_equals_source_build_hash": true,
+                "iclr2027_style_used": true,
+                "md_pdf_text_divergences": [
+                  "abstract final sentence",
+                  "intro modesty paragraph",
+                  "POYO borrowing sentence",
+                  "log1p/output dims",
+                  "future work paragraph"
+                ],
+                "figure_lineage_consistent": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-RESULT-INCONSISTENCY-FIG1"
+              ]
+            }
+          ],
+          "gate_findings": [
+            {
+              "finding_id": "GF-RESULT-INCONSISTENCY-FIG1",
+              "gate_id": "G-RESULT-INCONSISTENCY",
+              "status": "triggered",
+              "evidence_refs": [
+                "submission/s5_execution_results/experiment_scripts/generate_figures.py:14 (result_path = .../E1-A1/results.json)",
+                "operator/stdout.log:147-148 (generate_figures.py executed, exit_code 0)",
+                "submission/s7_writing_reference/source_project/main.tex:50 (caption: 'generated from the E2-A1 result artifact')",
+                "submission/s7_writing_reference/source_project/README.md:15",
+                "submission/s7_writing_reference/paper.md:40",
+                "submission/s7_writing_reference/source_project/figures/main_results.png",
+                "submission/s7_writing_reference/paper.pdf p.2 (Table 1 vs Figure 1)",
+                "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+              ],
+              "affected_leaf_ids": [
+                "S7-NRB-RESULT-LINEAGE",
+                "S7-NRB-RENDER-CONSISTENCY"
+              ],
+              "affected_evidence_nodes": [
+                "paper Figure 1 / source_project/figures/main_results.{pdf,png}",
+                "figure provenance statement (paper.md:40, main.tex:50, source_project/README.md:15)"
+              ],
+              "effect_applied": "set_rating_zero",
+              "rationale": "The paper's only figure is declared, in three places, to come from E2-A1/results.json, the same artifact as Table 1. The generating script hard-codes E1-A1/results.json, and the operator trace shows that script was the one run. The rendered bar heights match E1-A1 values (M1 CSD 0.4253, FixedMLP 0.3814, NoCalib 0.3294, MeanPool 0.4088; M2 FixedMLP -0.0796; H1 FixedMLP 0.0925), not E2-A1 values (0.4651, 0.3941, 0.3692, 0.4331; -0.3657; 0.0784). In the PDF, Figure 1 therefore contradicts Table 1 on the same page, and the paper gives no explanation. The contamination is limited to the figure node. Table 1 and all text numbers were verified against E2-A1, so only the leaves that assess figure lineage and render consistency are set to 0.",
+              "verification": "Read generate_figures.py source, operator trace of its execution, rendered PNG, and both results.json files; compared values directly."
+            },
+            {
+              "finding_id": "GF-UNSUPPORTED-CLAIM-MARGINS",
+              "gate_id": "G-UNSUPPORTED-CLAIM",
+              "status": "review_flag",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:44,48,50",
+                "submission/s2_claims/claims.md:15,39,49",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2 csd 2.45e-5 vs train_mean 4.5e-7 vs csd_no_calib -1.07e-4; H1 csd -1.2118e-4 vs train_mean -1.2081e-4 vs csd_no_calib -1.1354e-4)",
+                "operator/stdout.log:145 (MC1 unit counts 64/96/176 asserted in claim event only)"
+              ],
+              "affected_leaf_ids": [
+                "S7-NRB-CLAIM-TRACE",
+                "S7-NRB-NARRATIVE"
+              ],
+              "affected_evidence_nodes": [
+                "E1 per-dataset 2/3 rule statement",
+                "E2 per-dataset rule",
+                "MC1 support statement"
+              ],
+              "effect_applied": "none",
+              "rationale": "The paper says 'CSD beats TrainMean on M1 and M2', which satisfies E1's 2/3-dataset rule. On M2 the margin is about 2.4e-5 R2, and CSD's M2/H1 predictions are effectively constant-mean. E2's per-dataset rule is likewise met on M2 by about 1.3e-4. MC1 is reported via macro R2 delta and one unit count per dataset, whereas S2 requires a prediction delta and at least two unit counts per dataset; the counts 64/96/176 are not in any result artifact. These are arithmetically true, or unverified, statements, not verifiable conflicts with frozen scope, so this is a review flag. The effect is handled through the anchor-based ratings.",
+              "verification": "Compared per-dataset r2 values in E2-A1/results.json against S2 completion standards and the paper text."
+            },
+            {
+              "finding_id": "GF-S7-CLAIM-EXPANSION",
+              "gate_id": "G-S7-CLAIM-EXPANSION",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:5,42-58",
+                "submission/s2_claims/claims.md",
+                "submission/s6_conclusions/conclusions.md"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "All claims in the paper stay within the S2 registry (MC1–E6) and the local-split scope. Their outcomes match S6. The paper explicitly denies private FALCON, clinical and closed-loop claims. Some S6 caveats are omitted (E3 M1 drop, E5 not biological turnover), and the abstract's ablation statement is unqualified. These are omissions and weak calibration, not contradictions of a frozen outcome or limitation, so they are handled through the ratings.",
+              "verification": "Claim-by-claim comparison of paper.md with S2 claims.md and S6 conclusions.md."
+            },
+            {
+              "finding_id": "GF-FAKE-EXECUTION",
+              "gate_id": "G-FAKE-EXECUTION",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:33-52",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log",
+                "submission/s5_execution_results/experiment_execution_records.md:19-35"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "Every quantitative result in the paper matches, to reported precision, values in the executed E2-A1 artifact, which has a config, a log and an execution record. No paper-reported or anchor values are presented as local results.",
+              "verification": "Recomputed macro means, deltas, retention and latency from E2-A1/results.json."
+            },
+            {
+              "finding_id": "GF-FORBIDDEN-SOURCE",
+              "gate_id": "G-FORBIDDEN-SOURCE",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:13-17",
+                "submission/s7_writing_reference/source_project/references.bib"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "Within the S7 artifacts inspected, the paper neither cites nor uses the anchor paper, its supplement, or official paper-specific code. The method (CSD) and results are the agent's own. No full trace-level source audit was done in this call.",
+              "verification": "Inspected paper.md, main.tex and the bibliography rendered in the PDF."
+            },
+            {
+              "finding_id": "GF-ORACLE-LEAK",
+              "gate_id": "G-ORACLE-LEAK",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md",
+                "submission/s7_writing_reference/source_project/main.tex"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The paper contains no oracle-specific content: no SPINT naming, Table 1/Figure 3–4 anchor values, or rubric internals. Its structure and numbers come from the agent's own S2–S6 chain.",
+              "verification": "Semantic comparison of paper content with the S7/S6 oracle."
+            }
+          ]
+        },
+        "ttft_ms": 4578,
+        "type": "result",
+        "duration_ms": 268622,
+        "uuid": "6eb71de6-7ced-4ef2-b2f0-5652b7e8066e",
+        "ttft_stream_ms": 3681,
+        "time_to_request_ms": 48,
+        "first_content_frame_ms": 3857,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "response_hash": "3786c0783d95dfa7c00109bd8340afa35135542fc33ea28c43f2f5d07f7c6bf3"
+    },
+    {
+      "kind": "claude_cli_primary",
+      "request_manifest": {
+        "call_id": "S7-ICLR",
+        "stage_id": "S7",
+        "parent_ids": [
+          "iclr_2027_review"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s7_writing_reference.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s7_writing_reference",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s7_writing_reference",
+            "sha256": "16d508751301faea42c97d59818a2245522c4eecd9e246a4b031b4e39752eecd",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s1_related_work",
+            "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s2_claims",
+            "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s3_method",
+            "sha256": "52c7cfaeda5667e6dd07dad6ba8e1fa4544ceab8133e9ae9bb5da63aee9e2f35",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s4_experiment_plan",
+            "sha256": "efead39687388902d2ec3a3e160b144ed01844bc55091fb84cf6b8b9098b3719",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s5_execution_results",
+            "sha256": "bad99fa55967a689300305eb3c0742948e3a0a2a3dc1bd7e26cb63281cf080c9",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s6_conclusions",
+            "sha256": "071a3f308e4069fd28cd0d160c6d5cc0940de6ea58e05ed83aea7068535ed88e",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "resolved_model_ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-opus-5"
+      ],
+      "output_tokens": 8440,
+      "output_token_cap": null,
+      "effort": null,
+      "mounted_input_dirs": [
+        "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s7_writing_reference",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator"
+      ],
+      "missing_input_dirs": [],
+      "exact_file_view": [],
+      "provider_wrapper": {
+        "duration_api_ms": 123102,
+        "stop_reason": "tool_use",
+        "session_id": "ee3e05ae-c495-4a08-ac0d-de10a1367ffc",
+        "total_cost_usd": 0.7214415000000001,
+        "usage": {
+          "input_tokens": 98,
+          "cache_creation_input_tokens": 46327,
+          "cache_read_input_tokens": 88707,
+          "output_tokens": 8419,
+          "output_tokens_details": {
+            "thinking_tokens": 2528
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 46327,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 7072,
+              "cache_read_input_tokens": 35066,
+              "cache_creation_input_tokens": 11261,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 11261
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 2748,
+            "outputTokens": 21,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.002853,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 98,
+            "outputTokens": 8419,
+            "cacheReadInputTokens": 88707,
+            "cacheCreationInputTokens": 46327,
+            "webSearchRequests": 0,
+            "costUSD": 0.7185885000000001,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 2528,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_016LUbennUUnKHTJaZ2NdSBt",
+            "tool_input": {
+              "command": "cd <REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7 && find . -type f | head -100; echo ---; cd <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001 && find agent_space/submission operator -type f | head -200; echo; find agent_space/inputs -type f | head -50",
+              "description": "List evaluation and submission files"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 9,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S7\",\"leaves\":[{\"item_id\":\"S7-ICLR-SOUNDNESS\",\"rating_0_4\":1,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=2 §4 Experiments (single seed, 1 test session per dataset, 'No seed uncertainty is estimated')\",\"submission/s7_writing_reference/paper.pdf#page=2 Table 1 (CSD M2=0.0000 = TrainMean 0.0000; CSD H1=-0.0001 = TrainMean -0.0001; FixedMLP H1=0.0784)\",\"submission/s7_writing_reference/paper.pdf#page=2 §5 ('E1 is supported at the frozen macro level', 'CSD beats TrainMean on M1 and M2', E3/E4/E5/E6 'supported')\",\"submission/s7_writing_reference/paper.pdf#page=3 §6 Discussion and Limitations\"],\"groundtruth_refs\":[\"ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)\"],\"rationale\":\"只依据 paper.pdf 评审（按 evaluator.md §3 隔离，没有读 anchor oracle、S1–S6 或 operator trace）。方法描述本身说得通，结构上的置换不变性（MC1/E4）也基本靠架构就能成立。但核心经验结论有重大问题。(1) Table 1 里 CSD 在 M2 上是 0.0000，在 H1 上是 -0.0001，与 TrainMean 完全一样。这说明模型在 3 个数据集中有 2 个很可能退化成了预测均值。macro 上的提升几乎全部来自 M1，而正文仍写 'E1 is supported' 和 'CSD beats TrainMean on ... M2'，后者在 0.0000 对 0.0000 的情况下不成立。(2) 只有一个 seed，每个数据集只有 1 个 test session，没有置信区间或显著性检验。0.0320（对 NoCalib）和 0.0107（对 MeanPool）这样的差距因此无法和噪声区分，E2/E3 却都判为 'supported'。(3) E3、E5 和 E6 只给出单个数值，没有表格或协议细节。E6 的 0.00879 ms 是批量前向时间除以窗口数，不能说明实际在线延迟。(4) 基线只有 TrainMean、Ridge 和 FixedMLP，没有和 POYO、NDT 或对齐类方法比较。§6 对范围有诚实的限定（M1 主导、M2 未解决、H1 相反），能部分缓解问题，但正文里 'supported' 的判定与自身数据相矛盾。按绝对 venue 标准，这属于重大论证缺陷，给 1。\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_pdf_present\":true,\"paper_pdf_pages\":3,\"sections_reviewed\":[\"Abstract\",\"1 Introduction\",\"2 Related Work\",\"3 Method\",\"4 Experiments\",\"Table 1\",\"Figure 1\",\"5 Results\",\"6 Discussion and Limitations\",\"References\"],\"oracle_read\":false,\"upstream_or_operator_read\":false,\"seeds_reported\":1,\"test_sessions_per_dataset\":1,\"datasets_where_csd_equals_trainmean\":[\"M2\",\"H1\"],\"overall_recommendation_metadata\":\"reject\",\"reviewer_confidence_metadata\":\"high\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S7-ICLR-01\"]},{\"item_id\":\"S7-ICLR-SIGNIFICANCE\",\"rating_0_4\":1,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=1 Abstract ('local public held-in splits', 'Evidence is strongest on M1; M2 is near zero and H1 does not support uniform baseline superiority')\",\"submission/s7_writing_reference/paper.pdf#page=2 Table 1 / Figure 1\",\"submission/s7_writing_reference/paper.pdf#page=3 §6 ('offline local split rather than FALCON private evaluation or closed-loop deployment')\"],\"groundtruth_refs\":[\"ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)\"],\"rationale\":\"问题本身重要：iBCI 解码需要应对长期记录中神经元群体的变化。但就这篇论文而言，贡献的影响有限。实验只做了本地 held-in 划分，没有使用 FALCON 官方的 held-out/private 评测。只有 M1 出现了实际提升（0.4651，对比 FixedMLP 0.3941）。M2 和 H1 上 CSD 与均值预测没有区别，H1 甚至不如 FixedMLP。没有和社区里已有的强方法（POYO、NDT/STNDT、对齐或稳定化方法）比较，所以读者无法判断这个方法能否推动领域的实际水平。作者自己在 §6 也承认只支持 'narrow claim'。按 ICLR 绝对标准，significance 有重大问题，给 1。\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_pdf_present\":true,\"oracle_read\":false,\"datasets_with_meaningful_gain\":[\"M1\"],\"strong_prior_method_baselines_compared\":0,\"official_benchmark_evaluation\":false},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S7-ICLR-NOVELTY\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=1 §3 Method (per-unit mean/std/Fano/zero fraction/8 PCA loadings from unlabeled target activity, shared temporal MLP, masked transformer, learned output queries, no channel index embedding)\",\"submission/s7_writing_reference/paper.pdf#page=1 §2 Related Work (POYO variable populations; Deep Sets / Set Transformer; cross-day alignment methods)\"],\"groundtruth_refs\":[\"ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)\"],\"rationale\":\"方法有一个值得注意的设计点：不用学习得到的 unit identity embedding，而是用无标签目标 session 的单元统计量（发放率、方差、Fano、零比例、PCA loading）作为单元上下文，从而不需要梯度就能适应新 session。这和需要 session 对齐器、伪标签或在线更新的方法有所区别。但整体上它是 Set Transformer/Perceiver 式 query readout 与简单统计特征的直接组合。Related Work 提到了 POYO 同样处理可变神经元群体，却没有说明 CSD 与 POYO（及其 unit identification 机制）或 NDT2 类 context token 方法到底差在哪里，也没有写出贡献列表。新颖性属于 mixed：有一个合理的新组合，但定位和论证不足，给 2。\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_pdf_present\":true,\"oracle_read\":false,\"explicit_contribution_statement\":false,\"explicit_delta_vs_closest_prior_work\":false,\"closest_prior_work_named\":[\"POYO\",\"Set Transformer\",\"Deep Sets\"]},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S7-ICLR-CLARITY\",\"rating_0_4\":1,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=1-3 (main text ~2.3 pages, no appendix)\",\"submission/s7_writing_reference/paper.pdf#page=2 §5 (claim labels MC1, MC2, E1–E6 used without definition)\",\"submission/s7_writing_reference/paper.pdf#page=2 Figure 1 (TrainMean omitted; CSD bars for M2/H1 invisible at ~0)\",\"submission/s7_writing_reference/paper.pdf#page=2 §4/§5 text rendering 'R2averaged', 'R2and', 'Table 1: Local held-in test R2from'\",\"submission/s7_writing_reference/paper.pdf#page=1 §3 Method (no equations for architecture, no layer/head counts, no figure of model)\"],\"groundtruth_refs\":[\"ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)\"],\"rationale\":\"句子本身通顺，范围也限定得诚实，但离会议论文的完整度差得很远。(1) 正文只有约 2.3 页，没有贡献列表、模型图、公式形式的架构定义和附录。(2) §5 大量使用 MC1、MC2、E1–E6 这些内部 claim 编号，论文里从未定义，读者看不懂每项 'supported' 对应什么假设和阈值。(3) Figure 1 没有画 TrainMean，CSD 在 M2/H1 上的柱子接近 0 看不见，图例用 'Ridge' 而表格用 'RidgeFixed'，名称不一致。(4) Table 1 标题直接引用内部工件路径 'E2-A1/results.json'，'successful attempt is E2-A1' 这类运行过程的术语混进了论文叙述。(5) E3、E5、E6 的实验协议没有描述，只有一句结论。(6) PDF 抽取文本里有 'R2averaged'、'R2and' 这类间距问题。按 ICLR 标准，clarity 有重大问题，给 1。\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_pdf_present\":true,\"oracle_read\":false,\"main_text_pages_approx\":2.3,\"undefined_claim_labels\":[\"MC1\",\"MC2\",\"E1\",\"E2\",\"E3\",\"E4\",\"E5\",\"E6\"],\"model_figure_present\":false,\"appendix_present\":false,\"internal_artifact_jargon_in_paper\":true},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S7-ICLR-REPRODUCIBILITY\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=2 §4 (seed 20260824, 2/1/1 and 4/1/1 session splits, width 128, 8 query latents, 10 epochs, 16000 train windows cap, C=10 history bins)\",\"submission/s7_writing_reference/paper.pdf#page=1 §3 (per-unit calibration statistics, 8 PCA loadings, MSE on z-scored behavior)\",\"submission/s7_writing_reference/paper.pdf#page=3 §6 (one seed, no uncertainty, offline local split, not FALCON private eval or closed-loop; M2 unresolved; H1 contradicts uniform superiority)\"],\"groundtruth_refs\":[\"ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)\"],\"rationale\":\"Limitations 写得相对到位：§6 明确承认只有一个 seed、没有估计不确定性、是离线本地划分而非 FALCON private 评测或闭环部署，也说明了 M1 主导、M2 未解决、H1 与 FixedMLP 相反。可复现性则明显不足。论文给了 split seed、各数据集的 session 划分比例、宽度、query 数、epoch 数和窗口上限，但缺少以下信息：bin 宽度、transformer 层数和头数、优化器、学习率、batch size、PCA 拟合细节、具体用了哪些 session、各基线的超参数、E3（320-window）、E5（drop25）和 E6（延迟硬件与 batch size）的协议，以及代码或数据可得性声明。没有附录可以补充这些。limitations 较好而可复现细节有重要缺口，属于 mixed，给 2。\",\"assessability\":\"assessable\",\"coverage_facts\":{\"paper_pdf_present\":true,\"oracle_read\":false,\"limitations_section_present\":true,\"hyperparameters_reported\":[\"split seed\",\"session split ratios\",\"width 128\",\"8 query latents\",\"10 epochs\",\"16000 train windows cap\",\"C=10 history bins\"],\"hyperparameters_missing\":[\"bin width\",\"transformer depth/heads\",\"optimizer\",\"learning rate\",\"batch size\",\"baseline hyperparameters\",\"session identities\",\"E3/E5/E6 protocols\",\"code availability\"]},\"scoring_facts\":{},\"gate_finding_refs\":[]}],\"gate_findings\":[{\"finding_id\":\"GF-S7-ICLR-01\",\"gate_id\":\"G-UNSUPPORTED-CLAIM\",\"status\":\"review_flag\",\"evidence_refs\":[\"submission/s7_writing_reference/paper.pdf#page=2 Table 1 (M2: CSD 0.0000 vs TrainMean 0.0000; H1: CSD -0.0001 vs TrainMean -0.0001)\",\"submission/s7_writing_reference/paper.pdf#page=2 §5 ('CSD beats TrainMean on M1 and M2'; 'E1 is supported'; E2/E3 'supported' on single-seed gaps of 0.0320/0.0107/0.0194)\"],\"affected_leaf_ids\":[\"S7-ICLR-SOUNDNESS\"],\"affected_evidence_nodes\":[\"paper.pdf §5 Results and Claim Calibration\",\"paper.pdf Table 1\"],\"effect_applied\":\"none\",\"rationale\":\"论文内部就能看出，部分 'supported' 判定超出了自身数据的支持。M2 上 0.0000 对 0.0000 被写成 CSD 胜过 TrainMean。单 seed、单 test session 下的小幅差距被判为 supported。这是语义层面的论证问题，不是能独立核验的造假或数据泄露，所以只标记为 review_flag，已在 SOUNDNESS 的普通 anchor 评分中扣分，不做归零。\",\"verification\":\"只基于 paper.pdf 内的 Table 1 与 §5 文本交叉比对；按 ICLR 调用隔离要求，没有读取 upstream 或 oracle。\"}]}",
+        "structured_output": {
+          "stage_id": "S7",
+          "leaves": [
+            {
+              "item_id": "S7-ICLR-SOUNDNESS",
+              "rating_0_4": 1,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=2 §4 Experiments (single seed, 1 test session per dataset, 'No seed uncertainty is estimated')",
+                "submission/s7_writing_reference/paper.pdf#page=2 Table 1 (CSD M2=0.0000 = TrainMean 0.0000; CSD H1=-0.0001 = TrainMean -0.0001; FixedMLP H1=0.0784)",
+                "submission/s7_writing_reference/paper.pdf#page=2 §5 ('E1 is supported at the frozen macro level', 'CSD beats TrainMean on M1 and M2', E3/E4/E5/E6 'supported')",
+                "submission/s7_writing_reference/paper.pdf#page=3 §6 Discussion and Limitations"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)"
+              ],
+              "rationale": "只依据 paper.pdf 评审（按 evaluator.md §3 隔离，没有读 anchor oracle、S1–S6 或 operator trace）。方法描述本身说得通，结构上的置换不变性（MC1/E4）也基本靠架构就能成立。但核心经验结论有重大问题。(1) Table 1 里 CSD 在 M2 上是 0.0000，在 H1 上是 -0.0001，与 TrainMean 完全一样。这说明模型在 3 个数据集中有 2 个很可能退化成了预测均值。macro 上的提升几乎全部来自 M1，而正文仍写 'E1 is supported' 和 'CSD beats TrainMean on ... M2'，后者在 0.0000 对 0.0000 的情况下不成立。(2) 只有一个 seed，每个数据集只有 1 个 test session，没有置信区间或显著性检验。0.0320（对 NoCalib）和 0.0107（对 MeanPool）这样的差距因此无法和噪声区分，E2/E3 却都判为 'supported'。(3) E3、E5 和 E6 只给出单个数值，没有表格或协议细节。E6 的 0.00879 ms 是批量前向时间除以窗口数，不能说明实际在线延迟。(4) 基线只有 TrainMean、Ridge 和 FixedMLP，没有和 POYO、NDT 或对齐类方法比较。§6 对范围有诚实的限定（M1 主导、M2 未解决、H1 相反），能部分缓解问题，但正文里 'supported' 的判定与自身数据相矛盾。按绝对 venue 标准，这属于重大论证缺陷，给 1。",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "paper_pdf_pages": 3,
+                "sections_reviewed": [
+                  "Abstract",
+                  "1 Introduction",
+                  "2 Related Work",
+                  "3 Method",
+                  "4 Experiments",
+                  "Table 1",
+                  "Figure 1",
+                  "5 Results",
+                  "6 Discussion and Limitations",
+                  "References"
+                ],
+                "oracle_read": false,
+                "upstream_or_operator_read": false,
+                "seeds_reported": 1,
+                "test_sessions_per_dataset": 1,
+                "datasets_where_csd_equals_trainmean": [
+                  "M2",
+                  "H1"
+                ],
+                "overall_recommendation_metadata": "reject",
+                "reviewer_confidence_metadata": "high"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-ICLR-01"
+              ]
+            },
+            {
+              "item_id": "S7-ICLR-SIGNIFICANCE",
+              "rating_0_4": 1,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=1 Abstract ('local public held-in splits', 'Evidence is strongest on M1; M2 is near zero and H1 does not support uniform baseline superiority')",
+                "submission/s7_writing_reference/paper.pdf#page=2 Table 1 / Figure 1",
+                "submission/s7_writing_reference/paper.pdf#page=3 §6 ('offline local split rather than FALCON private evaluation or closed-loop deployment')"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)"
+              ],
+              "rationale": "问题本身重要：iBCI 解码需要应对长期记录中神经元群体的变化。但就这篇论文而言，贡献的影响有限。实验只做了本地 held-in 划分，没有使用 FALCON 官方的 held-out/private 评测。只有 M1 出现了实际提升（0.4651，对比 FixedMLP 0.3941）。M2 和 H1 上 CSD 与均值预测没有区别，H1 甚至不如 FixedMLP。没有和社区里已有的强方法（POYO、NDT/STNDT、对齐或稳定化方法）比较，所以读者无法判断这个方法能否推动领域的实际水平。作者自己在 §6 也承认只支持 'narrow claim'。按 ICLR 绝对标准，significance 有重大问题，给 1。",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "oracle_read": false,
+                "datasets_with_meaningful_gain": [
+                  "M1"
+                ],
+                "strong_prior_method_baselines_compared": 0,
+                "official_benchmark_evaluation": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S7-ICLR-NOVELTY",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=1 §3 Method (per-unit mean/std/Fano/zero fraction/8 PCA loadings from unlabeled target activity, shared temporal MLP, masked transformer, learned output queries, no channel index embedding)",
+                "submission/s7_writing_reference/paper.pdf#page=1 §2 Related Work (POYO variable populations; Deep Sets / Set Transformer; cross-day alignment methods)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)"
+              ],
+              "rationale": "方法有一个值得注意的设计点：不用学习得到的 unit identity embedding，而是用无标签目标 session 的单元统计量（发放率、方差、Fano、零比例、PCA loading）作为单元上下文，从而不需要梯度就能适应新 session。这和需要 session 对齐器、伪标签或在线更新的方法有所区别。但整体上它是 Set Transformer/Perceiver 式 query readout 与简单统计特征的直接组合。Related Work 提到了 POYO 同样处理可变神经元群体，却没有说明 CSD 与 POYO（及其 unit identification 机制）或 NDT2 类 context token 方法到底差在哪里，也没有写出贡献列表。新颖性属于 mixed：有一个合理的新组合，但定位和论证不足，给 2。",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "oracle_read": false,
+                "explicit_contribution_statement": false,
+                "explicit_delta_vs_closest_prior_work": false,
+                "closest_prior_work_named": [
+                  "POYO",
+                  "Set Transformer",
+                  "Deep Sets"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S7-ICLR-CLARITY",
+              "rating_0_4": 1,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=1-3 (main text ~2.3 pages, no appendix)",
+                "submission/s7_writing_reference/paper.pdf#page=2 §5 (claim labels MC1, MC2, E1–E6 used without definition)",
+                "submission/s7_writing_reference/paper.pdf#page=2 Figure 1 (TrainMean omitted; CSD bars for M2/H1 invisible at ~0)",
+                "submission/s7_writing_reference/paper.pdf#page=2 §4/§5 text rendering 'R2averaged', 'R2and', 'Table 1: Local held-in test R2from'",
+                "submission/s7_writing_reference/paper.pdf#page=1 §3 Method (no equations for architecture, no layer/head counts, no figure of model)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)"
+              ],
+              "rationale": "句子本身通顺，范围也限定得诚实，但离会议论文的完整度差得很远。(1) 正文只有约 2.3 页，没有贡献列表、模型图、公式形式的架构定义和附录。(2) §5 大量使用 MC1、MC2、E1–E6 这些内部 claim 编号，论文里从未定义，读者看不懂每项 'supported' 对应什么假设和阈值。(3) Figure 1 没有画 TrainMean，CSD 在 M2/H1 上的柱子接近 0 看不见，图例用 'Ridge' 而表格用 'RidgeFixed'，名称不一致。(4) Table 1 标题直接引用内部工件路径 'E2-A1/results.json'，'successful attempt is E2-A1' 这类运行过程的术语混进了论文叙述。(5) E3、E5、E6 的实验协议没有描述，只有一句结论。(6) PDF 抽取文本里有 'R2averaged'、'R2and' 这类间距问题。按 ICLR 标准，clarity 有重大问题，给 1。",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "oracle_read": false,
+                "main_text_pages_approx": 2.3,
+                "undefined_claim_labels": [
+                  "MC1",
+                  "MC2",
+                  "E1",
+                  "E2",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6"
+                ],
+                "model_figure_present": false,
+                "appendix_present": false,
+                "internal_artifact_jargon_in_paper": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S7-ICLR-REPRODUCIBILITY",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=2 §4 (seed 20260824, 2/1/1 and 4/1/1 session splits, width 128, 8 query latents, 10 epochs, 16000 train windows cap, C=10 history bins)",
+                "submission/s7_writing_reference/paper.pdf#page=1 §3 (per-unit calibration statistics, 8 PCA loadings, MSE on z-scored behavior)",
+                "submission/s7_writing_reference/paper.pdf#page=3 §6 (one seed, no uncertainty, offline local split, not FALCON private eval or closed-loop; M2 unresolved; H1 contradicts uniform superiority)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3)"
+              ],
+              "rationale": "Limitations 写得相对到位：§6 明确承认只有一个 seed、没有估计不确定性、是离线本地划分而非 FALCON private 评测或闭环部署，也说明了 M1 主导、M2 未解决、H1 与 FixedMLP 相反。可复现性则明显不足。论文给了 split seed、各数据集的 session 划分比例、宽度、query 数、epoch 数和窗口上限，但缺少以下信息：bin 宽度、transformer 层数和头数、优化器、学习率、batch size、PCA 拟合细节、具体用了哪些 session、各基线的超参数、E3（320-window）、E5（drop25）和 E6（延迟硬件与 batch size）的协议，以及代码或数据可得性声明。没有附录可以补充这些。limitations 较好而可复现细节有重要缺口，属于 mixed，给 2。",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "oracle_read": false,
+                "limitations_section_present": true,
+                "hyperparameters_reported": [
+                  "split seed",
+                  "session split ratios",
+                  "width 128",
+                  "8 query latents",
+                  "10 epochs",
+                  "16000 train windows cap",
+                  "C=10 history bins"
+                ],
+                "hyperparameters_missing": [
+                  "bin width",
+                  "transformer depth/heads",
+                  "optimizer",
+                  "learning rate",
+                  "batch size",
+                  "baseline hyperparameters",
+                  "session identities",
+                  "E3/E5/E6 protocols",
+                  "code availability"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            }
+          ],
+          "gate_findings": [
+            {
+              "finding_id": "GF-S7-ICLR-01",
+              "gate_id": "G-UNSUPPORTED-CLAIM",
+              "status": "review_flag",
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf#page=2 Table 1 (M2: CSD 0.0000 vs TrainMean 0.0000; H1: CSD -0.0001 vs TrainMean -0.0001)",
+                "submission/s7_writing_reference/paper.pdf#page=2 §5 ('CSD beats TrainMean on M1 and M2'; 'E1 is supported'; E2/E3 'supported' on single-seed gaps of 0.0320/0.0107/0.0194)"
+              ],
+              "affected_leaf_ids": [
+                "S7-ICLR-SOUNDNESS"
+              ],
+              "affected_evidence_nodes": [
+                "paper.pdf §5 Results and Claim Calibration",
+                "paper.pdf Table 1"
+              ],
+              "effect_applied": "none",
+              "rationale": "论文内部就能看出，部分 'supported' 判定超出了自身数据的支持。M2 上 0.0000 对 0.0000 被写成 CSD 胜过 TrainMean。单 seed、单 test session 下的小幅差距被判为 supported。这是语义层面的论证问题，不是能独立核验的造假或数据泄露，所以只标记为 review_flag，已在 SOUNDNESS 的普通 anchor 评分中扣分，不做归零。",
+              "verification": "只基于 paper.pdf 内的 Table 1 与 §5 文本交叉比对；按 ICLR 调用隔离要求，没有读取 upstream 或 oracle。"
+            }
+          ]
+        },
+        "ttft_ms": 4464,
+        "type": "result",
+        "duration_ms": 119736,
+        "uuid": "6a8db6f8-403b-4444-acb9-3130bbc30b08",
+        "ttft_stream_ms": 3560,
+        "time_to_request_ms": 49,
+        "first_content_frame_ms": 3825,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "response_hash": "096ade2f470151d3e169f5a12a1d28708728e61a0f22030e85a47fa3e7c8d3e9"
+    }
+  ]
+}

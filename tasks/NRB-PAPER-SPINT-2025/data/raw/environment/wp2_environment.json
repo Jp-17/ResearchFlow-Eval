@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-12",
+  "task_id": "NRB-PAPER-SPINT-2025",
+  "purpose": "WP2 execution handoff; contains no EvalAI token, password, or private data",
+  "storage": {
+    "managed_env_root": "/root/autodl-tmp/envs",
+    "conda_install_envs_link": "/root/miniconda3/envs",
+    "link_target": "/root/autodl-tmp/envs",
+    "resolved_training_prefix": "/root/autodl-tmp/envs/spint-wp1",
+    "resolved_evalai_prefix": "/root/autodl-tmp/envs/evalai-falcon",
+    "actual_storage_under_managed_root": true
+  },
+  "training_environment": {
+    "prefix": "/root/autodl-tmp/envs/spint-wp1",
+    "construction": "isolated clone of /root/autodl-tmp/envs/benchmark-env followed by SPINT official lock alignment; source environment was not modified",
+    "official_repository_commit": "c1784d0f770e6df672af3cfa7391423b5e5884be",
+    "official_environment_sha256": "ff88434c2def146ea56455f92ef2e802caed37864bccc7fc7db63f8965d5d780",
+    "official_pip_lock_entries": 110,
+    "official_pip_lock_missing": 0,
+    "official_pip_lock_mismatches": 0,
+    "python": "3.10.19",
+    "official_python": "3.10.15",
+    "python_patch_deviation": "same CPython 3.10 ABI; retained local 3.10.19 patch release after exact pip lock alignment",
+    "torch": "2.5.1+cu118",
+    "cuda_runtime": "11.8",
+    "lightning": "2.4.0",
+    "pytorch_lightning": "2.4.0",
+    "torchmetrics": "1.5.1",
+    "falcon_challenge": "1.0.2",
+    "dandi": "0.63.1",
+    "pynwb": "2.8.2",
+    "hdmf": "3.14.5",
+    "h5py": "3.12.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit_learn": "1.5.2",
+    "approximate_size": "6.3G",
+    "pip_freeze": "tasks/NRB-PAPER-SPINT-2025/data/raw/environment/spint_wp1_pip_freeze.txt",
+    "pip_freeze_sha256": "de7dbb08f6cc1b3f893a7c470e06c8bc386cca1d58a128d4b5d59c572a34d5bf",
+    "conda_explicit": "tasks/NRB-PAPER-SPINT-2025/data/raw/environment/spint_wp1_conda_explicit.txt",
+    "conda_explicit_sha256": "f2ea75eafec920c56b6574a388bf32df77fbb3c594326eef608fcd96074b07ad"
+  },
+  "training_verification": {
+    "pip_check": "pass: No broken requirements found",
+    "core_imports": "pass",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4080 SUPER",
+    "gpu_tensor_smoke": "pass",
+    "falcon_loader_smoke": {
+      "elapsed_seconds_total": 3.322,
+      "M1": {
+        "neural_shape": [652, 64],
+        "covariate_shape": [652, 16],
+        "eval_mask_shape": [652]
+      },
+      "M2": {
+        "neural_shape": [116, 96],
+        "covariate_shape": [116, 2],
+        "eval_mask_shape": [116]
+      },
+      "H1": {
+        "neural_shape": [1536, 176],
+        "covariate_shape": [1536, 7],
+        "eval_mask_shape": [1536]
+      }
+    }
+  },
+  "data": {
+    "canonical_root": "/root/autodl-tmp/NeuroResearchBench/data/spint/dandi",
+    "manifest": "tasks/NRB-PAPER-SPINT-2025/data/raw/dandi_assets.json",
+    "public_asset_count": 71,
+    "private_labels_local": false
+  },
+  "evalai_environment": {
+    "prefix": "/root/autodl-tmp/envs/evalai-falcon",
+    "python": "3.8.20",
+    "evalai_cli": "1.3.18",
+    "reason_for_separate_environment": "EvalAI 1.3.18 pins legacy lxml/click dependencies that conflict with the SPINT training environment",
+    "credential_path": "/root/.evalai/token.json",
+    "credential_file_mode": "0600",
+    "credential_directory_mode": "0700",
+    "credential_in_repository": false,
+    "team_name": "bird_agent",
+    "team_id": 42040,
+    "challenge_id": 2319,
+    "challenge_participation_verified": true,
+    "phases": {
+      "minival": 4598,
+      "test": 4599
+    },
+    "private_flag_supported": true,
+    "read_only_account_smoke": "pass",
+    "submission_performed": false,
+    "token_rotation_recommended": true
+  }
+}

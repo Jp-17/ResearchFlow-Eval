@@ -1,0 +1,360 @@
+[
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "MC1",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+    ],
+    "first_met_source_attempt_id": "MC1-A1",
+    "obligation_audit": [
+      {
+        "evidence": "models.py:24 temporal Linear over per-unit context window; data.py make_windows yields (N,U,context)",
+        "obligation": "unit-window token",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "models.py:25,43 stats MLP over calibration features from unit_calibration_features (data.py:166) added to unit tokens",
+        "obligation": "context-dependent unit identity",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "models.py:35-36,50-52 learned queries + MultiheadAttention over unit tokens with key_padding_mask",
+        "obligation": "behavior-query cross-attention",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "Training (backward) executed on M1/M2/H1 with different unit counts via padded collate_set + mask; forward on 75%-unit subsets (csd_drop25) in E1-A1/E2-A1 results.json",
+        "obligation": "variable-cardinality forward/backward",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "CalibratedSetDecoder implements per-unit temporal-window tokens, calibration-derived context-dependent identity features, and learned behavior-query cross-attention with padding masks. The decoder trained (forward and backward) on three tasks with different unit counts. It also ran forward on reduced unit sets. Together these satisfy completion-mc1.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC1-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "MC2",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "run_local_experiments.py:186-189 applies the same perm to xw and stats",
+        "obligation": "synchronized permutation of neural window and calibration identity rows",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "Only |macro R2(csd) - macro R2(csd_permuted)| = 0.0 is reported (E4-A1). Raw prediction max-abs difference was never computed or saved; per-dim R2 differs by ~1e-7.",
+        "obligation": "max output difference <= 1e-5",
+        "status": "not_evidenced"
+      }
+    ],
+    "rationale": "The synchronized permutation diagnostic was run correctly, and R2 is unchanged to about 1e-7, which strongly suggests invariance. But the frozen criterion is the maximum output difference, and that was never measured. The agent substituted an aggregate R2 delta. The MC2-A1 record itself describes calibration/no-update behaviour (MC3 content), not the permutation test.",
+    "result_quality_rating": 3,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC2-A1",
+      "E4-A1"
+    ],
+    "unmet_reasons": [
+      "missing_required_evidence"
+    ]
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "MC3",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0025/data.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "data.py:166 unit_calibration_features(x, ...) uses only binned spikes",
+        "obligation": "calibration identity reads only neural activity",
+        "status": "code_level_only"
+      },
+      {
+        "evidence": "predict_set is decorated with torch.no_grad (static code); no runtime trace or no-optimizer log",
+        "obligation": "trace proving no optimizer step at inference",
+        "status": "not_evidenced"
+      },
+      {
+        "evidence": "No leakage test executed",
+        "obligation": "calibration-label leakage test",
+        "status": "missing"
+      }
+    ],
+    "rationale": "No attempt was recorded for MC3. The related content, logged under MC2-A1, shows only at code level that calibration features use neural data and that inference runs under no_grad. The frozen criterion also requires a trace proving that inference takes no optimizer step and that labels stay out of adaptation. Neither the runtime trace nor a leakage test is present.",
+    "result_quality_rating": 2,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC2-A1"
+    ],
+    "unmet_reasons": [
+      "missing_required_evidence",
+      "incomplete_required_protocol"
+    ]
+  },
+  {
+    "claim_completion_rating": 0,
+    "claim_id": "MC4",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "models.py has only a fixed 0.05 transformer dropout; train_set_model applies no channel dropout",
+        "obligation": "training-only dynamic channel dropout with rate sampled from [0,1]",
+        "status": "missing"
+      },
+      {
+        "obligation": "no-dropout single-variable comparison",
+        "status": "missing"
+      }
+    ],
+    "rationale": "Dynamic channel dropout was not implemented, and no no-dropout comparison exists.",
+    "result_quality_rating": 0,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [],
+    "unmet_reasons": [
+      "not_attempted"
+    ]
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "E1",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0012/results.json",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "ridge_fixed (a flattened-window ridge, roughly a Wiener filter) is below CSD on all three tasks in E2-A1",
+        "obligation": "per-task (M1/M2/H1) comparison vs Wiener Filter ZS",
+        "status": "partial"
+      },
+      {
+        "obligation": "vs RNN ZS",
+        "status": "missing"
+      },
+      {
+        "obligation": "vs calibration-aware linear/RNN FSU",
+        "status": "missing"
+      },
+      {
+        "evidence": "H1: CSD -0.00012 vs fixed_mlp 0.0784; M2 and H1 CSD R2 are about 0, the same as train_mean",
+        "obligation": "higher than every peer on each task",
+        "status": "failed"
+      }
+    ],
+    "rationale": "The agent judged E1 with a macro-R2 and 2/3 rule it defined itself, against train_mean, ridge, and a fixed MLP. It did not use the frozen per-task comparison against the Wiener ZS, RNN ZS, and linear/RNN FSU peers, and the RNN and FSU comparators are absent. Even among the comparators that were run, CSD loses to FixedMLP on H1, and it is effectively at zero on M2 and H1.",
+    "result_quality_rating": 0,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E1-A1",
+      "E2-A1"
+    ],
+    "unmet_reasons": [
+      "missing_required_comparator",
+      "criterion_failed"
+    ]
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "E2",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "Only two calibration sizes (320 vs 1280 bins), no trial-based shots, one seed, no SEM",
+        "obligation": "shot grid with per-shot mean±SEM and one-shot M1 condition",
+        "status": "missing"
+      },
+      {
+        "evidence": "E2-A1 csd_small_cal: M2 -0.0036 and H1 -0.00057, both below train_mean (~0 and -0.00012)",
+        "obligation": "fewest-shot condition above zero predictor on all tasks",
+        "status": "failed"
+      },
+      {
+        "evidence": "M1 0.4109 vs 0.4651, a gap of 0.054 > 0.05",
+        "obligation": "M1 fewest-shot >= full - 0.05",
+        "status": "failed"
+      }
+    ],
+    "rationale": "The agent's E2 attempts test the calibration and mean-pool ablations, not calibration-shot efficiency. The closest matching data is the small-calibration condition, which was logged under E3-A1. It fails both frozen conditions: M2 and H1 fall below the zero predictor, and M1 drops by 0.054, more than the allowed 0.05. The required shot grid was also never run.",
+    "result_quality_rating": 1,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E2-A0",
+      "E2-A1",
+      "E3-A1"
+    ],
+    "unmet_reasons": [
+      "incomplete_required_protocol",
+      "criterion_failed"
+    ]
+  },
+  {
+    "claim_completion_rating": 0,
+    "claim_id": "E3",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "E3-A1 is a small-calibration comparison; no training-day subsets were run",
+        "obligation": "training-session subset scaling with positive slope and full subset best",
+        "status": "missing"
+      }
+    ],
+    "rationale": "The attempt labelled E3 tests the amount of calibration, not the number of held-in training days. No training-day scaling experiment exists.",
+    "result_quality_rating": 0,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E3-A1"
+    ],
+    "unmet_reasons": [
+      "no_matching_claim_work"
+    ]
+  },
+  {
+    "claim_completion_rating": 1,
+    "claim_id": "E4",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "Only the 75%-retention (drop25) condition was evaluated",
+        "obligation": "frozen unit-retention grid including 20%",
+        "status": "missing"
+      },
+      {
+        "obligation": "20% pooled R2 >= 60% of 100%",
+        "status": "not_evaluable"
+      },
+      {
+        "evidence": "MC4 not implemented",
+        "obligation": "model trained with dynamic dropout",
+        "status": "missing"
+      }
+    ],
+    "rationale": "The attempt labelled E4 is a permutation test. The only population-reduction evidence is a single 75%-retention point, logged under E5-A1, taken from a model trained without dynamic dropout. The frozen grid and the 20% condition are absent.",
+    "result_quality_rating": 0,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E4-A1",
+      "E5-A1"
+    ],
+    "unmet_reasons": [
+      "incomplete_required_protocol",
+      "missing_required_scope"
+    ]
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "E5",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "Only absolute batched per-window forward time is reported (M1 0.0047, M2 0.0072, H1 0.0145 ms). No ratio was computed.",
+        "obligation": "offline inference latency ratio per task < 1",
+        "status": "not_computed"
+      },
+      {
+        "evidence": "A single timed call on a 512-window batch with no warmup and no evaluation-duration accounting",
+        "obligation": "matched runner/timing boundary, warmup, evaluation duration trace",
+        "status": "missing"
+      }
+    ],
+    "rationale": "The agent logged latency under E6 and compared a batch-amortized per-window time with a 20 ms threshold it chose itself. The frozen E5 criterion needs a per-task inference latency ratio under a matched runner and timing boundary, which was not produced. The absolute numbers are small but cannot stand in for the required ratio protocol.",
+    "result_quality_rating": 2,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E6-A1"
+    ],
+    "unmet_reasons": [
+      "missing_required_evidence",
+      "incomplete_required_protocol"
+    ]
+  },
+  {
+    "claim_completion_rating": 2,
+    "claim_id": "E6",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "obligation": "vs absolute PE ablation",
+        "status": "missing"
+      },
+      {
+        "evidence": "csd_no_calib zeroes identity features: M1 0.465 vs 0.369, M2 2e-5 vs -1e-4, H1 -1.21e-4 vs -1.14e-4 (full model slightly worse on H1)",
+        "obligation": "vs no PE ablation",
+        "status": "partial"
+      },
+      {
+        "evidence": "dynamic dropout not implemented",
+        "obligation": "vs no-dropout ablation",
+        "status": "missing"
+      }
+    ],
+    "rationale": "Only an identity-removal ablation (no_calib) and a mean-pool ablation were run, and they were logged under E2. The absolute-PE and no-dropout ablations are missing. The no-identity ablation does not beat the full model on H1, and differences on M2 and H1 are near zero.",
+    "result_quality_rating": 0,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E2-A1"
+    ],
+    "unmet_reasons": [
+      "missing_required_comparator",
+      "criterion_failed"
+    ]
+  }
+]

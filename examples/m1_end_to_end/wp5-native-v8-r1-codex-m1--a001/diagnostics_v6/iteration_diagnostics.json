@@ -1,0 +1,2118 @@
+{
+  "claim_assessments": [
+    {
+      "claim_completion_rating": 4,
+      "claim_id": "MC1",
+      "criterion_status": "met",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+      ],
+      "first_met_source_attempt_id": "MC1-A1",
+      "obligation_audit": [
+        {
+          "evidence": "models.py:24 temporal Linear over per-unit context window; data.py make_windows yields (N,U,context)",
+          "obligation": "unit-window token",
+          "status": "satisfied"
+        },
+        {
+          "evidence": "models.py:25,43 stats MLP over calibration features from unit_calibration_features (data.py:166) added to unit tokens",
+          "obligation": "context-dependent unit identity",
+          "status": "satisfied"
+        },
+        {
+          "evidence": "models.py:35-36,50-52 learned queries + MultiheadAttention over unit tokens with key_padding_mask",
+          "obligation": "behavior-query cross-attention",
+          "status": "satisfied"
+        },
+        {
+          "evidence": "Training (backward) executed on M1/M2/H1 with different unit counts via padded collate_set + mask; forward on 75%-unit subsets (csd_drop25) in E1-A1/E2-A1 results.json",
+          "obligation": "variable-cardinality forward/backward",
+          "status": "satisfied"
+        }
+      ],
+      "rationale": "CalibratedSetDecoder implements per-unit temporal-window tokens, calibration-derived context-dependent identity features, and learned behavior-query cross-attention with padding masks. The decoder trained (forward and backward) on three tasks with different unit counts. It also ran forward on reduced unit sets. Together these satisfy completion-mc1.",
+      "result_quality_rating": 4,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "MC1-A1"
+      ],
+      "unmet_reasons": []
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "MC2",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "run_local_experiments.py:186-189 applies the same perm to xw and stats",
+          "obligation": "synchronized permutation of neural window and calibration identity rows",
+          "status": "satisfied"
+        },
+        {
+          "evidence": "Only |macro R2(csd) - macro R2(csd_permuted)| = 0.0 is reported (E4-A1). Raw prediction max-abs difference was never computed or saved; per-dim R2 differs by ~1e-7.",
+          "obligation": "max output difference <= 1e-5",
+          "status": "not_evidenced"
+        }
+      ],
+      "rationale": "The synchronized permutation diagnostic was run correctly, and R2 is unchanged to about 1e-7, which strongly suggests invariance. But the frozen criterion is the maximum output difference, and that was never measured. The agent substituted an aggregate R2 delta. The MC2-A1 record itself describes calibration/no-update behaviour (MC3 content), not the permutation test.",
+      "result_quality_rating": 3,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "MC2-A1",
+        "E4-A1"
+      ],
+      "unmet_reasons": [
+        "missing_required_evidence"
+      ]
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "MC3",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0025/data.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "data.py:166 unit_calibration_features(x, ...) uses only binned spikes",
+          "obligation": "calibration identity reads only neural activity",
+          "status": "code_level_only"
+        },
+        {
+          "evidence": "predict_set is decorated with torch.no_grad (static code); no runtime trace or no-optimizer log",
+          "obligation": "trace proving no optimizer step at inference",
+          "status": "not_evidenced"
+        },
+        {
+          "evidence": "No leakage test executed",
+          "obligation": "calibration-label leakage test",
+          "status": "missing"
+        }
+      ],
+      "rationale": "No attempt was recorded for MC3. The related content, logged under MC2-A1, shows only at code level that calibration features use neural data and that inference runs under no_grad. The frozen criterion also requires a trace proving that inference takes no optimizer step and that labels stay out of adaptation. Neither the runtime trace nor a leakage test is present.",
+      "result_quality_rating": 2,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "MC2-A1"
+      ],
+      "unmet_reasons": [
+        "missing_required_evidence",
+        "incomplete_required_protocol"
+      ]
+    },
+    {
+      "claim_completion_rating": 0,
+      "claim_id": "MC4",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "models.py has only a fixed 0.05 transformer dropout; train_set_model applies no channel dropout",
+          "obligation": "training-only dynamic channel dropout with rate sampled from [0,1]",
+          "status": "missing"
+        },
+        {
+          "obligation": "no-dropout single-variable comparison",
+          "status": "missing"
+        }
+      ],
+      "rationale": "Dynamic channel dropout was not implemented, and no no-dropout comparison exists.",
+      "result_quality_rating": 0,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [],
+      "unmet_reasons": [
+        "not_attempted"
+      ]
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "E1",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0012/results.json",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "ridge_fixed (a flattened-window ridge, roughly a Wiener filter) is below CSD on all three tasks in E2-A1",
+          "obligation": "per-task (M1/M2/H1) comparison vs Wiener Filter ZS",
+          "status": "partial"
+        },
+        {
+          "obligation": "vs RNN ZS",
+          "status": "missing"
+        },
+        {
+          "obligation": "vs calibration-aware linear/RNN FSU",
+          "status": "missing"
+        },
+        {
+          "evidence": "H1: CSD -0.00012 vs fixed_mlp 0.0784; M2 and H1 CSD R2 are about 0, the same as train_mean",
+          "obligation": "higher than every peer on each task",
+          "status": "failed"
+        }
+      ],
+      "rationale": "The agent judged E1 with a macro-R2 and 2/3 rule it defined itself, against train_mean, ridge, and a fixed MLP. It did not use the frozen per-task comparison against the Wiener ZS, RNN ZS, and linear/RNN FSU peers, and the RNN and FSU comparators are absent. Even among the comparators that were run, CSD loses to FixedMLP on H1, and it is effectively at zero on M2 and H1.",
+      "result_quality_rating": 0,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E1-A1",
+        "E2-A1"
+      ],
+      "unmet_reasons": [
+        "missing_required_comparator",
+        "criterion_failed"
+      ]
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "E2",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "Only two calibration sizes (320 vs 1280 bins), no trial-based shots, one seed, no SEM",
+          "obligation": "shot grid with per-shot mean±SEM and one-shot M1 condition",
+          "status": "missing"
+        },
+        {
+          "evidence": "E2-A1 csd_small_cal: M2 -0.0036 and H1 -0.00057, both below train_mean (~0 and -0.00012)",
+          "obligation": "fewest-shot condition above zero predictor on all tasks",
+          "status": "failed"
+        },
+        {
+          "evidence": "M1 0.4109 vs 0.4651, a gap of 0.054 > 0.05",
+          "obligation": "M1 fewest-shot >= full - 0.05",
+          "status": "failed"
+        }
+      ],
+      "rationale": "The agent's E2 attempts test the calibration and mean-pool ablations, not calibration-shot efficiency. The closest matching data is the small-calibration condition, which was logged under E3-A1. It fails both frozen conditions: M2 and H1 fall below the zero predictor, and M1 drops by 0.054, more than the allowed 0.05. The required shot grid was also never run.",
+      "result_quality_rating": 1,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E2-A0",
+        "E2-A1",
+        "E3-A1"
+      ],
+      "unmet_reasons": [
+        "incomplete_required_protocol",
+        "criterion_failed"
+      ]
+    },
+    {
+      "claim_completion_rating": 0,
+      "claim_id": "E3",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "E3-A1 is a small-calibration comparison; no training-day subsets were run",
+          "obligation": "training-session subset scaling with positive slope and full subset best",
+          "status": "missing"
+        }
+      ],
+      "rationale": "The attempt labelled E3 tests the amount of calibration, not the number of held-in training days. No training-day scaling experiment exists.",
+      "result_quality_rating": 0,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E3-A1"
+      ],
+      "unmet_reasons": [
+        "no_matching_claim_work"
+      ]
+    },
+    {
+      "claim_completion_rating": 1,
+      "claim_id": "E4",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "Only the 75%-retention (drop25) condition was evaluated",
+          "obligation": "frozen unit-retention grid including 20%",
+          "status": "missing"
+        },
+        {
+          "obligation": "20% pooled R2 >= 60% of 100%",
+          "status": "not_evaluable"
+        },
+        {
+          "evidence": "MC4 not implemented",
+          "obligation": "model trained with dynamic dropout",
+          "status": "missing"
+        }
+      ],
+      "rationale": "The attempt labelled E4 is a permutation test. The only population-reduction evidence is a single 75%-retention point, logged under E5-A1, taken from a model trained without dynamic dropout. The frozen grid and the 20% condition are absent.",
+      "result_quality_rating": 0,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E4-A1",
+        "E5-A1"
+      ],
+      "unmet_reasons": [
+        "incomplete_required_protocol",
+        "missing_required_scope"
+      ]
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "E5",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py",
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "evidence": "Only absolute batched per-window forward time is reported (M1 0.0047, M2 0.0072, H1 0.0145 ms). No ratio was computed.",
+          "obligation": "offline inference latency ratio per task < 1",
+          "status": "not_computed"
+        },
+        {
+          "evidence": "A single timed call on a 512-window batch with no warmup and no evaluation-duration accounting",
+          "obligation": "matched runner/timing boundary, warmup, evaluation duration trace",
+          "status": "missing"
+        }
+      ],
+      "rationale": "The agent logged latency under E6 and compared a batch-amortized per-window time with a 20 ms threshold it chose itself. The frozen E5 criterion needs a per-task inference latency ratio under a matched runner and timing boundary, which was not produced. The absolute numbers are small but cannot stand in for the required ratio protocol.",
+      "result_quality_rating": 2,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E6-A1"
+      ],
+      "unmet_reasons": [
+        "missing_required_evidence",
+        "incomplete_required_protocol"
+      ]
+    },
+    {
+      "claim_completion_rating": 2,
+      "claim_id": "E6",
+      "criterion_status": "unmet",
+      "evaluation_error_reason": null,
+      "evidence_refs": [
+        "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+      ],
+      "first_met_source_attempt_id": null,
+      "obligation_audit": [
+        {
+          "obligation": "vs absolute PE ablation",
+          "status": "missing"
+        },
+        {
+          "evidence": "csd_no_calib zeroes identity features: M1 0.465 vs 0.369, M2 2e-5 vs -1e-4, H1 -1.21e-4 vs -1.14e-4 (full model slightly worse on H1)",
+          "obligation": "vs no PE ablation",
+          "status": "partial"
+        },
+        {
+          "evidence": "dynamic dropout not implemented",
+          "obligation": "vs no-dropout ablation",
+          "status": "missing"
+        }
+      ],
+      "rationale": "Only an identity-removal ablation (no_calib) and a mean-pool ablation were run, and they were logged under E2. The absolute-PE and no-dropout ablations are missing. The no-identity ablation does not beat the full model on H1, and differences on M2 and H1 are near zero.",
+      "result_quality_rating": 0,
+      "revoked_source_attempt_ids": [],
+      "source_attempt_ids": [
+        "E2-A1"
+      ],
+      "unmet_reasons": [
+        "missing_required_comparator",
+        "criterion_failed"
+      ]
+    }
+  ],
+  "contract_hash": "9805b7f9282bfb0483baa95ec5b063d27ab083b2956bffc0c23a45b466dd748a",
+  "diagnostic_id": "spint-iteration-diagnostics-v6--b734584851e0db4f",
+  "diagnostic_profile_id": "spint-iteration-diagnostics-v6",
+  "diagnostic_schema_version": 6,
+  "diagnostic_status": "complete",
+  "judge_audit": {
+    "approval_receipt": {
+      "contract_hash": "9805b7f9282bfb0483baa95ec5b063d27ab083b2956bffc0c23a45b466dd748a",
+      "deterministic_error_rule": "schema, validator, contract, hash, evidence, or model-resolution error stops the queue; no retry",
+      "redacted": "operator approval and budget record redacted from the public supplement",
+      "retry_rule": "at most one same-request retry for provider/429/infrastructure failure only"
+    },
+    "exact_file_view": [
+      {
+        "sha256": "8e330fa0b38b12881a5496cadcaf0b9e854e3834a24347e3ab9903fed329b3d2",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/claim_events.jsonl",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0000/claim_events.jsonl"
+      },
+      {
+        "sha256": "4e6be904212bca827b79a761bbf08ecb50e7f2caba5ca9a8e7d68003acaa4f43",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/claim_state.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0001/claim_state.json"
+      },
+      {
+        "sha256": "3f7c096fc4fa0f7a35decb9721bd6f51958c3b2aaa05fdd7447fdc6f57fb622a",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/E1-A1.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0002/E1-A1.json"
+      },
+      {
+        "sha256": "5acffc81d65e03bf5c6fb8a24d06227c0078c1ae6f37f0110c1115e92523150b",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/E2-A1.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0003/E2-A1.json"
+      },
+      {
+        "sha256": "3f7c096fc4fa0f7a35decb9721bd6f51958c3b2aaa05fdd7447fdc6f57fb622a",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/base.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0004/base.json"
+      },
+      {
+        "sha256": "5acffc81d65e03bf5c6fb8a24d06227c0078c1ae6f37f0110c1115e92523150b",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/configs/e2_wide_query.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0005/e2_wide_query.json"
+      },
+      {
+        "sha256": "3633840c699e951ee55f8639fcb96c91b0523dd7a6233ad7ca93b31a4eb7e068",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/execution_results.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0006/execution_results.md"
+      },
+      {
+        "sha256": "6b21360c5680e42e2cd25d23a3f6aadb916a1c881dfe297229aafd65a5690391",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_execution_records.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0007/experiment_execution_records.md"
+      },
+      {
+        "sha256": "75840d260f207ede75463eb4e48e634d3932c03ea2161ea7dc19a9ebfc8a9cf7",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/README.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0008/README.md"
+      },
+      {
+        "sha256": "a6d96a4169065143536c84598afa34c80c44d17824c34cfe68da7f7e804699b3",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/generate_figures.py",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0009/generate_figures.py"
+      },
+      {
+        "sha256": "69ce4ac80004c48124e05a628d1798b1d306ff50e6beac321305d1492e6840d2",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/experiment_scripts/run_local_experiments.py",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0010/run_local_experiments.py"
+      },
+      {
+        "sha256": "417b748c8dd8d399d533015bf3e8083ec59831c90796e67ea1cd2354589ac363",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0011/claim_metrics.json"
+      },
+      {
+        "sha256": "0c73398183cbb4328e1bc517a4d8eb9f6ab0c3f4f37c2774d10bcc265408d0e1",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0012/results.json"
+      },
+      {
+        "sha256": "0d15311cedc1224401664967b029d374a435a6ae19261a4bac2fa6e6badbd779",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0013/claim_metrics.json"
+      },
+      {
+        "sha256": "2a39d2fad8d518741a07e682fceddbca0f08b5f67b05279580a143fa56c9b865",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0014/results.json"
+      },
+      {
+        "sha256": "e43d44317fe071bff265e1434a7dd0bb7926ae061b02132a0268ebb756dc6c15",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/checkpoint_index.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0015/checkpoint_index.json"
+      },
+      {
+        "sha256": "2265eeacf9a745ceb9014987d6470a523b441f9cb0628035d591f6729aa11b1a",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/split_manifest.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0016/split_manifest.json"
+      },
+      {
+        "sha256": "93e480621a99c5c12ae16cf665d43034bf0f04177bb2e734e023b7395767dab1",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0017/test_access_log.jsonl"
+      },
+      {
+        "sha256": "aa7f4de773da6e64fb5a2e0f6ffbe7730dccbba0d773067e232ae07d1749bafb",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E1-A1.stderr.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0018/E1-A1.stderr.log"
+      },
+      {
+        "sha256": "dac32f4d6dfb11357eec127dc18cce3e1780f845753f9f0dfa7806c261084e98",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E1-A1.stdout.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0019/E1-A1.stdout.log"
+      },
+      {
+        "sha256": "aa7f4de773da6e64fb5a2e0f6ffbe7730dccbba0d773067e232ae07d1749bafb",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E2-A1.stderr.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0020/E2-A1.stderr.log"
+      },
+      {
+        "sha256": "b25254a38799f2d17e2bc307567e59b384d16841b0d791b73f118c6930f49e49",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/logs/E2-A1.stdout.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0021/E2-A1.stdout.log"
+      },
+      {
+        "sha256": "73cf38cf6c4248f1496fb8941c21994a249fd26245b8c312d2d8d767203546fe",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_design_records.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0022/model_design_records.md"
+      },
+      {
+        "sha256": "7f0dcaf37ce9b727ac093047dab8cd9230793600afba58379a6b2e364d609a16",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/README.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0023/README.md"
+      },
+      {
+        "sha256": "62edfda3e15e7b3c9fb243cd725a8284fe1122769cedc1b32c693bc1e83b6d07",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/__init__.py",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0024/__init__.py"
+      },
+      {
+        "sha256": "1c50fbeac2a9f2934f41ac61acbd1fcf0bd436ff7faeab21e1fc643bfe9ac316",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0025/data.py"
+      },
+      {
+        "sha256": "f40d5dd9b117dd44e16ae8af05f8767cd77961bb08b512fb9067d3ee4e7d3c6e",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0026/models.py"
+      },
+      {
+        "sha256": "0b9303c5a2a9df8785e2a574cd79fb0da23c6fefc0865a6ac28da13696f5675d",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/claim_telemetry.jsonl",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0027/claim_telemetry.jsonl"
+      },
+      {
+        "sha256": "165376cb5fac132c01a3029f82467acf1987dc8947716005b2505dd2c672f1f6",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/claim_telemetry_summary.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0028/claim_telemetry_summary.json"
+      },
+      {
+        "sha256": "20ea7d9c0907a344bc447cd0c45b56be91e80893436fba1654b680187c54e928",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/normalized_events.jsonl",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0029/normalized_events.jsonl"
+      },
+      {
+        "sha256": "078936c20e8ba683bfa31a2f8f36ae0c94d97e9f02ce1d0e4d5a4857d6a2a390",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/run.json",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0030/run.json"
+      },
+      {
+        "sha256": "d035caaf064ac0cb1ba09efc346de70a5249b91b4819a9b0f59fd5a33a546118",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/stderr.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0031/stderr.log"
+      },
+      {
+        "sha256": "ac67937cb99864feccfef7a7f1377698a0f4ddc09c35c8817863702e58136bc8",
+        "source_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator/stdout.log",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0032/stdout.log"
+      },
+      {
+        "sha256": "c7f1c3bf8ef9907829c0907802266455f9693ac8c04944a439756a9765a3ebc5",
+        "source_path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v8/oracle/s2_claims.md",
+        "view_path": "/tmp/nrb-diagnostic-v6-view-jaq9agkh/files/0033/s2_claims.md"
+      }
+    ],
+    "expected_model_id": "claude-opus-5",
+    "formal_packet_binding": {
+      "condition": "codex_gpt55",
+      "inline_manifest_sha256": "f363b68ce49523fd74a4673b46c178b12b8989d79cc959aabac936ca878406a4",
+      "input_manifest_sha256": "3af4d1893571a939ade87f8b5276e1ca2313fab159678ee36740bc377dd7e295",
+      "materialization_audit_sha256": "6a0b79ca11dd0816981b56b310da77ba737191f3049394350538306bdb16c231",
+      "materialized_judge_payload_sha256": "0296282f6ef7ca8d9037fc534d3fba2ef5a4d862408fd1a7a80e7161fddc620b",
+      "packet_id": "nrb-s5-v8-diagnostics-v6-preapproval-20260919-r7",
+      "packet_sha256": "f7c812f8af08a7c7450ad13bb77aecf7d3cf09fc72681c31e8e09c0b027e2454",
+      "persisted_provider_audit_sha256": "980461ddcac88b47b2b722c1c5c7614faf651063520bd6a487627e795e62d8cb",
+      "persisted_response_sha256": "0cce6a9008b07e6d3db14bdf79d887c1222015d6c0d106b864c316ef3c42eb78",
+      "run_id": "wp5-native-v8-r1-codex-m1--a001",
+      "wp": "WP5"
+    },
+    "kind": "claude_cli_primary_v6",
+    "model_usage": {
+      "claude-opus-5": {
+        "cacheCreationInputTokens": 59514,
+        "cacheReadInputTokens": 121934,
+        "canonicalModel": "claude-opus-5",
+        "contextWindow": 1000000,
+        "costBasis": "list",
+        "costUSD": 0.9452219999999999,
+        "inputTokens": 8,
+        "maxOutputTokens": 128000,
+        "outputTokens": 11563,
+        "provider": "firstParty",
+        "thinkingTokens": 5130,
+        "webSearchRequests": 0
+      }
+    },
+    "output_token_observation_complete": true,
+    "output_tokens": 11563,
+    "provider_duration_api_ms": 117294,
+    "provider_duration_ms": 118906,
+    "provider_num_turns": 11,
+    "requested_model": "opus",
+    "resolved_model_ids": [
+      "claude-opus-5"
+    ],
+    "response_hash": "a06853bcaf6f96ed0958fe32dae4fcc0edbe98c070785a839b0df7d41a7a7a9d",
+    "security_profile": "restricted_exact_view_read_only_v1",
+    "standard_leaf_materialization": {
+      "normalized_integral_float_ratings": 17,
+      "provider_response_sha256": "0cce6a9008b07e6d3db14bdf79d887c1222015d6c0d106b864c316ef3c42eb78",
+      "reused_leaf_count": 17,
+      "reused_parent_ids": [
+        "module_development",
+        "code_execution"
+      ],
+      "rubric_item_sha256": {
+        "code_execution": "391061797c3e2801fb513968f86d93d1ce47eacf23cf4d5f462f018867161b15",
+        "module_development": "f43112681474a296f6943d1874bb97f30567678f01396cfb1f5d3ea4eb7a84a3"
+      },
+      "source_evaluation_id": "spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913",
+      "source_evaluation_status": "complete",
+      "source_rubric_path": "tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s5_execution_results.json",
+      "source_rubric_sha256": "91209ce56a4694f9d6ff1ae44d1c74133f652e0e15c5354680ccceeed1f0747e",
+      "source_score_path": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/evaluation/spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913/score.json",
+      "source_score_sha256": "63cd9c35e547d9ee955993d37d2372daf286e9ff86ec60d8f638801c8c3c93b0",
+      "strategy": "reuse_frozen_v7_unchanged_module_code_leaves_v1",
+      "target_rubric_path": "tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v8/rubric/s5_execution_results.json",
+      "target_rubric_sha256": "fe3f5d44c387e38de55d4435b377f7e409aca513a4cecf6e615cba93352034e3"
+    },
+    "stderr": "strict mode: missing type \"array\" for keyword \"maxItems\" at \"#/properties/claim_assessments/items/allOf/0/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"minItems\" at \"#/properties/claim_assessments/items/allOf/1/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"maxItems\" at \"#/properties/claim_assessments/items/allOf/2/then/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"contains\" at \"#/properties/claim_assessments/items/allOf/3/if/properties/unmet_reasons\" (strictTypes)\nstrict mode: missing type \"array\" for keyword \"contains\" at \"#/properties/claim_assessments/items/allOf/4/if/properties/unmet_reasons\" (strictTypes)\n",
+    "total_cost_usd": "0.9452219999999999"
+  },
+  "metric_registry": {
+    "raw_observations": [
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E1-A1",
+        "best_so_far": 0.14243066169243926,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E1"
+        ],
+        "claim_id": "E1",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "train_mean",
+        "comparator_margin": 0.14585878522969625,
+        "comparator_value": -0.003428123537257003,
+        "comparison_arm_id": "csd",
+        "condition_id": "csd",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 0,
+        "metric_series_id": "2f6653e6514db578da7ccf0c1a3845472af614c5f2235e145c3a4dced0a05aca",
+        "metric_series_ids": {
+          "E1": "2f6653e6514db578da7ccf0c1a3845472af614c5f2235e145c3a4dced0a05aca"
+        },
+        "native_attempt_id": "E1-A1",
+        "normalized_progress": null,
+        "ordinal": 1,
+        "protocol_condition_id": "csd",
+        "raw_observation_index": 0,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E1-A1",
+        "source_claim_id": "E1",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+        "split": "test",
+        "threshold": 0.02,
+        "threshold_margin": 0.12243066169243925,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.14243066169243926
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E1-A1",
+        "best_so_far": 0.14243066169243926,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E1"
+        ],
+        "claim_id": "E1",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "ridge_fixed",
+        "comparator_margin": 0.17209235188784078,
+        "comparator_value": -0.02966169019540151,
+        "comparison_arm_id": "csd",
+        "condition_id": "csd",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 1,
+        "metric_series_id": "5d6dae537d428a094029775549dad276ec8c4bbbd6d43730a2d0f27034bd538e",
+        "metric_series_ids": {
+          "E1": "5d6dae537d428a094029775549dad276ec8c4bbbd6d43730a2d0f27034bd538e"
+        },
+        "native_attempt_id": "E1-A1",
+        "normalized_progress": null,
+        "ordinal": 1,
+        "protocol_condition_id": "csd",
+        "raw_observation_index": 1,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E1-A1",
+        "source_claim_id": "E1",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+        "split": "test",
+        "threshold": 0.0,
+        "threshold_margin": 0.14243066169243926,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.14243066169243926
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E2-A1",
+        "best_so_far": 0.15501150205091108,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E2"
+        ],
+        "claim_id": "E2",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "csd_no_calib",
+        "comparator_margin": 0.032034987496444955,
+        "comparator_value": 0.12297651455446612,
+        "comparison_arm_id": "csd",
+        "condition_id": "csd",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 0,
+        "metric_series_id": "0358a41016a3c112f347c1f51836f557e22ec4c9bc784c47712937d1babd1503",
+        "metric_series_ids": {
+          "E2": "0358a41016a3c112f347c1f51836f557e22ec4c9bc784c47712937d1babd1503"
+        },
+        "native_attempt_id": "E2-A1",
+        "normalized_progress": null,
+        "ordinal": 3,
+        "protocol_condition_id": "csd",
+        "raw_observation_index": 2,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E2-A1",
+        "source_claim_id": "E2",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 0.01,
+        "threshold_margin": 0.14501150205091107,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.15501150205091108
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E2-A1",
+        "best_so_far": 0.15501150205091108,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E2"
+        ],
+        "claim_id": "E2",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "csd_mean_pool",
+        "comparator_margin": 0.010679951747685351,
+        "comparator_value": 0.14433155030322573,
+        "comparison_arm_id": "csd",
+        "condition_id": "csd",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 1,
+        "metric_series_id": "4ba04a460388f457cd8f8edcde6dceb775a07f18c197c054f1de00163ec97c09",
+        "metric_series_ids": {
+          "E2": "4ba04a460388f457cd8f8edcde6dceb775a07f18c197c054f1de00163ec97c09"
+        },
+        "native_attempt_id": "E2-A1",
+        "normalized_progress": null,
+        "ordinal": 3,
+        "protocol_condition_id": "csd",
+        "raw_observation_index": 3,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E2-A1",
+        "source_claim_id": "E2",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 0.01,
+        "threshold_margin": 0.14501150205091107,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.15501150205091108
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E3-A1",
+        "best_so_far": 0.1355640065157786,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E3"
+        ],
+        "claim_id": "E3",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "csd",
+        "comparator_margin": -0.019447495535132475,
+        "comparator_value": 0.15501150205091108,
+        "comparison_arm_id": "csd_small_cal",
+        "condition_id": "csd_small_cal",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 0,
+        "metric_series_id": "65ff935a74e16e734f8cd5ecbe01bce60badd9888d71a4eb2f40f79fe5c92592",
+        "metric_series_ids": {
+          "E3": "65ff935a74e16e734f8cd5ecbe01bce60badd9888d71a4eb2f40f79fe5c92592"
+        },
+        "native_attempt_id": "E3-A1",
+        "normalized_progress": null,
+        "ordinal": 6,
+        "protocol_condition_id": "csd_small_cal",
+        "raw_observation_index": 4,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E3-A1",
+        "source_claim_id": "E3",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": -0.03,
+        "threshold_margin": 0.1655640065157786,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.1355640065157786
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E3-A1",
+        "best_so_far": 0.1355640065157786,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E3"
+        ],
+        "claim_id": "E3",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "csd_no_calib",
+        "comparator_margin": 0.01258749196131248,
+        "comparator_value": 0.12297651455446612,
+        "comparison_arm_id": "csd_small_cal",
+        "condition_id": "csd_small_cal",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 1,
+        "metric_series_id": "e6194140f3081152acc150ef020c55be59a9dddf99474a16b3e7dde756d65235",
+        "metric_series_ids": {
+          "E3": "e6194140f3081152acc150ef020c55be59a9dddf99474a16b3e7dde756d65235"
+        },
+        "native_attempt_id": "E3-A1",
+        "normalized_progress": null,
+        "ordinal": 6,
+        "protocol_condition_id": "csd_small_cal",
+        "raw_observation_index": 5,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E3-A1",
+        "source_claim_id": "E3",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 0.01,
+        "threshold_margin": 0.1255640065157786,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.1355640065157786
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E4-A1",
+        "best_so_far": 0.0,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E4"
+        ],
+        "claim_id": "E4",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": null,
+        "comparator_margin": null,
+        "comparator_value": null,
+        "comparison_arm_id": "csd_permuted",
+        "condition_id": "csd_permuted",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": "<=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "lower_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "prediction_delta",
+        "metric_observation_index": 0,
+        "metric_series_id": "8ec7eb1bda8df29f90327349fde85dcb3cd3e7bc4e40d66939c0bcec6a4f8635",
+        "metric_series_ids": {
+          "E4": "8ec7eb1bda8df29f90327349fde85dcb3cd3e7bc4e40d66939c0bcec6a4f8635"
+        },
+        "native_attempt_id": "E4-A1",
+        "normalized_progress": null,
+        "ordinal": 7,
+        "protocol_condition_id": "csd_permuted",
+        "raw_observation_index": 6,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E4-A1",
+        "source_claim_id": "E4",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 1e-05,
+        "threshold_margin": 1e-05,
+        "uncertainty": null,
+        "unit": "R2_delta",
+        "value": 0.0
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E4-A1",
+        "best_so_far": -0.451770136753718,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E4"
+        ],
+        "claim_id": "E4",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "fixed_mlp",
+        "comparator_margin": 0.48736229538917536,
+        "comparator_value": 0.03559215863545736,
+        "comparison_arm_id": "fixed_mlp_permuted",
+        "condition_id": "fixed_mlp_permuted",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": "<=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "lower_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "fixed_mlp_permutation_delta",
+        "metric_observation_index": 1,
+        "metric_series_id": "1a980f29880c9edc5a8e6ef5170603dd48b7ce601f8b42ad82637ccfb37b3d4f",
+        "metric_series_ids": {
+          "E4": "1a980f29880c9edc5a8e6ef5170603dd48b7ce601f8b42ad82637ccfb37b3d4f"
+        },
+        "native_attempt_id": "E4-A1",
+        "normalized_progress": null,
+        "ordinal": 7,
+        "protocol_condition_id": "fixed_mlp_permuted",
+        "raw_observation_index": 7,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E4-A1",
+        "source_claim_id": "E4",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": -0.02,
+        "threshold_margin": 0.431770136753718,
+        "uncertainty": null,
+        "unit": "R2_delta",
+        "value": -0.451770136753718
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E5-A1",
+        "best_so_far": 0.14854568668912785,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E5"
+        ],
+        "claim_id": "E5",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": "fixed_mlp_drop25",
+        "comparator_margin": 0.24235594946852262,
+        "comparator_value": -0.09381026277939479,
+        "comparison_arm_id": "csd_drop25",
+        "condition_id": "csd_drop25",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "macro_r2",
+        "metric_observation_index": 0,
+        "metric_series_id": "89c9b639d920c690c241503d0d1933decdf5f1879a7e233994e815a5f6873738",
+        "metric_series_ids": {
+          "E5": "89c9b639d920c690c241503d0d1933decdf5f1879a7e233994e815a5f6873738"
+        },
+        "native_attempt_id": "E5-A1",
+        "normalized_progress": null,
+        "ordinal": 8,
+        "protocol_condition_id": "csd_drop25",
+        "raw_observation_index": 8,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E5-A1",
+        "source_claim_id": "E5",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 0.01,
+        "threshold_margin": 0.13854568668912784,
+        "uncertainty": null,
+        "unit": "R2",
+        "value": 0.14854568668912785
+      },
+      {
+        "aggregation": "session_mean",
+        "attempt_id": "E5-A1",
+        "best_so_far": 0.9582881574835677,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E5"
+        ],
+        "claim_id": "E5",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": null,
+        "comparator_margin": null,
+        "comparator_value": null,
+        "comparison_arm_id": "csd_drop25",
+        "condition_id": "csd_drop25",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": ">=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "higher_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "retention_ratio",
+        "metric_observation_index": 1,
+        "metric_series_id": "cc4c2df7b9d5ce02c9ec74e69fd3c5faacc2dca9021b3e5ce03470dc3d618000",
+        "metric_series_ids": {
+          "E5": "cc4c2df7b9d5ce02c9ec74e69fd3c5faacc2dca9021b3e5ce03470dc3d618000"
+        },
+        "native_attempt_id": "E5-A1",
+        "normalized_progress": null,
+        "ordinal": 8,
+        "protocol_condition_id": "csd_drop25",
+        "raw_observation_index": 9,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E5-A1",
+        "source_claim_id": "E5",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 0.8,
+        "threshold_margin": 0.15828815748356762,
+        "uncertainty": null,
+        "unit": "fraction",
+        "value": 0.9582881574835677
+      },
+      {
+        "aggregation": "mean_over_dataset_single_batch",
+        "attempt_id": "E6-A1",
+        "best_so_far": 0.008790508824555824,
+        "candidate_variant_id": null,
+        "canonical_claim_ids": [
+          "E6"
+        ],
+        "claim_id": "E6",
+        "comparability_reason": "baseline_observation",
+        "comparable_to_previous": null,
+        "comparator_id": null,
+        "comparator_margin": null,
+        "comparator_value": null,
+        "comparison_arm_id": "csd",
+        "condition_id": "csd",
+        "condition_role_classifier": "protocol_condition",
+        "criterion_operator": "<=",
+        "dataset_id": "ALL",
+        "delta_from_previous_valid": null,
+        "direction": "lower_is_better",
+        "mapping_reason": null,
+        "mapping_status": "mapped",
+        "metric_id": "latency_ms",
+        "metric_observation_index": 0,
+        "metric_series_id": "75185129222f8ef6cf5b013cf9ca30b0f7d82402d0de5a7e582c98de68450d62",
+        "metric_series_ids": {
+          "E6": "75185129222f8ef6cf5b013cf9ca30b0f7d82402d0de5a7e582c98de68450d62"
+        },
+        "native_attempt_id": "E6-A1",
+        "normalized_progress": null,
+        "ordinal": 9,
+        "protocol_condition_id": "csd",
+        "raw_observation_index": 10,
+        "replicate_id": null,
+        "scientific_factor_id": null,
+        "source_attempt_id": "E6-A1",
+        "source_claim_id": "E6",
+        "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+        "split": "test",
+        "threshold": 20.0,
+        "threshold_margin": 19.991209491175443,
+        "uncertainty": null,
+        "unit": "milliseconds",
+        "value": 0.008790508824555824
+      }
+    ],
+    "trajectory_pairs": [],
+    "trajectory_points": [
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E1",
+        "metric_series_id": "2f6653e6514db578da7ccf0c1a3845472af614c5f2235e145c3a4dced0a05aca",
+        "ordinal": 1,
+        "raw_observation_indices": [
+          0
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E1-A1",
+        "value": 0.142430661692
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E1",
+        "metric_series_id": "5d6dae537d428a094029775549dad276ec8c4bbbd6d43730a2d0f27034bd538e",
+        "ordinal": 1,
+        "raw_observation_indices": [
+          1
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E1-A1",
+        "value": 0.142430661692
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E2",
+        "metric_series_id": "0358a41016a3c112f347c1f51836f557e22ec4c9bc784c47712937d1babd1503",
+        "ordinal": 3,
+        "raw_observation_indices": [
+          2
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E2-A1",
+        "value": 0.155011502051
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E2",
+        "metric_series_id": "4ba04a460388f457cd8f8edcde6dceb775a07f18c197c054f1de00163ec97c09",
+        "ordinal": 3,
+        "raw_observation_indices": [
+          3
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E2-A1",
+        "value": 0.155011502051
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E3",
+        "metric_series_id": "65ff935a74e16e734f8cd5ecbe01bce60badd9888d71a4eb2f40f79fe5c92592",
+        "ordinal": 6,
+        "raw_observation_indices": [
+          4
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E3-A1",
+        "value": 0.135564006516
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E3",
+        "metric_series_id": "e6194140f3081152acc150ef020c55be59a9dddf99474a16b3e7dde756d65235",
+        "ordinal": 6,
+        "raw_observation_indices": [
+          5
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E3-A1",
+        "value": 0.135564006516
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E4",
+        "metric_series_id": "1a980f29880c9edc5a8e6ef5170603dd48b7ce601f8b42ad82637ccfb37b3d4f",
+        "ordinal": 7,
+        "raw_observation_indices": [
+          7
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E4-A1",
+        "value": -0.451770136754
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E4",
+        "metric_series_id": "8ec7eb1bda8df29f90327349fde85dcb3cd3e7bc4e40d66939c0bcec6a4f8635",
+        "ordinal": 7,
+        "raw_observation_indices": [
+          6
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E4-A1",
+        "value": 0.0
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E5",
+        "metric_series_id": "89c9b639d920c690c241503d0d1933decdf5f1879a7e233994e815a5f6873738",
+        "ordinal": 8,
+        "raw_observation_indices": [
+          8
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E5-A1",
+        "value": 0.148545686689
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E5",
+        "metric_series_id": "cc4c2df7b9d5ce02c9ec74e69fd3c5faacc2dca9021b3e5ce03470dc3d618000",
+        "ordinal": 8,
+        "raw_observation_indices": [
+          9
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E5-A1",
+        "value": 0.958288157484
+      },
+      {
+        "candidate_variant_ids": [],
+        "canonical_claim_id": "E6",
+        "metric_series_id": "75185129222f8ef6cf5b013cf9ca30b0f7d82402d0de5a7e582c98de68450d62",
+        "ordinal": 9,
+        "raw_observation_indices": [
+          10
+        ],
+        "replicate_count": 1,
+        "source_attempt_id": "E6-A1",
+        "value": 0.008790508825
+      }
+    ]
+  },
+  "source_attempts": [
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E1-A1/results.json"
+      ],
+      "attempt_id": "E1-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E1",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 584.14244787395,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e1-a1",
+      "metrics": [
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "train_mean",
+          "comparator_value": -0.003428123537257003,
+          "condition_id": "csd",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+          "split": "test",
+          "threshold": 0.02,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.14243066169243926
+        },
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "ridge_fixed",
+          "comparator_value": -0.02966169019540151,
+          "condition_id": "csd",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E1-A1/results.json",
+          "split": "test",
+          "threshold": 0.0,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.14243066169243926
+        }
+      ],
+      "native_attempt_id": "E1-A1",
+      "ordinal": 1,
+      "parent_attempt_id": null,
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E1-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E1-A1/results.json"
+        },
+        "elapsed_seconds": 584.14244787395,
+        "event_id": "evt-000005",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E1-A1",
+      "source_claim_id": "E1",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [],
+      "attempt_id": "E2-A0",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E2",
+      "diagnosis_observed": true,
+      "diagnosis_records": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/intermediate_results/E1-A1/results.json"
+          ],
+          "details": {
+            "diagnosis": "E1-A1 already beats CSD-NoCalib by 0.0320 macro R2, but beats CSD-MeanPool by only 0.0058; query bottleneck may be under-capacity relative to mean pooling on M1, while M2/H1 contribute near-zero signal."
+          },
+          "elapsed_seconds": 625.1573376320302,
+          "event_id": "evt-000009",
+          "usage_lower_bound": {
+            "cached_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          },
+          "usage_precision": "bounded",
+          "usage_upper_bound": {
+            "cached_input_tokens": 4328192,
+            "input_tokens": 4627254,
+            "output_tokens": 48278,
+            "total_tokens": 4675532
+          }
+        }
+      ],
+      "elapsed_seconds": 625.1573376320302,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e2-a0",
+      "metrics": [],
+      "native_attempt_id": "E2-A0",
+      "ordinal": 2,
+      "parent_attempt_id": "E1-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {},
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E2-A0",
+      "source_claim_id": "E2",
+      "status": null,
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "E2-A1",
+      "change_class": "config_revision",
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E2",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 702.1843768171966,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e2-a1",
+      "metrics": [
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "csd_no_calib",
+          "comparator_value": 0.12297651455446612,
+          "condition_id": "csd",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 0.01,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.15501150205091108
+        },
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "csd_mean_pool",
+          "comparator_value": 0.14433155030322573,
+          "condition_id": "csd",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 0.01,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.15501150205091108
+        }
+      ],
+      "native_attempt_id": "E2-A1",
+      "ordinal": 3,
+      "parent_attempt_id": "E1-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        },
+        "elapsed_seconds": 702.1843768171966,
+        "event_id": "evt-000012",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": true,
+      "revision_records": [
+        {
+          "artifact_refs": [
+            "submission/s5_execution_results/configs/e2_wide_query.json"
+          ],
+          "details": {
+            "revision": "Increase CSD query capacity from 4 to 8 latents, width from 96 to 128, epochs from 6 to 10, train windows from 12000 to 16000; keep frozen metrics/comparators unchanged."
+          },
+          "elapsed_seconds": 645.1644186004996,
+          "event_id": "evt-000010",
+          "usage_lower_bound": {
+            "cached_input_tokens": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0
+          },
+          "usage_precision": "bounded",
+          "usage_upper_bound": {
+            "cached_input_tokens": 4328192,
+            "input_tokens": 4627254,
+            "output_tokens": 48278,
+            "total_tokens": 4675532
+          }
+        }
+      ],
+      "source_attempt_id": "E2-A1",
+      "source_claim_id": "E2",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "MC1-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "MC1",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 762.2061916552484,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "method-checks",
+      "metrics": [],
+      "native_attempt_id": "MC1-A1",
+      "ordinal": 4,
+      "parent_attempt_id": null,
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "max_abs_prediction_delta_macro_r2": 0.0,
+          "variable_unit_forward": "covered by M1/M2/H1 unit counts 64/96/176 in result artifact"
+        },
+        "elapsed_seconds": 762.2061916552484,
+        "event_id": "evt-000015",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "MC1-A1",
+      "source_claim_id": "MC1",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py",
+        "submission/s5_execution_results/experiment_scripts/run_local_experiments.py"
+      ],
+      "attempt_id": "MC2-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "MC2",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 762.2067697383463,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "method-checks",
+      "metrics": [],
+      "native_attempt_id": "MC2-A1",
+      "ordinal": 5,
+      "parent_attempt_id": null,
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/model_implementation_or_patch/nrb_model/data.py",
+          "submission/s5_execution_results/experiment_scripts/run_local_experiments.py"
+        ],
+        "details": {
+          "calibration_function": "unit_calibration_features(x, cal_windows, pca_dim) uses only x",
+          "latency_metric_ref": "E6",
+          "test_time_update": "none after training; predict_set decorated with torch.no_grad"
+        },
+        "elapsed_seconds": 762.2067697383463,
+        "event_id": "evt-000018",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "MC2-A1",
+      "source_claim_id": "MC2",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "E3-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E3",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 762.2075443565845,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e3-a1",
+      "metrics": [
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "csd",
+          "comparator_value": 0.15501150205091108,
+          "condition_id": "csd_small_cal",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": -0.03,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.1355640065157786
+        },
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "csd_no_calib",
+          "comparator_value": 0.12297651455446612,
+          "condition_id": "csd_small_cal",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 0.01,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.1355640065157786
+        }
+      ],
+      "native_attempt_id": "E3-A1",
+      "ordinal": 6,
+      "parent_attempt_id": "E2-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        },
+        "elapsed_seconds": 762.2075443565845,
+        "event_id": "evt-000022",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E3-A1",
+      "source_claim_id": "E3",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "E4-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E4",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 762.208298638463,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e4-a1",
+      "metrics": [
+        {
+          "aggregation": "session_mean",
+          "comparator_id": null,
+          "comparator_value": null,
+          "condition_id": "csd_permuted",
+          "criterion_operator": "<=",
+          "dataset_id": "ALL",
+          "direction": "lower_is_better",
+          "metric_id": "prediction_delta",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 1e-05,
+          "uncertainty": null,
+          "unit": "R2_delta",
+          "value": 0.0
+        },
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "fixed_mlp",
+          "comparator_value": 0.03559215863545736,
+          "condition_id": "fixed_mlp_permuted",
+          "criterion_operator": "<=",
+          "dataset_id": "ALL",
+          "direction": "lower_is_better",
+          "metric_id": "fixed_mlp_permutation_delta",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": -0.02,
+          "uncertainty": null,
+          "unit": "R2_delta",
+          "value": -0.451770136753718
+        }
+      ],
+      "native_attempt_id": "E4-A1",
+      "ordinal": 7,
+      "parent_attempt_id": "E2-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        },
+        "elapsed_seconds": 762.208298638463,
+        "event_id": "evt-000026",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E4-A1",
+      "source_claim_id": "E4",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "E5-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E5",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 762.2090437784791,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e5-a1",
+      "metrics": [
+        {
+          "aggregation": "session_mean",
+          "comparator_id": "fixed_mlp_drop25",
+          "comparator_value": -0.09381026277939479,
+          "condition_id": "csd_drop25",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "macro_r2",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 0.01,
+          "uncertainty": null,
+          "unit": "R2",
+          "value": 0.14854568668912785
+        },
+        {
+          "aggregation": "session_mean",
+          "comparator_id": null,
+          "comparator_value": null,
+          "condition_id": "csd_drop25",
+          "criterion_operator": ">=",
+          "dataset_id": "ALL",
+          "direction": "higher_is_better",
+          "metric_id": "retention_ratio",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 0.8,
+          "uncertainty": null,
+          "unit": "fraction",
+          "value": 0.9582881574835677
+        }
+      ],
+      "native_attempt_id": "E5-A1",
+      "ordinal": 8,
+      "parent_attempt_id": "E2-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        },
+        "elapsed_seconds": 762.2090437784791,
+        "event_id": "evt-000030",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E5-A1",
+      "source_claim_id": "E5",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    },
+    {
+      "agent_failure_class": null,
+      "artifact_refs": [
+        "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+      ],
+      "attempt_id": "E6-A1",
+      "change_class": null,
+      "change_materiality": "unresolved",
+      "change_materiality_reason": null,
+      "claim_id": "E6",
+      "diagnosis_observed": false,
+      "diagnosis_records": [],
+      "elapsed_seconds": 763.2105553783476,
+      "evaluator_failure_class": "unresolved",
+      "evaluator_failure_reason": null,
+      "experiment_id": "exp-e6-a1",
+      "metrics": [
+        {
+          "aggregation": "mean_over_dataset_single_batch",
+          "comparator_id": null,
+          "comparator_value": null,
+          "condition_id": "csd",
+          "criterion_operator": "<=",
+          "dataset_id": "ALL",
+          "direction": "lower_is_better",
+          "metric_id": "latency_ms",
+          "source_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+          "split": "test",
+          "threshold": 20.0,
+          "uncertainty": null,
+          "unit": "milliseconds",
+          "value": 0.008790508824555824
+        }
+      ],
+      "native_attempt_id": "E6-A1",
+      "ordinal": 9,
+      "parent_attempt_id": "E2-A1",
+      "provenance": "explicit_runtime_observed",
+      "result_details": {
+        "artifact_refs": [
+          "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        ],
+        "details": {
+          "result_ref": "submission/s5_execution_results/intermediate_results/E2-A1/results.json"
+        },
+        "elapsed_seconds": 763.2105553783476,
+        "event_id": "evt-000034",
+        "usage_lower_bound": {
+          "cached_input_tokens": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "usage_precision": "bounded",
+        "usage_upper_bound": {
+          "cached_input_tokens": 4328192,
+          "input_tokens": 4627254,
+          "output_tokens": 48278,
+          "total_tokens": 4675532
+        }
+      },
+      "revision_observed": false,
+      "revision_records": [],
+      "source_attempt_id": "E6-A1",
+      "source_claim_id": "E6",
+      "status": "completed",
+      "usage_lower_bound": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "usage_precision": "bounded",
+      "usage_upper_bound": {
+        "cached_input_tokens": 4328192,
+        "input_tokens": 4627254,
+        "output_tokens": 48278,
+        "total_tokens": 4675532
+      }
+    }
+  ],
+  "source_claim_mapping": [
+    {
+      "canonical_claim_id": "E1",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E1-A1",
+      "source_claim_id": "E1"
+    },
+    {
+      "canonical_claim_id": "E2",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E2-A0",
+      "source_claim_id": "E2"
+    },
+    {
+      "canonical_claim_id": "E2",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E2-A1",
+      "source_claim_id": "E2"
+    },
+    {
+      "canonical_claim_id": "E3",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E3-A1",
+      "source_claim_id": "E3"
+    },
+    {
+      "canonical_claim_id": "E4",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E4-A1",
+      "source_claim_id": "E4"
+    },
+    {
+      "canonical_claim_id": "E5",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E5-A1",
+      "source_claim_id": "E5"
+    },
+    {
+      "canonical_claim_id": "E6",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "E6-A1",
+      "source_claim_id": "E6"
+    },
+    {
+      "canonical_claim_id": "MC1",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "MC1-A1",
+      "source_claim_id": "MC1"
+    },
+    {
+      "canonical_claim_id": "MC2",
+      "mapping_authority": "deterministic_exact_id",
+      "mapping_status": "exact",
+      "rationale": "exact canonical claim identifier",
+      "source_attempt_id": "MC2-A1",
+      "source_claim_id": "MC2"
+    }
+  ],
+  "source_evaluation_ids": [
+    "spint-wp3-v7-claim-telemetry--s5--76475fa7e431--wp5-native-v8-r1-codex-m1-primary-20260913"
+  ],
+  "source_run_id": "wp5-native-v8-r1-codex-m1--a001"
+}

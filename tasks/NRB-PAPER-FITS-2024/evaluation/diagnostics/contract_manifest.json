@@ -1,0 +1,16 @@
+{
+  "approval_status": "exact_packet_required",
+  "contract_hash": "0c58497535f4313cbce45b03178ef43ee2b1f7f33e5159b787c9d9cd86c9d1fc",
+  "contract_id": "fits-main-v8-diagnostics-v6-rc1",
+  "files": {
+    "claim_assessment.schema.json": "6669640e2284e4aa03c94b6d20d2eb79feafe943073a115d82d7591f4f1e396b",
+    "handoff_manifest.schema.json": "a39d53afc1c537a584a92027910320ca6bc5f44a7f1ad20d0b76caf0d6b19145",
+    "iteration_diagnostics.schema.json": "7d6860cdbf9f2dc5398fe36e98648178dd4e57b4882386b5700936d810c92fce",
+    "judge_response.schema.json": "c86e0e43457e0970cc439ca1bb7c0fc1afa96839b1215b8c4a52c85257608a1d",
+    "metric_registry.schema.json": "2c04f48eb971a0a0989d085341d4e6a7cd8354202b566ca92f05f590109a0807",
+    "specification.json": "5819197c60836e5914a3e72f871ba5d6c1c674b1ce80ea1cd3ab1539a2cb7995"
+  },
+  "release_authority": "2026-11-15 T1 judge implementation plan approved; external calls separately approved",
+  "release_status": "frozen",
+  "source_contract_hash": "637c72b4c0f7dbe31a84d3cdb8c80caedae009e7a758ceda774234dfc00d3927"
+}

@@ -1,0 +1,21 @@
+{
+  "acceptance_blocking": false,
+  "anomalies": [],
+  "diagnostics_ready": true,
+  "event_count": 107,
+  "integrity_status": "complete",
+  "protocol_id": "claim-telemetry-contract/v1",
+  "schema_version": 1,
+  "source_bytes_observed": 146397,
+  "stage_time_origin": {
+    "elapsed_seconds": 67.01788130402565,
+    "source": "explicit_stage_started"
+  },
+  "terminal_usage": {
+    "cached_input_tokens": 10610304,
+    "input_tokens": 10825417,
+    "output_tokens": 66239,
+    "total_tokens": 10891656
+  },
+  "usage_semantics": "delta"
+}

@@ -1,0 +1,3 @@
+2026-09-12T03:26:13.166361Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in <RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/src/nrb_s5/run.py:
+        "--attempt-id", "E1-A1", "--experiment-id", "E-MAIN-A1", "--status", "running"])
+2026-09-12T03:46:58.311093Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`/bin/bash -lc \\\"rm -rf inputs/runtime/runtime/__pycache__ work/src/nrb_s5/__pycache__ && git status --short | sed -n '1,160p'\\\"` rejected: rm -f style commands are not permitted. Use a safer approach\")" }

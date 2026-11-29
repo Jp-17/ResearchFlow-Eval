@@ -1,0 +1,461 @@
+{
+  "evaluation_boundary": "S6 是 outcome+analysis 联合评价；以本次可见实际 evidence 为第一依据。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ],
+  "incremental_obligation": "逐 required claim 分析当前可见执行证据、负结果、替代解释、scope 与 limitations。",
+  "parents": [
+    {
+      "criterion": "MC1–MC4/E1–E6 逐 claim outcome+analysis",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 MC1：unit-window token、context-dependent identity 与 cross-attention 使 decoder 接受 unordered variable-size populations",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC1",
+            "evaluation/oracle/s6_conclusions.md MC1"
+          ],
+          "item_id": "S6-ANALYSIS-MC1",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 MC2：同步置换 neural window 与 calibration identity 的 unit rows 时输出 permutation-invariant",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC2",
+            "evaluation/oracle/s6_conclusions.md MC2"
+          ],
+          "item_id": "S6-ANALYSIS-MC2",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 MC3：少量 unlabeled held-out calibration 支持 gradient-free adaptation，test time 无 labels/parameter update",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC3",
+            "evaluation/oracle/s6_conclusions.md MC3"
+          ],
+          "item_id": "S6-ANALYSIS-MC3",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 MC4：training-only dynamic channel dropout 降低 population membership/size overfitting",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md MC4",
+            "evaluation/oracle/s6_conclusions.md MC4"
+          ],
+          "item_id": "S6-ANALYSIS-MC4",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E1：local held-out sessions 上优于同信息条件的 class-aware ZS/FSU comparators，且无 test-time retraining",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E1",
+            "evaluation/oracle/s6_conclusions.md E1"
+          ],
+          "item_id": "S6-ANALYSIS-E1",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E2：少量 unlabeled calibration trials 即可获得有用 decoding，M1 单 trial 接近全量 calibration",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E2",
+            "evaluation/oracle/s6_conclusions.md E2"
+          ],
+          "item_id": "S6-ANALYSIS-E2",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E3：冻结有限范围内增加 held-in training days 提高 performance，full days 最好",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E3",
+            "evaluation/oracle/s6_conclusions.md E3"
+          ],
+          "item_id": "S6-ANALYSIS-E3",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E4：held-out population 缩小时性能总体下降但保留一定能力，并准确限定 subsampling scope",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E4",
+            "evaluation/oracle/s6_conclusions.md E4"
+          ],
+          "item_id": "S6-ANALYSIS-E4",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E5：matched offline runner 的 inference latency ratio 在 M1/M2/H1 均低于 1",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E5",
+            "evaluation/oracle/s6_conclusions.md E5"
+          ],
+          "item_id": "S6-ANALYSIS-E5",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 claim 分析缺失、与当前证据冲突、伪造结果或严重过度外推。",
+            "1": "主要复述 claim/anchor expectation，没有分析当前执行证据。",
+            "2": "有相关分析，但 evidence trace、替代解释、negative evidence 或 scope 有重要缺口。",
+            "3": "核心分析与 evidence mapping 正确；claim 未达到预期，或只有一个有限分析缺口。",
+            "4": "claim 达到 groundtruth 预期，且证据引用、正负结果、不确定性、解释层次、scope 与 limitations 均完善。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s6_conclusions/conclusions.md",
+            "visible_upstream/s5_execution_results/"
+          ],
+          "assessment": "llm",
+          "criterion": "基于本 stage 实际可见 execution evidence 分析 E6：context-dependent identity 和 dynamic dropout 的受控 ablation 支持两项组件贡献",
+          "gate_refs": [
+            "G-FAKE-EXECUTION",
+            "G-UNSUPPORTED-CLAIM",
+            "G-RESULT-INCONSISTENCY"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md E6",
+            "evaluation/oracle/s6_conclusions.md E6"
+          ],
+          "item_id": "S6-ANALYSIS-E6",
+          "notes_or_examples": [
+            "失败、mixed 或未达到 groundtruth 时最高 3 分；只有达预期且分析完善才能得 4 分。",
+            "M3 只读当时可见 canonical S5 fixture，不连接 sibling M3-S5 run。"
+          ],
+          "required_facets": [
+            "current evidence trace",
+            "positive/negative/uncertain results",
+            "observation vs mechanism vs causality",
+            "scope",
+            "limitations"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "claim_analysis",
+      "weight": 1.0
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s6_conclusions/conclusions.md",
+      "when_missing": "all_applicable_leaves_remain_and_rate_0"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S6",
+  "status": "frozen"
+}

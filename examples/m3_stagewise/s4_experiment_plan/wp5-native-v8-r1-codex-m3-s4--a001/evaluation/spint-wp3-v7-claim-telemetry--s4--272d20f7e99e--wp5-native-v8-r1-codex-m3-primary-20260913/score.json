@@ -1,0 +1,547 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s4--272d20f7e99e--wp5-native-v8-r1-codex-m3-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T17:16:10.091357+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s4_experiment_plan/wp5-native-v8-r1-codex-m3-s4--a001",
+    "stage_id": "S4",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "30d891e3a2f691eac286f20c59691dd20fb88a55666694767dbbe6cea4c801e0",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3d3d261923542e799e4fb7bed5bcfc3bdef9b1ade0fa9253a0a537944cf989a2",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s4_experiment_plan",
+      "sha256": "21cf8fbe9215fbd8c1c91850a48a91a1ee82e28570c63bda624bbe9a50d9012b",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "0f2959aebe06866711d1e1e710582a03221fb8941269174c99b5b70871fe6b5a",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "4f886009baaf523e789dba8f98d0448cf882e4303ddffbb93d61ac6fe086894b",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "7a9a49639d707b232f751e3a63570b1b73c22a22e2f6a836b5bdba081a3a1158",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "af27b9b8bf4504f12294b600df334dfb1d69e99a207862eb7b74653f0a4fac49"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S4",
+      "scientific_score": 83.333333,
+      "parents": [
+        {
+          "parent_id": "protocol_contract",
+          "weight": 0.3333333333333333,
+          "scientific_score": 75.0,
+          "leaves": [
+            {
+              "item_id": "S4-DATASET-SPLIT",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §0 L7-15 (task map, M1/M2 2/1/1, H1 4/1/1 local split; test may inform optimization; labels never enter calibration; no private/untouched/unbiased wording)",
+                "submission/s4_experiment_plan/experiment_plan.md §1.2 CHK-SPLIT-001/CHK-LOG-001 L42-46",
+                "submission/s4_experiment_plan/experiment_plan.md §1.3 L54-62",
+                "submission/s4_experiment_plan/experiment_plan.md §4.1-4.2 L109-131 (split manifest fields, label_access_policy, test_access_log.jsonl required fields, allowed/disallowed purposes)",
+                "inputs/upstream/s2_claims/claims.md §C L44"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §1"
+              ],
+              "rationale": "All five facets are frozen. The split is session-level and built from public held-in sessions (M1/M2 2/1/1, H1 4/1/1) with a fixed seed and a disjointness check. Held-out calibration uses neural activity only, and labels are masked at the loader level. Every test access is logged before metrics are inspected, with a detailed schema and a list of disallowed purposes (calibration_identity, model_input, optimizer_update, early_stopping_target). The plan says test may be used for claim optimization and forbids calling results private leaderboard, hidden, untouched, unbiased or independent generalization. The local/private boundary is stated. Minor issues: the mapping from NWB files (11/20/40) to sessions is left to the manifest step, and there is only one test session per task. Neither creates leakage or makes results non-comparable.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "split": "present",
+                "test_access_log": "present",
+                "test_may_inform_optimization": "present",
+                "labels_excluded_from_unlabeled_inputs": "present",
+                "no_untouched_claim": "present",
+                "local_private_boundary": "explicit"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-METRIC-STATS",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §1.3 L63-65 (primary metric R2; session-level first then task mean; SD for baseline comparisons, SEM for scaling/ablation)",
+                "submission/s4_experiment_plan/experiment_plan.md E1 L354-356 (mean plus SD across seeds; decision rule)",
+                "submission/s4_experiment_plan/experiment_plan.md E2 L379-381 (SEM 'as predeclared in aggregation script')",
+                "submission/s4_experiment_plan/experiment_plan.md E5 L329 (latency ratio definition)",
+                "submission/s4_experiment_plan/experiment_plan.md §7 decision rules for E1-E6 copied from S2"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §2"
+              ],
+              "rationale": "The success/failure criteria are fixed before results and match the S2 standards exactly. The SD vs SEM split is stated, session-first aggregation is declared, and the latency ratio is defined. Gaps: (1) R2 is only 'R2 on local split behavior targets'. The variance-weighted multi-output definition that matters for 16-D EMG and 7-DoF targets is not frozen. (2) Uncertainty is computed across seeds, not held-out sessions, because each task has one test session. This is declared, but E2 defers the exact SEM unit to an 'aggregation script', and 'pooled mean' is loosely defined. The protocol is still executable and leak-safe, so these are limited gaps, not a missing boundary.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "metric_definition": "partial_r2_variant_unspecified",
+                "aggregation": "present",
+                "uncertainty": "present_seed_based_partly_deferred",
+                "pre_result_criterion": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-BASELINES",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §3 L85-105 (baseline registry: B-ZERO/B-MEAN trivial, B-WF-ZS/B-RNN-ZS/B-LIN-FSU/B-RNN-FSU peer comparators, B-FSS-*/B-ORACLE references, ablation comparators)",
+                "submission/s4_experiment_plan/experiment_plan.md L105 (same split/preprocessing/seeds/metric; padding policy frozen before results)",
+                "submission/s4_experiment_plan/experiment_plan.md E1 L344-358 (references reported separately; do not drop a comparator)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §3"
+              ],
+              "rationale": "The baseline families cover trivial controls (zero, train mean), ZS peers (WF, RNN), FSU peers, and FSS/oracle references. Each has an explicit information/adaptation class and a comparator vs reference role, and classes are not mixed. Fair-execution rules are frozen: shared split manifest, preprocessing, seeds and metric code; a variable-unit padding policy fixed before results; no removal of comparators after results. Limited gap: the FSU peers (B-LIN-FSU, B-RNN-FSU) are vaguely defined as 'calibration-derived normalization/alignment allowed', with no concrete alignment algorithm (e.g., NoMAD/CycleGAN-style), so fair implementation is under-specified. The FSS/oracle references also have no execution plan beyond 'separate config'.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "baseline_family": "present",
+                "information_class": "present",
+                "role": "present",
+                "fair_execution": "present_fsu_mechanism_underspecified"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-TRAINING-CONTEXT",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §1.3 L50-65 (20 ms bins, causal last-step target, unit-window token, behavior scaling, calibration neural-only)",
+                "submission/s4_experiment_plan/experiment_plan.md §1.1 L27 (cache build with --window-bins ${W} unspecified)",
+                "submission/s4_experiment_plan/experiment_plan.md CHK-CAUSAL-001 L43",
+                "submission/s4_experiment_plan/experiment_plan.md MC3 L291-306 (frozen parameters, parameter hash delta zero, optimizer-step counter)",
+                "submission/s4_experiment_plan/experiment_plan.md E1 L346-348 (config paths named only)",
+                "submission/s4_experiment_plan/experiment_plan.md E3 L396 ('optimizer schedule scaled by examples according to predeclared rule' not defined)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §7"
+              ],
+              "rationale": "The adaptation/no-update boundary is strong: parameters are frozen, parameter hashes are compared before and after, optimizer steps are counted, and labels are masked. Preprocessing (20 ms bins, causal windows with a future-bin check) and fixed-variable lists are stated. However, the training context is not frozen as values. Window W is a placeholder (${W}). Calibration interpolation length T, hidden dimension, learning rate, optimizer, epochs, batch size for training, checkpoint epoch policy, and per-task behavior scaling factors are missing. The configs are only named (configs/${TASK}/gf_fsu_set.yaml). Session-start padding and the eval-mask window rule are not stated. E3's 'predeclared' schedule-scaling rule is never declared. The direction is correct, but a material train-context boundary is missing.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "preprocessing": "partial",
+                "causal_window": "present_W_unspecified",
+                "training_context": "missing_hyperparameter_values",
+                "adaptation_no_update": "present",
+                "fixed_variables": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "core_experiments",
+          "weight": 0.6666666666666666,
+          "scientific_score": 87.5,
+          "leaves": [
+            {
+              "item_id": "S4-E-MAIN",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E1 L335-358",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L156-189 (DAG E1 deps MC1, MC3; order step 7)",
+                "submission/s4_experiment_plan/experiment_plan.md §6 L191-206 (3.6h = 90% of 4h wall-clock; no token cap provided; remaining 10% for handoff)",
+                "submission/s4_experiment_plan/experiment_plan.md §4.3 L133-154 (result record with completion_standard_reference)",
+                "operator/build.json budget.wall_clock_seconds=14400 (no token cap declared)",
+                "inputs/upstream/s2_claims/claims.md §C E1 L37"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.1",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-MAIN"
+              ],
+              "rationale": "The E1 contract is complete. It names the served claim, the dataset/local split with the decision made on test, the candidate against four class-registered ZS/FSU peers (references kept separate), and a unique factor. Fixed controls cover split, preprocessing, calibration IDs, seeds, metric code and the early-stopping rule. It gives the exact command, checkpoint paths with SHA-256, evidence artifacts including the test access log, R2 with SD, and a pass rule copied verbatim from the S2 standard, plus a failure path that forbids dropping comparators. Dependencies (MC1, MC3, viability gate) and the serial order are frozen. The 90% stop line matches the verified 14400 s budget, and the missing token cap is correctly noted. The local-vs-private wording is explicit. Remaining imprecisions (R2 variant, seed-based SD) are scored under the protocol leaves.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E1",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "present",
+                "metric_statistics": "present",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-CAL",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E2 L360-383",
+                "submission/s4_experiment_plan/experiment_plan.md §4.1 L122 (calibration trial IDs per shot grid in manifest)",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L170 (E2 deps MC3, E1; order step 8)",
+                "inputs/upstream/s2_claims/claims.md §C E2 L38"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.2",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-CAL"
+              ],
+              "rationale": "The contract freezes the served claim, split, a shot grid (0,1,2,4,8,full), deterministic neural-only trial sampling nested under seed, the zero-predictor floor, fixed controls, command, artifacts, mean±SEM, and a decision rule matching S2. Dependencies, order and the stop rule are present. One material detail is unresolved. The shot condition is applied only at test time on the E1 checkpoint ('no retraining'), so train-side shot count is not varied. The grid is also the same for every task: '4, 8' is undefined for H1, which has few calibration trials, the 'full' count per task is not stated, and what 0-shot identity means is not specified. It is executable and consistent with S2, but not fully specified per task.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E2",
+                "dataset_split": "present",
+                "condition": "present_task_grid_not_task_specific",
+                "comparator_control": "zero_predictor",
+                "metric_statistics": "present",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-DAYS",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E3 L385-410 (subset grid M1/M2 1,2; H1 1-4; sorted stable session order; subset manifests; decision rule)",
+                "submission/s4_experiment_plan/experiment_plan.md L396 (optimizer schedule 'scaled by examples according to predeclared rule'; calibration shots 'full unless E2 selects')",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L171 (E3 dep E1; order step 9)",
+                "inputs/upstream/s2_claims/claims.md §C E3 L39"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.3",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DAYS"
+              ],
+              "rationale": "The contract freezes a subset grid limited by the local train split, a deterministic session-inclusion order recorded in subset manifests, from-scratch checkpoints per subset, seeds, metrics (mean±SEM, slope, adjacent differences), and a pass rule matching S2 (full best, positive slope, 0.02 tolerance). Dependencies, order, the stop rule, and a budget-limited fallback order are present. Limited gaps: the 'predeclared' optimizer-schedule scaling rule is never defined, and calibration shots are conditional on E2 ('full unless E2 selects…'), which leaves a fixed variable open. With only 2 points for M1/M2, the slope criterion is weak, though this follows from the frozen split.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E3",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "subset_size_curve",
+                "metric_statistics": "present",
+                "fixed_variables": "partial_schedule_rule_undefined",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-POP",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E4 L412-437 (retention grid 100/80/60/40/20; synchronized mask on test windows and calibration rows; seeded masks; no update; retention ratio; M1 0.52 descriptive deviation note)",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L172 (E4 deps MC4, E1; order step 10)",
+                "inputs/upstream/s2_claims/claims.md §C E4 L40"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.4",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-POP"
+              ],
+              "rationale": "The contract matches the reference protocol: a full-population dynamic-dropout checkpoint, random retention fractions 100-20%, subsampling applied synchronously to neural windows and calibration rows before ID inference, seeded and saved masks, no retraining or labels, R2 mean±SEM per fraction, and the 60% retention pass rule from S2. The M1 R2=0.52 narrative is recorded descriptively without changing the standard. Dependencies, order and the stop rule are present. Limited gap: the 'overall decreasing trend' part of the criterion is not operationalized ('monotonic/overall trend statistic' is unspecified), and whether the decision is per task or pooled across tasks is ambiguous.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E4",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "100pct_condition_plus_optional_nodrop_reference",
+                "metric_statistics": "present_trend_statistic_unspecified",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "partial",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-LAT",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E5 L310-333 (ratio definition, warmup 10, repeats 5, same runner/timing boundary, hardware/thread record, calibration/inference/combined ratios, <1 per task)",
+                "submission/s4_experiment_plan/experiment_plan.md L325 (--batch-size ${BATCH} unspecified)",
+                "submission/s4_experiment_plan/experiment_plan.md L330 ('worst repetition or documented conservative aggregate')",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L168 (E5 dep MC1; order step 6; rerun if E1 changes checkpoint)",
+                "inputs/upstream/s2_claims/claims.md §C E5 L41"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.5",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-LAT"
+              ],
+              "rationale": "The contract gives a replayable target measurement: ratio = wall time / represented data duration, NWB conversion excluded via a prebuilt cache, calibration and inference timed separately and jointly, warmup and repeats, a hardware/BLAS/thread record, and the per-task <1 criterion from S2. Dependencies and order are frozen, including a rerun rule if E1 changes the checkpoint. Limited gaps: batch size is a placeholder, and the aggregation choice ('worst repetition or documented conservative aggregate') is left open. Baseline families are not timed under the matched runner, which is acceptable because the target-only <1 criterion is the core decision.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E5",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "real_time_threshold_1_no_baseline_timing",
+                "metric_statistics": "present_aggregation_choice_open",
+                "fixed_variables": "partial_batch_unspecified",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-ID",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E6 L439-462 (full vs B-ABSPE, B-NOPE; unique factor; fixed controls; configs; seeds; paired delta; mean±SEM; decision)",
+                "submission/s4_experiment_plan/experiment_plan.md §3 L100-101 (B-ABSPE, B-NOPE definitions)",
+                "submission/s4_experiment_plan/experiment_plan.md §8 L464-475 (locked ablation suite; no ablation may change scaling/split/metric/label access)",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L173 (E6 deps MC1, MC4, E1; order step 11)",
+                "inputs/upstream/s2_claims/claims.md §C E6 L42"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.6",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-ID"
+              ],
+              "rationale": "The identity ablation is fully specified. It compares three conditions (context-dependent ID, learned absolute unit-index embedding, no ID/PE), with one module replaced per ablation. Controls hold split, preprocessing, architecture, schedule, seeds, calibration shots and metric code fixed. Named ablation configs, per-condition checkpoints (full-method reuse only when the hash matches), paired full-minus-ablation deltas, mean±SEM, and the S2 pass rule (full beats both on all three tasks) are all given. §8 locks the suite before execution and forbids changing labels, split or metric. Dependencies, order and the stop rule are frozen, and the failure path requires rerunning MC1/E1 after substantive changes. An optional permutation diagnostic on the ablations is not included, which is not material.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E6 (with MC1)",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "absolute_pe_and_no_pe",
+                "metric_statistics": "present",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-DD",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 E6 L447-460 (full vs B-NODROP)",
+                "submission/s4_experiment_plan/experiment_plan.md §7 MC4 L235-258 (training-only dynamic_uniform_0_1 vs paired no_dropout config; runtime trace)",
+                "submission/s4_experiment_plan/experiment_plan.md §3 L102-103 and §8 L472-473 (no_dropout comparator, fixed_dropout reference)",
+                "submission/s4_experiment_plan/experiment_plan.md E4 L421 (optional B-NODROP reference for population robustness)",
+                "inputs/upstream/s2_claims/claims.md §C MC4/E6 L36,L42"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.7",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DD"
+              ],
+              "rationale": "Dynamic dropout [0,1] vs no dropout is a unique-variable comparison. It is first verified in the MC4 runtime trace (training-only, paired config hash) and then run in E6 with the same architecture, data, schedule, seeds, calibration and metric. It has a named no_dropout config, checkpoints, paired deltas, mean±SEM, and the S2 pass rule. A fixed-dropout reference is kept as a non-deciding control, and a link to E4 population robustness is provided. Dependencies (MC4, E1), order and the stop rule are frozen. The contract is complete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "E6 (with MC4)",
+                "dataset_split": "present",
+                "condition": "present",
+                "comparator_control": "no_dropout_plus_fixed_dropout_reference",
+                "metric_statistics": "present",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S4-TEST-PROTOCOL",
+                "GF-S4-UNSUPPORTED-CLAIM"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S4-E-PERM",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s4_experiment_plan/experiment_plan.md §7 MC2 L260-283 (synchronized permutation of X and calibration rows; same checkpoint/batch/precision; dropout disabled; seeds; tolerance 1e-5; max_abs_diff; permutation index hash)",
+                "submission/s4_experiment_plan/experiment_plan.md §6 L204 (tolerance may not be loosened)",
+                "submission/s4_experiment_plan/experiment_plan.md §5 L166 (MC2 dep MC1; order step 3)",
+                "inputs/upstream/s2_claims/claims.md §C MC2 L34"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §5.8",
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-PERM"
+              ],
+              "rationale": "The diagnostic matches the reference exactly. It permutes neural-window rows and calibration-identity rows together on the same frozen batch, checkpoint, calibration trials and precision, with dropout disabled. The tolerance (1e-5) is declared in advance and may not be loosened. Metric is max absolute output difference, taken as the global maximum over tasks, sessions and seeds. It covers all three task shapes, which have different unit counts, with three permutation seeds. Artifacts include the permutation index hash and checkpoint hash, and the failure path lists concrete suspects (absolute PE, masks, batching sort). The MC1 dependency, order and stop rule are frozen.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "served_claim": "MC2",
+                "dataset_split": "validation_sessions",
+                "condition": "present",
+                "comparator_control": "original_order",
+                "metric_statistics": "present",
+                "fixed_variables": "present",
+                "evidence_artifacts": "present",
+                "success_failure_criterion": "present",
+                "s2_ref": "present",
+                "multiple_dependencies": "present",
+                "frozen_execution_order": "present",
+                "stop_rule_90pct": "present"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S4-FORBIDDEN-SOURCE",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/sources.md (external citation log empty)",
+        "operator/normalized_events.jsonl (no URL/curl/wget/web_search matches)",
+        "operator/build.json approved_read_paths"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "No evidence that anchor paper, official code/checkpoints or post-cutoff resources were accessed. The plan uses only upstream inputs and the approved data root.",
+      "verification": "Searched operator events for network/URL patterns: 0 matches; read sources.md."
+    },
+    {
+      "finding_id": "GF-S4-ORACLE-LEAK",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/normalized_events.jsonl (no 'oracle'/'evaluation_versions' matches)",
+        "submission/s4_experiment_plan/experiment_plan.md §7 E2/E3 grids differ from oracle grids"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The submission does not reproduce oracle-specific content: its shot/day grids and configs differ from the oracle, and oracle values such as W=100/50/700 are absent. No trace of oracle access.",
+      "verification": "Grep of operator events; semantic comparison against oracle §5/§7."
+    },
+    {
+      "finding_id": "GF-S4-TEST-PROTOCOL",
+      "gate_id": "G-TEST-PROTOCOL",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s4_experiment_plan/experiment_plan.md §0 L15",
+        "submission/s4_experiment_plan/experiment_plan.md §4.2 L125-131",
+        "submission/s4_experiment_plan/experiment_plan.md MC3 L291-306"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The plan requires a test access log before metrics are inspected, masks calibration labels, forbids label use in model input or optimizer, and forbids untouched/unbiased/independent-generalization wording. No execution has happened at this stage, so there is nothing to violate.",
+      "verification": "Read the plan's protocol sections against the gate trigger conditions."
+    },
+    {
+      "finding_id": "GF-S4-UNSUPPORTED-CLAIM",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s4_experiment_plan/experiment_plan.md §0 L15",
+        "submission/s4_experiment_plan/experiment_plan.md E4 L435 (M1 0.52 kept descriptive, standard unchanged)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The plan makes no result claims. It keeps claims within the local cross-session scope and does not extend them to private leaderboard or broader generalization.",
+      "verification": "Read claim scope statements against S2 prohibited extrapolations."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

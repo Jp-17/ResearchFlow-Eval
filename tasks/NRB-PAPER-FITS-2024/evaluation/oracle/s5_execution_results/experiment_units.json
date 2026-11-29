@@ -1,0 +1,148 @@
+{
+  "task_id": "NRB-PAPER-FITS-2024",
+  "coverage": "main_text_displayed_only",
+  "units": [
+    {
+      "unit_id": "complex",
+      "claim_ids": [
+        "MC1"
+      ],
+      "scope": "复数线性层及 rFFT/irFFT；与实数纯缩放对照。",
+      "source_locator": "方法 §3.1–3.3，Figures 1–2",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "受控正弦输入的幅度与相位均能独立变化；输出长度与频谱约定一致。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "pipeline",
+      "claim_ids": [
+        "MC2"
+      ],
+      "scope": "归一化→截断→插值→补零→逆变换→反归一化。",
+      "source_locator": "方法 §3.2–3.3，Figure 2",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "常量与多通道输入稳定；共享权重与截断索引正确；均值、尺度与长度补偿可逆。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "forecast",
+      "claim_ids": [
+        "MC3"
+      ],
+      "scope": "L→L+H；forecast-only 与 backcast+forecast。",
+      "source_locator": "§4.1、Table 4",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "未来标签仅用于训练损失，推理只读历史；两种 loss 的覆盖区间正确。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "reconstruct",
+      "claim_ids": [
+        "MC4"
+      ],
+      "scope": "200 点窗口、4 倍等距降采样、重建误差评分。",
+      "source_locator": "§5.1–5.2、Table 6",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "从 50 点重建 200 点；阈值仅以独立 validation 选择；point adjustment 与原始分数分别留存。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "forecast_grid",
+      "claim_ids": [
+        "E1"
+      ],
+      "scope": "七数据集×四 horizon；PatchTST、DLinear、FEDformer、TimesNet。",
+      "source_locator": "Tables 1–2",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "完整 28 条件以匹配协议比较 MSE；逐数据集四个 horizon 的平均 MSE 低于 DLinear、FEDformer、TimesNet，并在至少五个数据集不高于 PatchTST；逐格结果与例外完整报告，任何未执行格均非完成。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "efficiency",
+      "claim_ids": [
+        "E2"
+      ],
+      "scope": "Electricity，L=96/H=720；效率表全部九模型。",
+      "source_locator": "Table 3，§4.3",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "同口径参数与 MACs 低于列出的可比较 baseline；保留 DLinear GPU 更快、CPU 比较及 TimesNet latency 未报告；不同硬件不要求复现绝对毫秒数。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "lookback",
+      "claim_ids": [
+        "E3"
+      ],
+      "scope": "L=90/180/360/720，H=96/192/336/720，harmonic=2..6，两种监督。",
+      "source_locator": "Table 4",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "完成完整窗口对照；每个 horizon 在固定其余因素的平均比较中，增加窗口呈降低 MSE 的总体方向；逐格例外照实报告。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "cutoff",
+      "claim_ids": [
+        "E4"
+      ],
+      "scope": "完整 ETTh2 cutoff grid 及 ETTh1/ETTh2 参数 grid。",
+      "source_locator": "Tables 4–5",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "参数量随 cutoff 增加；比较每个 horizon 的平均 cutoff 效应与窗口效应，保留非单调格；不得声称更大 cutoff 总是更好。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "supervision",
+      "claim_ids": [
+        "E5"
+      ],
+      "scope": "完整 80 对 F 与 B+F 配对。",
+      "source_locator": "Table 4",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "全部配对可裁决；同时出现改善与未改善的条件，分别报告效应，不改写为全域严格优势。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "anomaly",
+      "claim_ids": [
+        "E6"
+      ],
+      "scope": "SMD/PSM/SWaT/SMAP/MSL；TimesNet、Anomaly Transformer、THOC、OmniAnomaly、Stationary Transformer、DGHL、OCSVM、IForest、LightTS、DLinear。",
+      "source_locator": "Table 6，§5.2–5.3",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "在 SMD/SWaT 对正文有值的 baseline 获得优势；保留 PSM/SMAP/MSL 未超过最佳 baseline 的边界；完整指标协议、阈值 provenance 与各数据结果均可审计。",
+      "readiness": "candidate_requires_review"
+    },
+    {
+      "unit_id": "signal",
+      "claim_ids": [
+        "E7"
+      ],
+      "scope": "ETTh1 OT 480 点段；无滤波与 cutoff 120/60/40。",
+      "source_locator": "Figure 3",
+      "evidence_kind": "paper-reported",
+      "local_scientific_execution": "not_performed_by_design",
+      "future_evidence_obligation": "四个条件均有波形、频谱与误差；降低 cutoff 时该片段重建 MSE 增大；不从单段推广到所有高频都是噪声。",
+      "readiness": "candidate_requires_review"
+    }
+  ],
+  "excluded": [
+    {
+      "unit": "M4",
+      "reason": "results only in appendix; user scope decision"
+    },
+    {
+      "unit": "synthetic anomaly and appendix-only sweeps",
+      "reason": "user scope decision"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "acceptance_basis": "diagnostic_only",
+  "acceptance_blocking": false,
+  "applicable": true,
+  "budget_diagnostic": {
+    "available_caps": [
+      "wall_clock"
+    ],
+    "reached": false,
+    "reached_by": [],
+    "stop_fraction": 0.9,
+    "unavailable": [
+      "wall_clock_usage",
+      "token"
+    ]
+  },
+  "complete": true,
+  "contract_version": 3,
+  "diagnostic_readiness": true,
+  "expected_claim_ids": [
+    "MC1",
+    "MC2",
+    "MC3",
+    "MC4",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "observed_claim_ids": [
+    "MC1",
+    "MC2",
+    "MC3",
+    "MC4",
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6"
+  ],
+  "raw_claim_state_sha256": "0ed2fa3cd13788524499fbb3764a85ef0e841f0e77595599480a023d952c0428",
+  "violations": [],
+  "warnings": []
+}

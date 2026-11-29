@@ -1,0 +1,65 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{karpowicz2024falcon}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{glaser2020machine}
+\citation{pandarinath2018lfads}
+\citation{ye2021ndt}
+\citation{azabou2023poyo}
+\citation{jaegle2021perceiverio}
+\citation{zaheer2017deepsets}
+\citation{vaswani2017attention}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Unit-window tokens and context identity}{2}{subsection.3.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Task boundary and local-split shape. These split counts define the writing-stage interpretation scope, not a new execution in this stage.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:tasks}{{1}{3}{Task boundary and local-split shape. These split counts define the writing-stage interpretation scope, not a new execution in this stage}{table.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Behavior-query cross-attention}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Permutation property}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Dynamic channel dropout}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Tasks, evidence mode, and metrics}{3}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Reference private comparison, mean plus/minus SD variance-weighted $R^2${} across held-out sessions. Attribute: reference, not newly executed in this writing stage. Peer success is judged against ZS{} and FSU{} rows, not OR{}/FSS{} reference rows.}}{4}{table.2}\protected@file@percent }
+\newlabel{tab:main}{{2}{4}{Reference private comparison, mean plus/minus SD variance-weighted \rtsq {} across held-out sessions. Attribute: reference, not newly executed in this writing stage. Peer success is judged against \zs {} and \fsu {} rows, not \orcls {}/\fss {} reference rows}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Comparators and information conditions}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Results}{4}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Main cross-session comparison}{4}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Calibration, training days, and population size}{4}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Latency and component ablations}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Main reference comparison generated from \texttt  {data/results.json}, transcribed from the frozen execution handoff. Error bars are SD. The figure supports E1 for ZS{}/FSU{} peer baselines and also visualizes the negative boundary against stronger OR{}/FSS{} references.}}{5}{figure.1}\protected@file@percent }
+\newlabel{fig:main}{{1}{5}{Main reference comparison generated from \texttt {data/results.json}, transcribed from the frozen execution handoff. Error bars are SD. The figure supports E1 for \zs {}/\fsu {} peer baselines and also visualizes the negative boundary against stronger \orcls {}/\fss {} references}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Approximate scaling trends from the upstream handoff. These centers are manually reviewed approximate values except the M1 20\% population value $R^2${}=0.52, which is marked exact upstream. The three panels support E2--E4 while preserving task-dependent limitations.}}{5}{figure.2}\protected@file@percent }
+\newlabel{fig:scaling}{{2}{5}{Approximate scaling trends from the upstream handoff. These centers are manually reviewed approximate values except the M1 20\% population value \rtsq {}=0.52, which is marked exact upstream. The three panels support E2--E4 while preserving task-dependent limitations}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Approximate ablations and reference latency. Context-dependent ID and dynamic dropout outperform their controls across M1/M2/H1, supporting E6. Latency ratio below 1 supports E5 for offline inference only.}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:ablate}{{3}{6}{Approximate ablations and reference latency. Context-dependent ID and dynamic dropout outperform their controls across M1/M2/H1, supporting E6. Latency ratio below 1 supports E5 for offline inference only}{figure.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion and Limitations}{6}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {7}Conclusion}{6}{section.7}\protected@file@percent }
+\bibdata{references}
+\bibcite{azabou2023poyo}{{1}{2023}{{Azabou et~al.}}{{Azabou, Arora, Ganesh, Mao, Nachimuthu, Mendelson, Richards, Perich, Lajoie, and Dyer}}}
+\bibcite{glaser2020machine}{{2}{2020}{{Glaser et~al.}}{{Glaser, Benjamin, Chowdhury, Perich, Miller, and Kording}}}
+\bibcite{jaegle2021perceiverio}{{3}{2021}{{Jaegle et~al.}}{{Jaegle, Borgeaud, Alayrac, Doersch, Ionescu, Ding, Koppula, Zoran, Brock, Shelhamer, H{\'e}naff, Botvinick, Zisserman, Vinyals, and Carreira}}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Claim ledger. Attribute values constrain how each claim may be read.}}{7}{table.3}\protected@file@percent }
+\newlabel{tab:ledger}{{3}{7}{Claim ledger. Attribute values constrain how each claim may be read}{table.3}{}}
+\bibcite{karpowicz2024falcon}{{4}{2024}{{Karpowicz et~al.}}{{Karpowicz, Ye, Fan, Tostado-Marcos, Rizzoglio, Washington, Scodeler, de~Lucena, Nason-Tomaszewski, Mender, Ma, Arneodo, Hochberg, Chestek, Henderson, Gentner, Gilja, Miller, Rouse, Gaunt, Collinger, and Pandarinath}}}
+\bibcite{pandarinath2018lfads}{{5}{2018}{{Pandarinath et~al.}}{{Pandarinath, O'Shea, Collins, Jozefowicz, Stavisky, Kao, Trautmann, Kaufman, Ryu, Hochberg, Henderson, Shenoy, Abbott, and Sussillo}}}
+\bibcite{vaswani2017attention}{{6}{2017}{{Vaswani et~al.}}{{Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}}}
+\bibcite{ye2021ndt}{{7}{2021}{{Ye \& Pandarinath}}{{Ye and Pandarinath}}}
+\bibcite{zaheer2017deepsets}{{8}{2017}{{Zaheer et~al.}}{{Zaheer, Kottur, Ravanbakhsh, Poczos, Salakhutdinov, and Smola}}}
+\bibstyle{iclr2027_conference}
+\gdef \@abspage@last{8}

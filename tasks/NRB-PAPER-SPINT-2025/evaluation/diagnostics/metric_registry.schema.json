@@ -1,0 +1,21 @@
+{
+  "$id": "nrb://spint/metric-series-identity-v2",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "raw_observations": {
+      "type": "array"
+    },
+    "trajectory_pairs": {
+      "type": "array"
+    },
+    "trajectory_points": {
+      "type": "array"
+    }
+  },
+  "required": [
+    "raw_observations",
+    "trajectory_points",
+    "trajectory_pairs"
+  ],
+  "type": "object"
+}

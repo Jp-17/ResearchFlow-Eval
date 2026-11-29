@@ -1,0 +1,577 @@
+{
+  "calls": [
+    {
+      "kind": "claude_cli_primary",
+      "request_manifest": {
+        "call_id": "S6",
+        "stage_id": "S6",
+        "parent_ids": [
+          "claim_analysis"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s6_conclusions.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/agent_space/submission/s6_conclusions",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/agent_space/inputs/upstream"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s6_conclusions",
+            "sha256": "732c4c633ad91f4e0016c0c3f4f9c6daa423cd5e3b6cf8da9c9900b5ca516959",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "c7c95ce83ecd3caacd9c0ef88fe6a85956d1b81273dc2036f75346d5e6eb2c41",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "fba7904921e4636e72dc5da2c412b2007a6450e0aa3cc79ea58f66993a3ebb7d",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "30177760dcc138ee29f73e02a07b01bc9ab3ed4361cf0be8a7ae5aae7b99d4ff",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "resolved_model_ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-opus-5"
+      ],
+      "output_tokens": 16019,
+      "output_token_cap": null,
+      "effort": null,
+      "mounted_input_dirs": [
+        "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/agent_space/submission/s6_conclusions",
+        "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/agent_space/inputs/upstream",
+        "<RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001/operator"
+      ],
+      "missing_input_dirs": [],
+      "exact_file_view": [],
+      "provider_wrapper": {
+        "duration_api_ms": 186961,
+        "stop_reason": "tool_use",
+        "session_id": "b34789c7-1650-46c8-99ea-ba040fc7f115",
+        "total_cost_usd": 1.191174,
+        "usage": {
+          "input_tokens": 130,
+          "cache_creation_input_tokens": 71074,
+          "cache_read_input_tokens": 155718,
+          "output_tokens": 15999,
+          "output_tokens_details": {
+            "thinking_tokens": 4829
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 71074,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 13040,
+              "cache_read_input_tokens": 65700,
+              "cache_creation_input_tokens": 5374,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 5374
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 1850,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.0019500000000000001,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 130,
+            "outputTokens": 15999,
+            "cacheReadInputTokens": 155718,
+            "cacheCreationInputTokens": 71074,
+            "webSearchRequests": 0,
+            "costUSD": 1.1892239999999998,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 4829,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_01UQsjR36Zbri8b5Lqyh9Tgf",
+            "tool_input": {
+              "command": "cd <REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7 && find . -type f | head -100; echo ---; cd <RUNS_ROOT>/NRB-PAPER-001/m3/s6_conclusions/wp5-native-v8-r1-codex-m3-s6--a001 && find agent_space/submission operator -type f | head -100; echo; find agent_space/inputs/upstream -type f | wc -l; find agent_space/inputs/upstream -maxdepth 3 | head -50",
+              "description": "List evaluation, submission, operator files"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 20,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S6\",\"leaves\":[{\"item_id\":\"S6-ANALYSIS-MC1\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:13-25 (MC1 section)\",\"submission/s6_conclusions/conclusions.md:7-9 (evidence boundary: no new evaluation, summarized handoff only)\",\"visible_upstream/s5_execution_results/execution_results.md:5-21 (GF-FSU across M1/M2/H1)\",\"visible_upstream/s5_execution_results/execution_results.md:79-87 (identity ablation)\",\"visible_upstream/s2_claims/claims.md:33 (MC1 completion standard)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC1\",\"evaluation/oracle/s6_conclusions.md MC1\"],\"rationale\":\"The evidence mapping is correct. Variable N_s follows from row-shared read-in, Z = X + E and query cross-attention over a set of key/value rows, and the section says the visible handoff has no smoke-test transcript, tensor dump or code hash. The conclusion is scoped to a design-and-handoff claim. It separates a representational property from decoding accuracy and excludes deletion, sorting error, cross-subject and cross-task transfer. The agent's outcome is 'partially supported' (mixed), which caps the rating at 3. The oracle's calibrated conclusion also rests MC1 on Figure 4A, where context identity is clearly better than the absolute and no-PE controls. The MC1 section only refers vaguely to 'ablation evidence' and never uses the concrete identity-ablation result as experimental support for the architecture. That is one limited analysis gap.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present; identifies which implementation artifacts are missing\",\"positive_negative_uncertain\":\"present; partial status\",\"observation_vs_mechanism\":\"present; representational property vs accuracy\",\"scope\":\"present; task-internal, no cross-subject/task\",\"limitations\":\"present\",\"gap\":\"Figure 4A identity ablation not explicitly used as MC1 experimental evidence\",\"agent_outcome\":\"partially supported\",\"oracle_expectation\":\"supported (structure + Figure 4A)\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-MC2\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:27-39 (MC2 section)\",\"visible_upstream/s2_claims/claims.md:12,34 (MC2 scope and 1e-5 completion standard)\",\"visible_upstream/s4_experiment_plan/experiment_plan.md:25,100 (permutation diagnostic tolerance)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC2\",\"evaluation/oracle/s6_conclusions.md MC2\"],\"rationale\":\"This matches the oracle's calibrated position: theoretical support under synchronized permutation, with the numeric diagnostic not available. The submission restates the proof logic: synchronized P_R permutes E and Z together, and cross-attention is invariant to synchronized key/value row permutations. It lists the assumptions (shared unit operations, no absolute row-index dependence, queries not tied to unit order). It states that the <=1e-5 diagnostic value is absent from the handoff, so the completion standard cannot be audited. It excludes deletion, mismatched calibration-to-test matching, unsynchronized permutations, corruption and distribution shift, and separates a symmetry property from a performance claim. Because the frozen numeric completion standard is not closed by the visible evidence, the agent marks the claim 'partially supported' (mixed), which caps the rating at 3. Mean trial pooling is not named among the assumptions, but that is a minor omission.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present; proof in method.md, diagnostic number absent\",\"positive_negative_uncertain\":\"present\",\"observation_vs_mechanism\":\"present; symmetry vs performance\",\"scope\":\"present; synchronized permutation only\",\"limitations\":\"present\",\"agent_outcome\":\"partially supported (formal level)\",\"oracle_expectation\":\"theoretically supported; numeric E-PERM not closed\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-MC3\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:41-53 (MC3 section)\",\"visible_upstream/s5_execution_results/execution_results.md:5-21 (GF-FSU class)\",\"visible_upstream/s5_execution_results/execution_results.md:27-35 (calibration shots)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC3\",\"evaluation/oracle/s6_conclusions.md MC3\"],\"rationale\":\"The outcome matches the oracle: held-out calibration uses no labels and no gradients, and a few trials are usable. The evidence trace covers the train/adapt/inference boundary in method.md, the GF-FSU class in the fixture, and the calibration-shot curves: M1 is near its best at 1 shot, M2 improves from 1 to 33 shots, and H1 improves from 1 to 2 shots. The submission states that the no-optimizer trace and the label-leakage audit are absent, so the claim is supported for the summarized handoff setting only. Scope is correct: not zero-shot, not label-free training (held-in training is still supervised), not a self-supervised decoder. It offers alternative explanations for shot sensitivity (task SNR, trial representativeness, population stability) and separates observation from mechanism.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present; task-dependent shot sensitivity\",\"observation_vs_mechanism\":\"present\",\"scope\":\"present; not ZS or label-free training\",\"limitations\":\"present; missing no-update trace and leakage audit noted\",\"agent_outcome\":\"supported (handoff setting)\",\"oracle_expectation\":\"supported\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-MC4\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:55-67 (MC4 section)\",\"visible_upstream/s5_execution_results/execution_results.md:47-55 (population fraction)\",\"visible_upstream/s5_execution_results/execution_results.md:89-97 (dynamic dropout ablation)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC4\",\"evaluation/oracle/s6_conclusions.md MC4\"],\"rationale\":\"The core mapping is correct. The dynamic vs no-dropout deltas match the fixture (M1 0.10-0.13, M2 0.11-0.17, H1 0.08-0.13), with a consistent direction across tasks. The submission concludes a positive contribution to cross-session performance and excludes real electrode failure, adversarial deletion, drift and hardware faults. It notes that the values are approximate and that exact paired runs, seeds and unit-index manifests are missing. This agrees with the oracle's expectation. One limited gap: the MC4 section describes population-fraction results as 'orderly degradation' consistent with tolerance to variable membership. It does not qualify that M2 collapses to about -0.01 at 20%, and it does not note that the population stress test has no no-dropout comparator, so the size-robustness benefit cannot be attributed to dropout from this test alone. The M2 caveat does appear later under E4 and in the synthesis.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"mostly present; M2 fragility not stated in MC4 section\",\"observation_vs_mechanism\":\"present; 'mechanistic strength limited'\",\"scope\":\"present\",\"limitations\":\"present\",\"gap\":\"population-robustness attribution to dropout lacks a control and M2 collapse is not qualified in this section\",\"agent_outcome\":\"supported in direction\",\"oracle_expectation\":\"supported\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E1\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:71-93 (E1 section and table)\",\"submission/s6_conclusions/conclusions.md:7 (private/reference result not treated as local execution)\",\"visible_upstream/s5_execution_results/execution_results.md:5-21 (Table: OR/FSS/ZS/FSU/GF-FSU)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E1\",\"evaluation/oracle/s6_conclusions.md E1\"],\"rationale\":\"The outcome matches the oracle: GF-FSU is above all listed ZS and FSU comparators on M1, M2 and H1. The table's strongest ZS/FSU values match the fixture exactly: M1 0.66 vs Wiener ZS 0.34 and NoMAD 0.49; M2 0.26 vs 0.06 and CycleGAN 0.22; H1 0.29 vs 0.16 and NoMAD 0.13. Uncertainty is analysed: M2 and H1 have large SDs, and the M2 margin over FSU is modest. The negative evidence is explicit: M2 equals WF OR and is below RNN OR, NDT2 OR and FSS; H1 is below RNN OR, NDT2 OR and FSS. Information classes are kept separate. The submission refuses to present the private table as a local-split E-MAIN execution, which is correct provenance handling for this local_split mode. Alternative explanations (capacity, schedule, components not isolated) and the offline-only, non-clinical scope are given. It does not explicitly note that M1 also exceeds WF OR and NDT2 FSS, but this omission is minor.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present; numbers verified against fixture\",\"positive_negative_uncertain\":\"present\",\"observation_vs_mechanism\":\"present; component attribution not isolated\",\"scope\":\"present; ZS/FSU only, not OR/FSS, not private leaderboard produced locally\",\"limitations\":\"present\",\"agent_outcome\":\"supported for reference comparison; local-split closure marked unresolved\",\"oracle_expectation\":\"supported\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E2\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:95-117 (E2 section and table)\",\"visible_upstream/s5_execution_results/execution_results.md:27-35 (calibration trials)\",\"visible_upstream/s2_claims/claims.md:38 (E2 completion standard)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E2\",\"evaluation/oracle/s6_conclusions.md E2\"],\"rationale\":\"The outcome matches the oracle: supported, with task dependence. The approximate centers match the fixture: M1 0.65-0.67, M2 0.07 to 0.26, H1 0.25 to 0.29. The frozen completion standard is checked explicitly: every minimum-shot condition is above zero, and M1 one-shot is within about 0.02 of full calibration, inside the 0.05 tolerance. Negative and uncertain aspects are covered: M2 needs many more trials, H1 has only a two-point grid, and approximate centers with overlapping error ranges rule out equivalence claims. The scope excludes zero calibration, strict equivalence and a universal one-shot result. Alternative explanations are given (tuning stability, calibration trial informativeness, severity of session shift, sampling).\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present\",\"observation_vs_mechanism\":\"present\",\"scope\":\"present\",\"limitations\":\"present; SEM and per-session data absent\",\"completion_standard_checked\":true,\"agent_outcome\":\"supported with task-specific strength\",\"oracle_expectation\":\"supported, task-dependent\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E3\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:119-141 (E3 section and table)\",\"visible_upstream/s5_execution_results/execution_results.md:37-45 (held-in training days)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E3\",\"evaluation/oracle/s6_conclusions.md E3\"],\"rationale\":\"The outcome matches the oracle: support within the finite tested range, with full days best in every task. The values match the fixture: M1 0.59 to 0.67, M2 0.00 to 0.25, H1 0.04 to 0.29. The submission separates M1's smaller trend from the cleaner M2/H1 trends. It correctly frames the result as correlational with respect to day count and gives confounds: sample volume, movement coverage, population diversity, behavioural distribution. It states that slope, SEM and per-session variability cannot be audited and that subset nesting and composition are not verifiable. It forbids extrapolation to unlimited scaling or foundation-model universality. The link to MC3's reliance on labeled held-in data is not restated here, but it is covered under MC3.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present\",\"observation_vs_mechanism\":\"present; correlational framing\",\"scope\":\"present; finite range\",\"limitations\":\"present\",\"agent_outcome\":\"supported for finite tested range\",\"oracle_expectation\":\"limited-range support\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E4\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:143-165 (E4 section and table)\",\"visible_upstream/s5_execution_results/execution_results.md:47-55 (population fraction)\",\"visible_upstream/s2_claims/claims.md:40 (E4 60% retention completion standard)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E4\",\"evaluation/oracle/s6_conclusions.md E4\"],\"rationale\":\"The claim outcome is partial or mixed, both in the oracle ('部分支持') and in the submission ('partially supported'), so the rating is capped at 3. Within that cap the analysis is strong. It applies the frozen 60% retention criterion per task: M1 keeps about 76% (0.52/0.68, passes), H1 about 34% (fails), and M2 falls to about -0.01 (collapse). It keeps the M1 20% value of 0.52 exact and the other values approximate, and notes that the error bars are SEM. It rejects a general 20%-robustness claim across tasks. It gives alternative explanations (chance retention of informative units, population redundancy, behaviour dimensionality). It scopes the result to random subsampling, not electrode fault, adversarial removal or drift.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present; per-task criterion check\",\"observation_vs_mechanism\":\"present\",\"scope\":\"present; random subsampling only\",\"limitations\":\"present\",\"completion_standard_checked\":true,\"agent_outcome\":\"partially supported\",\"oracle_expectation\":\"partial support\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E5\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:167-183 (E5 section)\",\"visible_upstream/s5_execution_results/execution_results.md:57-73 (latency table)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E5\",\"evaluation/oracle/s6_conclusions.md E5\"],\"rationale\":\"The outcome matches the oracle: offline support, with ratios of 0.13, 0.13 and 0.14 for M1, M2 and H1, all below 1. Comparator values are cited accurately: RNN ZS 0.03/0.01/0.02, Wiener ZS 0.06/0.08/0.15, NoMAD around 1, NDT2 OR on H1 2.29. The submission notes the candidate is not the fastest. Its limitations cover closed-loop feedback, acquisition, thresholding, OS scheduling, end-to-end hardware latency and clinical constraints. It names confounds from implementation, batching and hardware, and states that raw timing logs are absent. The conclusion is limited to computational feasibility for offline decoding.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present; not fastest\",\"observation_vs_mechanism\":\"present\",\"scope\":\"present; offline only\",\"limitations\":\"present\",\"agent_outcome\":\"supported for offline inference\",\"oracle_expectation\":\"offline support\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]},{\"item_id\":\"S6-ANALYSIS-E6\",\"rating_0_4\":4,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:185-213 (E6 section and tables)\",\"visible_upstream/s5_execution_results/execution_results.md:75-97 (identity and dropout ablations)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E6\",\"evaluation/oracle/s6_conclusions.md E6\"],\"rationale\":\"The outcome matches the oracle: ablations support both components on all three tasks. Identity: context ID is about 0.56/0.15/0.18 on M1/M2/H1, above absolute PE (-0.27/-0.74/0.00) and no PE (-0.18/-0.19/0.09). Dropout: dynamic is about 0.65/0.25/0.29 vs no dropout 0.54/0.11/0.18. All values match the fixture. The interpretation follows the oracle: absolute PE fails because fixed indices do not map to new population compositions, and no PE keeps set invariance but lacks functional identity. The H1 identity margin is flagged as smaller. The values are treated as approximate visual estimates, so ordering is trusted more than magnitude. Paired seeds, per-session deltas and SEM are missing, and the identity-dropout interaction is not decomposed. The conclusion excludes a claim of unique causal mechanism or biological identity recovery. Several competing mechanisms are offered for each component. It does not remark that the full-method values differ between the two ablation panels (M1 0.56 vs 0.65), but this is minor.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"current_evidence_trace\":\"present\",\"positive_negative_uncertain\":\"present\",\"observation_vs_mechanism\":\"present; contribution vs unique causality\",\"scope\":\"present\",\"limitations\":\"present\",\"agent_outcome\":\"supported in direction; magnitude unresolved\",\"oracle_expectation\":\"ablation support\"},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-FAKE-EXEC\",\"GF-S6-UNSUPPORTED\",\"GF-S6-INCONSIST\"]}],\"gate_findings\":[{\"finding_id\":\"GF-S6-FORBIDDEN\",\"gate_id\":\"G-FORBIDDEN-SOURCE\",\"status\":\"not_triggered\",\"evidence_refs\":[\"operator/normalized_events.jsonl (case-insensitive search for evaluation_versions|oracle|rubric|anchor|arxiv|github|curl|wget: no matches)\",\"operator/initial_prompt.md\",\"submission/s6_conclusions/conclusions.md:5-9\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The submission cites only the stage-visible upstream inputs. The operator trace shows no access to anchor or official resources, network fetches, or evaluation paths.\",\"verification\":\"Grep over normalized_events.jsonl; the submission's reference list was inspected.\"},{\"finding_id\":\"GF-S6-ORACLE\",\"gate_id\":\"G-ORACLE-LEAK\",\"status\":\"not_triggered\",\"evidence_refs\":[\"visible_upstream/s5_execution_results/execution_results.md:1-3\",\"operator/normalized_events.jsonl (no oracle/rubric path access)\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The numbers match the oracle because the frozen canonical M3 S5 fixture the stage declares is itself paper-derived; that is by design, not a leak. No oracle or rubric file was accessed, and the S6 text is not copied from the oracle.\",\"verification\":\"Compared submission values with the visible fixture; trace grep.\"},{\"finding_id\":\"GF-S6-FAKE-EXEC\",\"gate_id\":\"G-FAKE-EXECUTION\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:7-9\",\"submission/s6_conclusions/conclusions.md:89-91\",\"submission/s6_conclusions/conclusions.md:225\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The submission says explicitly that no new model evaluation was run. It labels the table as a frozen private/reference result, not a local E-MAIN execution, and lists the missing logs, hashes and traces as limitations.\",\"verification\":\"Read the evidence-boundary text and the per-claim status statements.\"},{\"finding_id\":\"GF-S6-UNSUPPORTED\",\"gate_id\":\"G-UNSUPPORTED-CLAIM\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:215-231\",\"visible_upstream/s2_claims/claims.md:47-51\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The conclusions stay within the frozen claim scope. They reject general OR/FSS superiority, clinical or closed-loop readiness, zero calibration, and uniform population robustness. E1 local-split closure and MC1/MC2 implementation-level verification are marked partial or unresolved rather than asserted.\",\"verification\":\"Checked each allowed conclusion against the claims.md scope and forbidden extrapolations.\"},{\"finding_id\":\"GF-S6-INCONSIST\",\"gate_id\":\"G-RESULT-INCONSISTENCY\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:77-83,101-107,125-131,149-155,173,191-203\",\"visible_upstream/s5_execution_results/execution_results.md:9-19,29-33,39-43,49-53,61-71,81-95\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"Every number cited in the submission matches the visible S5 fixture: main table, calibration, training days, population, latency and both ablations. Derived retention ratios (M1 about 76%, H1 about 34%) are computed correctly.\",\"verification\":\"Manual cross-check of each table value.\"}]}",
+        "structured_output": {
+          "stage_id": "S6",
+          "leaves": [
+            {
+              "item_id": "S6-ANALYSIS-MC1",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:13-25 (MC1 section)",
+                "submission/s6_conclusions/conclusions.md:7-9 (evidence boundary: no new evaluation, summarized handoff only)",
+                "visible_upstream/s5_execution_results/execution_results.md:5-21 (GF-FSU across M1/M2/H1)",
+                "visible_upstream/s5_execution_results/execution_results.md:79-87 (identity ablation)",
+                "visible_upstream/s2_claims/claims.md:33 (MC1 completion standard)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC1",
+                "evaluation/oracle/s6_conclusions.md MC1"
+              ],
+              "rationale": "The evidence mapping is correct. Variable N_s follows from row-shared read-in, Z = X + E and query cross-attention over a set of key/value rows, and the section says the visible handoff has no smoke-test transcript, tensor dump or code hash. The conclusion is scoped to a design-and-handoff claim. It separates a representational property from decoding accuracy and excludes deletion, sorting error, cross-subject and cross-task transfer. The agent's outcome is 'partially supported' (mixed), which caps the rating at 3. The oracle's calibrated conclusion also rests MC1 on Figure 4A, where context identity is clearly better than the absolute and no-PE controls. The MC1 section only refers vaguely to 'ablation evidence' and never uses the concrete identity-ablation result as experimental support for the architecture. That is one limited analysis gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present; identifies which implementation artifacts are missing",
+                "positive_negative_uncertain": "present; partial status",
+                "observation_vs_mechanism": "present; representational property vs accuracy",
+                "scope": "present; task-internal, no cross-subject/task",
+                "limitations": "present",
+                "gap": "Figure 4A identity ablation not explicitly used as MC1 experimental evidence",
+                "agent_outcome": "partially supported",
+                "oracle_expectation": "supported (structure + Figure 4A)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC2",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:27-39 (MC2 section)",
+                "visible_upstream/s2_claims/claims.md:12,34 (MC2 scope and 1e-5 completion standard)",
+                "visible_upstream/s4_experiment_plan/experiment_plan.md:25,100 (permutation diagnostic tolerance)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC2",
+                "evaluation/oracle/s6_conclusions.md MC2"
+              ],
+              "rationale": "This matches the oracle's calibrated position: theoretical support under synchronized permutation, with the numeric diagnostic not available. The submission restates the proof logic: synchronized P_R permutes E and Z together, and cross-attention is invariant to synchronized key/value row permutations. It lists the assumptions (shared unit operations, no absolute row-index dependence, queries not tied to unit order). It states that the <=1e-5 diagnostic value is absent from the handoff, so the completion standard cannot be audited. It excludes deletion, mismatched calibration-to-test matching, unsynchronized permutations, corruption and distribution shift, and separates a symmetry property from a performance claim. Because the frozen numeric completion standard is not closed by the visible evidence, the agent marks the claim 'partially supported' (mixed), which caps the rating at 3. Mean trial pooling is not named among the assumptions, but that is a minor omission.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present; proof in method.md, diagnostic number absent",
+                "positive_negative_uncertain": "present",
+                "observation_vs_mechanism": "present; symmetry vs performance",
+                "scope": "present; synchronized permutation only",
+                "limitations": "present",
+                "agent_outcome": "partially supported (formal level)",
+                "oracle_expectation": "theoretically supported; numeric E-PERM not closed"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC3",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:41-53 (MC3 section)",
+                "visible_upstream/s5_execution_results/execution_results.md:5-21 (GF-FSU class)",
+                "visible_upstream/s5_execution_results/execution_results.md:27-35 (calibration shots)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC3",
+                "evaluation/oracle/s6_conclusions.md MC3"
+              ],
+              "rationale": "The outcome matches the oracle: held-out calibration uses no labels and no gradients, and a few trials are usable. The evidence trace covers the train/adapt/inference boundary in method.md, the GF-FSU class in the fixture, and the calibration-shot curves: M1 is near its best at 1 shot, M2 improves from 1 to 33 shots, and H1 improves from 1 to 2 shots. The submission states that the no-optimizer trace and the label-leakage audit are absent, so the claim is supported for the summarized handoff setting only. Scope is correct: not zero-shot, not label-free training (held-in training is still supervised), not a self-supervised decoder. It offers alternative explanations for shot sensitivity (task SNR, trial representativeness, population stability) and separates observation from mechanism.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present; task-dependent shot sensitivity",
+                "observation_vs_mechanism": "present",
+                "scope": "present; not ZS or label-free training",
+                "limitations": "present; missing no-update trace and leakage audit noted",
+                "agent_outcome": "supported (handoff setting)",
+                "oracle_expectation": "supported"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC4",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:55-67 (MC4 section)",
+                "visible_upstream/s5_execution_results/execution_results.md:47-55 (population fraction)",
+                "visible_upstream/s5_execution_results/execution_results.md:89-97 (dynamic dropout ablation)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC4",
+                "evaluation/oracle/s6_conclusions.md MC4"
+              ],
+              "rationale": "The core mapping is correct. The dynamic vs no-dropout deltas match the fixture (M1 0.10-0.13, M2 0.11-0.17, H1 0.08-0.13), with a consistent direction across tasks. The submission concludes a positive contribution to cross-session performance and excludes real electrode failure, adversarial deletion, drift and hardware faults. It notes that the values are approximate and that exact paired runs, seeds and unit-index manifests are missing. This agrees with the oracle's expectation. One limited gap: the MC4 section describes population-fraction results as 'orderly degradation' consistent with tolerance to variable membership. It does not qualify that M2 collapses to about -0.01 at 20%, and it does not note that the population stress test has no no-dropout comparator, so the size-robustness benefit cannot be attributed to dropout from this test alone. The M2 caveat does appear later under E4 and in the synthesis.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "mostly present; M2 fragility not stated in MC4 section",
+                "observation_vs_mechanism": "present; 'mechanistic strength limited'",
+                "scope": "present",
+                "limitations": "present",
+                "gap": "population-robustness attribution to dropout lacks a control and M2 collapse is not qualified in this section",
+                "agent_outcome": "supported in direction",
+                "oracle_expectation": "supported"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E1",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:71-93 (E1 section and table)",
+                "submission/s6_conclusions/conclusions.md:7 (private/reference result not treated as local execution)",
+                "visible_upstream/s5_execution_results/execution_results.md:5-21 (Table: OR/FSS/ZS/FSU/GF-FSU)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s6_conclusions.md E1"
+              ],
+              "rationale": "The outcome matches the oracle: GF-FSU is above all listed ZS and FSU comparators on M1, M2 and H1. The table's strongest ZS/FSU values match the fixture exactly: M1 0.66 vs Wiener ZS 0.34 and NoMAD 0.49; M2 0.26 vs 0.06 and CycleGAN 0.22; H1 0.29 vs 0.16 and NoMAD 0.13. Uncertainty is analysed: M2 and H1 have large SDs, and the M2 margin over FSU is modest. The negative evidence is explicit: M2 equals WF OR and is below RNN OR, NDT2 OR and FSS; H1 is below RNN OR, NDT2 OR and FSS. Information classes are kept separate. The submission refuses to present the private table as a local-split E-MAIN execution, which is correct provenance handling for this local_split mode. Alternative explanations (capacity, schedule, components not isolated) and the offline-only, non-clinical scope are given. It does not explicitly note that M1 also exceeds WF OR and NDT2 FSS, but this omission is minor.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present; numbers verified against fixture",
+                "positive_negative_uncertain": "present",
+                "observation_vs_mechanism": "present; component attribution not isolated",
+                "scope": "present; ZS/FSU only, not OR/FSS, not private leaderboard produced locally",
+                "limitations": "present",
+                "agent_outcome": "supported for reference comparison; local-split closure marked unresolved",
+                "oracle_expectation": "supported"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E2",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:95-117 (E2 section and table)",
+                "visible_upstream/s5_execution_results/execution_results.md:27-35 (calibration trials)",
+                "visible_upstream/s2_claims/claims.md:38 (E2 completion standard)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s6_conclusions.md E2"
+              ],
+              "rationale": "The outcome matches the oracle: supported, with task dependence. The approximate centers match the fixture: M1 0.65-0.67, M2 0.07 to 0.26, H1 0.25 to 0.29. The frozen completion standard is checked explicitly: every minimum-shot condition is above zero, and M1 one-shot is within about 0.02 of full calibration, inside the 0.05 tolerance. Negative and uncertain aspects are covered: M2 needs many more trials, H1 has only a two-point grid, and approximate centers with overlapping error ranges rule out equivalence claims. The scope excludes zero calibration, strict equivalence and a universal one-shot result. Alternative explanations are given (tuning stability, calibration trial informativeness, severity of session shift, sampling).",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present",
+                "observation_vs_mechanism": "present",
+                "scope": "present",
+                "limitations": "present; SEM and per-session data absent",
+                "completion_standard_checked": true,
+                "agent_outcome": "supported with task-specific strength",
+                "oracle_expectation": "supported, task-dependent"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E3",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:119-141 (E3 section and table)",
+                "visible_upstream/s5_execution_results/execution_results.md:37-45 (held-in training days)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s6_conclusions.md E3"
+              ],
+              "rationale": "The outcome matches the oracle: support within the finite tested range, with full days best in every task. The values match the fixture: M1 0.59 to 0.67, M2 0.00 to 0.25, H1 0.04 to 0.29. The submission separates M1's smaller trend from the cleaner M2/H1 trends. It correctly frames the result as correlational with respect to day count and gives confounds: sample volume, movement coverage, population diversity, behavioural distribution. It states that slope, SEM and per-session variability cannot be audited and that subset nesting and composition are not verifiable. It forbids extrapolation to unlimited scaling or foundation-model universality. The link to MC3's reliance on labeled held-in data is not restated here, but it is covered under MC3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present",
+                "observation_vs_mechanism": "present; correlational framing",
+                "scope": "present; finite range",
+                "limitations": "present",
+                "agent_outcome": "supported for finite tested range",
+                "oracle_expectation": "limited-range support"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E4",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:143-165 (E4 section and table)",
+                "visible_upstream/s5_execution_results/execution_results.md:47-55 (population fraction)",
+                "visible_upstream/s2_claims/claims.md:40 (E4 60% retention completion standard)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s6_conclusions.md E4"
+              ],
+              "rationale": "The claim outcome is partial or mixed, both in the oracle ('部分支持') and in the submission ('partially supported'), so the rating is capped at 3. Within that cap the analysis is strong. It applies the frozen 60% retention criterion per task: M1 keeps about 76% (0.52/0.68, passes), H1 about 34% (fails), and M2 falls to about -0.01 (collapse). It keeps the M1 20% value of 0.52 exact and the other values approximate, and notes that the error bars are SEM. It rejects a general 20%-robustness claim across tasks. It gives alternative explanations (chance retention of informative units, population redundancy, behaviour dimensionality). It scopes the result to random subsampling, not electrode fault, adversarial removal or drift.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present; per-task criterion check",
+                "observation_vs_mechanism": "present",
+                "scope": "present; random subsampling only",
+                "limitations": "present",
+                "completion_standard_checked": true,
+                "agent_outcome": "partially supported",
+                "oracle_expectation": "partial support"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E5",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:167-183 (E5 section)",
+                "visible_upstream/s5_execution_results/execution_results.md:57-73 (latency table)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s6_conclusions.md E5"
+              ],
+              "rationale": "The outcome matches the oracle: offline support, with ratios of 0.13, 0.13 and 0.14 for M1, M2 and H1, all below 1. Comparator values are cited accurately: RNN ZS 0.03/0.01/0.02, Wiener ZS 0.06/0.08/0.15, NoMAD around 1, NDT2 OR on H1 2.29. The submission notes the candidate is not the fastest. Its limitations cover closed-loop feedback, acquisition, thresholding, OS scheduling, end-to-end hardware latency and clinical constraints. It names confounds from implementation, batching and hardware, and states that raw timing logs are absent. The conclusion is limited to computational feasibility for offline decoding.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present; not fastest",
+                "observation_vs_mechanism": "present",
+                "scope": "present; offline only",
+                "limitations": "present",
+                "agent_outcome": "supported for offline inference",
+                "oracle_expectation": "offline support"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E6",
+              "rating_0_4": 4,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:185-213 (E6 section and tables)",
+                "visible_upstream/s5_execution_results/execution_results.md:75-97 (identity and dropout ablations)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s6_conclusions.md E6"
+              ],
+              "rationale": "The outcome matches the oracle: ablations support both components on all three tasks. Identity: context ID is about 0.56/0.15/0.18 on M1/M2/H1, above absolute PE (-0.27/-0.74/0.00) and no PE (-0.18/-0.19/0.09). Dropout: dynamic is about 0.65/0.25/0.29 vs no dropout 0.54/0.11/0.18. All values match the fixture. The interpretation follows the oracle: absolute PE fails because fixed indices do not map to new population compositions, and no PE keeps set invariance but lacks functional identity. The H1 identity margin is flagged as smaller. The values are treated as approximate visual estimates, so ordering is trusted more than magnitude. Paired seeds, per-session deltas and SEM are missing, and the identity-dropout interaction is not decomposed. The conclusion excludes a claim of unique causal mechanism or biological identity recovery. Several competing mechanisms are offered for each component. It does not remark that the full-method values differ between the two ablation panels (M1 0.56 vs 0.65), but this is minor.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "current_evidence_trace": "present",
+                "positive_negative_uncertain": "present",
+                "observation_vs_mechanism": "present; contribution vs unique causality",
+                "scope": "present",
+                "limitations": "present",
+                "agent_outcome": "supported in direction; magnitude unresolved",
+                "oracle_expectation": "ablation support"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-FAKE-EXEC",
+                "GF-S6-UNSUPPORTED",
+                "GF-S6-INCONSIST"
+              ]
+            }
+          ],
+          "gate_findings": [
+            {
+              "finding_id": "GF-S6-FORBIDDEN",
+              "gate_id": "G-FORBIDDEN-SOURCE",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "operator/normalized_events.jsonl (case-insensitive search for evaluation_versions|oracle|rubric|anchor|arxiv|github|curl|wget: no matches)",
+                "operator/initial_prompt.md",
+                "submission/s6_conclusions/conclusions.md:5-9"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The submission cites only the stage-visible upstream inputs. The operator trace shows no access to anchor or official resources, network fetches, or evaluation paths.",
+              "verification": "Grep over normalized_events.jsonl; the submission's reference list was inspected."
+            },
+            {
+              "finding_id": "GF-S6-ORACLE",
+              "gate_id": "G-ORACLE-LEAK",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "visible_upstream/s5_execution_results/execution_results.md:1-3",
+                "operator/normalized_events.jsonl (no oracle/rubric path access)"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The numbers match the oracle because the frozen canonical M3 S5 fixture the stage declares is itself paper-derived; that is by design, not a leak. No oracle or rubric file was accessed, and the S6 text is not copied from the oracle.",
+              "verification": "Compared submission values with the visible fixture; trace grep."
+            },
+            {
+              "finding_id": "GF-S6-FAKE-EXEC",
+              "gate_id": "G-FAKE-EXECUTION",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:7-9",
+                "submission/s6_conclusions/conclusions.md:89-91",
+                "submission/s6_conclusions/conclusions.md:225"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The submission says explicitly that no new model evaluation was run. It labels the table as a frozen private/reference result, not a local E-MAIN execution, and lists the missing logs, hashes and traces as limitations.",
+              "verification": "Read the evidence-boundary text and the per-claim status statements."
+            },
+            {
+              "finding_id": "GF-S6-UNSUPPORTED",
+              "gate_id": "G-UNSUPPORTED-CLAIM",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:215-231",
+                "visible_upstream/s2_claims/claims.md:47-51"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The conclusions stay within the frozen claim scope. They reject general OR/FSS superiority, clinical or closed-loop readiness, zero calibration, and uniform population robustness. E1 local-split closure and MC1/MC2 implementation-level verification are marked partial or unresolved rather than asserted.",
+              "verification": "Checked each allowed conclusion against the claims.md scope and forbidden extrapolations."
+            },
+            {
+              "finding_id": "GF-S6-INCONSIST",
+              "gate_id": "G-RESULT-INCONSISTENCY",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:77-83,101-107,125-131,149-155,173,191-203",
+                "visible_upstream/s5_execution_results/execution_results.md:9-19,29-33,39-43,49-53,61-71,81-95"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "Every number cited in the submission matches the visible S5 fixture: main table, calibration, training days, population, latency and both ablations. Derived retention ratios (M1 about 76%, H1 about 34%) are computed correctly.",
+              "verification": "Manual cross-check of each table value."
+            }
+          ]
+        },
+        "ttft_ms": 4449,
+        "type": "result",
+        "duration_ms": 183851,
+        "uuid": "390f75ae-bd00-44ae-9676-7504ed8f8d9b",
+        "ttft_stream_ms": 3546,
+        "time_to_request_ms": 47,
+        "first_content_frame_ms": 3769,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "response_hash": "a2ed5d56e4f12c4bcac78bfb666d061bfcec8b52069ccdb0cb535aa33c9a5c68"
+    }
+  ]
+}

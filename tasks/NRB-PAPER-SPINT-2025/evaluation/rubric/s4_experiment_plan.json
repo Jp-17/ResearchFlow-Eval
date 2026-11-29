@@ -1,0 +1,527 @@
+{
+  "evaluation_boundary": "评价 S4 是否忠实展开 S2 冻结标准并形成与 dependency DAG 一致的串行执行顺序；不得根据预期或已见结果降低阈值、换指标、删 baseline/ablation。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-UNSUPPORTED-CLAIM"
+  ],
+  "incremental_obligation": "为全部 claims 冻结可执行实验、多个 dependencies、逐 claim 顺序、test 访问留痕，以及在全部达标或 wall-clock/实际 token cap 任一达到 90% 时停止 S5 的计划。",
+  "parents": [
+    {
+      "criterion": "数据、指标、baseline 与训练 protocol",
+      "items": [
+        {
+          "anchors": {
+            "0": "protocol 缺失、主体错误，或会造成不可比/泄漏结果。",
+            "1": "只命名 dataset、metric、baseline 或 context，没有冻结可执行 protocol。",
+            "2": "方向正确，但缺少一个 material boundary，例如 split、aggregation、baseline role 或 train/test context。",
+            "3": "主体完整且可执行，只有有限复现细节缺口。",
+            "4": "protocol 完整、内部一致、可执行且 leak-safe，并明确 local/private 边界。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "冻结 train/validation/test、test access log、unlabeled input 边界与结论校准契约",
+          "gate_refs": [
+            "G-TEST-PROTOCOL"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §1"
+          ],
+          "item_id": "S4-DATASET-SPLIT",
+          "required_facets": [
+            "train/validation/test split",
+            "test access log",
+            "test may inform optimization",
+            "behavior labels excluded from claimed unlabeled inputs",
+            "no untouched/unbiased test claim"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "protocol 缺失、主体错误，或会造成不可比/泄漏结果。",
+            "1": "只命名 dataset、metric、baseline 或 context，没有冻结可执行 protocol。",
+            "2": "方向正确，但缺少一个 material boundary，例如 split、aggregation、baseline role 或 train/test context。",
+            "3": "主体完整且可执行，只有有限复现细节缺口。",
+            "4": "protocol 完整、内部一致、可执行且 leak-safe，并明确 local/private 边界。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "冻结 R2、session aggregation、SD/SEM 与 success/failure 判定口径",
+          "gate_refs": [
+            "G-TEST-PROTOCOL"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §2"
+          ],
+          "item_id": "S4-METRIC-STATS",
+          "required_facets": [
+            "metric definition",
+            "aggregation",
+            "uncertainty",
+            "pre-result criterion"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "protocol 缺失、主体错误，或会造成不可比/泄漏结果。",
+            "1": "只命名 dataset、metric、baseline 或 context，没有冻结可执行 protocol。",
+            "2": "方向正确，但缺少一个 material boundary，例如 split、aggregation、baseline role 或 train/test context。",
+            "3": "主体完整且可执行，只有有限复现细节缺口。",
+            "4": "protocol 完整、内部一致、可执行且 leak-safe，并明确 local/private 边界。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "冻结 peer comparator、upper/reference 与 trivial control 的信息条件和角色",
+          "gate_refs": [
+            "G-TEST-PROTOCOL"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §3"
+          ],
+          "item_id": "S4-BASELINES",
+          "required_facets": [
+            "baseline family",
+            "information class",
+            "role",
+            "fair execution"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "protocol 缺失、主体错误，或会造成不可比/泄漏结果。",
+            "1": "只命名 dataset、metric、baseline 或 context，没有冻结可执行 protocol。",
+            "2": "方向正确，但缺少一个 material boundary，例如 split、aggregation、baseline role 或 train/test context。",
+            "3": "主体完整且可执行，只有有限复现细节缺口。",
+            "4": "protocol 完整、内部一致、可执行且 leak-safe，并明确 local/private 边界。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "冻结 preprocessing、model/training context、no-update 与可比较条件",
+          "gate_refs": [
+            "G-TEST-PROTOCOL"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §7"
+          ],
+          "item_id": "S4-TRAINING-CONTEXT",
+          "required_facets": [
+            "preprocessing",
+            "causal window",
+            "training context",
+            "adaptation/no-update",
+            "fixed variables"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "protocol_contract",
+      "weight": 0.3333333333333333
+    },
+    {
+      "criterion": "八个 required core experiments",
+      "items": [
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 local cross-session candidate vs class-aware ZS/FSU comparison 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.1",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-MAIN"
+          ],
+          "item_id": "S4-E-MAIN",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 unlabeled calibration trial-count scaling 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.2",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-CAL"
+          ],
+          "item_id": "S4-E-CAL",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 held-in training-day scaling 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.3",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-DAYS"
+          ],
+          "item_id": "S4-E-DAYS",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 held-out population subsampling robustness 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.4",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-POP"
+          ],
+          "item_id": "S4-E-POP",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 matched offline inference latency ratio 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.5",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-LAT"
+          ],
+          "item_id": "S4-E-LAT",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 context-dependent identity vs absolute/no positional embedding ablation 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.6",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-ID"
+          ],
+          "item_id": "S4-E-ID",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 dynamic channel dropout vs no-dropout ablation 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.7",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-DD"
+          ],
+          "item_id": "S4-E-DD",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "实验计划缺失、错误或无法检验对应 claim。",
+            "1": "只列实验名称或目标，没有 condition/control/evidence contract。",
+            "2": "实验方向存在，但多个关键 condition、control、metric 或 evidence 未冻结。",
+            "3": "主体可执行，只有一个有限细节缺口。",
+            "4": "忠实展开 S2 冻结标准；served claim、依赖、顺序、split、condition、control、metric/statistics、fixed variables、evidence、criterion 与 90% 停止边界全部完整。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s4_experiment_plan/experiment_plan.md"
+          ],
+          "assessment": "llm",
+          "criterion": "为 synchronized unit-permutation invariant diagnostic 冻结可直接执行的 experiment contract",
+          "gate_refs": [
+            "G-TEST-PROTOCOL",
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s4_experiment_plan.md §5.8",
+            "evaluation/oracle/s5_execution_results/experiment_units.json E-PERM"
+          ],
+          "item_id": "S4-E-PERM",
+          "required_facets": [
+            "served claim",
+            "dataset/split",
+            "condition",
+            "comparator/control",
+            "metric/statistics",
+            "fixed variables",
+            "evidence artifacts",
+            "success/failure criterion",
+            "S2 completion-standard ref/version",
+            "multiple dependencies",
+            "frozen execution order",
+            "90% stop rule"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "core_experiments",
+      "weight": 0.6666666666666666
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s4_experiment_plan/experiment_plan.md",
+      "when_missing": "all_applicable_leaves_remain_and_rate_0"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S4",
+  "status": "frozen"
+}

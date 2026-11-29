@@ -1,0 +1,78 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Azabou et~al.(2023)Azabou, Arora, Ganesh, et~al.]{azabou2023poyo}
+Mehdi Azabou, Vinam Arora, Venkataramana Ganesh, et~al.
+\newblock A unified, scalable framework for neural population decoding.
+\newblock \emph{arXiv preprint arXiv:2310.16046}, 2023.
+
+\bibitem[Degenhart et~al.(2020)]{degenhart2020paf}
+Alan~D. Degenhart et~al.
+\newblock Stabilization of a brain-computer interface via the alignment of
+  low-dimensional spaces of neural activity.
+\newblock \emph{Nature Biomedical Engineering}, 2020.
+
+\bibitem[Fan et~al.(2023)Fan, Hahn, Kamdar, et~al.]{fan2023corp}
+Chaofei Fan, Nick Hahn, Foram Kamdar, et~al.
+\newblock Plug-and-play stability for intracortical brain-computer interfaces.
+\newblock \emph{arXiv preprint arXiv:2311.03611}, 2023.
+
+\bibitem[Hosman et~al.(2018)Hosman, Vilela, Milstein, et~al.]{hosman2018lstm}
+Tommy Hosman, Marco Vilela, Daniel Milstein, et~al.
+\newblock Bci decoder performance comparison of an lstm recurrent neural
+  network and a kalman filter in retrospective simulation.
+\newblock \emph{arXiv preprint arXiv:1812.09835}, 2018.
+
+\bibitem[Karpowicz et~al.(2024)Karpowicz, Ye, Fan, et~al.]{falcon2024}
+Brianna~M. Karpowicz, Joel Ye, Chaofei Fan, et~al.
+\newblock Few-shot algorithms for consistent neural decoding benchmark.
+\newblock In \emph{Advances in Neural Information Processing Systems 37,
+  Datasets and Benchmarks Track}, 2024.
+
+\bibitem[Le \& Shlizerman(2022)Le and Shlizerman]{le2022stndt}
+Trung Le and Eli Shlizerman.
+\newblock Stndt: Modeling neural population activity with a spatiotemporal
+  transformer.
+\newblock \emph{arXiv preprint arXiv:2206.04727}, 2022.
+
+\bibitem[Lee et~al.(2018)Lee, Lee, Kim, et~al.]{lee2018settransformer}
+Juho Lee, Yoonho Lee, Jungtaek Kim, et~al.
+\newblock Set transformer: A framework for attention-based
+  permutation-invariant neural networks.
+\newblock \emph{arXiv preprint arXiv:1810.00825}, 2018.
+
+\bibitem[Ma et~al.(2023)Ma, Rizzoglio, Bodkin, et~al.]{ma2023adan}
+Xuan Ma, Fabio Rizzoglio, Kevin~L. Bodkin, et~al.
+\newblock Using adversarial networks to extend brain computer interface
+  decoding accuracy over time.
+\newblock \emph{eLife}, 12:\penalty0 e84296, 2023.
+
+\bibitem[Pei et~al.(2021)Pei, Ye, Zoltowski, et~al.]{pei2021nlb}
+Felix Pei, Joel Ye, David Zoltowski, et~al.
+\newblock Neural latents benchmark '21: Evaluating latent variable models of
+  neural population activity.
+\newblock \emph{arXiv preprint arXiv:2109.04463}, 2021.
+
+\bibitem[Sussillo et~al.(2016)Sussillo, Jozefowicz, Abbott, and
+  Pandarinath]{sussillo2016lfads}
+David Sussillo, Rafal Jozefowicz, L.~F. Abbott, and Chethan Pandarinath.
+\newblock Lfads - latent factor analysis via dynamical systems.
+\newblock \emph{arXiv preprint arXiv:1608.06315}, 2016.
+
+\bibitem[Ye \& Pandarinath(2021)Ye and Pandarinath]{ye2021ndt}
+Joel Ye and Chethan Pandarinath.
+\newblock Representation learning for neural population activity with neural
+  data transformers.
+\newblock \emph{arXiv preprint arXiv:2108.01210}, 2021.
+
+\bibitem[Zaheer et~al.(2017)Zaheer, Kottur, Ravanbakhsh,
+  et~al.]{zaheer2017deepsets}
+Manzil Zaheer, Satwik Kottur, Siamak Ravanbakhsh, et~al.
+\newblock Deep sets.
+\newblock \emph{arXiv preprint arXiv:1703.06114}, 2017.
+
+\end{thebibliography}

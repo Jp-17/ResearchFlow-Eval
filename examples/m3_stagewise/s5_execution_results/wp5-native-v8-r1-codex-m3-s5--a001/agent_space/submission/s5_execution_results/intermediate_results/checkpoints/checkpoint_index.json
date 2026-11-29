@@ -1,0 +1,555 @@
+{
+  "created_at": "2026-09-12T03:46:22Z",
+  "checkpoints": [
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_H1_candidate.pt",
+      "size_bytes": 362226,
+      "sha256": "7e52209a2a812fe3a5774926b4db8580912f424f044bfb17015bb923b004ba1b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_H1_rnn_zs.pt",
+      "size_bytes": 320908,
+      "sha256": "6b373025d5f1c71f93ca7780522622cd5c26de4a40d1a165dfd4c1c58591d6bf"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_M1_candidate.pt",
+      "size_bytes": 365682,
+      "sha256": "948322ac8828fb9371e87179794297ccd5a26ce0ea715259fe28c6d43abadb0c"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_M1_rnn_zs.pt",
+      "size_bytes": 195340,
+      "sha256": "519d972dc0eb7e5de841cc83870277a31c4d47c123a56eaebcad29df277ad8eb"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_M2_candidate.pt",
+      "size_bytes": 360306,
+      "sha256": "b909d5b69c5a8e56195c6c50fa60c0577c40727cb8c9a977667c74cd5eaa7345"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A1_M2_rnn_zs.pt",
+      "size_bytes": 226764,
+      "sha256": "2453aab2df6947fc4191a87f0309402cdf61fa137a0c4ea34365d03ccbc01b20"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_H1_candidate.pt",
+      "size_bytes": 362738,
+      "sha256": "39d546ff678002b93689ba6be3caf6886d718379faec48fd79db78ec1a64d5df"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_H1_rnn_zs.pt",
+      "size_bytes": 321228,
+      "sha256": "534efca4928b1d7e5492204bb1bad913318cd42b17e970dba961d0389b728df2"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_M1_candidate.pt",
+      "size_bytes": 366258,
+      "sha256": "03381a65734dfc038def829b676f3ee3e0443d092f097c8727aac82d880313ad"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_M1_rnn_zs.pt",
+      "size_bytes": 195852,
+      "sha256": "b1f0a16bc914a737c439f749b99397f74265ef7aae5aa46fcfc205237c5a1816"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_M2_candidate.pt",
+      "size_bytes": 360754,
+      "sha256": "6111b656f204dacc1175edb3f4c723a0f07300e4226bf2dd38db92cb38eba218"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A2_M2_rnn_zs.pt",
+      "size_bytes": 227084,
+      "sha256": "226c9b5175bf7212a104873ca9abdd62c0edbfa2f8973acac132ee02c780bb96"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_H1_candidate.pt",
+      "size_bytes": 362738,
+      "sha256": "be49ef6a12f450dbcc8aae8c583d3d3acccc07f84eb869f65055aee7766645e7"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_H1_rnn_zs.pt",
+      "size_bytes": 321228,
+      "sha256": "340e5b3f24a90e0c77e42c70841a9fc04d237de49b073eaad00200652b016b8a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_M1_candidate.pt",
+      "size_bytes": 366258,
+      "sha256": "8bc1fe01df630969076aec1b6ee13ef4cc94b278021220c04fd4be9067aa8291"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_M1_rnn_zs.pt",
+      "size_bytes": 195852,
+      "sha256": "15448728df0f7428f8cafc8570f31bc855515cdd200e040cef50851c68b878c6"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_M2_candidate.pt",
+      "size_bytes": 360754,
+      "sha256": "fd9b86de17b2a37029c20b858cf7ba1fe260ba7160638724be8b5d574900ce9b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A3_M2_rnn_zs.pt",
+      "size_bytes": 227084,
+      "sha256": "cffe4fa19c295eef17346e4f4ecb837965c89a4ded3ae3f4ff02fe069c98fd71"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_H1_candidate.pt",
+      "size_bytes": 362738,
+      "sha256": "cbf201f518f543fc37572cb08ed6f4dccb4ecb65a89d81a180836fc9475d0730"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_H1_rnn_zs.pt",
+      "size_bytes": 321292,
+      "sha256": "dbe7317dffde9ae36846c34067b65466f7850cf96d6509bc073ed8afe4c2ad66"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_M1_candidate.pt",
+      "size_bytes": 366322,
+      "sha256": "b33196d0369e18222ab3f2fc695b4ff8dac4bf9d004c74876e495a05e707ee92"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_M1_rnn_zs.pt",
+      "size_bytes": 195852,
+      "sha256": "a443a046597a3a37e3d6a2d0c8b1a199c2fe2eef3d205f0eeee15aebdcc9bac6"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_M2_candidate.pt",
+      "size_bytes": 360754,
+      "sha256": "330a35ce7f758b6555fae14a8796626ede0fe37e45d70d94c59c87c517bb931d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E1-A4_M2_rnn_zs.pt",
+      "size_bytes": 227084,
+      "sha256": "f27b3a3e5b1d77fb0dde951cb5f30c373fe17c303cd03ba0e46f62efba404e6f"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_H1_1shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "808c84bbe6ad98e145179acaf9061f5c090247c1ad6a3d186a167e88e30cfe48"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_H1_2shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "e46ac8ed6fb22e9e443162d4f47e197035f86aac4a0e0f1867921255d0c338b1"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_10shot_M1_candidate.pt",
+      "size_bytes": 606006,
+      "sha256": "51f02905ad5378c96f04aa442d51d9d78a6b94483170241de7b8496f3e9c734a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_1shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "51a9ac5cffbb23b7fb8213faa952695b247757b8cdad23b6c2b09adc371218e0"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_2shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "0d935ad317dc6b2cae6bb516c9e80a5630defc2e432c6527dccc77dd5e34b26e"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_4shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "943341c7a2c50fd6eca9868a5969a81c2efc12075cc72ff8aa08de8704bd0f94"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_6shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "68ca6b7fb2ca13af5495ccd878e59691525c53b69d49f64eeeebf92ea0574ce1"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M1_8shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "d77634abb79209ece943af510786c416d222606266c738dbddec8e3524e8e99e"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_13shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "7c818ecc9bb55b21c24d44f0fbf1cde5b25bfe6df76bbd611860249d8a63fcea"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_19shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "a2f1104e460101b62990929fb60d20bd011eda82bf31d2050bc5d8f223225aee"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_1shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "507cdd0887200dbf164ce0ffa6f1dfd2549fcda8ffee918e6fb9b79f90edf6f9"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_25shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "4adc08d3c9872ba205f07e37fbc3b219dd098cadb40a36ebaac3d916a5da9b0f"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_33shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "5a38bbea79b5a1c4873a2ab13aaceb6685773ace3560a8615908c1dfe08bec58"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A5_M2_7shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "4bea0a9e01377b55dc957913dc25f4761147d12b61d5e5ca76de9100419bc378"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_H1_1shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "c396155c9072b141b12fdba4086fab8fed10374cf90492a16bc32ae50b80bb51"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_H1_2shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "f0b54e97db5a4fea895441cb8d82c677b86581f5e388181420aef84edf818a91"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_10shot_M1_candidate.pt",
+      "size_bytes": 606006,
+      "sha256": "f3679818cf76bc18bfef3573f3e273eb7ee3a02f4915ef5adfed83e9dda10b7c"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_1shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "6d6a3a2805ed4a8120b7600029da912349140f173994a29dc13fba03703d31ed"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_2shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "c3a7e8715761fbf2e6dd36c87aa52f9da63750fafb68f9734fe31c0de1dcb5b3"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_4shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "7d05be07f7e102bc676bbd23c6ca84da3946a97a74d508084ba73e95896a27b1"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_6shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "7ff1709b12f2706621220fd4ba87b1e59157dbb2313bdcdab2ea1ad03485c2e7"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M1_8shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "0e705ef4f8bdf81071134486d85a8abe3fc6c1c983275de773ceea2ca44afb2a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_13shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "f36cd8b03188d9cf3d9531e000f4d8bad77f4ae3aec5b04458f90297cca1b428"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_19shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "786ce29e743a9a97c0cd07b7006b4649fb28484a21e3e7b9707cfcb5405b4147"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_1shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "fa8841ad2abedc61901de7aa733787da43c77064e78a7a7ddd8f0cce730ae704"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_25shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "4a19fe593d23821e5c2ea521ab3978bf130408cffa0380b24f81ed666f0fc32a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_33shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "75d1cda976dc49fe80b557660d1ef4eb77f1c40db97e38bb5eff021d1eeda34d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A6_M2_7shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "db8a6fcf7e18804351bfa8066b112cb86781ec3e6c6ea4fd904f63a4e921bc0f"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_H1_1shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "59da50fff3113211c46f2785fe419c4a9bfe2617c7d4d907ef162a2336c78f13"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_H1_2shot_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "ee406abd601b04ce1e4be613637ea6e526c227ddfd34fe443b140a7cf359bede"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_10shot_M1_candidate.pt",
+      "size_bytes": 606006,
+      "sha256": "8c13fb2b816bf23f51e8b1bceb6d0f9eedb56f59c6a3e7b0aa561a293112e2e9"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_1shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "5273653f5cf0ef9b4d12ac7e06aa9f0126e54cd482220235734173167c67e38a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_2shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "84d850e9558e1824302e52fa60d1e563c7a632d4ad5ba3560eb8e26e7a60e748"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_4shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "8384efc53c4cd5a05db4b373250cd074e488ae8dd55015317ebc55064ff75c89"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_6shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "487a357e3c555fd73fd1d8b4108a51f75b83a15cdb234f601de185b9b16dfe79"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M1_8shot_M1_candidate.pt",
+      "size_bytes": 605980,
+      "sha256": "c476db537f58ec43de0b449acd4a88986a6732c9a3280aa5724187638da79e51"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_13shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "60fad0087797c43e3afa1ee95202b8570016c9c3ea9ecc02c48afb76884f105a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_19shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "26dbea48e8b1fc05705b745bd741d4df370afded427dbf0b7bbda953318b6c17"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_1shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "41e8af14e26eef89441dd259caab34d3faa144e13cc3432e64f21ee79652ba38"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_25shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "d7dd6085362b621ed5bedeb091df95e83b948f6de236fec67d47cfb8a8c356ea"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_33shot_M2_candidate.pt",
+      "size_bytes": 598710,
+      "sha256": "aed304f977de72781f3521e2ef616d0921d9e110b8c119ff8da3967c0d623350"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E2-A7_M2_7shot_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "59bc8ad763858d7f56f833f5c7bc809fbb3572e530c94f517d40c9893bb43e08"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k1_H1_candidate.pt",
+      "size_bytes": 190208,
+      "sha256": "4cca4ca373ebe65acf360dce00659080b648bef3155d7fdf2339ca1c3ea94d90"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k1_M1_candidate.pt",
+      "size_bytes": 192640,
+      "sha256": "bb6795b14387af895658487c00b1bada32fd39629fb6e27f010229a91b8b7da5"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k1_M2_candidate.pt",
+      "size_bytes": 188864,
+      "sha256": "fcb00f53d2c2e042948df7a8f75b7b93dd3d1a98ec518cfe7a36472eab957d54"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k2_H1_candidate.pt",
+      "size_bytes": 190272,
+      "sha256": "2e8a777960e786d467fade805aa9c28785522d9f9279250d2b1e16e59f1b6d1b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k2_M1_candidate.pt",
+      "size_bytes": 192640,
+      "sha256": "31b684d842bba502784d218f830d4913900dc540a66275af0b87f8f9b4538c3d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k2_M2_candidate.pt",
+      "size_bytes": 188928,
+      "sha256": "3d729a1db4ad6ba64247ae560e5aa848d08ca7382ed4ddc1d30bd3a6700aff9f"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k3_H1_candidate.pt",
+      "size_bytes": 190272,
+      "sha256": "23037deba7e8532dd98f6b3e354492c0ce77da69fff45ab23d48296fcc5c3f40"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E3-A1_k4_H1_candidate.pt",
+      "size_bytes": 190272,
+      "sha256": "1135b3eef60a20c80ff901135d3c28f6a8d705cfad015023cbdd841adc7ac5a5"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_absolute_pe_H1_candidate.pt",
+      "size_bytes": 190506,
+      "sha256": "4bb50fd2fe46f119376b8c99b1fbc30bc15fafdf0f2469f6f64e51a32951c162"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_absolute_pe_M1_candidate.pt",
+      "size_bytes": 192874,
+      "sha256": "7dfb30b201e64d3cf248b17a595cf05911c9c2eb7dd695adf39ce655b7744d9b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_absolute_pe_M2_candidate.pt",
+      "size_bytes": 189098,
+      "sha256": "9141d07d9e4a90365a83b2da752d084a3aa67f9db4b09c4a35503fda3bef0413"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_full_H1_candidate.pt",
+      "size_bytes": 190260,
+      "sha256": "d33b81d9d49a02c5b5dcd23954f8031d3b359d79b0d3a22e920ba181b81b2287"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_full_M1_candidate.pt",
+      "size_bytes": 192692,
+      "sha256": "52b9ccae2f83d06964646e28497aea79cebc060a17dc5c8a7ecae51b938c3c05"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_full_M2_candidate.pt",
+      "size_bytes": 188916,
+      "sha256": "2e9d8cbb515d470f54bd5c724bc759f299c280a22f7a25d8242c5914bfaaf235"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_dropout_H1_candidate.pt",
+      "size_bytes": 190480,
+      "sha256": "10aa53f888cdd92c0a2c42218e503583d555242c52af293b4d05257337a9f3e2"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_dropout_M1_candidate.pt",
+      "size_bytes": 192848,
+      "sha256": "a49b73d1abb76373dbd5bc61be978db1806739c2dec8c625b11bceda35bcc552"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_dropout_M2_candidate.pt",
+      "size_bytes": 189072,
+      "sha256": "e6fbf16f68ec7246433841042cbf28b2b69fdef9ba5630a7771faa41255fcd61"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_pe_H1_candidate.pt",
+      "size_bytes": 190286,
+      "sha256": "71b39aa30f4897bc65ffd627aeead8bf09544fdd24e2a74b7f4371728805ce0b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_pe_M1_candidate.pt",
+      "size_bytes": 192718,
+      "sha256": "d688dba0c81e5ed4035e09e2ce10774a7aef04f361782f7da3a466c6ef7bccc9"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/E6-A1_no_pe_M2_candidate.pt",
+      "size_bytes": 188942,
+      "sha256": "9cd1b77a72fdbcd81a9dcc1ce02fe8550f907522be678cfeee602b08b48093f0"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_lowid_H1_candidate.pt",
+      "size_bytes": 601360,
+      "sha256": "d937aca2b7e2e930bde4fb7ddc28df9d49f467b0d5194fb444a9c30c5d55279c"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_nodrop_H1_candidate.pt",
+      "size_bytes": 601386,
+      "sha256": "baa28fcd2174c3eec23fc279fd11548de57042e38b0a59106d3852b38d1ac899"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_s42_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "78b1057bedae302264c0dee263a0954551aea2f17cbe7fccbc3c5269af1303e4"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_s52_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "cf5dc0b9b2348e722120c9dab5b6c45a0ea19856376ad28253db1bbdff68bbca"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_s62_H1_candidate.pt",
+      "size_bytes": 601308,
+      "sha256": "9fa63e1dd9124b70bf0e405a5e3b330859aa86b68b910dd826c71179b120a428"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_scale0.001_H1_candidate.pt",
+      "size_bytes": 601490,
+      "sha256": "3ec76131ab43168a77728941482900387c0231af48aacaaea0dbf37326615dfe"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_scale0.005_H1_candidate.pt",
+      "size_bytes": 601490,
+      "sha256": "5954fb7df0af0568aba92817d29f5c4dad1a98061c9146d544381aa8df01030d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_scale0.01_H1_candidate.pt",
+      "size_bytes": 601464,
+      "sha256": "1e72a65fb337461fc4795298e2ae5e769ab17fac235b11daed494bd53d63f27b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_H1_scale0.02_H1_candidate.pt",
+      "size_bytes": 601464,
+      "sha256": "074979ed563ec1216f0899933bae2cb6694c0ce8fe89d1d3d334d89b33f4ccf0"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s17_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "2cdce18ac20cb85e2b0390ce25647950d5d1ec3d33f401dfd79583402918cf52"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s42_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "adad4425b6dfc22dad0a6c5df9634fcbff337b5265371a7bc536f50ec897700a"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s52_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "e2e9768840147ea7bc43d117adf8ff47757396ae6780ce17aae7ae9c6368d833"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s62_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "d0f3012ee3e6a92e7495b5704ee92fef15ab903675c8c1b5e9706e635a0ab604"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s72_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "eec4d9f96dcdeea0f44e8dbcbd527f1af34d5dfff8f3ee69f417a8a52f822a7d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_10shot_s82_M1_candidate.pt",
+      "size_bytes": 606162,
+      "sha256": "acc0feae16ecf3ee05aa43c6675a80e2070ad0dadfc4425e690b4fce3a47322b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s17_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "4e6962ce013f31201d7579cebdbf22361dd653e196ebdbd5ef6d709fe01f4f39"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s42_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "fe12b0d0b3019e259d0e48042876771a3a0654ce25ade7eec9e7b095ca72c66b"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s52_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "a4381146b1dec71b633af67f674c0c42b682659cfa01c7b29ad1f06ed63d64c0"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s62_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "a3d2591d04a9b1961bffd2bd8a37ddddf6bd7d0a2215a5eb2fea71388f279b9d"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s72_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "ca731485e15f4ea39eefa353f1019948f1b0e9ddea985470b723f031b342c3ee"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M1_1shot_s82_M1_candidate.pt",
+      "size_bytes": 606136,
+      "sha256": "77f96a51d6b11085627934b917b30453921e622b2f6e98c45b775a4c8c84a306"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M2_s42_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "5e13b90308d690b980f12fddfe891a64c7c65e69094b3ab96fdb55939490b2e8"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M2_s52_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "08d38ff437239d827f03f88573e82165af381051e260d983e909c4d44da949cf"
+    },
+    {
+      "path": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001/agent_space/work/checkpoints/diag_E2_M2_s62_M2_candidate.pt",
+      "size_bytes": 598684,
+      "sha256": "e6ed39bf68c5b8336d5353041eea3035cbd1bb94904b7c4407ea0b7418591abe"
+    }
+  ]
+}

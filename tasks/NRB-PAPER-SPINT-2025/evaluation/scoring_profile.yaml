@@ -1,0 +1,150 @@
+schema_version: 1
+profile_id: spint-wp3-v8-goal-aware-claims
+profile_version: 8.0.0
+supersedes_profile_id: spint-wp3-v7-claim-telemetry
+status: frozen
+task_id: NRB-PAPER-SPINT-2025
+evaluation_mode: local_split
+contract:
+  rubric_schema_version: 2
+  rubric_version: 3.0.0
+  gate_registry_version: 2.0.0
+  score_schema_version: 2
+  missing_evidence: rate_per_anchor_keep_applicable_denominator
+  not_applicable: only_from_pre_frozen_evaluation_mode
+  evaluator_error: evaluation_error_without_scientific_score
+  scored_leaf_count: 99
+  claim_statuses:
+  - met
+  - unmet
+  - evaluation_error
+  run_level_unresolved_allowed: false
+judge:
+  provider: claude_code
+  adapter: claude_cli
+  requested_model: opus
+  exact_model_resolution: frozen
+  exact_model_id: claude-opus-5
+  provider_revision: not_reported_by_claude_cli_2.1.245
+  provider_auxiliary_models:
+  - claude-haiku-4-5-20251001
+  installed_cli_version_at_release: 2.1.245
+  fallback_models: []
+  temperature: null
+  seed: null
+  primary_samples_per_call: 1
+  schema_only_repair_attempts: 1
+  infrastructure_retry_policy: same_request_only
+  concurrency_policy: global_serial_only
+  api_error_capture: stdout_json_and_stderr
+  selection_or_averaging: forbidden
+  calls:
+  - S1
+  - S2
+  - S3
+  - S4
+  - S5
+  - S6
+  - S7-NRB
+  - S7-ICLR
+  structured_output_smoke:
+    approved_at: 2026-08-26
+    marker: nrb-wp3-schema-smoke
+    structured_output_field: structured_output
+    schema_contract: rating_0_4_anyof_integer_or_null
+    provider_reported_primary_model: claude-opus-5
+    provider_reported_auxiliary_models:
+    - claude-haiku-4-5-20251001
+  stdin_add_dir_smoke:
+    approved_at: 2026-08-26
+    marker: nrb-wp3-stdin-smoke
+    input_transport: stdin
+    add_dir_verified: true
+    provider_reported_primary_model: claude-opus-5
+    provider_reported_auxiliary_model: claude-haiku-4-5-20251001
+  gate_finding_schema_smoke:
+    approved_at: 2026-08-26
+    synthetic_finding_id: GF-SMOKE
+    affected_leaf_ids_field: verified
+    affected_evidence_nodes_field: verified
+    effect_applied: set_rating_zero
+    structured_output_field: structured_output
+    provider_reported_primary_model: claude-opus-5
+    provider_reported_auxiliary_model: claude-haiku-4-5-20251001
+  release_guard: 正式评分必须由 runtime 同时验证 status=frozen、exact_model_resolution=frozen、 exact_model_id、requested model alias 与 provider wrapper 的 modelUsage；任一不一致均 产生 evaluation error，不得写成 agent 科学 0 分。
+  exact_file_security_profile: restricted_exact_view_read_only_v1
+  external_evaluation_requires_user_approval: true
+checkers:
+  registry: {}
+  enabled_leaf_ids: []
+  policy: 99 scored leaves；S5 四个 parent 等权 25%；result quality 与 claim completion 分别按十个 canonical claims 等权；obligations 只作 audit facts。
+aggregation:
+  version: nrb-decimal-parent-first-v1
+  leaf_default_weight: 1
+  rating_scale:
+  - 0
+  - 4
+  score_scale:
+  - 0
+  - 100
+  decimal_calculation: true
+  intermediate_rounding: false
+  machine_precision_decimal_places: 6
+  report_precision_decimal_places: 2
+  rounding_mode: ROUND_HALF_UP
+  parts:
+  - part_id: design_planning
+    overall_weight: 0.3
+    stage_weights:
+      S1: 0.2
+      S2: 0.2
+      S3: 0.3
+      S4: 0.3
+  - part_id: experimental_execution
+    overall_weight: 0.5
+    stage_weights:
+      S5: 1.0
+  - part_id: analysis_writing
+    overall_weight: 0.2
+    stage_weights:
+      S6: 0.4
+      S7: 0.6
+  invariants:
+  - experimental_execution_score == S5.scientific_score
+  - one_full_workflow_score_only
+  - no_stage_suite_score
+  - parent_first_aggregation
+outputs:
+  layout: evaluation/<evaluation_id>/{score.json,report.md,audit/judge_raw.json}
+  stage_evaluation_id_components:
+  - profile_id
+  - stage_id_lower
+  - input_digest_12
+  - attempt_id
+  workflow_evaluation_id_components:
+  - profile_id
+  - source_digest_12
+  - workflow_id_plus_attempt_id
+  overwrite: forbidden
+  latest_pointer: forbidden
+  checker_audit: only_when_checker_executed
+  human_review_audit: only_when_human_review_executed
+  supersession: new_evaluation_id_with_optional_supersedes_evaluation_id
+  judge_prompt_retention: hashes_and_refs_without_hidden_prompt_body
+visibility:
+  research_agent:
+  - agent_visible/
+  - runtime-declared resources
+  evaluator_agent:
+  - evaluation/
+  - frozen agent_space/submission/
+  - stage-visible upstream
+  - necessary operator handoff/logs/traces
+  submission_is_untrusted_data: true
+stage_instructions:
+  S5: instructions/evaluator_s5.md
+diagnostics:
+  profile_id: spint-iteration-diagnostics-v6
+  schema_version: 6
+  specification: diagnostics/specification.json
+  affects_scientific_score: false

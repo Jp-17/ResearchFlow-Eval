@@ -1,0 +1,32 @@
+{
+  "$id": "nrb://spint/diagnostics-v6-handoff",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "contract_hash": {
+      "maxLength": 64,
+      "minLength": 64,
+      "type": "string"
+    },
+    "files": {
+      "minProperties": 8,
+      "type": "object"
+    },
+    "handoff_schema_version": {
+      "const": 2
+    }
+  },
+  "required": [
+    "handoff_schema_version",
+    "handoff_id",
+    "contract_hash",
+    "source_branch",
+    "source_commit",
+    "host_label",
+    "run_id",
+    "s5_evaluation_id",
+    "s5_score_sha256",
+    "diagnostic_id",
+    "files"
+  ],
+  "type": "object"
+}

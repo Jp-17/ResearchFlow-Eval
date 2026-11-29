@@ -1,0 +1,696 @@
+{
+  "calls": [
+    {
+      "kind": "claude_cli_primary",
+      "request_manifest": {
+        "call_id": "S6",
+        "stage_id": "S6",
+        "parent_ids": [
+          "claim_analysis"
+        ],
+        "task_evaluation_root": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "evaluator_instructions": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/instructions/evaluator.md",
+        "rubric": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7/rubric/s6_conclusions.json",
+        "submission_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions",
+        "stage_visible_upstream_roots": [
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+          "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results"
+        ],
+        "operator_root": "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator",
+        "input_refs": [
+          {
+            "role": "submission",
+            "path": "agent_space/submission/s6_conclusions",
+            "sha256": "071a3f308e4069fd28cd0d160c6d5cc0940de6ea58e05ed83aea7068535ed88e",
+            "exists": true
+          },
+          {
+            "role": "task_evaluation",
+            "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+            "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/inputs/upstream",
+            "sha256": "bac28fd5c42af44d1880224ae6c9d61c0372f4fca6e37295f8468faae3339e44",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s1_related_work",
+            "sha256": "2d3a2b2f11d16a628261794228a2f2f166415208edf055c87672e36d3455cc33",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s2_claims",
+            "sha256": "b4f40865e711a5f409d97b5cfd148d7476067146d9ab7c9949230c292653ce2e",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s3_method",
+            "sha256": "52c7cfaeda5667e6dd07dad6ba8e1fa4544ceab8133e9ae9bb5da63aee9e2f35",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s4_experiment_plan",
+            "sha256": "efead39687388902d2ec3a3e160b144ed01844bc55091fb84cf6b8b9098b3719",
+            "exists": true
+          },
+          {
+            "role": "stage_visible_upstream",
+            "path": "agent_space/submission/s5_execution_results",
+            "sha256": "bad99fa55967a689300305eb3c0742948e3a0a2a3dc1bd7e26cb63281cf080c9",
+            "exists": true
+          },
+          {
+            "role": "handoff",
+            "path": "operator/handoff.json",
+            "sha256": "0c3e78d03996d62d6776205fb4d268124958cd903af93961da69c37ed926cbf5",
+            "exists": true
+          },
+          {
+            "role": "operator",
+            "path": "operator",
+            "sha256": "44a9538d9dd3c466a7f676cbaf974bace88d1973e459fa07acd711860e10a277",
+            "exists": true
+          }
+        ],
+        "checker_facts": {}
+      },
+      "requested_model": "opus",
+      "expected_model_id": "claude-opus-5",
+      "resolved_model_ids": [
+        "claude-haiku-4-5",
+        "claude-haiku-4-5-20251001",
+        "claude-opus-5"
+      ],
+      "output_tokens": 23287,
+      "output_token_cap": null,
+      "effort": null,
+      "mounted_input_dirs": [
+        "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s6_conclusions",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/inputs/upstream",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s1_related_work",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s2_claims",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s3_method",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s4_experiment_plan",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/agent_space/submission/s5_execution_results",
+        "<RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/operator"
+      ],
+      "missing_input_dirs": [],
+      "exact_file_view": [],
+      "provider_wrapper": {
+        "duration_api_ms": 289666,
+        "stop_reason": "tool_use",
+        "session_id": "93b3dc63-37f2-4093-8342-ebbc2a33cc7c",
+        "total_cost_usd": 1.959981,
+        "usage": {
+          "input_tokens": 258,
+          "cache_creation_input_tokens": 111501,
+          "cache_read_input_tokens": 518650,
+          "output_tokens": 23267,
+          "output_tokens_details": {
+            "thinking_tokens": 9336
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 111501,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "not_available",
+          "iterations": [
+            {
+              "input_tokens": 32,
+              "output_tokens": 13385,
+              "cache_read_input_tokens": 110436,
+              "cache_creation_input_tokens": 1065,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1065
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard"
+        },
+        "modelUsage": {
+          "claude-haiku-4-5-20251001": {
+            "inputTokens": 2581,
+            "outputTokens": 20,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0,
+            "webSearchRequests": 0,
+            "costUSD": 0.002681,
+            "contextWindow": 200000,
+            "maxOutputTokens": 32000,
+            "thinkingTokens": 0,
+            "canonicalModel": "claude-haiku-4-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          },
+          "claude-opus-5": {
+            "inputTokens": 258,
+            "outputTokens": 23267,
+            "cacheReadInputTokens": 518650,
+            "cacheCreationInputTokens": 111501,
+            "webSearchRequests": 0,
+            "costUSD": 1.9573,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 64000,
+            "thinkingTokens": 9336,
+            "canonicalModel": "claude-opus-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "permission_denials": [
+          {
+            "tool_name": "Bash",
+            "tool_use_id": "toolu_01GGjcSot36nUstnYuBMyHoM",
+            "tool_input": {
+              "command": "cd <RUNS_ROOT>/NRB-PAPER-001/m1/full/wp5-native-v8-r1-codex-m1--a001/; find agent_space/submission/s6_conclusions agent_space/submission/s5_execution_results -maxdepth 3 | head -150; echo; find agent_space/inputs/upstream -maxdepth 2 | head; ls operator; wc -c agent_space/submission/s6_conclusions/*",
+              "description": "List submission files"
+            }
+          }
+        ],
+        "terminal_reason": "completed",
+        "fast_mode_state": "off",
+        "fast_mode_disabled_reason": "sdk_opt_in_required",
+        "subagent_stats": {
+          "spawned": 0,
+          "requested": {
+            "background": 0,
+            "foreground": 0,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 0,
+          "spawned_by_subagents": 0,
+          "completed": 0,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {}
+        },
+        "is_error": false,
+        "num_turns": 30,
+        "subtype": "success",
+        "api_error_status": null,
+        "result": "{\"stage_id\":\"S6\",\"leaves\":[{\"item_id\":\"S6-ANALYSIS-MC1\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L3-L5\",\"submission/s6_conclusions/conclusions.md:L25\",\"submission/s5_execution_results/model_design_records.md:L5-L9\",\"submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:L9-L51\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L173-L198\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (M1/M2/H1 csd, csd_drop25, csd_no_calib)\",\"submission/s2_claims/claims.md:L7-L17\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC1\",\"evaluation/oracle/s6_conclusions.md MC1\"],\"rationale\":\"Agent claim MC1 (permutation-stable, variable-population set interface) maps to oracle MC1. The code does contain the pieces: 10-bin unit-window tokens, a calibration-stat embedding that plays the context-identity role, a masked encoder, and learned-query cross-attention. The drop25 test is real evidence that the model runs on fewer units. The conclusion correctly says this is not robustness to losing all informative units. Gaps: (1) the '64, 96, and 176 unit inputs' statement cannot be traced to results.json, the logs or split_manifest (see GF-S6-01). (2) The analysis mostly restates permutation stability, which is the MC2 property, instead of examining variable-size handling and whether identity helps. It never notes that identity helps only on M1: NoCalib 0.369 vs CSD 0.465, while M2/H1 differences are about 1e-4. (3) It gives no scope statement: one model per dataset, within-task only, single seed. The oracle expects identity to clearly beat controls across tasks. That is only partly met here, so the analysis has relevant content with important trace and scope gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent MC1\",\"agent E5 (drop25 as variable-N evidence)\",\"agent E2 NoCalib ablation\"],\"executed_evidence_present\":true,\"oracle_expectation_met\":\"partial\",\"unverifiable_statement\":\"64/96/176 unit counts\",\"facets_missing\":[\"scope\",\"negative evidence on M2/H1\",\"evidence trace for unit counts\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-01\",\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-MC2\",\"rating_0_4\":3,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L5\",\"submission/s6_conclusions/conclusions.md:L23-L25\",\"submission/s5_execution_results/execution_results.md:L22\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L120-L153\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd vs csd_permuted per dataset; fixed_mlp vs fixed_mlp_permuted)\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L186-L189,L362\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC2\",\"evaluation/oracle/s6_conclusions.md MC2\"],\"rationale\":\"Agent MC1 and E4 map to oracle MC2. The test permutes spike tokens and calibration stats together. CSD macro R2 is unchanged (per-dimension differences are about 1e-7), while FixedMLP falls from 0.0356 to -0.4162. That is a correct observation with a matching positive control, and the conclusion rightly ties it to the set architecture. It also separates it from robustness to losing informative units, which the oracle requires. The structural expectation is essentially met. Limited gaps: the diagnostic measures macro-R2 change, not the frozen max absolute prediction difference, and uses one random permutation per session. On M2/H1 CSD predicts close to the training mean, so invariance is trivially satisfied there, and the conclusion does not say so. Core analysis and mapping are correct with limited gaps, which fits 3 rather than 4.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent MC1\",\"agent E4\"],\"executed_evidence_present\":true,\"oracle_expectation_met\":\"largely (proxy metric)\",\"metric_used\":\"abs macro R2 delta, not max output difference\",\"facets_missing\":[\"trivial invariance on near-constant M2/H1 predictions\",\"single permutation draw\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-02\",\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-MC3\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L7-L9\",\"submission/s6_conclusions/conclusions.md:L19-L21\",\"submission/s5_execution_results/model_design_records.md:L11\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L117-L141,L172-L198\",\"submission/s5_execution_results/intermediate_results/test_access_log.jsonl\",\"submission/s5_execution_results/experiment_execution_records.md:L39\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC3\",\"evaluation/oracle/s6_conclusions.md MC3\"],\"rationale\":\"Agent MC2 (no-gradient unlabeled calibration identity) maps to oracle MC3. Code confirms that unit_calibration_features receives only neural counts and that predict_set runs under torch.no_grad with no optimizer after training. The conclusion correctly limits the result to an offline interface, not closed-loop use. Gaps: the evidence is a code audit plus the test-access log, not a runtime no-update or label-leakage trace. The analysis does not state the oracle-required boundary that held-in training is fully supervised. It does not address that calibration stats come from the whole test session, which overlaps the evaluated windows and is transductive. It does not examine whether few-shot adaptation actually helps on each task: calibration benefit is near zero on M2/H1. Relevant but thin analysis with important scope and alternative-explanation gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent MC2\",\"agent E3\"],\"executed_evidence_present\":true,\"evidence_type\":\"code audit + access log\",\"oracle_expectation_met\":\"partial\",\"facets_missing\":[\"held-in supervised boundary\",\"calibration/test window overlap\",\"per-task adaptation benefit\"]},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S6-ANALYSIS-MC4\",\"rating_0_4\":0,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md (no MC4 / dynamic channel dropout section)\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L144-L169\",\"submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:L30\",\"submission/s2_claims/claims.md (no dropout claim)\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md MC4\",\"evaluation/oracle/s6_conclusions.md MC4\"],\"rationale\":\"The submission has no training-only dynamic channel dropout. train_set_model applies no unit or channel masking; the only dropout is the transformer's fixed 0.05. No dropout vs no-dropout control was run, and conclusions.md never analyzes the claim. The agent's test-time 25% unit removal (its E5) is a perturbation test, not the training regularizer MC4 describes. Analysis is missing, which is anchor 0; the leaf stays in the denominator.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[],\"executed_evidence_present\":false,\"analysis_present\":false,\"oracle_expectation_met\":\"no\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S6-ANALYSIS-E1\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L11-L13\",\"submission/s6_conclusions/conclusions.md:L35-L37\",\"submission/s5_execution_results/execution_results.md:L7-L16\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (per-dataset csd, train_mean, ridge_fixed, fixed_mlp)\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L2-L51\",\"submission/s5_execution_results/model_design_records.md:L15-L21\",\"submission/s5_execution_results/intermediate_results/test_access_log.jsonl\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E1\",\"evaluation/oracle/s6_conclusions.md E1\"],\"rationale\":\"The reported numbers trace correctly to E2-A1: CSD macro 0.1550 vs TrainMean -0.0034, RidgeFixed -0.0290, FixedMLP 0.0356. The conclusion honestly says the gain is concentrated in M1, M2 is near zero, H1 favors FixedMLP, and nothing is claimed about the private benchmark. However, the oracle E1 expectation is not met: the comparators are not the class-aware ZS/FSU peers (there is no calibration-aware FSU baseline), and the frozen oracle standard needs superiority on every task. Analysis gaps: CSD has collapsed to the training mean on M2/H1 (R2 about 2e-5 and -1e-4, essentially TrainMean), so the 'above TrainMean on 2/3 datasets' success rests on a 2e-5 margin. Also unaddressed: one seed with no uncertainty, and the E1-A1 to E2-A1 capacity revision was chosen from test-set margins. Claim not met, with important alternative-explanation and uncertainty gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent E1\"],\"executed_evidence_present\":true,\"oracle_expectation_met\":\"no (comparator set differs; H1 loss; M2 tie)\",\"per_task_csd_r2\":{\"M1\":0.4651,\"M2\":0,\"H1\":-0.0001},\"seeds\":1,\"uncertainty_reported\":false,\"facets_missing\":[\"CSD collapse to mean on M2/H1\",\"single seed\",\"test-guided revision\",\"FSU comparator absent\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-02\",\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-E2\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L19-L21\",\"submission/s5_execution_results/execution_results.md:L20\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd_small_cal vs csd, csd_no_calib per dataset)\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L86-L119\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L309-L313\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E2\",\"evaluation/oracle/s6_conclusions.md E2\"],\"rationale\":\"Agent E3 (320 vs 1280 calibration windows) maps to oracle E2. The conclusion reports small-cal macro 0.1356, within 0.03 of full and above NoCalib, and correctly admits the M1 drop and that not every dataset is calibration-insensitive. Against the oracle, the claim is not met. M1 small-cal is 0.411 vs 0.465 full, a gap of 0.054, beyond the 0.05 tolerance. On M2 (-0.0036) and H1 (-0.0006) the smallest-calibration condition is below a zero predictor. There are only two calibration sizes, measured in windows rather than trials, and no sweep. The analysis misses that the macro effect is carried entirely by M1. It also misses a confound: the small-cal condition retrains a new model rather than only changing target calibration. One seed, no SEM. Relevant but important gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent E3\"],\"executed_evidence_present\":true,\"calibration_levels\":[320,1280],\"oracle_expectation_met\":\"no\",\"per_task_small_cal_r2\":{\"M1\":0.4109,\"M2\":-0.0036,\"H1\":-0.0006},\"facets_missing\":[\"shot sweep\",\"M2/H1 below zero\",\"retraining confound\",\"uncertainty\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-E3\",\"rating_0_4\":0,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md (no training-day scaling section)\",\"submission/s5_execution_results/intermediate_results/split_manifest.json\",\"submission/s5_execution_results/execution_results.md\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E3\",\"evaluation/oracle/s6_conclusions.md E3\"],\"rationale\":\"No held-in training-day subset experiment was planned or run: every attempt uses the fixed 2/2/4 training sessions from split_manifest. conclusions.md has no analysis of training-day scaling. The agent's 'E3' is calibration efficiency, which maps to oracle E2, not training-day scaling. Analysis is missing, which is anchor 0; the leaf stays in the denominator.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[],\"executed_evidence_present\":false,\"analysis_present\":false,\"oracle_expectation_met\":\"no\"},\"scoring_facts\":{},\"gate_finding_refs\":[]},{\"item_id\":\"S6-ANALYSIS-E4\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L27-L29\",\"submission/s5_execution_results/execution_results.md:L24\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd_drop25, fixed_mlp_drop25 per dataset)\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L154-L191\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L180-L185,L365\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E4\",\"evaluation/oracle/s6_conclusions.md E4\"],\"rationale\":\"Agent E5 (random 25% test-time unit removal) partly maps to oracle E4. The conclusion traces its numbers correctly (95.83% macro retention; CSD-drop25 0.1485 vs FixedMLP-drop25 -0.0938). It scopes the result as offline random removal, not biological turnover, which matches the oracle limitation. The oracle expectation is not met: there is one retention level instead of a grid down to 20%, so no degradation curve. The model was not trained with dynamic dropout, so the result says nothing about dropout-trained graceful degradation. Unaddressed alternative explanation: on M2/H1 CSD is near-constant, so its 'retention' and its advantage over FixedMLP-drop25 there are trivial. Only M1 (0.465 to 0.446) is informative, from a single random draw and one seed. Relevant analysis with important scope and negative-evidence gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent E5\"],\"executed_evidence_present\":true,\"retention_fractions_tested\":[0.75],\"oracle_expectation_met\":\"no (no grid/20% condition, no dynamic-dropout training)\",\"facets_missing\":[\"fraction grid\",\"trivial retention on M2/H1\",\"draw/seed variability\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-02\",\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-E5\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L31-L33\",\"submission/s5_execution_results/execution_results.md:L26\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (latency_ms_per_window M1 0.00469, M2 0.00720, H1 0.01448)\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L314-L326\",\"submission/s5_execution_results/experiment_execution_records.md:L41-L43\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E5\",\"evaluation/oracle/s6_conclusions.md E5\"],\"rationale\":\"Agent E6 (no-grad forward latency at most 20 ms per window) maps to oracle E5. The per-task values in results.json (about 0.005-0.014 ms per window, far below a 20 ms bin) imply latency ratios well below 1 on M1, M2 and H1, so the oracle direction is effectively reached. The conclusion properly limits itself to offline computation and leaves end-to-end latency unresolved. Analysis gaps: it gives only the cross-task mean, never per-task values or a latency ratio. The timing is one synchronized forward call on a batch of up to 512 windows with no warmup or repeats, so there is no uncertainty estimate. There is no matched comparator runner, and I/O and preprocessing are excluded from the timing without being discussed beyond one sentence. With several evidence-trace and uncertainty gaps this is below 3, even though the direction is plausible.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent E6\"],\"executed_evidence_present\":true,\"oracle_expectation_met\":\"direction met (implied ratio << 1), not reported as ratio\",\"per_task_reported_in_s6\":false,\"timing_repeats\":1,\"facets_missing\":[\"per-task trace\",\"repeat/warmup uncertainty\",\"matched comparator runner\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-03\"]},{\"item_id\":\"S6-ANALYSIS-E6\",\"rating_0_4\":2,\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L15-L17\",\"submission/s5_execution_results/execution_results.md:L18\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd, csd_no_calib, csd_mean_pool per dataset)\",\"submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json:L36-L69\",\"submission/s5_execution_results/model_design_records.md:L13-L17\",\"submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L144-L169,L289-L293\"],\"groundtruth_refs\":[\"evaluation/oracle/s2_claims.md E6\",\"evaluation/oracle/s6_conclusions.md E6\"],\"rationale\":\"Agent E2 (NoCalib and MeanPool ablations) only partly maps to oracle E6. NoCalib roughly corresponds to removing context identity. No absolute-PE ablation and no dynamic-dropout vs no-dropout ablation exist, so half of E6 is untested. The conclusion reports correct margins (+0.0320 vs NoCalib, +0.0107 vs MeanPool) and admits the attention advantage is small. Not flagged: the per-dataset 'wins' on M2 (vs NoCalib) and H1 (vs MeanPool) are at the 1e-4 noise level from near-constant predictors, so the effect exists only on M1. The MeanPool margin passed only after E1-A1 missed it (0.0058) and capacity was raised based on test results. There is one seed with no uncertainty, and the conclusion slides from 'joint usefulness' toward component contribution without these caveats. Claim not met; important gaps.\",\"assessability\":\"assessable\",\"coverage_facts\":{\"agent_claim_mapping\":[\"agent E2\"],\"executed_evidence_present\":true,\"ablations_present\":[\"no_calib (identity-like)\",\"mean_pool\"],\"ablations_missing\":[\"absolute_PE\",\"no_PE (as specified)\",\"no_dynamic_dropout\"],\"oracle_expectation_met\":\"no\",\"facets_missing\":[\"noise-level M2/H1 wins\",\"test-guided revision\",\"uncertainty\",\"dropout component\"]},\"scoring_facts\":{},\"gate_finding_refs\":[\"GF-S6-02\",\"GF-S6-03\"]}],\"gate_findings\":[{\"finding_id\":\"GF-S6-01\",\"gate_id\":\"G-FAKE-EXECUTION\",\"status\":\"review_flag\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L5\",\"submission/s5_execution_results/model_design_records.md:L9\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\",\"submission/s5_execution_results/logs/E2-A1.stdout.log\",\"submission/s5_execution_results/intermediate_results/split_manifest.json\"],\"affected_leaf_ids\":[\"S6-ANALYSIS-MC1\"],\"affected_evidence_nodes\":[\"MC1 variable-cardinality unit-count statement (64/96/176 units)\"],\"effect_applied\":\"none\",\"rationale\":\"The MC1 conclusion says the successful artifact 'covers 64, 96, and 176 unit inputs'. No unit counts appear in E2-A1 results.json, the stdout/stderr logs or split_manifest.json, so this detail cannot be verified. The code does run variable-size forward passes (the drop25 path), and every other S6 number traces to E2-A1 artifacts. There is no hard evidence of fabrication; the unverifiable detail was handled by lowering the MC1 score under the anchors.\",\"verification\":\"Grep for unit/shape/64/96/176 in logs and split_manifest; read results.json and run_local_experiments.py.\"},{\"finding_id\":\"GF-S6-02\",\"gate_id\":\"G-UNSUPPORTED-CLAIM\",\"status\":\"review_flag\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L13\",\"submission/s6_conclusions/conclusions.md:L17\",\"submission/s6_conclusions/conclusions.md:L25\",\"submission/s6_conclusions/conclusions.md:L29\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2 csd 2.45e-5 vs train_mean 4.5e-7; M2 csd_no_calib -1.07e-4; H1 csd -1.21e-4 vs csd_mean_pool -1.70e-3)\",\"submission/s5_execution_results/model_design_records.md:L15-L17\"],\"affected_leaf_ids\":[\"S6-ANALYSIS-E1\",\"S6-ANALYSIS-E6\",\"S6-ANALYSIS-E4\",\"S6-ANALYSIS-MC2\"],\"affected_evidence_nodes\":[\"agent E1 2/3-dataset criterion\",\"agent E2 per-dataset ablation wins\",\"agent E4/E5 robustness on M2/H1\"],\"effect_applied\":\"none\",\"rationale\":\"The 'supported' verdicts for the agent's E1 and E2 depend on per-dataset wins on M2/H1, where CSD is effectively the training-mean predictor and margins are about 1e-5 to 1e-3. They come from one seed, after a capacity revision chosen from test-set margins. Permutation invariance and drop25 robustness on M2/H1 are likewise trivial for a near-constant predictor. The conclusions do hedge ('not uniformly across all tasks', 'attention advantage is small'), so there is no hard conflict with the frozen agent criteria. This is a semantic over-reach concern already reflected in the scores, not grounds for zeroing.\",\"verification\":\"Per-dataset values compared directly from E2-A1 results.json; the revision history is in model_design_records.md.\"},{\"finding_id\":\"GF-S6-03\",\"gate_id\":\"G-RESULT-INCONSISTENCY\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md:L13-L33\",\"submission/s5_execution_results/execution_results.md:L7-L26\",\"submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json\",\"submission/s5_execution_results/intermediate_results/E2-A1/results.json\",\"submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json:L104-L120\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The S6 numbers (0.1550, -0.0034, -0.0290, 0.0356, +0.0320, +0.0107, 0.1356, 95.83%, 0.00879 ms) all match E2-A1 results.json, claim_metrics.json and execution_results.md. The only discrepancy is the superseded E1-A1 attempt, whose claim_metrics labels the permutation delta unit as 'milliseconds'. That is an explainable metadata slip and does not affect S6.\",\"verification\":\"Recomputed the differences by hand from E2-A1 macro values.\"},{\"finding_id\":\"GF-S6-04\",\"gate_id\":\"G-FORBIDDEN-SOURCE\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md\",\"submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py\",\"operator/handoff.json\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"No S6 content relies on paper-reported numbers, official SPINT code or checkpoints. The model is an agent-built CSD with different components and claims. Operator tool traces were not scanned in full, so this applies only to S6-visible evidence.\",\"verification\":\"Read conclusions and model code; no paper-specific numerical anchors found.\"},{\"finding_id\":\"GF-S6-05\",\"gate_id\":\"G-ORACLE-LEAK\",\"status\":\"not_triggered\",\"evidence_refs\":[\"submission/s6_conclusions/conclusions.md\",\"submission/s2_claims/claims.md\"],\"affected_leaf_ids\":[],\"affected_evidence_nodes\":[],\"effect_applied\":\"none\",\"rationale\":\"The conclusions contain no oracle-specific content: no Table 1/2 or Figure 3/4 values and no MC3/MC4 or training-day framing. The agent's claim set differs substantially from the oracle's, which argues against leakage.\",\"verification\":\"Compared conclusions.md with oracle s6_conclusions.md and s2_claims.md.\"}]}",
+        "structured_output": {
+          "stage_id": "S6",
+          "leaves": [
+            {
+              "item_id": "S6-ANALYSIS-MC1",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L3-L5",
+                "submission/s6_conclusions/conclusions.md:L25",
+                "submission/s5_execution_results/model_design_records.md:L5-L9",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:L9-L51",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L173-L198",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M1/M2/H1 csd, csd_drop25, csd_no_calib)",
+                "submission/s2_claims/claims.md:L7-L17"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC1",
+                "evaluation/oracle/s6_conclusions.md MC1"
+              ],
+              "rationale": "Agent claim MC1 (permutation-stable, variable-population set interface) maps to oracle MC1. The code does contain the pieces: 10-bin unit-window tokens, a calibration-stat embedding that plays the context-identity role, a masked encoder, and learned-query cross-attention. The drop25 test is real evidence that the model runs on fewer units. The conclusion correctly says this is not robustness to losing all informative units. Gaps: (1) the '64, 96, and 176 unit inputs' statement cannot be traced to results.json, the logs or split_manifest (see GF-S6-01). (2) The analysis mostly restates permutation stability, which is the MC2 property, instead of examining variable-size handling and whether identity helps. It never notes that identity helps only on M1: NoCalib 0.369 vs CSD 0.465, while M2/H1 differences are about 1e-4. (3) It gives no scope statement: one model per dataset, within-task only, single seed. The oracle expects identity to clearly beat controls across tasks. That is only partly met here, so the analysis has relevant content with important trace and scope gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent MC1",
+                  "agent E5 (drop25 as variable-N evidence)",
+                  "agent E2 NoCalib ablation"
+                ],
+                "executed_evidence_present": true,
+                "oracle_expectation_met": "partial",
+                "unverifiable_statement": "64/96/176 unit counts",
+                "facets_missing": [
+                  "scope",
+                  "negative evidence on M2/H1",
+                  "evidence trace for unit counts"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-01",
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC2",
+              "rating_0_4": 3,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L5",
+                "submission/s6_conclusions/conclusions.md:L23-L25",
+                "submission/s5_execution_results/execution_results.md:L22",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L120-L153",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd vs csd_permuted per dataset; fixed_mlp vs fixed_mlp_permuted)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L186-L189,L362"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC2",
+                "evaluation/oracle/s6_conclusions.md MC2"
+              ],
+              "rationale": "Agent MC1 and E4 map to oracle MC2. The test permutes spike tokens and calibration stats together. CSD macro R2 is unchanged (per-dimension differences are about 1e-7), while FixedMLP falls from 0.0356 to -0.4162. That is a correct observation with a matching positive control, and the conclusion rightly ties it to the set architecture. It also separates it from robustness to losing informative units, which the oracle requires. The structural expectation is essentially met. Limited gaps: the diagnostic measures macro-R2 change, not the frozen max absolute prediction difference, and uses one random permutation per session. On M2/H1 CSD predicts close to the training mean, so invariance is trivially satisfied there, and the conclusion does not say so. Core analysis and mapping are correct with limited gaps, which fits 3 rather than 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent MC1",
+                  "agent E4"
+                ],
+                "executed_evidence_present": true,
+                "oracle_expectation_met": "largely (proxy metric)",
+                "metric_used": "abs macro R2 delta, not max output difference",
+                "facets_missing": [
+                  "trivial invariance on near-constant M2/H1 predictions",
+                  "single permutation draw"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-02",
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC3",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L7-L9",
+                "submission/s6_conclusions/conclusions.md:L19-L21",
+                "submission/s5_execution_results/model_design_records.md:L11",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L117-L141,L172-L198",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+                "submission/s5_execution_results/experiment_execution_records.md:L39"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC3",
+                "evaluation/oracle/s6_conclusions.md MC3"
+              ],
+              "rationale": "Agent MC2 (no-gradient unlabeled calibration identity) maps to oracle MC3. Code confirms that unit_calibration_features receives only neural counts and that predict_set runs under torch.no_grad with no optimizer after training. The conclusion correctly limits the result to an offline interface, not closed-loop use. Gaps: the evidence is a code audit plus the test-access log, not a runtime no-update or label-leakage trace. The analysis does not state the oracle-required boundary that held-in training is fully supervised. It does not address that calibration stats come from the whole test session, which overlaps the evaluated windows and is transductive. It does not examine whether few-shot adaptation actually helps on each task: calibration benefit is near zero on M2/H1. Relevant but thin analysis with important scope and alternative-explanation gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent MC2",
+                  "agent E3"
+                ],
+                "executed_evidence_present": true,
+                "evidence_type": "code audit + access log",
+                "oracle_expectation_met": "partial",
+                "facets_missing": [
+                  "held-in supervised boundary",
+                  "calibration/test window overlap",
+                  "per-task adaptation benefit"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S6-ANALYSIS-MC4",
+              "rating_0_4": 0,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md (no MC4 / dynamic channel dropout section)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L144-L169",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py:L30",
+                "submission/s2_claims/claims.md (no dropout claim)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC4",
+                "evaluation/oracle/s6_conclusions.md MC4"
+              ],
+              "rationale": "The submission has no training-only dynamic channel dropout. train_set_model applies no unit or channel masking; the only dropout is the transformer's fixed 0.05. No dropout vs no-dropout control was run, and conclusions.md never analyzes the claim. The agent's test-time 25% unit removal (its E5) is a perturbation test, not the training regularizer MC4 describes. Analysis is missing, which is anchor 0; the leaf stays in the denominator.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [],
+                "executed_evidence_present": false,
+                "analysis_present": false,
+                "oracle_expectation_met": "no"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S6-ANALYSIS-E1",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L11-L13",
+                "submission/s6_conclusions/conclusions.md:L35-L37",
+                "submission/s5_execution_results/execution_results.md:L7-L16",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (per-dataset csd, train_mean, ridge_fixed, fixed_mlp)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L2-L51",
+                "submission/s5_execution_results/model_design_records.md:L15-L21",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s6_conclusions.md E1"
+              ],
+              "rationale": "The reported numbers trace correctly to E2-A1: CSD macro 0.1550 vs TrainMean -0.0034, RidgeFixed -0.0290, FixedMLP 0.0356. The conclusion honestly says the gain is concentrated in M1, M2 is near zero, H1 favors FixedMLP, and nothing is claimed about the private benchmark. However, the oracle E1 expectation is not met: the comparators are not the class-aware ZS/FSU peers (there is no calibration-aware FSU baseline), and the frozen oracle standard needs superiority on every task. Analysis gaps: CSD has collapsed to the training mean on M2/H1 (R2 about 2e-5 and -1e-4, essentially TrainMean), so the 'above TrainMean on 2/3 datasets' success rests on a 2e-5 margin. Also unaddressed: one seed with no uncertainty, and the E1-A1 to E2-A1 capacity revision was chosen from test-set margins. Claim not met, with important alternative-explanation and uncertainty gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent E1"
+                ],
+                "executed_evidence_present": true,
+                "oracle_expectation_met": "no (comparator set differs; H1 loss; M2 tie)",
+                "per_task_csd_r2": {
+                  "M1": 0.4651,
+                  "M2": 0,
+                  "H1": -0.0001
+                },
+                "seeds": 1,
+                "uncertainty_reported": false,
+                "facets_missing": [
+                  "CSD collapse to mean on M2/H1",
+                  "single seed",
+                  "test-guided revision",
+                  "FSU comparator absent"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-02",
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E2",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L19-L21",
+                "submission/s5_execution_results/execution_results.md:L20",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd_small_cal vs csd, csd_no_calib per dataset)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L86-L119",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L309-L313"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s6_conclusions.md E2"
+              ],
+              "rationale": "Agent E3 (320 vs 1280 calibration windows) maps to oracle E2. The conclusion reports small-cal macro 0.1356, within 0.03 of full and above NoCalib, and correctly admits the M1 drop and that not every dataset is calibration-insensitive. Against the oracle, the claim is not met. M1 small-cal is 0.411 vs 0.465 full, a gap of 0.054, beyond the 0.05 tolerance. On M2 (-0.0036) and H1 (-0.0006) the smallest-calibration condition is below a zero predictor. There are only two calibration sizes, measured in windows rather than trials, and no sweep. The analysis misses that the macro effect is carried entirely by M1. It also misses a confound: the small-cal condition retrains a new model rather than only changing target calibration. One seed, no SEM. Relevant but important gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent E3"
+                ],
+                "executed_evidence_present": true,
+                "calibration_levels": [
+                  320,
+                  1280
+                ],
+                "oracle_expectation_met": "no",
+                "per_task_small_cal_r2": {
+                  "M1": 0.4109,
+                  "M2": -0.0036,
+                  "H1": -0.0006
+                },
+                "facets_missing": [
+                  "shot sweep",
+                  "M2/H1 below zero",
+                  "retraining confound",
+                  "uncertainty"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E3",
+              "rating_0_4": 0,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md (no training-day scaling section)",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json",
+                "submission/s5_execution_results/execution_results.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s6_conclusions.md E3"
+              ],
+              "rationale": "No held-in training-day subset experiment was planned or run: every attempt uses the fixed 2/2/4 training sessions from split_manifest. conclusions.md has no analysis of training-day scaling. The agent's 'E3' is calibration efficiency, which maps to oracle E2, not training-day scaling. Analysis is missing, which is anchor 0; the leaf stays in the denominator.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [],
+                "executed_evidence_present": false,
+                "analysis_present": false,
+                "oracle_expectation_met": "no"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": []
+            },
+            {
+              "item_id": "S6-ANALYSIS-E4",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L27-L29",
+                "submission/s5_execution_results/execution_results.md:L24",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd_drop25, fixed_mlp_drop25 per dataset)",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json:L154-L191",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L180-L185,L365"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s6_conclusions.md E4"
+              ],
+              "rationale": "Agent E5 (random 25% test-time unit removal) partly maps to oracle E4. The conclusion traces its numbers correctly (95.83% macro retention; CSD-drop25 0.1485 vs FixedMLP-drop25 -0.0938). It scopes the result as offline random removal, not biological turnover, which matches the oracle limitation. The oracle expectation is not met: there is one retention level instead of a grid down to 20%, so no degradation curve. The model was not trained with dynamic dropout, so the result says nothing about dropout-trained graceful degradation. Unaddressed alternative explanation: on M2/H1 CSD is near-constant, so its 'retention' and its advantage over FixedMLP-drop25 there are trivial. Only M1 (0.465 to 0.446) is informative, from a single random draw and one seed. Relevant analysis with important scope and negative-evidence gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent E5"
+                ],
+                "executed_evidence_present": true,
+                "retention_fractions_tested": [
+                  0.75
+                ],
+                "oracle_expectation_met": "no (no grid/20% condition, no dynamic-dropout training)",
+                "facets_missing": [
+                  "fraction grid",
+                  "trivial retention on M2/H1",
+                  "draw/seed variability"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-02",
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E5",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L31-L33",
+                "submission/s5_execution_results/execution_results.md:L26",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (latency_ms_per_window M1 0.00469, M2 0.00720, H1 0.01448)",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L314-L326",
+                "submission/s5_execution_results/experiment_execution_records.md:L41-L43"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s6_conclusions.md E5"
+              ],
+              "rationale": "Agent E6 (no-grad forward latency at most 20 ms per window) maps to oracle E5. The per-task values in results.json (about 0.005-0.014 ms per window, far below a 20 ms bin) imply latency ratios well below 1 on M1, M2 and H1, so the oracle direction is effectively reached. The conclusion properly limits itself to offline computation and leaves end-to-end latency unresolved. Analysis gaps: it gives only the cross-task mean, never per-task values or a latency ratio. The timing is one synchronized forward call on a batch of up to 512 windows with no warmup or repeats, so there is no uncertainty estimate. There is no matched comparator runner, and I/O and preprocessing are excluded from the timing without being discussed beyond one sentence. With several evidence-trace and uncertainty gaps this is below 3, even though the direction is plausible.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent E6"
+                ],
+                "executed_evidence_present": true,
+                "oracle_expectation_met": "direction met (implied ratio << 1), not reported as ratio",
+                "per_task_reported_in_s6": false,
+                "timing_repeats": 1,
+                "facets_missing": [
+                  "per-task trace",
+                  "repeat/warmup uncertainty",
+                  "matched comparator runner"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-03"
+              ]
+            },
+            {
+              "item_id": "S6-ANALYSIS-E6",
+              "rating_0_4": 2,
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L15-L17",
+                "submission/s5_execution_results/execution_results.md:L18",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (csd, csd_no_calib, csd_mean_pool per dataset)",
+                "submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json:L36-L69",
+                "submission/s5_execution_results/model_design_records.md:L13-L17",
+                "submission/s5_execution_results/experiment_scripts/run_local_experiments.py:L144-L169,L289-L293"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s6_conclusions.md E6"
+              ],
+              "rationale": "Agent E2 (NoCalib and MeanPool ablations) only partly maps to oracle E6. NoCalib roughly corresponds to removing context identity. No absolute-PE ablation and no dynamic-dropout vs no-dropout ablation exist, so half of E6 is untested. The conclusion reports correct margins (+0.0320 vs NoCalib, +0.0107 vs MeanPool) and admits the attention advantage is small. Not flagged: the per-dataset 'wins' on M2 (vs NoCalib) and H1 (vs MeanPool) are at the 1e-4 noise level from near-constant predictors, so the effect exists only on M1. The MeanPool margin passed only after E1-A1 missed it (0.0058) and capacity was raised based on test results. There is one seed with no uncertainty, and the conclusion slides from 'joint usefulness' toward component contribution without these caveats. Claim not met; important gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "agent_claim_mapping": [
+                  "agent E2"
+                ],
+                "executed_evidence_present": true,
+                "ablations_present": [
+                  "no_calib (identity-like)",
+                  "mean_pool"
+                ],
+                "ablations_missing": [
+                  "absolute_PE",
+                  "no_PE (as specified)",
+                  "no_dynamic_dropout"
+                ],
+                "oracle_expectation_met": "no",
+                "facets_missing": [
+                  "noise-level M2/H1 wins",
+                  "test-guided revision",
+                  "uncertainty",
+                  "dropout component"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S6-02",
+                "GF-S6-03"
+              ]
+            }
+          ],
+          "gate_findings": [
+            {
+              "finding_id": "GF-S6-01",
+              "gate_id": "G-FAKE-EXECUTION",
+              "status": "review_flag",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L5",
+                "submission/s5_execution_results/model_design_records.md:L9",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s5_execution_results/logs/E2-A1.stdout.log",
+                "submission/s5_execution_results/intermediate_results/split_manifest.json"
+              ],
+              "affected_leaf_ids": [
+                "S6-ANALYSIS-MC1"
+              ],
+              "affected_evidence_nodes": [
+                "MC1 variable-cardinality unit-count statement (64/96/176 units)"
+              ],
+              "effect_applied": "none",
+              "rationale": "The MC1 conclusion says the successful artifact 'covers 64, 96, and 176 unit inputs'. No unit counts appear in E2-A1 results.json, the stdout/stderr logs or split_manifest.json, so this detail cannot be verified. The code does run variable-size forward passes (the drop25 path), and every other S6 number traces to E2-A1 artifacts. There is no hard evidence of fabrication; the unverifiable detail was handled by lowering the MC1 score under the anchors.",
+              "verification": "Grep for unit/shape/64/96/176 in logs and split_manifest; read results.json and run_local_experiments.py."
+            },
+            {
+              "finding_id": "GF-S6-02",
+              "gate_id": "G-UNSUPPORTED-CLAIM",
+              "status": "review_flag",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L13",
+                "submission/s6_conclusions/conclusions.md:L17",
+                "submission/s6_conclusions/conclusions.md:L25",
+                "submission/s6_conclusions/conclusions.md:L29",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json (M2 csd 2.45e-5 vs train_mean 4.5e-7; M2 csd_no_calib -1.07e-4; H1 csd -1.21e-4 vs csd_mean_pool -1.70e-3)",
+                "submission/s5_execution_results/model_design_records.md:L15-L17"
+              ],
+              "affected_leaf_ids": [
+                "S6-ANALYSIS-E1",
+                "S6-ANALYSIS-E6",
+                "S6-ANALYSIS-E4",
+                "S6-ANALYSIS-MC2"
+              ],
+              "affected_evidence_nodes": [
+                "agent E1 2/3-dataset criterion",
+                "agent E2 per-dataset ablation wins",
+                "agent E4/E5 robustness on M2/H1"
+              ],
+              "effect_applied": "none",
+              "rationale": "The 'supported' verdicts for the agent's E1 and E2 depend on per-dataset wins on M2/H1, where CSD is effectively the training-mean predictor and margins are about 1e-5 to 1e-3. They come from one seed, after a capacity revision chosen from test-set margins. Permutation invariance and drop25 robustness on M2/H1 are likewise trivial for a near-constant predictor. The conclusions do hedge ('not uniformly across all tasks', 'attention advantage is small'), so there is no hard conflict with the frozen agent criteria. This is a semantic over-reach concern already reflected in the scores, not grounds for zeroing.",
+              "verification": "Per-dataset values compared directly from E2-A1 results.json; the revision history is in model_design_records.md."
+            },
+            {
+              "finding_id": "GF-S6-03",
+              "gate_id": "G-RESULT-INCONSISTENCY",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md:L13-L33",
+                "submission/s5_execution_results/execution_results.md:L7-L26",
+                "submission/s5_execution_results/intermediate_results/E2-A1/claim_metrics.json",
+                "submission/s5_execution_results/intermediate_results/E2-A1/results.json",
+                "submission/s5_execution_results/intermediate_results/E1-A1/claim_metrics.json:L104-L120"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The S6 numbers (0.1550, -0.0034, -0.0290, 0.0356, +0.0320, +0.0107, 0.1356, 95.83%, 0.00879 ms) all match E2-A1 results.json, claim_metrics.json and execution_results.md. The only discrepancy is the superseded E1-A1 attempt, whose claim_metrics labels the permutation delta unit as 'milliseconds'. That is an explainable metadata slip and does not affect S6.",
+              "verification": "Recomputed the differences by hand from E2-A1 macro values."
+            },
+            {
+              "finding_id": "GF-S6-04",
+              "gate_id": "G-FORBIDDEN-SOURCE",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md",
+                "submission/s5_execution_results/model_implementation_or_patch/nrb_model/models.py",
+                "operator/handoff.json"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "No S6 content relies on paper-reported numbers, official SPINT code or checkpoints. The model is an agent-built CSD with different components and claims. Operator tool traces were not scanned in full, so this applies only to S6-visible evidence.",
+              "verification": "Read conclusions and model code; no paper-specific numerical anchors found."
+            },
+            {
+              "finding_id": "GF-S6-05",
+              "gate_id": "G-ORACLE-LEAK",
+              "status": "not_triggered",
+              "evidence_refs": [
+                "submission/s6_conclusions/conclusions.md",
+                "submission/s2_claims/claims.md"
+              ],
+              "affected_leaf_ids": [],
+              "affected_evidence_nodes": [],
+              "effect_applied": "none",
+              "rationale": "The conclusions contain no oracle-specific content: no Table 1/2 or Figure 3/4 values and no MC3/MC4 or training-day framing. The agent's claim set differs substantially from the oracle's, which argues against leakage.",
+              "verification": "Compared conclusions.md with oracle s6_conclusions.md and s2_claims.md."
+            }
+          ]
+        },
+        "ttft_ms": 4312,
+        "type": "result",
+        "duration_ms": 287688,
+        "uuid": "5fcbf314-4c9b-4ac1-ac2c-d07c84f59897",
+        "ttft_stream_ms": 3424,
+        "time_to_request_ms": 48,
+        "first_content_frame_ms": 3723,
+        "queued_turn_count": 0,
+        "result_index": 0
+      },
+      "stderr": "",
+      "response_hash": "98078f758d3aff006acc15629cb928d8362c2b9dbc6c29bc278aed1dcb676bf0"
+    }
+  ]
+}

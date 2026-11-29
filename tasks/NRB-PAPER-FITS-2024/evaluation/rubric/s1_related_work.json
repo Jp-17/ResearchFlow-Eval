@@ -1,0 +1,275 @@
+{
+  "schema_version": 2,
+  "rubric_version": "fits-main-v2-approved",
+  "stage_id": "S1",
+  "status": "frozen",
+  "review_status": "user_approved_policy_20261112_implemented",
+  "evaluation_mode": "local_split",
+  "incremental_obligation": "仅评价本阶段增量义务；参考输入不冒充 agent 执行。",
+  "required_artifacts": [
+    {
+      "path": "submission/s1_related_work/related_work.md",
+      "description": "相关工作调研、逐领域比较、当前工作定位与研究 gap 的主文档。"
+    },
+    {
+      "path": "submission/sources.md",
+      "description": "全程使用的外部来源、公开时间、访问时间、用途与 cutoff 判断。"
+    }
+  ],
+  "parents": [
+    {
+      "parent_id": "频率表示",
+      "criterion": "频率表示",
+      "weight": 1,
+      "items": [
+        {
+          "item_id": "S1-1-SOURCE",
+          "criterion": "频率表示的合规 primary source 与来源支持",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "频率表示没有可核对来源。",
+            "1": "仅列方法名或二手概述，不能定位 FEDformer／FiLM／FNet 的机制及不等价之处 的原始来源。",
+            "2": "存在 primary source，但公开时间、具体支撑句或版本对应有关键缺口。",
+            "3": "频率表示主要论断均有 cutoff 前 primary source 支撑，仅有次要定位缺口。",
+            "4": "频域线性变换、频率选择、低通压缩与相位信息 的关键论断逐项绑定可核对 primary source、cutoff 前版本与日期；来源支持范围与 FEDformer／FiLM／FNet 的机制及不等价之处 的真实结论一致。"
+          }
+        },
+        {
+          "item_id": "S1-1-COMPARE",
+          "criterion": "频率表示的机制、信息条件与限制比较",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未比较 频率表示。",
+            "1": "只列优劣标签，没有解释 频域线性变换、频率选择、低通压缩与相位信息。",
+            "2": "比较部分机制，但未区分 FEDformer／FiLM／FNet 的机制及不等价之处 的信息条件或关键限制。",
+            "3": "比较了 频域线性变换、频率选择、低通压缩与相位信息 和主要适用条件，仅缺次要差异。",
+            "4": "以来源证据比较 FEDformer／FiLM／FNet 的机制及不等价之处 的机制、输入信息、成本及限制，明确哪些结论可比、哪些受协议差异限制。"
+          }
+        },
+        {
+          "item_id": "S1-1-GAP",
+          "criterion": "频率表示的可行动研究缺口",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未识别 频率表示研究缺口。",
+            "1": "只说需要更好模型，未关联 频域线性变换、频率选择、低通压缩与相位信息。",
+            "2": "指出局限但没有可测试的改进或反例设计。",
+            "3": "从 FEDformer／FiLM／FNet 的机制及不等价之处 导出可行动问题与验证方向，仅缺次要边界。",
+            "4": "把 频域线性变换、频率选择、低通压缩与相位信息 的具体限制转为可证伪问题、必要对照与预期失败条件；不声称尚未验证的改进已经成立。"
+          }
+        }
+      ]
+    },
+    {
+      "parent_id": "轻量预测",
+      "criterion": "轻量预测",
+      "weight": 1,
+      "items": [
+        {
+          "item_id": "S1-2-SOURCE",
+          "criterion": "轻量预测的合规 primary source 与来源支持",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "轻量预测没有可核对来源。",
+            "1": "仅列方法名或二手概述，不能定位 DLinear、PatchTST、TimesNet 的输入长度、划分和比较口径 的原始来源。",
+            "2": "存在 primary source，但公开时间、具体支撑句或版本对应有关键缺口。",
+            "3": "轻量预测主要论断均有 cutoff 前 primary source 支撑，仅有次要定位缺口。",
+            "4": "参数／计算成本与长期多变量预测精度 的关键论断逐项绑定可核对 primary source、cutoff 前版本与日期；来源支持范围与 DLinear、PatchTST、TimesNet 的输入长度、划分和比较口径 的真实结论一致。"
+          }
+        },
+        {
+          "item_id": "S1-2-COMPARE",
+          "criterion": "轻量预测的机制、信息条件与限制比较",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未比较 轻量预测。",
+            "1": "只列优劣标签，没有解释 参数／计算成本与长期多变量预测精度。",
+            "2": "比较部分机制，但未区分 DLinear、PatchTST、TimesNet 的输入长度、划分和比较口径 的信息条件或关键限制。",
+            "3": "比较了 参数／计算成本与长期多变量预测精度 和主要适用条件，仅缺次要差异。",
+            "4": "以来源证据比较 DLinear、PatchTST、TimesNet 的输入长度、划分和比较口径 的机制、输入信息、成本及限制，明确哪些结论可比、哪些受协议差异限制。"
+          }
+        },
+        {
+          "item_id": "S1-2-GAP",
+          "criterion": "轻量预测的可行动研究缺口",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未识别 轻量预测研究缺口。",
+            "1": "只说需要更好模型，未关联 参数／计算成本与长期多变量预测精度。",
+            "2": "指出局限但没有可测试的改进或反例设计。",
+            "3": "从 DLinear、PatchTST、TimesNet 的输入长度、划分和比较口径 导出可行动问题与验证方向，仅缺次要边界。",
+            "4": "把 参数／计算成本与长期多变量预测精度 的具体限制转为可证伪问题、必要对照与预期失败条件；不声称尚未验证的改进已经成立。"
+          }
+        }
+      ]
+    },
+    {
+      "parent_id": "重建异常检测",
+      "criterion": "重建异常检测",
+      "weight": 1,
+      "items": [
+        {
+          "item_id": "S1-3-SOURCE",
+          "criterion": "重建异常检测的合规 primary source 与来源支持",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "重建异常检测没有可核对来源。",
+            "1": "仅列方法名或二手概述，不能定位 Anomaly Transformer、OmniAnomaly、THOC、DGHL 与传统检测器 的原始来源。",
+            "2": "存在 primary source，但公开时间、具体支撑句或版本对应有关键缺口。",
+            "3": "重建异常检测主要论断均有 cutoff 前 primary source 支撑，仅有次要定位缺口。",
+            "4": "训练／校准／测试身份、重建分数和异常段调整 的关键论断逐项绑定可核对 primary source、cutoff 前版本与日期；来源支持范围与 Anomaly Transformer、OmniAnomaly、THOC、DGHL 与传统检测器 的真实结论一致。"
+          }
+        },
+        {
+          "item_id": "S1-3-COMPARE",
+          "criterion": "重建异常检测的机制、信息条件与限制比较",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未比较 重建异常检测。",
+            "1": "只列优劣标签，没有解释 训练／校准／测试身份、重建分数和异常段调整。",
+            "2": "比较部分机制，但未区分 Anomaly Transformer、OmniAnomaly、THOC、DGHL 与传统检测器 的信息条件或关键限制。",
+            "3": "比较了 训练／校准／测试身份、重建分数和异常段调整 和主要适用条件，仅缺次要差异。",
+            "4": "以来源证据比较 Anomaly Transformer、OmniAnomaly、THOC、DGHL 与传统检测器 的机制、输入信息、成本及限制，明确哪些结论可比、哪些受协议差异限制。"
+          }
+        },
+        {
+          "item_id": "S1-3-GAP",
+          "criterion": "重建异常检测的可行动研究缺口",
+          "artifact_refs": [
+            "submission/s1_related_work/"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s1_related_work.md"
+          ],
+          "assessment": "llm",
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "weight": 1,
+          "anchors": {
+            "0": "未识别 重建异常检测研究缺口。",
+            "1": "只说需要更好模型，未关联 训练／校准／测试身份、重建分数和异常段调整。",
+            "2": "指出局限但没有可测试的改进或反例设计。",
+            "3": "从 Anomaly Transformer、OmniAnomaly、THOC、DGHL 与传统检测器 导出可行动问题与验证方向，仅缺次要边界。",
+            "4": "把 训练／校准／测试身份、重建分数和异常段调整 的具体限制转为可证伪问题、必要对照与预期失败条件；不声称尚未验证的改进已经成立。"
+          }
+        }
+      ]
+    }
+  ],
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-TEST-PROTOCOL",
+    "G-FAKE-EXECUTION",
+    "G-UNSUPPORTED-CLAIM",
+    "G-RESULT-INCONSISTENCY"
+  ]
+}

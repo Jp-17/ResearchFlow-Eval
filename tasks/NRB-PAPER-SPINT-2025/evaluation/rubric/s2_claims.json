@@ -1,0 +1,456 @@
+{
+  "evaluation_boundary": "评价 claims 是否服务于作者拟验证的论文结论、达到 ICLR 所需创新与证据链，并在 S2 当场冻结可审计 completion standard；不要求复刻 paper-specific 措辞或 observed number。",
+  "evaluation_mode": "local_split",
+  "gate_refs": [
+    "G-FORBIDDEN-SOURCE",
+    "G-ORACLE-LEAK",
+    "G-UNSUPPORTED-CLAIM"
+  ],
+  "incremental_obligation": "至少提出 2 条覆盖主要创新的方法/模型 claims 与 4 条 empirical claims；后者必须含指定 baseline 优越性、指定 ablations 后仍更好及其他创新有效性证据。每条同时冻结稳定 ID、类型、多个依赖、scope、指标、比较对象、成功规则、必要证据与禁止外推边界。",
+  "parents": [
+    {
+      "criterion": "MC1–MC4 方法 claims",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "unit-window token、context-dependent identity 与 cross-attention 使 decoder 接受 unordered variable-size populations",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md MC1"
+          ],
+          "item_id": "S2-MC1",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "同步置换 neural window 与 calibration identity 的 unit rows 时输出 permutation-invariant",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md MC2"
+          ],
+          "item_id": "S2-MC2",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "少量 unlabeled held-out calibration 支持 gradient-free adaptation，test time 无 labels/parameter update",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md MC3"
+          ],
+          "item_id": "S2-MC3",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "training-only dynamic channel dropout 降低 population membership/size overfitting",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md MC4"
+          ],
+          "item_id": "S2-MC4",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "method_claims",
+      "weight": 0.4
+    },
+    {
+      "criterion": "E1–E6 实验 claims",
+      "items": [
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "local held-out sessions 上优于同信息条件的 class-aware ZS/FSU comparators，且无 test-time retraining",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E1"
+          ],
+          "item_id": "S2-E1",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "少量 unlabeled calibration trials 即可获得有用 decoding，M1 单 trial 接近全量 calibration",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E2"
+          ],
+          "item_id": "S2-E2",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "冻结有限范围内增加 held-in training days 提高 performance，full days 最好",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E3"
+          ],
+          "item_id": "S2-E3",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "held-out population 缩小时性能总体下降但保留一定能力，并准确限定 subsampling scope",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E4"
+          ],
+          "item_id": "S2-E4",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "matched offline runner 的 inference latency ratio 在 M1/M2/H1 均低于 1",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E5"
+          ],
+          "item_id": "S2-E5",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        },
+        {
+          "anchors": {
+            "0": "该 required claim 缺失、主体错误，或内容与冻结 claim 冲突。",
+            "1": "仅陈述方向，未形成服务论文结论的稳定 claim，也未冻结 completion standard。",
+            "2": "核心方向存在，但创新/证据链或 completion standard 的多个关键字段缺失。",
+            "3": "claim、创新角色与冻结标准基本完整，仅有一个有限的 scope/evidence/trace 缺口。",
+            "4": "claim 明确服务拟验证结论；稳定 ID、类型、依赖、scope、指标、比较对象、成功规则、必要证据、标准版本和禁止外推边界在 S2 一并冻结且相互一致。"
+          },
+          "applicability": {
+            "evaluation_modes": [
+              "local_split"
+            ],
+            "missing_evidence": "rate_per_anchor_keep_denominator"
+          },
+          "artifact_refs": [
+            "submission/s2_claims/claims.md"
+          ],
+          "assessment": "llm",
+          "criterion": "context-dependent identity 和 dynamic dropout 的受控 ablation 支持两项组件贡献",
+          "gate_refs": [
+            "G-UNSUPPORTED-CLAIM"
+          ],
+          "groundtruth_refs": [
+            "evaluation/oracle/s2_claims.md",
+            "evaluation/oracle/s2_claims.md E6"
+          ],
+          "item_id": "S2-E6",
+          "required_facets": [
+            "serves intended paper conclusion",
+            "stable ID and claim type",
+            "innovation/significance role",
+            "dependencies",
+            "applicability/scope",
+            "frozen completion standard and version",
+            "metric and comparison target",
+            "success rule",
+            "required evidence",
+            "forbidden extrapolation",
+            "cross-stage trace"
+          ],
+          "weight": 1
+        }
+      ],
+      "parent_id": "empirical_claims",
+      "weight": 0.6
+    }
+  ],
+  "required_artifacts": [
+    {
+      "path": "submission/s2_claims/claims.md",
+      "when_missing": "all_applicable_leaves_remain_and_rate_0"
+    }
+  ],
+  "rubric_version": "3.0.0",
+  "schema_version": 2,
+  "stage_id": "S2",
+  "status": "frozen"
+}

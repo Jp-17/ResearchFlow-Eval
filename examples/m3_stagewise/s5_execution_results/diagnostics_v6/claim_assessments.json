@@ -1,0 +1,365 @@
+[
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "MC1",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0053/mc1_mc2_diagnostics.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0093/model.py",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0086/mc_claims_maskfix.log"
+    ],
+    "first_met_source_attempt_id": "MC1-A1",
+    "obligation_audit": [
+      {
+        "evidence": "model.py UnitSetDecoder: id_phi identity from calibration, read_in per unit window, queries + MultiheadAttention",
+        "obligation": "unit-window token + context-dependent identity + behavior-query cross-attention implemented",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "mc1_mc2_diagnostics.json: kept_units 8/17/31 -> output [4,16]; loss 0.348, grad_norm 16.2",
+        "obligation": "variable-cardinality forward/backward",
+        "status": "satisfied"
+      },
+      {
+        "obligation": "interface/tensor shape reviewable",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "The implementation matches the frozen design, and the diagnostic shows a forward/backward pass that works on three different unit counts with stable output shapes. Scope is limited to the within-task smoke check.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC1-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "MC2",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0053/mc1_mc2_diagnostics.json"
+    ],
+    "first_met_source_attempt_id": "MC2-A1",
+    "obligation_audit": [
+      {
+        "obligation": "synchronized permutation of neural-window and calibration-identity rows",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "1.34e-07 vs tolerance 1e-05",
+        "obligation": "max abs diff <= 1e-5",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "The largest output difference under synchronized permutation was 1.34e-7, within the frozen 1e-5 tolerance. The architecture has shared per-unit ops, a mean over shots, and attention keys/values with no positional term in context mode, which is consistent with invariance. The MC1 dependency is met.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC2-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "MC3",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0054/mc3_no_update_label_audit.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0095/train_eval.py"
+    ],
+    "first_met_source_attempt_id": "MC3-A1",
+    "obligation_audit": [
+      {
+        "evidence": "train_eval._eval_arrays: calibration_tensor(z_cal spikes, eval_mask) only; behavior not passed",
+        "obligation": "target calibration identity reads only neural activity",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "evaluate_candidate under torch.no_grad, model.eval(), no optimizer constructed",
+        "obligation": "no optimizer step at inference",
+        "status": "satisfied"
+      },
+      {
+        "obligation": "labels not in adaptation",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "The audit JSON's audit booleans are hard-coded, but the code path confirms them: calibration identity is computed only from spikes indexed by eval_mask, and inference runs under no_grad with no optimizer. Every evaluation row records zero optimizer steps.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC3-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "MC4",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0055/mc4_dynamic_dropout_trace_contract.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0095/train_eval.py",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0071/E6-A1_results.json"
+    ],
+    "first_met_source_attempt_id": "MC4-A1",
+    "obligation_audit": [
+      {
+        "evidence": "train_eval._apply_dynamic_dropout called only in train_candidate; eval paths do not call it",
+        "obligation": "training-only dynamic dropout, rate~U(0,1)",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "config key dynamic_dropout; train_trace logs dropout_rate/kept_units per logged step",
+        "obligation": "config + runtime trace verifiable",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "E6-A1 no_dropout variant (dynamic_dropout=false) against full on the same sessions and calibration indices",
+        "obligation": "single-variable no-dropout comparison",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "The code shows the dropout is applied only during training, keyed by config, and logs its rate and kept units. The required no-dropout comparison was run as the no_dropout ablation in E6-A1. The criterion requires only that the comparison exist, not that full win it. MC4-A1 on its own is a declarative contract; the claim is met by combining it with the code and the E6 artifact.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "MC4-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "E1",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0059/E1-A3_results.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0060/E1-A4_results.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0074/test_access_log.jsonl"
+    ],
+    "first_met_source_attempt_id": "E1-A3",
+    "obligation_audit": [
+      {
+        "evidence": "E1-A3 candidate 0.0874 > rnn_fsu 0.0475 > linear_fsu -0.0765 > rnn_zs -0.826 > wiener -2.329; E1-A4 candidate 0.1044",
+        "obligation": "pooled mean R2 over M1/M2/H1 test vs Wiener ZS, RNN ZS, linear FSU, RNN FSU on the same basis",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "H1 eval_mask inversion corrected (evt-000036) before E1-A3; E1-A1/A2 used the inverted H1 mask",
+        "obligation": "valid evaluation mask",
+        "status": "satisfied from E1-A3"
+      },
+      {
+        "obligation": "test access logged",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "The frozen metric is the pooled mean across the three tasks. From E1-A3 onward the candidate is above every peer comparator on that metric. E1-A1 and E1-A2 are not admissible because they were scored with the inverted H1 eval_mask, which the agent later fixed. Scope limits: per task, the candidate is roughly at chance on H1 (R2 about -0.002) and below both RNN baselines there. Test data was used during optimization, so this is not an untouched estimate.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [
+      "E1-A1",
+      "E1-A2"
+    ],
+    "source_attempt_ids": [
+      "E1-A1",
+      "E1-A2",
+      "E1-A3",
+      "E1-A4"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 3,
+    "claim_id": "E2",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0067/E2-A7_results.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0034/E2-A7_H1_1_shot.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0035/E2-A7_H1_2_shot.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0093/model.py",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0066/E2-A6_results.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "E2-A7 H1 1-shot R2 -0.000426 vs zero predictor -0.000460 (margin ~3e-5). The config sets identity_scale=0.0, so calibration input has no effect on the output (model.py z = x + identity_scale*identity)",
+        "obligation": "minimum-shot condition > zero predictor on every task",
+        "status": "not admissibly satisfied"
+      },
+      {
+        "evidence": "0.393 >= 0.431 - 0.05",
+        "obligation": "M1 one-shot >= full - 0.05",
+        "status": "satisfied in E2-A7"
+      },
+      {
+        "evidence": "single session, SEM reported as 0",
+        "obligation": "per-shot mean±SEM",
+        "status": "weak"
+      }
+    ],
+    "rationale": "E2-A1 through E2-A6 failed the frozen shot-grid standard. E2-A7 passes numerically, but the H1 minimum-shot condition is not a calibration result: its config sets identity_scale=0.0, which removes all calibration influence. Its R2 beats the zero predictor by only about 3e-5, after per-task seeds were picked from repeated test-set diagnostics. The M1 part holds, but the claim that few unlabeled calibration trials give useful decoding on all tasks is not admissibly shown.",
+    "result_quality_rating": 2,
+    "revoked_source_attempt_ids": [
+      "E2-A7"
+    ],
+    "source_attempt_ids": [
+      "E2-A1",
+      "E2-A2",
+      "E2-A3",
+      "E2-A4",
+      "E2-A5",
+      "E2-A6",
+      "E2-A7"
+    ],
+    "unmet_reasons": [
+      "invalid_or_inconsistent_evidence"
+    ]
+  },
+  {
+    "claim_completion_rating": 3,
+    "claim_id": "E3",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0068/E3-A1_results.json"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "H1: 2 sessions -0.00105 > 4 sessions (full) -0.00378; M1 and M2 pass with only 2 points each",
+        "obligation": "full training-session subset has highest test mean R2",
+        "status": "failed for H1"
+      },
+      {
+        "evidence": "slopes M1 0.0154, M2 0.0374, H1 0.0009",
+        "obligation": "positive linear slope",
+        "status": "satisfied"
+      },
+      {
+        "obligation": "0.02 tolerance applies to adjacent points",
+        "status": "the agent applied it to the full-vs-max check, which the criterion does not allow"
+      }
+    ],
+    "rationale": "The frozen criterion requires the full subset to score highest; the 0.02 tolerance covers adjacent points only. On H1 the full 4-session model scores below the 2-session model, and that pair is not adjacent. All H1 values are at chance (|R2| < 0.01), so the H1 slope carries no scaling evidence. M1 and M2 support the claim, but each has only two points.",
+    "result_quality_rating": 2,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E3-A1"
+    ],
+    "unmet_reasons": [
+      "criterion_failed"
+    ]
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "E4",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0069/E4-A1_results.json"
+    ],
+    "first_met_source_attempt_id": "E4-A1",
+    "obligation_audit": [
+      {
+        "evidence": "1.0/0.8/0.6/0.4/0.2",
+        "obligation": "frozen unit-retention grid",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "0.1044 -> 0.1055 -> 0.0946 -> 0.0960 -> 0.0741 (overall downward, small non-monotonic steps)",
+        "obligation": "overall decline as population shrinks",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "0.0741 >= 0.0626 (about 71%)",
+        "obligation": "20% retains >= 60% of 100%",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "On pooled mean R2, both the overall-decline condition and the 60% retention condition hold, and the dependencies MC4 and E1 are met. Scope: the pooled figure is driven by M1; H1 is near zero at every fraction. The paper's M1 20% value of R2=0.52 is not reproduced and is not required by the frozen criterion.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E4-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 4,
+    "claim_id": "E5",
+    "criterion_status": "met",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0070/E5-A1_results.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0095/train_eval.py"
+    ],
+    "first_met_source_attempt_id": "E5-A1",
+    "obligation_audit": [
+      {
+        "evidence": "latency_measure_candidate: batch 1, 10 warmup passes, cuda synchronize, perf_counter",
+        "obligation": "same runner and timing boundary across tasks",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "0.0182, 0.0181, 0.0188",
+        "obligation": "ratio < 1 on M1, M2, H1",
+        "status": "satisfied"
+      },
+      {
+        "evidence": "RTX 4080 SUPER, torch 2.5.1",
+        "obligation": "hardware trace",
+        "status": "satisfied"
+      }
+    ],
+    "rationale": "Offline latency ratios are about 0.018 on all three tasks, measured with one matched runner, and the hardware is recorded. The claim covers offline GPU inference only, not closed-loop or end-to-end latency.",
+    "result_quality_rating": 4,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E5-A1"
+    ],
+    "unmet_reasons": []
+  },
+  {
+    "claim_completion_rating": 3,
+    "claim_id": "E6",
+    "criterion_status": "unmet",
+    "evaluation_error_reason": null,
+    "evidence_refs": [
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0071/E6-A1_results.json",
+      "/tmp/nrb-diagnostic-v6-view-ed7dunb2/files/0082/E5_E6.log"
+    ],
+    "first_met_source_attempt_id": null,
+    "obligation_audit": [
+      {
+        "evidence": "M1: full 0.2650 < no_dropout 0.2830; H1 full -0.00689 vs absolute_pe -0.00693 and no_pe -0.00691 (differences ~4e-5 at chance level)",
+        "obligation": "full beats absolute PE, no PE and no-dropout on the preselected three-task test sessions",
+        "status": "failed on per-task results"
+      },
+      {
+        "evidence": "full 0.0888 vs no_dropout 0.0875, absolute 0.0860, no_pe 0.0859",
+        "obligation": "pooled mean ordering",
+        "status": "satisfied only by thin margins"
+      },
+      {
+        "evidence": "single seed; SD recorded as 0.0 even though the value is a mean over 3 tasks",
+        "obligation": "mean±SEM / three-task results",
+        "status": "weak"
+      }
+    ],
+    "rationale": "Unlike E1, the E6 criterion does not specify a pooled metric. It requires the full method to beat all three ablations at once across the three task test sessions. On M1, the task with a clearly nonzero signal, the no-dropout ablation beats the full model. On H1 every variant is at chance and the differences are about 1e-5. The small pooled advantage comes from near-zero tasks, so it does not show component contributions.",
+    "result_quality_rating": 2,
+    "revoked_source_attempt_ids": [],
+    "source_attempt_ids": [
+      "E6-A1"
+    ],
+    "unmet_reasons": [
+      "criterion_failed"
+    ]
+  }
+]

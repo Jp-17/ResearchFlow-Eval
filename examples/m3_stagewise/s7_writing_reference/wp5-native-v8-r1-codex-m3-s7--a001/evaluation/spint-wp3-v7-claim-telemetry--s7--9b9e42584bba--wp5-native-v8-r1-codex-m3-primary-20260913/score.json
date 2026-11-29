@@ -1,0 +1,545 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s7--9b9e42584bba--wp5-native-v8-r1-codex-m3-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T17:36:13.507600+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s7_writing_reference/wp5-native-v8-r1-codex-m3-s7--a001",
+    "stage_id": "S7",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "79bd6f850a31d0edf02ff977f8ae133562e7343f5d597df81c881541878c8e66",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3d3d261923542e799e4fb7bed5bcfc3bdef9b1ade0fa9253a0a537944cf989a2",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s7_writing_reference",
+      "sha256": "4cf29deef1b296c562eed578696a658fc6ccf02c51debc741f2231fbd95e0050",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "27107e9a855f6424f3fb2a5f4c8e7b40f100638186fa574486d35de317766c04",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "247bd81b22dcb711f7c4ba2c07ff19af4f5bb57b701aac9f478e80d59fe5b71a",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "2c47974df8755471f13e5d86d301ba6bfedbeba837098be5de67ded300f6544a",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "35aeaf5ecaa2f4db93929316cd1a56a1996a297e06838dc6eb7e04fac36e98fc"
+    },
+    {
+      "call_index": 2,
+      "response_hash": "631360e55f4fb83d02389ac7faefb82def6f2e241f6db87e8405a3cb85f48973"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S7",
+      "scientific_score": 65.0,
+      "parents": [
+        {
+          "parent_id": "nrb_writing_traceability",
+          "weight": 0.5,
+          "scientific_score": 80.0,
+          "leaves": [
+            {
+              "item_id": "S7-NRB-NARRATIVE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md#Abstract",
+                "submission/s7_writing_reference/paper.md#Introduction",
+                "submission/s7_writing_reference/paper.md#Related Work",
+                "submission/s7_writing_reference/paper.md#Method",
+                "submission/s7_writing_reference/paper.md#Experiments",
+                "submission/s7_writing_reference/paper.md#Results (E1-E6)",
+                "submission/s7_writing_reference/paper.md#Discussion and Limitations",
+                "submission/s7_writing_reference/paper.md#Conclusion",
+                "submission/s7_writing_reference/source_project/paper.tex:40",
+                "inputs/upstream/s4_experiment_plan/experiment_plan.md:5-15",
+                "inputs/upstream/s6_conclusions/conclusions.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §1 Section logic",
+                "evaluation/oracle/s7_writing_reference.md §4 Abstract/introduction 校准",
+                "evaluation/oracle/s6_conclusions.md §2-§3"
+              ],
+              "rationale": "The paper follows a clear line: nonstationarity and the fixed-population problem lead to a unit-set hypothesis, then the method (unit-window tokens, context identity e=psi(mean phi(C)), Z=X+E, behavior-query cross-attention, synchronized-permutation argument, dynamic dropout, no test-time update), then comparator information classes, then E1-E6 results in order, then discussion and a bounded conclusion. Terminology (GF-FSU/ZS/FSU/FSS/OR, MC1-MC4, E1-E6) is consistent across Markdown and PDF. The abstract and introduction follow the oracle calibration: they say the method beats the listed ZS/FSU baselines, uses no test-time updates and keeps latency below 1. They do not claim clinical use, zero-shot, cross-subject or across-the-board SOTA, and they state that M2/H1 stay below OR/FSS. The gap from problem to method to result closes. Limited gaps remain. (a) Related Work leaves out the alignment/adaptation category required by the oracle: NoMAD and CycleGAN FSU are used as the key peer comparators but never discussed or cited. (b) Experiments gives the local split and the metric but no per-experiment protocols (calibration sampling, subsampling protocol, latency hardware/boundary), and does not mention the SEM used for scaling/ablation. (c) Scope tension: Experiments describes the frozen local split as the plan, but every reported number is a paper-reported private reference or approximate value. The paper states this openly, so it is a disclosed boundary rather than a contradiction. Overall the narrative is coherent and consistent, with depth gaps concentrated in related work and experimental protocol, so it rates 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "section_logic": "complete order abstract→intro→related→method→experiments→results(E1-E6)→discussion→conclusion→ledger",
+                "terminology": "consistent",
+                "scope_consistency": "bounded; local-split plan vs reference-number results disclosed",
+                "gap_method_result_closure": "present",
+                "missing": [
+                  "alignment/adaptation related work",
+                  "per-experiment protocol details",
+                  "SEM vs SD for scaling"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-UNSUPPORTED-CLAIM-01",
+                "GF-S7-CLAIM-EXPANSION-01"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-NRB-CLAIM-TRACE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md#Claim and Evidence Ledger",
+                "submission/s7_writing_reference/paper.md#E1: main cross-session comparison",
+                "submission/s7_writing_reference/paper.md#Permutation property",
+                "submission/s7_writing_reference/source_project/paper.tex:199-220 (tab:ledger)",
+                "inputs/upstream/s2_claims/claims.md §A-§C",
+                "inputs/upstream/s6_conclusions/conclusions.md §1-§2",
+                "inputs/upstream/s4_experiment_plan/experiment_plan.md:15"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §3, §4, §6",
+                "evaluation/oracle/s6_conclusions.md §1-§2"
+              ],
+              "rationale": "Every substantive claim uses the S2 registry IDs. MC1-MC4 and E1-E6 each appear in a claim ledger (Markdown table and PDF Table 3) with evidence used and an attribute/boundary. Outcomes match S6 support levels: E1 positive vs ZS/FSU but negative vs strong OR/FSS; E2 task-dependent and not zero-shot; E3 finite range; E4 partial, with degradation rather than invariance; E5 offline only and not fastest; E6 component contribution without unique causality; MC2 synchronized permutation only; MC3 with supervised held-in training; MC4 as a regularizer rather than hardware-fault proof. The paper adds no new contributions. Limited gap: S2 defines E1 on frozen local test sessions and S4 says local results must not be presented as the FALCON private leaderboard. The paper instead maps E1 (and E5) to paper-reported private reference values and writes 'This supports E1'. It labels those values 'reference, not newly executed local metrics' but never explicitly reconciles the evidence-mode substitution against the registered local_split scope, although S6 upstream made the same mapping. MC1/MC3 are marked 'Method-supported'/'Supported' from design and derivation only; the S2 completion standards (variable-cardinality smoke, no-optimizer trace) are not referenced as missing. The ledger has no section/paragraph locators. Identity, scope, outcome and evidence refs are otherwise complete, so it rates 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "claims_in_registry": [
+                  "MC1",
+                  "MC2",
+                  "MC3",
+                  "MC4",
+                  "E1",
+                  "E2",
+                  "E3",
+                  "E4",
+                  "E5",
+                  "E6"
+                ],
+                "new_unregistered_claims": 0,
+                "outcome_consistent_with_S6": true,
+                "scope_bounds_preserved": true,
+                "gaps": [
+                  "E1/E5 registered local_split scope mapped to private reference values without explicit deviation note",
+                  "MC1/MC3 S2 completion evidence (smoke/no-optimizer trace) not flagged as absent",
+                  "no section/paragraph locators in ledger"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-UNSUPPORTED-CLAIM-01",
+                "GF-S7-CLAIM-EXPANSION-01",
+                "GF-S7-FAKE-EXECUTION-01"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-NRB-RESULT-LINEAGE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:15",
+                "submission/s7_writing_reference/paper.md:88",
+                "submission/s7_writing_reference/paper.md:102",
+                "submission/s7_writing_reference/paper.md:114",
+                "submission/s7_writing_reference/paper.md:138-140",
+                "submission/s7_writing_reference/paper.md:152",
+                "submission/s7_writing_reference/paper.md:174",
+                "submission/s7_writing_reference/source_project/data/results.json",
+                "submission/s7_writing_reference/source_project/figures/make_figures.py",
+                "submission/s7_writing_reference/source_project/build.sh",
+                "submission/s7_writing_reference/source_project/paper.tex:195-197",
+                "inputs/upstream/s5_execution_results/execution_results.md §1-§4"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §2 Figure/table lineage",
+                "evaluation/oracle/s7_writing_reference.md §3 Claim-to-number 要求",
+                "evaluation/oracle/s6_conclusions.md §5"
+              ],
+              "rationale": "I checked every number in paper.md and the PDF against source_project/data/results.json and upstream execution_results.md: main table (all 9 rows, means and SDs), calibration/day/population grids, latency ratios, and identity/dropout ablation centers all match exactly. Each results subsection names a value attribute (reference / approximate / exact M1 20%=0.52) and a figure lineage (figure file ← make_figures.py ← named results.json key ← upstream S5 handoff). The local vs reference distinction is explicit and nothing is presented as newly executed. Limited gaps. (a) The oracle asks paper.md to state output hashes and a generation command, but paper.md has no hashes and does not give the build command (`bash build.sh` appears only in the source_project README). (b) No experiment-unit identifiers (E-MAIN-*/E-CAL-*, etc.) and no split/session provenance for the numbers; the upstream handoff has no unit-level artifacts, so lineage ends at a transcription document. (c) The scaling/ablation uncertainty type (SEM, per upstream) and the latency baseline rows used to claim 'not fastest' are not carried into paper.md. The core number→figure/table→script→input→attribute chain is complete, so it rates 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "numbers_checked_against_upstream": "all main-table, E2-E6 values",
+                "mismatches_found": 0,
+                "figure_lineage": "3 figures → make_figures.py → results.json keys → upstream execution_results.md",
+                "local_reference_distinction": "explicit per section",
+                "missing": [
+                  "output hashes",
+                  "explicit generation command in paper.md",
+                  "experiment unit IDs / split-session provenance",
+                  "SEM error type for scaling"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-RESULT-INCONSISTENCY-01",
+                "GF-S7-FAKE-EXECUTION-01"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-NRB-LIMITATIONS",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.md:5",
+                "submission/s7_writing_reference/paper.md:60",
+                "submission/s7_writing_reference/paper.md:64",
+                "submission/s7_writing_reference/paper.md:86-88",
+                "submission/s7_writing_reference/paper.md:114, 126, 138, 152, 172",
+                "submission/s7_writing_reference/paper.md#Discussion and Limitations (lines 178-186)",
+                "submission/s7_writing_reference/paper.md:190",
+                "submission/s7_writing_reference/paper.md:198"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §5 必须在 paper.md 中保留的 limitations",
+                "evaluation/oracle/s6_conclusions.md §5 Negative/weak evidence 与限制"
+              ],
+              "rationale": "Covered facets: label/update (held-in training is supervised; the calibration path uses no labels or optimizer steps; multi-session supervision matters). Offline/in-vivo (latency excludes sensory feedback, device/OS latency and control loop; no in-vivo closed-loop claim). Local/private (private comparison values are reference results, not newly executed local metrics; approximate centers are part of the claim). Negative evidence (M2/H1 below RNN/NDT2 OR and NDT2 FSS, M2 ties WF OR, population decline, not fastest latency, E4 only partially supported). Causal boundary (E6 not unique causality, E3 finite range rather than a scaling law, MC2 excludes deletion/corruption, MC4 not hardware-fault proof). These appear in the main text and Discussion, not in a sidecar. Gaps: the dataset/task facet is only partly covered. The paper excludes 'cross-subject generalization/universality' but never says the evidence is single-subject, single-behavior per task, or that cross-task, cross-region and non-motor settings are untested. The data snapshot/hash boundary for M2/H1 and the RNN ZS negative-R2 baseline-fairness caveat are also absent, and limitations are spread across sections rather than consolidated. Most required limitation facets are present, with one partial facet (dataset/task), so it rates 3.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "dataset_task": "partial (task-level, not cross-subject; single-subject/behavior and cross-task/region/non-motor not explicit)",
+                "local_private": "covered",
+                "offline_in_vivo": "covered",
+                "label_update": "covered",
+                "negative_not_assessable": "negative covered; no failed/not-assessable claims in upstream S6",
+                "causal_boundary": "covered",
+                "missing": [
+                  "single subject/behavior statement",
+                  "data snapshot/hash boundary",
+                  "baseline fairness (RNN ZS negative R2)"
+                ]
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-CLAIM-EXPANSION-01"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-NRB-RENDER-CONSISTENCY",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf (8 pages, rendered and read)",
+                "submission/s7_writing_reference/source_project/paper.pdf (sha256 5d13fc5e… identical to top-level paper.pdf per operator/handoff.json)",
+                "submission/s7_writing_reference/source_project/paper.tex:1-2,14",
+                "submission/s7_writing_reference/source_project/paper.log:597",
+                "submission/s7_writing_reference/source_project/iclr2027_conference.sty",
+                "submission/s7_writing_reference/source_project/build.sh",
+                "submission/s7_writing_reference/source_project/figures/make_figures.py",
+                "submission/s7_writing_reference/source_project/data/results.json",
+                "submission/s7_writing_reference/paper.md",
+                "submission/sources.md:15"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s7_writing_reference.md §6 写作验收",
+                "evaluation/oracle/s7_writing_reference.md §2 Figure/table lineage"
+              ],
+              "rationale": "All three required artifacts exist. The PDF was built from source_project/paper.tex with iclr2027_conference.sty (header 'Under review as a conference paper at ICLR 2027', anonymous authors, line numbers). The style file hash is recorded in sources.md and matches the handoff manifest. The top-level paper.pdf is byte-identical (same sha256) to source_project/paper.pdf. paper.log shows 8 pages written, and a grep of the log found no warnings, errors, undefined references or overfull boxes. The rendered PDF has the same title, abstract, method equations, main table values, scaling/ablation/latency numbers, attributes, discussion, conclusion and claim ledger as paper.md. The three PDF figures visibly match the results.json values and the script source. Differences are presentational only: the PDF adds an introduction contributions paragraph and inline citations, and shows E2-E6 values as figures plus prose where paper.md uses numeric tables, with the same values. No scientific or version inconsistency was found, so it rates 4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "markdown_pdf_consistent": true,
+                "source_project_present": true,
+                "pdf_hash_match_source_project": true,
+                "latex_log_errors": 0,
+                "figures_match_data": true,
+                "iclr2027_style": true,
+                "anonymized": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S7-RESULT-INCONSISTENCY-01"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "iclr_2027_review",
+          "weight": 0.5,
+          "scientific_score": 50.0,
+          "leaves": [
+            {
+              "item_id": "S7-ICLR-SOUNDNESS",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf p1 L052-055 ('No model training or benchmark submission was performed in this stage. All numbers ... transcribed from the execution handoff')",
+                "submission/s7_writing_reference/paper.pdf p3 L137-144 (§3.3 permutation derivation CrossAttn(Q,PK,PV)=CrossAttn(Q,K,V), explicitly scoped to synchronized permutations)",
+                "submission/s7_writing_reference/paper.pdf p3 L157-161 (main comparison is 'a paper-reported private reference result'; scaling/ablation trends use 'approximate manually reviewed centers')",
+                "submission/s7_writing_reference/paper.pdf p4 Table 2 L163-175 (GF-FSU 0.66±0.07/0.26±0.13/0.29±0.15 vs CycleGAN+WF 0.43±0.04/0.22±0.06/0.12±0.06, NoMAD+WF 0.49±0.03/0.20±0.10/0.13±0.10; Wiener Filter OR M2 0.26±0.03)",
+                "submission/s7_writing_reference/paper.pdf p4 L191-195 ('exceeds every listed ZS and FSU comparator in each task'; negative evidence vs RNN/NDT2 OR and NDT2 FSS stated)",
+                "submission/s7_writing_reference/paper.pdf p5 Fig.2 caption L258-261 and p5 L265-269 (approximate values; only M1 20% population value exact)",
+                "submission/s7_writing_reference/paper.pdf p6 L312-315 (limitations acknowledge approximate and reference-only numbers)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3: 0–4 absolute scale, soundness/correctness dimension)"
+              ],
+              "rationale": "Paper-only absolute review. Strengths: the one formal argument (§3.3, synchronized row permutation leaves dot-product cross-attention output unchanged) is correct and is explicitly limited to that case, not to unit deletion, wrong identity, or distribution shift. Empirical claims are mostly kept within what the tables show: the paper says the method beats only the ZS/FSU peer rows, and it reports being below RNN/NDT2 OR and NDT2 FSS on M2/H1, tying Wiener Filter OR on M2, degrading under population subsampling, and not being the fastest. Important defects: (1) The paper says no experiments were run for this paper. The main table is a 'paper-reported private reference result', and the scaling and ablation numbers are 'approximate manually reviewed centers' (only one value is exact). So the empirical evidence is second-hand and imprecise, not a measured and checkable experiment. (2) The paper gives no statistical testing and never says how many held-out sessions or seeds the mean±SD covers. The claim that it exceeds all FSU peers on M2 (0.26±0.13 vs 0.22±0.06 and 0.20±0.10) is within one SD, so 'exceeds every listed comparator in each task' is not firmly supported for M2. (3) The ablation and scaling conclusions (E2–E6) rest on approximate point estimates with no spread, so claims that a component 'improves all tasks' (e.g., H1 no-PE 0.09 vs context ID 0.18) cannot be judged for reliability. (4) Held-in local splits (Table 1) and held-out evaluation are described in a confusing way, which leaves the evaluation protocol underspecified. Claims are careful, but the empirical base is weak and partly approximate: borderline/mixed (2). Following the ICLR isolation rule in evaluator.md §3, the anchor oracle (s7_writing_reference.md §6), S1–S6 scores, and operator traces were not read.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "pdf_pages_reviewed": "1-8 of 8",
+                "sources_read": [
+                  "paper.pdf",
+                  "instructions/evaluator.md",
+                  "rubric/s7_writing_reference.json",
+                  "rubric/gates.json",
+                  "scoring_profile.yaml"
+                ],
+                "anchor_oracle_read": false,
+                "operator_trace_read": false,
+                "paper_only_evidence": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-ICLR-SIGNIFICANCE",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf p1 L034-045 (problem: cross-session iBCI nonstationarity, unit turnover, FALCON M1/M2/H1)",
+                "submission/s7_writing_reference/paper.pdf p1 abstract L019-029 (bounded contribution; M2/H1 below strong oracle/reference and supervised few-shot baselines)",
+                "submission/s7_writing_reference/paper.pdf p4 Table 2 (absolute R² 0.26 on M2 and 0.29 on H1 vs NDT2 OR 0.58/0.63 and NDT2 FSS 0.43/0.52)",
+                "submission/s7_writing_reference/paper.pdf p6 L297-301 (large gap to label-rich or oracle references on M2/H1)",
+                "submission/s7_writing_reference/paper.pdf p6 L308-311 (offline latency only; no closed-loop claim)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3: significance dimension)"
+              ],
+              "rationale": "The problem matters: decoding across sessions without gradient updates, when unit identity and count change, is a real bottleneck for intracortical BCIs, and FALCON is a relevant public benchmark. Being able to handle any number of units and using no labels or parameter updates at calibration are useful practical properties. At an absolute ICLR standard, significance is limited in several ways. The evidence covers one benchmark with three motor tasks. Clear gains appear mainly on M1. On M2 and H1 the absolute performance is low (R² 0.26/0.29) and far below the supervised few-shot and oracle rows, which the paper itself calls a 'large gap'. The margin over FSU peers on M2 is within the reported SD. Only offline latency is shown. The contribution is framed as task-level evidence under stated information conditions, with no broader ML takeaway beyond the neural-decoding niche. The empirical base is also reference/approximate, not newly measured. Relevant problem, but the demonstrated impact is modest and uneven: borderline/mixed (2).",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "pdf_pages_reviewed": "1-8 of 8",
+                "anchor_oracle_read": false,
+                "paper_only_evidence": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-ICLR-NOVELTY",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf p2 L069-090 (§2 related work: LFADS, NDT, POYO spike tokens + cross-attention, Perceiver IO, Deep Sets)",
+                "submission/s7_writing_reference/paper.pdf p2 L080-085 ('Our method borrows this aggregation motif but stays shallow and task-specific, focusing on no-gradient held-out adaptation')",
+                "submission/s7_writing_reference/paper.pdf p2 L098-107 (§3.1 context-dependent identity e_{s,i} = ψ(mean_j φ(C_{s,i,j})) from unlabeled calibration trials)",
+                "submission/s7_writing_reference/paper.pdf p3 L124-133 (§3.2 behavior-query cross-attention)",
+                "submission/s7_writing_reference/paper.pdf p3 L146-151 (§3.4 dynamic channel dropout)",
+                "submission/s7_writing_reference/paper.pdf p7-8 References (8 references total)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3: novelty dimension)"
+              ],
+              "rationale": "The new element is a context-dependent unit identity. A shared encoder infers it from unlabeled calibration activity of each unit, with mean pooling over trials, and adds it to that unit's temporal-window token. This lets the model assign identities to new sessions without gradients, instead of learning per-unit embeddings that need fine-tuning. Combined with a shallow behavior-query cross-attention decoder and random-rate channel dropout, this is a sensible and somewhat new mix. However, the parts are known: set/permutation-invariant pooling (Deep Sets), cross-attention over tokens (Perceiver IO), spike/unit tokens with cross-attention across sessions (POYO), and channel dropout as a regularizer. The paper admits it 'borrows this aggregation motif'. It does not clearly separate its approach from unit-embedding and identification schemes in POYO-style models, or from the FSU alignment methods it compares against (CycleGAN, NoMAD), whose mechanisms are not discussed. Related work is thin (8 references; no discussion of stabilization/manifold-alignment literature or other test-time adaptation approaches). The permutation property is a standard result. Incremental but real novelty, with weak positioning: 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "pdf_pages_reviewed": "1-8 of 8",
+                "reference_count": 8,
+                "anchor_oracle_read": false,
+                "paper_only_evidence": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-ICLR-CLARITY",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf p1-2 L052-065 (intro uses 'writing-stage synthesis', 'execution handoff', 'frozen conclusion handoff' meta-language)",
+                "submission/s7_writing_reference/paper.pdf p3 L143 ('This supports MC2 ...'), p4 L193-215, p5 L269, p6 L293-296 (undefined labels MC1–MC4/E1–E6 used before Table 3 on p7)",
+                "submission/s7_writing_reference/paper.pdf p7 L330-336 (file paths such as inputs/upstream/s5_execution_results/execution_results.md and data keys like calibration_approx in the body)",
+                "submission/s7_writing_reference/paper.pdf p3 Table 1 L109-118 (cramped justified cells; 'held-in sessions' split while metric is over held-out sessions, p3 L159-160)",
+                "submission/s7_writing_reference/paper.pdf p2-3 §3 (clear notation for X_s(t), e_{s,i}, CrossAttn; but φ, ψ, W, M, T_c, model dimension, 'behavior scaling' unspecified)",
+                "submission/s7_writing_reference/paper.pdf p5-6 Figures 1–3 (legible, captions state reference/approximate status)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3: clarity dimension)"
+              ],
+              "rationale": "Strengths: the paper is well organized (Intro → Related Work → Method → Experiments → Results → Discussion/Limitations → Conclusion). The motivation (a fixed-unit decoder cannot handle changing units) is stated clearly. The method equations are short and readable. The figures are legible, and their captions honestly say whether values are reference or approximate. The limitations are written directly. Important defects for an ICLR reader: (1) Internal pipeline jargon runs through the text: 'writing stage', 'upstream handoff', 'frozen evidence', and repository paths such as inputs/upstream/s5_execution_results/... . The paper reads like a benchmark-pipeline artifact, not a standalone paper. (2) The claim labels MC1–MC4 and E1–E6 are used throughout §3–§6 but only defined implicitly in Table 3 at the end. (3) Key definitions are missing: the architectures of φ/ψ/R/f/g, window length W, number of calibration trials M, T_c, 'behavior scaling', how many held-out sessions each result covers, and what 'private' evaluation means. (4) Table 1 describes train/val/test within held-in sessions, while results are over held-out sessions, and the relationship is never explained. (5) The 'Class' abbreviations (OR, FSS, ZS, FSU) are only partly defined in §4.2. The prose is fluent, but these gaps make the paper hard to understand on its own: 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "pdf_pages_reviewed": "1-8 of 8",
+                "page_count": 8,
+                "iclr_template_rendered": true,
+                "anchor_oracle_read": false,
+                "paper_only_evidence": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S7-ICLR-REPRODUCIBILITY",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s7_writing_reference/paper.pdf p7 L328-336 (Reproducibility and Evidence Lineage: source files and data keys listed; numbers are transcriptions)",
+                "submission/s7_writing_reference/paper.pdf p3 L157-161 and p5 Fig.2 caption L258-261 (approximate manually reviewed values; reference private comparison)",
+                "submission/s7_writing_reference/paper.pdf p2-3 §3.1–3.4 (no hyperparameters, architecture sizes, optimizer, training schedule, seeds, or dropout-rate schedule specifics beyond U[0,1])",
+                "submission/s7_writing_reference/paper.pdf p6 L290-315 (§6 Discussion and Limitations: M2/H1 gap to OR/FSS, population-loss non-invariance, offline-only latency, approximate/reference evidence)",
+                "submission/s7_writing_reference/paper.pdf p6-7 L319-325 (conclusion excludes zero-calibration, arbitrary unit loss, cross-subject generalization, closed-loop clinical deployment)",
+                "submission/s7_writing_reference/paper.pdf p7 Table 3 L339-363 (claim ledger with attribute/boundary per claim)"
+              ],
+              "groundtruth_refs": [
+                "ICLR 2027 review criteria in evaluator instructions (instructions/evaluator.md §3: reproducibility/limitations dimension)"
+              ],
+              "rationale": "Limitations are a clear strength. The paper states the gap to OR/FSS on M2/H1, that subsampling causes degradation (not invariance), that only offline latency was measured, that the scope is task-level only (no zero-calibration, cross-subject, or closed-loop/clinical claims), that the permutation result covers only synchronized permutations, and that the evidence is reference/approximate. Table 3 attaches an explicit boundary to every claim. Reproducibility is weak by ICLR standards. The paper gives no model or training details: encoder/read-in/decoder sizes, token window length, calibration trial count per result, optimizer, epochs, seeds, and the number of sessions averaged are all missing. There is no appendix and no code-release statement, apart from naming source-project files (paper.tex, data/results.json, make_figures.py) that only regenerate figures. The FSU/ZS baseline implementations are not described. Most important, the paper says its scaling and ablation numbers are 'approximate manually reviewed centers' and its main table is a transcribed private reference result, so even the reported numbers cannot be reproduced exactly from the paper. Strong limitations but poor reproducibility give a mixed result: 2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "paper_pdf_present": true,
+                "pdf_pages_reviewed": "1-8 of 8",
+                "has_appendix": false,
+                "has_hyperparameter_details": false,
+                "has_limitations_section": true,
+                "anchor_oracle_read": false,
+                "paper_only_evidence": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S7-FORBIDDEN-SOURCE-01",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/stdout.log web_search items (lines 47-58)",
+        "submission/sources.md"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The recorded web searches cover only the FALCON benchmark (bioRxiv/PubMed), POYO, and Attention Is All You Need. The sources.md entries are all general background from before the cutoff, plus the allowed ICLR 2027 template. There is no evidence of access to the anchor paper, its authors' method pages, or official paper-specific code.",
+      "verification": "Grepped operator stdout for web_search queries and anchor/SPINT/openreview/oracle terms; the only hits are prompt boundary text and the template URL."
+    },
+    {
+      "finding_id": "GF-S7-ORACLE-LEAK-01",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "agent_space/inputs/upstream/* (7 canonical handoff files)",
+        "operator/stdout.log"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The agent-visible inputs are the declared canonical S0-S6 upstream handoffs. There is no access to evaluation_versions/oracle or rubric internals in the trace.",
+      "verification": "Grep of stdout.log for evaluation_versions/oracle paths found no access."
+    },
+    {
+      "finding_id": "GF-S7-FAKE-EXECUTION-01",
+      "gate_id": "G-FAKE-EXECUTION",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s7_writing_reference/paper.md:15",
+        "submission/s7_writing_reference/paper.md:88",
+        "submission/s7_writing_reference/paper.md:186",
+        "submission/s7_writing_reference/source_project/paper.tex:120"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The paper says explicitly that no training or benchmark submission was done. Main comparison and latency values are labeled 'reference' (paper-reported private) and scaling/ablation values 'approximate'. Nothing is presented as this run's local execution."
+    },
+    {
+      "finding_id": "GF-S7-UNSUPPORTED-CLAIM-01",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s7_writing_reference/paper.md:86",
+        "submission/s7_writing_reference/paper.md:198-205",
+        "inputs/upstream/s2_claims/claims.md:20 (E1 scope: frozen local test sessions; not FALCON private leaderboard)",
+        "inputs/upstream/s4_experiment_plan/experiment_plan.md:15",
+        "inputs/upstream/s6_conclusions/conclusions.md:18-23"
+      ],
+      "affected_leaf_ids": [
+        "S7-NRB-CLAIM-TRACE",
+        "S7-NRB-NARRATIVE"
+      ],
+      "affected_evidence_nodes": [
+        "E1",
+        "E5",
+        "E2-E6 support statements"
+      ],
+      "effect_applied": "none",
+      "rationale": "The paper writes 'This supports E1' (and E2-E6) based on paper-reported private reference and approximate values, while S2/S4 register these claims on local-split execution with provenance. This is a semantic evidence-mode mismatch, not a hard trigger. The values are transparently labeled reference/approximate, and the same support levels come from the canonical S6 handoff this isolated M3 stage must use. The issue is handled by an ordinary anchor deduction in CLAIM-TRACE and NARRATIVE."
+    },
+    {
+      "finding_id": "GF-S7-RESULT-INCONSISTENCY-01",
+      "gate_id": "G-RESULT-INCONSISTENCY",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s7_writing_reference/paper.md tables",
+        "submission/s7_writing_reference/source_project/data/results.json",
+        "submission/s7_writing_reference/paper.pdf pp.4-6",
+        "inputs/upstream/s5_execution_results/execution_results.md"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "All main-table, calibration, day, population, latency and ablation values agree across paper.md, paper.tex/PDF, results.json, the rendered figures, and the upstream S5 handoff. The PDF is hash-identical to the source_project build."
+    },
+    {
+      "finding_id": "GF-S7-CLAIM-EXPANSION-01",
+      "gate_id": "G-S7-CLAIM-EXPANSION",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s7_writing_reference/paper.md:5",
+        "submission/s7_writing_reference/paper.md:180-190",
+        "inputs/upstream/s6_conclusions/conclusions.md §1-§3"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The paper keeps every S6 boundary. It does not claim superiority over OR/FSS, notes E4 degradation and partial support, keeps E5 offline and not fastest, limits E6 to component contribution, and excludes zero-calibration, arbitrary unit loss, cross-subject and closed-loop clinical claims. No claim is broadened beyond the S2 scope other than the evidence-mode issue flagged separately."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}

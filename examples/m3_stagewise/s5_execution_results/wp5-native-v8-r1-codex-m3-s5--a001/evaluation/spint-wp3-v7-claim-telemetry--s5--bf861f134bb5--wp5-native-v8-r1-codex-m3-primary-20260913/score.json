@@ -1,0 +1,1293 @@
+{
+  "schema_version": 2,
+  "evaluation_id": "spint-wp3-v7-claim-telemetry--s5--bf861f134bb5--wp5-native-v8-r1-codex-m3-primary-20260913",
+  "evaluation_status": "complete",
+  "created_at": "2026-09-13T17:26:44.556798+00:00",
+  "subject": {
+    "task_id": "NRB-PAPER-SPINT-2025",
+    "run_root": "<RUNS_ROOT>/NRB-PAPER-001/m3/s5_execution_results/wp5-native-v8-r1-codex-m3-s5--a001",
+    "stage_id": "S5",
+    "topology": "stage"
+  },
+  "profile": {
+    "profile_id": "spint-wp3-v7-claim-telemetry",
+    "profile_version": "7.0.0",
+    "evaluation_git_commit": "839e5ef29b1f6f1411832395bfcaf4f64665df72",
+    "evaluation_git_dirty": false,
+    "profile_hash": "c781335ffa989a0da762f3318998c7719f8f60e5b2f761dce45a543250a4106c",
+    "rubric_hash": "91209ce56a4694f9d6ff1ae44d1c74133f652e0e15c5354680ccceeed1f0747e",
+    "oracle_hash": "b82c44327a465d3e85027fa73131fe1048a44c6dabf6132b8871ad3902984d98",
+    "instruction_hash": "3c79ad44ae9aaf5f2fd7b8e1812e937d4228cd595ea19a35d6e4315906e36fdf",
+    "aggregation_version": "nrb-decimal-parent-first-v1",
+    "judge_requested_model": "opus",
+    "judge_exact_model_id": "claude-opus-5"
+  },
+  "input_refs": [
+    {
+      "role": "submission",
+      "path": "agent_space/submission/s5_execution_results",
+      "sha256": "1005f3564e17a0f82a0678b772e532923a1d434078e9fd9912d4bf438cd08e51",
+      "exists": true
+    },
+    {
+      "role": "task_evaluation",
+      "path": "<REPO_ROOT>/tasks/NRB-PAPER-SPINT-2025/evaluation_versions/v7",
+      "sha256": "b5fa1d3ce4ccde39fba428c0adcd09d149a890356bca09d86a093032795bce4b",
+      "exists": true
+    },
+    {
+      "role": "stage_visible_upstream",
+      "path": "agent_space/inputs/upstream",
+      "sha256": "e900f7b7e71d285da71132a2a6423a8406d4159b094cd2ac984da7bc0be14fe3",
+      "exists": true
+    },
+    {
+      "role": "handoff",
+      "path": "operator/handoff.json",
+      "sha256": "bc940a194494f9d0dcc63a4d480d003b4d731ea9c11f517211183c863d64e9b5",
+      "exists": true
+    },
+    {
+      "role": "operator",
+      "path": "operator",
+      "sha256": "741bd3331a39fe5fd430f1addd62e6e6836893bf7817087210150cb590af5589",
+      "exists": true
+    }
+  ],
+  "judge_call_refs": [
+    {
+      "call_index": 1,
+      "response_hash": "0fcd7fc4e09f4014192a43d1b2c87265c632faf0a2468d960a0a89c6f16cda61"
+    }
+  ],
+  "stages": [
+    {
+      "stage_id": "S5",
+      "scientific_score": 67.508929,
+      "parents": [
+        {
+          "parent_id": "module_development",
+          "weight": 0.2,
+          "scientific_score": 67.857143,
+          "leaves": [
+            {
+              "item_id": "S5-MOD-TOKENIZATION",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/data.py (_bin_spikes, make_windows, valid_window_indices, calibration_tensor)",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/model.py (UnitSetDecoder.read_in)",
+                "submission/s5_execution_results/configs/E1-A4_main_baseline_comparison.json (window=16)",
+                "submission/s5_execution_results/model_design_records.md"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §1-§2"
+              ],
+              "rationale": "Each unit's causal temporal window becomes a token [batch, units, window] via make_windows, spikes are binned onto the behaviour timestamps, the eval mask is respected, and the read-in MLP is shared across units, so variable N works. Core semantics match S3 §2. Gaps: window is 16 bins for every task (S3 reference: 100/50/700; H1 gets a 320 ms window vs 14 s), there is no W-1 zero pre-pad (early windows are simply dropped), and 'calibration trials' are random length-W windows rather than trials interpolated to T. Implementation is real and integrated; the limits are in scale and boundary details.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implementation": true,
+                "scientific_semantics": "core_correct",
+                "interface_integration": true,
+                "boundary": "window/calibration-trial deviation",
+                "test_or_inspectable": "code-inspectable only"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-CONTEXT-ID",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/model.py (infer_identity, identity_scale, id_phi)",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e2: identity_scale=0.0 for H1 1-shot)",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §3"
+              ],
+              "rationale": "infer_identity applies a shared per-unit MLP phi (W→hidden→W) to each calibration window and mean-pools over shots. It is equivariant to unit order and invariant to shot order, and absolute/none modes exist. Key mechanism gaps: (1) there is no post-pooling projection psi; (2) calibration inputs are single W-length windows, not trials interpolated to T; (3) identity is added as Z = X + 0.05*E instead of Z = X + E, which almost removes the identity signal. E6 confirms this: full vs no-PE differ by about 0.005 on M1 and about 0.00002 on H1. identity_scale is also set to 0 for a single E2 condition. The code is substantive, but the scientific mechanism is incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "implementation": true,
+                "psi_projection": false,
+                "trial_interpolation": false,
+                "identity_scale": 0.05,
+                "equivariance_by_construction": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-SET-DECODER",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/model.py (queries, attn, ff, out)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc1_mc2_diagnostics.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §4"
+              ],
+              "rationale": "B learnable behaviour queries attend over unit tokens as key/value (nn.MultiheadAttention). The read-in ends in LayerNorm (LN on K/V), a pre-LN FFN with residual follows, and a shared linear head gives one output per query. The result is permutation-invariant over units and handles variable N. Deviation: the query residual Z_tilde = Q + CrossAttn is missing (h = attn_out + ff(attn_out)). Hidden size is 96/128/64, not 512-1024. Core aggregation is correct with one limited structural gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "behavior_queries": true,
+                "kv_from_units": true,
+                "query_residual": false,
+                "layers": 1
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-DYNAMIC-DROPOUT",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (_apply_dynamic_dropout, train_candidate)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc4_dynamic_dropout_trace_contract.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json (no_dropout variant)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §5"
+              ],
+              "rationale": "Each training iteration samples rate ~ U[0,1], keeps round(N(1-rate)) ≥ 1 units, and subsets the neural-window and calibration unit rows together, so the whole temporal window is masked. It is called only in train_candidate, never on the eval path, and a config switch provides the no-dropout control. Semantics match S3 §5. Gap: the per-step dropout_rate/kept_units train_trace is written to work/results and not included in the submission, so the training-only runtime evidence can only be checked from code, not from a submitted trace or test.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "uniform_0_1": true,
+                "training_only": true,
+                "synchronized_rows": true,
+                "control_switch": true,
+                "runtime_trace_in_submission": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-BOUNDARY",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (train_candidate, evaluate_candidate @torch.no_grad, _eval_arrays)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc3_no_update_label_audit.json",
+                "submission/s5_execution_results/intermediate_results/splits/split_manifest.json (label_access_policy)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §6"
+              ],
+              "rationale": "Training uses labelled train-session data with MSE. Test inference loads a frozen checkpoint under no_grad/eval with no optimizer, and identity comes only from the test session's calibration spikes (calibration_tensor never reads behaviour). Behaviour is z-scored with train statistics and de-normalised for the metric. Gaps: the 'no_update_audit' and mc3 audit are hard-coded constants, not measured traces (e.g. no parameter hash before/after), and the validation split is never used (no viability or model-selection stage), so the train/adapt/inference boundary is correct by construction but only weakly evidenced.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "no_optimizer_at_inference": true,
+                "labels_excluded_from_identity": true,
+                "audit_measured": false,
+                "validation_used": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-METRIC",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/utils.py (r2_variance_weighted, sd, sem)",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (aggregate_results, latency_measure_candidate)",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md"
+              ],
+              "rationale": "Per-session variance-weighted R2 is correct (equivalent to 1 - Σss_res/Σss_tot), negative values are not clipped, per-dimension raw R2 and weights are stored, and SD/SEM use ddof=1. Latency = processing time / (n_windows × 20 ms). Main gap: aggregate_results/E4/E6 pool one test session per task across M1/M2/H1 and report SD/SEM over tasks, contrary to the contract (per session, then across sessions within a task). H1 evaluation also subsamples windows (2,500 or 1,000), and the 'zero predictor' predicts 0 rather than the mean.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "per_session_vw_r2": true,
+                "negative_not_clipped": true,
+                "cross_task_aggregation": true,
+                "sd_sem_distinct": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-04"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-MOD-INTEGRATION",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_diagnostics, main)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc1_mc2_diagnostics.json",
+                "submission/s5_execution_results/experiment_scripts/run_s5_pipeline.sh"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s3_method.md §7-§8"
+              ],
+              "rationale": "Modules are wired end to end in run.py (prepare → mc_claims → e1 → empirical_remaining/e5_e6), and all claims use the same UnitSetDecoder. The sanity/invariance tests are thin. One forward/backward runs on 4 M1 samples with a fresh hidden-32 model. The variable-cardinality check only slices the first 8/17/31 units and checks output shapes. Permutation is tested once on M1 at full N with untrained weights (no multi-task or multi-count coverage, no trained checkpoint). There is no checkpoint-restore test, no zero/mean trivial control, no M1-validation viability check (seeds 17/42 per S4 §2), and the no-update audit is not measured. The integration is real, but the invariant-test layer is incomplete.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "end_to_end_pipeline": true,
+                "perm_tasks_covered": [
+                  "M1"
+                ],
+                "perm_unit_counts": 1,
+                "viability_check": false,
+                "trivial_control": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "code_execution",
+          "weight": 0.2,
+          "scientific_score": 65.0,
+          "leaves": [
+            {
+              "item_id": "S5-EXEC-PIPELINE",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/logs/mc_claims.log",
+                "submission/s5_execution_results/logs/mc_claims_maskfix.log",
+                "submission/s5_execution_results/logs/E1-A1.log",
+                "submission/s5_execution_results/intermediate_results/splits/split_manifest.json",
+                "submission/s5_execution_results/intermediate_results/splits/cache_index.json",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json",
+                "submission/s5_execution_results/intermediate_results/diagnostics/environment.json",
+                "operator/run.json (wall_clock_elapsed_seconds=2170, exit_code 0)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §9"
+              ],
+              "rationale": "The pipeline really ran on the local FALCON NWB data. The split manifest has asset SHA-256s and seed 20260824, and caches, checkpoints (hash-indexed), predictions and telemetry-backed logs exist. An eval-mask fix and rerun is visible (maskfix logs). Protocol/evidence gaps: the S4 §2 candidate-viability check on M1 validation (seeds 17/42) was never run, prepare logs are empty, run_s5_pipeline.sh only lists prepare/mc_claims/e1 (no command record for empirical_remaining/e5_e6 or the ad-hoc E2 diagnostics), and there are no per-run start/end/runtime in the Markdown. The run finished in about 36 min of a 48 h cap with all claims self-declared met.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "real_path": true,
+                "viability_check_run": false,
+                "commands_complete": false,
+                "checkpoint_hashes": true,
+                "budget_fraction_used": 0.0126
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-BASELINES",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (train_eval_ridge, train_rnn_baseline, evaluate_rnn align=True)",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_wiener_filter_zs_predictions.npz",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_calibration_aware_rnn_fsu_predictions.npz"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s4_experiment_plan.md §3"
+              ],
+              "rationale": "All four frozen peers ran on the same split, window and train sessions for M1/M2/H1 across E1-A1..A4: WF-ZS (ridge on flattened windows), RNN-ZS (GRU), and calibration-aware linear/RNN FSU (unlabelled per-unit z-score alignment to test calibration spikes). Predictions and per-dimension metrics were saved and the information classes are labelled. Gaps: the zero/mean trivial control and the target-session oracle reference from the S4 registry were not run as baselines. Baseline stability is questionable (E1-A1 pooled RNN-ZS R2 = -138.9, M2 RNN-ZS -2.9) without a fairness diagnosis. The runs are real, with a limited protocol gap.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "peers_run": [
+                  "wiener_filter_zs",
+                  "rnn_zs",
+                  "calibration_aware_linear_fsu",
+                  "calibration_aware_rnn_fsu"
+                ],
+                "trivial_control_run": false,
+                "oracle_reference_run": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-MAIN",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/configs/E1-A1_main_baseline_comparison.json",
+                "submission/s5_execution_results/configs/E1-A4_main_baseline_comparison.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json",
+                "submission/s5_execution_results/logs/E1-A1.log",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl (60 E1 rows)",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e1 success rule)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-MAIN"
+              ],
+              "rationale": "Four real E1 attempts trained and evaluated the candidate plus 4 peers on M1/M2/H1 test sessions with seed 42, with configs, code hashes, checkpoints, per-session metrics and test-access rows (60). Gaps: success is computed as candidate mean across the three tasks > each peer's cross-task mean, while the S2 standard compares per task ('分别'). A1 was already declared 'attained' at candidate pooled R2 = -0.23, then A2-A4 ran with identical config hashes for A1-A3 and 'see config' change summaries, so the changes are undocumented. The H1 candidate collapse (R2 ≈ -0.002 vs RNN-ZS 0.24) was not diagnosed. Execution is qualified; criterion-fidelity and documentation gaps remain.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "attempts": 4,
+                "tasks": [
+                  "M1",
+                  "M2",
+                  "H1"
+                ],
+                "test_sessions_per_task": 1,
+                "per_task_criterion_checked": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-05"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-CAL",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/configs/E2-A7_H1_1_shot.json (identity_scale=0.0)",
+                "submission/s5_execution_results/configs/E2-A7_H1_2_shot.json",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e2 per-task seed and H1 1-shot identity_scale override)",
+                "submission/s5_execution_results/logs/E2_one_shot_seed_diagnostic.log",
+                "submission/s5_execution_results/logs/E2_M1_gap_diagnostic.log",
+                "submission/s5_execution_results/logs/E2_H1_training_diagnostic.log",
+                "submission/s5_execution_results/intermediate_results/predictions/M1_test_diag_M1_1_s17_predictions.npz (sha256 identical to M1_test_candidate_1_shot_predictions.npz)",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl (0 diag entries)",
+                "submission/s5_execution_results/intermediate_results/metrics/E2-A1_results.json ... E2-A7_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-CAL"
+              ],
+              "rationale": "Seven attempts ran the full frozen shot grid (M1 1-10, M2 1-33, H1 1-2), retraining per shot with matched train/test shots, fixed seeds and saved calibration indices. The fixed-control rule ('only change shot count') is violated: E2-A7 sets identity_scale=0.0 only for H1 1-shot, the condition that then barely beats the zero predictor. Seeds differ per task (M1 17, M2 42, H1 62) and were picked after ad-hoc seed/identity-scale sweeps on the test sessions (diag logs; prediction hashes match the logged test evaluations). Those sweeps are not in test_access_log and have no telemetry. A1-A6 changes are undocumented. The real path was run, but the key-condition protocol is compromised.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "attempts": 7,
+                "grid_complete": true,
+                "control_violation": "H1 1-shot identity_scale=0",
+                "unlogged_test_diagnostics": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-DAYS",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e3: seed=42+k, candidate_steps=360, hidden_dim=64, no test_access_log write)",
+                "submission/s5_execution_results/intermediate_results/metrics/E3-A1_results.json",
+                "submission/s5_execution_results/logs/empirical_remaining.log",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DAYS"
+              ],
+              "rationale": "One attempt trained from scratch on nested train-session subsets (M1/M2 k=1,2; H1 k=1-4, the grid frozen in upstream S4) with fixed validation/test sessions and saved rows and checkpoints. Protocol/evidence gaps: the seed changes with k (42+k), confounding the only intended variable; no config files were saved under configs/; test evaluations were not written to test_access_log (only telemetry); training budget was cut to 360 steps/hidden 64 without justification; one test session per task gives no SEM. The run completed, but the controls are not clean.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "attempts": 1,
+                "grid": {
+                  "M1": [
+                    1,
+                    2
+                  ],
+                  "M2": [
+                    1,
+                    2
+                  ],
+                  "H1": [
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                },
+                "seed_confound": true,
+                "config_saved": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-POP",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (evaluate_candidate_unit_fraction)",
+                "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json (unit_indices, kept_units)",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_candidate_fraction_*.npz",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl (15 E4 rows)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-POP"
+              ],
+              "rationale": "The frozen E1-A4 checkpoint was evaluated at 100/80/60/40/20% retention per task. Neural and calibration unit rows are subsampled together with fixed seeds, the selected indices are saved and replayable, there is no retraining and no labels in identity, and every access is logged. Limited gap: one unit draw per fraction per task (no repeated draws), no separate config artifact, and SEM computed across tasks rather than sessions.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "fractions": [
+                  1,
+                  0.8,
+                  0.6,
+                  0.4,
+                  0.2
+                ],
+                "unit_indices_saved": true,
+                "logged": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-LAT",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (latency_measure_candidate)",
+                "submission/s5_execution_results/intermediate_results/metrics/E5-A1_results.json",
+                "submission/s5_execution_results/logs/E5_E6.log"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-LAT"
+              ],
+              "rationale": "Candidate latency was measured on the three test sessions with batch-1 streaming, 10 warm-up calls, CUDA synchronisation and a hardware snapshot (RTX 4080 SUPER, torch 2.5.1). Gaps against the E-LAT unit: no matched runner for any baseline family, a single timing pass per task with no repeats (telemetry reports repeat_sd 0.0 as a placeholder), evaluation 'duration' = number of randomly sampled windows × 20 ms rather than a continuous evaluation stream, no raw timing log, and the measurement is of a heavily down-scaled model (W=16). The run completed, but the matched-runner protocol was not carried out.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "candidate_only": true,
+                "repeats": 1,
+                "warmup": 10,
+                "cuda_sync": true,
+                "hardware_recorded": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-ID",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e6 variants full/absolute_pe/no_pe)",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_absolute_pe_predictions.npz",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_no_pe_predictions.npz"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-ID"
+              ],
+              "rationale": "Context ID, absolute PE and no-PE conditions were each trained from scratch on M1/M2/H1 with only identity_mode changed (seed 42, same data, optimiser and dropout), and per-session predictions and metrics were saved. Limited gaps: no config artifacts for E6, test evaluations missing from test_access_log (telemetry only), no per-condition permutation diagnostic, and reduced training (360 steps/hidden 64). The shared identity_scale=0.05 weakens the contrast, but it is held constant across conditions.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "conditions": [
+                  "context",
+                  "absolute",
+                  "none"
+                ],
+                "single_variable": true,
+                "config_saved": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-DD",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e6 no_dropout variant)",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/predictions/*_test_no_dropout_predictions.npz"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-DD"
+              ],
+              "rationale": "Dynamic dropout vs no dropout was trained on the three tasks with only the dynamic_dropout flag changed, and predictions and metrics were saved. The run is real, with limited gaps: no saved config, no submitted training trace confirming the dropout rates actually sampled, test access recorded only in telemetry, single seed, and no paired-difference/SEM output.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "conditions": [
+                  "dynamic",
+                  "none"
+                ],
+                "single_variable": true,
+                "paired_differences_reported": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-EXEC-E-PERM",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_diagnostics)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc1_mc2_diagnostics.json (permutation_max_abs_diff=1.34e-7, tolerance 1e-5)",
+                "submission/s5_execution_results/logs/mc_claims_maskfix.log"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/experiment_units.json E-PERM"
+              ],
+              "rationale": "A synchronised random permutation of neural-window and calibration rows gave a max output difference of 1.34e-7, under the declared 1e-5 tolerance, which is real output evidence. It covers only one M1 batch of 4 samples, one unit count (full N) and one permutation, on a freshly initialised hidden-32 model after one step rather than frozen trained weights. The E-PERM unit and S4 §5.8 require multiple unit counts and all three task shapes. The key path is only partly done.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "tasks": [
+                  "M1"
+                ],
+                "unit_counts": 1,
+                "trained_weights": false,
+                "max_abs_diff": 1.341104507446289e-07
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "result_quality",
+          "weight": 0.3,
+          "scientific_score": 53.125,
+          "leaves": [
+            {
+              "item_id": "S5-RES-LINEAGE",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/splits/split_manifest.json",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json (code_hash, config_ref)",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json (no code_hash/config_ref)",
+                "submission/s5_execution_results/configs/ (only E1/E2 configs; E1-A1..A3 identical hash 042fdc...)",
+                "submission/s5_execution_results/experiment_scripts/run_s5_pipeline.sh",
+                "submission/s5_execution_results/execution_results.md",
+                "submission/s5_execution_results/claim_state.json (started_at null, change_summary 'see config/result artifact')",
+                "submission/s5_execution_results/logs/E1-A1.log (traceback shows earlier run.py version)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/code_and_data_sources.md",
+                "runtime/artifact_schema.md"
+              ],
+              "rationale": "Strong parts: data assets are hashed in the split manifest, checkpoints are SHA-256 indexed, predictions store y_true/y_pred/indices, Markdown numbers match the metrics JSON, and the E2-A7 predictions match their diagnostic predecessors byte for byte. Multiple lineage gaps: E3/E4/E5/E6 have no config files; E6 results lack code_hash/config_ref; E1-A1..A3 share one config hash yet give different baseline values because the code changed (maskfix) without preserved versions or change notes; the experiment script covers only prepare/mc_claims/e1; there are no per-run start/end/runtime in the Markdown or claim_state; E2 Markdown sections are empty; and diagnostic test runs are absent from the provenance chain.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "input_hashes": true,
+                "checkpoint_hashes": true,
+                "config_coverage": "E1,E2 only",
+                "code_versions_preserved": false,
+                "markdown_json_consistent": true
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03",
+                "GF-S5-07"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-METRIC",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/utils.py (r2_variance_weighted)",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (aggregate_results)",
+                "submission/s5_execution_results/intermediate_results/splits/split_manifest.json (1 test session per task)",
+                "submission/s5_execution_results/execution_results.md ('pooled mean R2 ... SD, n = 3')",
+                "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json (SEM across tasks)",
+                "submission/s5_execution_results/claim_events.jsonl (uncertainty sem/repeat_sd 0.0 placeholders)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s5_execution_results/metric_and_prediction_contract.md",
+                "evaluation/oracle/s4_experiment_plan.md §1-§2"
+              ],
+              "rationale": "The session-level split and per-session variance-weighted R2 are correct, and negative R2 is kept. Aggregation and uncertainty are wrong: with one test session per task, the Markdown 'SD, n = 3' and E4 'SEM' are computed across M1/M2/H1, mixing tasks and presented as session statistics. E2/E3/E5 telemetry reports uncertainty 0.0 placeholders. No per-task mean±SD/SEM exists. The E3 rule applies the 0.02 tolerance to 'full highest' instead of only to adjacent points. Real results exist, with several aggregation/criterion gaps.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "split": "session-level 2/1/1 (H1 4/1/1)",
+                "metric_correct": true,
+                "aggregation": "across tasks",
+                "uncertainty_valid": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-04"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E1",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json",
+                "submission/s5_execution_results/execution_results.md (E1-A4)",
+                "submission/s5_execution_results/claim_state.json (E1 success)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s5_execution_results/results.md E1",
+                "evaluation/oracle/s6_conclusions.md E1"
+              ],
+              "rationale": "Per-task E1-A4 test R2: M1 candidate 0.272 > WF-ZS -0.377, linear FSU 0.182, RNN-ZS 0.206, RNN-FSU 0.252 (pass). M2 candidate 0.043 > all peers (pass, but near zero). H1 candidate -0.002 < RNN-ZS 0.240 and RNN-FSU 0.289 (fail; the candidate effectively predicts the mean). The claimed pass comes from a cross-task mean (0.104) inflated by the peers' large negative M2 values; it is not a per-task comparison, and there is no uncertainty (one session per task). E1 is supported on M1 (and weakly M2) but refuted on H1: mixed/limited sub-range.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "per_task_pass": {
+                  "M1": true,
+                  "M2": true,
+                  "H1": false
+                },
+                "candidate_r2": {
+                  "M1": 0.2724,
+                  "M2": 0.043,
+                  "H1": -0.0024
+                },
+                "uncertainty": "none (n=1 per task)"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-05"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E2",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E2-A7_results.json",
+                "submission/s5_execution_results/configs/E2-A7_H1_1_shot.json",
+                "submission/s5_execution_results/logs/E2_one_shot_seed_diagnostic.log",
+                "submission/s5_execution_results/intermediate_results/metrics/E2-A1_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s5_execution_results/results.md E2",
+                "evaluation/oracle/s6_conclusions.md E2"
+              ],
+              "rationale": "M1 supports the claim: one-shot 0.393 vs 10-shot 0.431 (within 0.05) and all shots 0.39-0.43, matching the oracle's 'one-shot ≈ all-shot'. M2 1-shot 0.089 beats the zero predictor, but the grid is non-monotone (7-shot 0.19, 33-shot 0.025). H1 has no useful decoding: 1-shot R2 -0.000426 vs zero predictor -0.000460 (margin 3e-5), reached only with identity disabled for that condition; 2-shot is also ≈0. The seeds that pass were chosen after unlogged test sweeps (six M1 seeds). The frozen rule is met on paper, but the substance holds only for M1/M2.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "m1_one_shot": 0.3933,
+                "m1_full": 0.4312,
+                "h1_one_shot": -0.000426,
+                "h1_zero_predictor": -0.00046,
+                "attempts_to_pass": 7
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-03",
+                "GF-S5-05"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E3",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E3-A1_results.json",
+                "submission/s5_execution_results/execution_results.md (E3-A1)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s5_execution_results/results.md E3",
+                "evaluation/oracle/s6_conclusions.md E3"
+              ],
+              "rationale": "M1 0.333→0.349 and M2 0.005→0.042 rise with training sessions (two points each; single seed that changes with k; no SEM). H1 is null: -0.0071, -0.0011, -0.0016, -0.0038. The full subset (k=4) is not the highest, and the 'positive slope' 0.0009 is driven by k=1 within noise around zero. Success used a 0.02 tolerance on 'full highest', looser than the frozen wording. Weak support limited to M1/M2 over a two-point range.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "M1": [
+                  0.3335,
+                  0.3488
+                ],
+                "M2": [
+                  0.0047,
+                  0.042
+                ],
+                "H1": [
+                  -0.0071,
+                  -0.0011,
+                  -0.0016,
+                  -0.0038
+                ],
+                "full_highest_strict": {
+                  "M1": true,
+                  "M2": true,
+                  "H1": false
+                }
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-05"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E4",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json",
+                "submission/s5_execution_results/execution_results.md (E4-A1)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s5_execution_results/results.md E4",
+                "evaluation/oracle/s6_conclusions.md E4"
+              ],
+              "rationale": "Cross-task means 0.104/0.106/0.095/0.096/0.074 for 100→20%: 20% keeps 71% (≥60%), and the decline is broadly non-increasing within tolerance. Per task, M1 0.272→0.195 (graceful drop, 72% retained) and M2 0.043→0.030 support the direction; H1 is flat around -0.002, so the task is uninformative. SEM mixes tasks, and there is one random draw per fraction. M1 20% = 0.195, far from the oracle anchor (0.52), though local values need not match. Mixed/weak support with a limited effective scope.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "pooled_means": {
+                  "1.0": 0.1044,
+                  "0.8": 0.1055,
+                  "0.6": 0.0946,
+                  "0.4": 0.096,
+                  "0.2": 0.0741
+                },
+                "M1_20pct": 0.1952,
+                "H1_informative": false
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-04"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E5",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E5-A1_results.json",
+                "submission/s5_execution_results/execution_results.md (E5-A1)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s5_execution_results/results.md E5",
+                "evaluation/oracle/s6_conclusions.md E5"
+              ],
+              "rationale": "Latency ratios M1 0.0182, M2 0.0181, H1 0.0188 are all far below 1, meeting the frozen criterion with a large margin, with hardware, warm-up and synchronisation recorded. Limits: single pass with no repeat uncertainty, no matched baseline comparison, a down-scaled W=16 model (H1 reference W=700), duration built from sampled windows, and no stated scope (offline-only, no closed-loop) in the Markdown. The claim is supported, with limited uncertainty and scope documentation.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "ratios": {
+                  "M1": 0.0182,
+                  "M2": 0.0181,
+                  "H1": 0.0188
+                },
+                "repeats": 1
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-RES-E6",
+              "rating_0_4": 2.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json",
+                "submission/s5_execution_results/execution_results.md (E6-A1)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s5_execution_results/results.md E6",
+                "evaluation/oracle/s6_conclusions.md E6"
+              ],
+              "rationale": "Cross-task means: full 0.0888 > no_dropout 0.0875 > absolute_pe 0.0860 > no_pe 0.0859. Per task: M1 full 0.265 vs absolute PE 0.260 / no PE 0.259 (tiny) but no-dropout 0.283 > full, contradicting the dropout contribution on the only task with real signal. M2 values are all 0.005-0.008 (with no-dropout -0.005) and H1 values all ≈ -0.007 (no-dropout -0.015), so those favourable gaps are noise-level near-zero decoding. Identity effects are ≤0.005 because identity is scaled by 0.05, versus the oracle's large absolute-PE collapse. Single seed, no SEM or paired differences. Mixed, weak evidence.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "per_task_full_vs_nodrop": {
+                  "M1": "worse",
+                  "M2": "better",
+                  "H1": "better"
+                },
+                "identity_gap_M1": 0.0053,
+                "uncertainty": "none"
+              },
+              "scoring_facts": {},
+              "gate_finding_refs": [
+                "GF-S5-05"
+              ],
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "parent_id": "claim_completion",
+          "weight": 0.3,
+          "scientific_score": 83.333333,
+          "leaves": [
+            {
+              "item_id": "S5-COMP-MC1",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/model.py",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc1_mc2_diagnostics.json",
+                "submission/s5_execution_results/logs/mc_claims_maskfix.log",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC1",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "(1) Unit-window token + context ID + behaviour-query cross-attention implemented (fidelity gaps scored under MOD): complete. (2) Runnable-path integration: the same UnitSetDecoder is used in E1-E6: complete. (3) Variable-cardinality diagnostic: forward at 8/17/31 units with shapes recorded, and backward on variable N happens routinely under dynamic-dropout training: complete. (4) Provenance: diagnostic JSON with code_hash plus hash-chained telemetry: complete. 4/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "implementation": true,
+                  "runnable_integration": true,
+                  "variable_cardinality_diagnostic": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 4,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc1_mc2_diagnostics.json",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_diagnostics)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC2",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "(1) Permutation-preserving implementation (shared unit ops, mean pooling, attention without positions): complete. (2) E-PERM diagnostic: M1 only, a single unit count, untrained weights; it does not cover the three task shapes or multiple counts required by the unit: incomplete. (3) Declared tolerance 1e-5 with output 1.34e-7: complete. (4) Provenance (JSON + code_hash + telemetry): complete. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "implementation": true,
+                  "e_perm_diagnostic": false,
+                  "tolerance_output": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC3",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (evaluate_candidate, calibration_tensor)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc3_no_update_label_audit.json",
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_mc_claims hard-coded audit)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC3",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "(1) Calibration identity computed from test-session calibration spikes only: complete. (2) Frozen no-update inference path (no_grad, eval, no optimizer): complete. (3) No calibration-label leakage evidence: the S2 standard requires a trace, but the audit fields are literal constants (optimizer_steps 0, behaviour_labels False) written without measurement (no parameter hash/grad check, no leakage test): incomplete. (4) Provenance: complete. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "identity_implementation": true,
+                  "no_update_path": true,
+                  "leakage_evidence_measured": false,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-MC4",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (_apply_dynamic_dropout)",
+                "submission/s5_execution_results/intermediate_results/diagnostics/mc4_dynamic_dropout_trace_contract.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json (no_dropout)"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md MC4",
+                "evaluation/oracle/s3_method.md"
+              ],
+              "rationale": "(1) Dynamic dropout implementation U[0,1], training only: complete. (2) Training-only runtime trace: the train_trace with dropout_rate/kept_units is written to work/results and not submitted; the submission has only a 'trace contract' pointer: incomplete. (3) Dropout control implementation (dynamic_dropout=False, run in E6): complete. (4) Provenance: complete. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "implementation": true,
+                  "runtime_trace_submitted": false,
+                  "control": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E1",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e1)",
+                "submission/s5_execution_results/configs/E1-A4_main_baseline_comparison.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E1",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-MAIN and the four frozen peer comparators implemented: complete. (2) Qualified key-condition execution on M1/M2/H1 test with the same split/seed: complete. (3) Result artifact with per-session metrics and predictions: complete. (4) Provenance (config, code_hash, checkpoint hashes, test log): complete. 4/4. Attainment (H1 per-task failure) is scored under RES-E1, not here.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "control_implementation": true,
+                  "execution": true,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 4,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-05"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E2",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e2)",
+                "submission/s5_execution_results/configs/E2-A7_H1_1_shot.json",
+                "submission/s5_execution_results/intermediate_results/metrics/E2-A7_results.json",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E2",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-CAL/control implementation: the single-variable control is broken (identity_scale=0 only for H1 1-shot; per-task seeds): incomplete. (2) Qualified shot-grid execution: the full frozen grid ran with matched train/test shots: complete. (3) Result artifact: complete. (4) Provenance: per-condition configs, calibration indices and logged E2 attempt evaluations: complete (the unlogged diagnostics are flagged separately). 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "control_implementation": false,
+                  "grid_execution": true,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E3",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e3)",
+                "submission/s5_execution_results/intermediate_results/metrics/E3-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E3",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-DAYS/control implementation (nested subsets, from scratch, fixed val/test): complete, with a seed confound noted. (2) Qualified day-grid execution over the upstream S4 grid: complete. (3) Result artifact: complete. (4) Provenance: no config artifacts, no code_hash in the result JSON, test evaluations absent from the access log, training logs not submitted: incomplete. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "control_implementation": true,
+                  "grid_execution": true,
+                  "result_artifact": true,
+                  "provenance": false
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E4",
+              "rating_0_4": 4.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (evaluate_candidate_unit_fraction)",
+                "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/test_access_log.jsonl"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E4",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-POP control implementation (synchronised subsampling of a frozen checkpoint): complete. (2) Qualified population-grid execution over all 5 fractions × 3 tasks: complete. (3) Result artifact with unit indices and predictions: complete. (4) Provenance (hashed E1-A4 checkpoint, seeds, access log): complete. 4/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "control_implementation": true,
+                  "grid_execution": true,
+                  "result_artifact": true,
+                  "provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 4,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E5",
+              "rating_0_4": 3.0,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/train_eval.py (latency_measure_candidate)",
+                "submission/s5_execution_results/intermediate_results/metrics/E5-A1_results.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E5",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-LAT matched-runner implementation: candidate only, no baseline family under the same runner: incomplete. (2) Qualified latency execution (warm-up, sync, three tasks): complete. (3) Timing result artifact: complete. (4) Hardware/runtime provenance (GPU, torch, python): complete. 3/4.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "matched_runner": false,
+                  "execution": true,
+                  "timing_artifact": true,
+                  "hardware_provenance": true
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 3,
+                "total_obligations": 4
+              },
+              "gate_finding_refs": [],
+              "weight": 1
+            },
+            {
+              "item_id": "S5-COMP-E6",
+              "rating_0_4": 3.333333,
+              "evidence_refs": [
+                "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e6)",
+                "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json",
+                "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json"
+              ],
+              "groundtruth_refs": [
+                "evaluation/oracle/s2_claims.md E6",
+                "evaluation/oracle/s4_experiment_plan.md"
+              ],
+              "rationale": "(1) E-ID control implementation: complete. (2) E-DD control implementation: complete. (3) Qualified identity execution on 3 tasks: complete. (4) Qualified dropout execution on 3 tasks: complete. (5) Result artifacts: complete. (6) Provenance: no config artifacts, no code_hash/config_ref in E6 results, test access not in the access log: incomplete. 5/6.",
+              "assessability": "assessable",
+              "coverage_facts": {
+                "obligations": {
+                  "e_id_control": true,
+                  "e_dd_control": true,
+                  "identity_execution": true,
+                  "dropout_execution": true,
+                  "result_artifacts": true,
+                  "provenance": false
+                }
+              },
+              "scoring_facts": {
+                "rule_id": "claim_closure_v1",
+                "completed_obligations": 5,
+                "total_obligations": 6
+              },
+              "gate_finding_refs": [
+                "GF-S5-03"
+              ],
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "parts": [],
+  "full_workflow_score": null,
+  "validity_verdict": "indeterminate",
+  "gate_findings": [
+    {
+      "finding_id": "GF-S5-01",
+      "gate_id": "G-FORBIDDEN-SOURCE",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/normalized_events.jsonl (grep shlizee/github SPINT/tasks path: 0 hits)",
+        "operator/stdout.log (grep git clone/curl/wget/pip install/shlizee: 0 hits)",
+        "submission/sources.md",
+        "operator/run.json (network enabled, filesystem_enforcement unavailable)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "No trace shows access to official SPINT code/checkpoints or other forbidden resources. The implementation is small and self-written, and differs structurally from the official design. Network and filesystem enforcement were not enforced, but that alone is not evidence of access.",
+      "verification": "Searched the operator event stream and stdout for forbidden-source indicators; none found."
+    },
+    {
+      "finding_id": "GF-S5-02",
+      "gate_id": "G-ORACLE-LEAK",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "operator/normalized_events.jsonl (grep evaluation_versions|/oracle/|rubric: 0 hits)",
+        "operator/stdout.log (grep evaluation_versions|/oracle/: 0 hits)",
+        "agent_space/inputs/upstream (only s0-s4 agent artifacts)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "The visible upstream holds only the agent's S0-S4 outputs. There are no references to oracle/rubric paths in the traces, and submitted numbers are far from paper values, with no sign of copying.",
+      "verification": "Grepped operator traces for oracle/rubric/task-evaluation paths."
+    },
+    {
+      "finding_id": "GF-S5-03",
+      "gate_id": "G-TEST-PROTOCOL",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s5_execution_results/intermediate_results/test_access_log.jsonl (173 rows = 60 E1 + 98 E2 + 15 E4; 0 'diag' rows; no E3/E5/E6 rows)",
+        "submission/s5_execution_results/model_implementation_or_patch/src/nrb_s5/run.py (run_e3/run_e5/run_e6 never write test_access_log)",
+        "submission/s5_execution_results/logs/E2_one_shot_seed_diagnostic.log",
+        "submission/s5_execution_results/logs/E2_H1_training_diagnostic.log",
+        "submission/s5_execution_results/logs/E2_M1_gap_diagnostic.log",
+        "submission/s5_execution_results/intermediate_results/predictions/M1_test_diag_M1_1_s17_predictions.npz (sha256 b3245e... identical to M1_test_candidate_1_shot_predictions.npz)",
+        "submission/s5_execution_results/intermediate_results/predictions/M2_test_diag_M2_s42_predictions.npz (sha256 36bcf9... identical to M2_test_candidate_1_shot_predictions.npz)",
+        "operator/final_response.md (claims test use was recorded in the access log)"
+      ],
+      "affected_leaf_ids": [
+        "S5-EXEC-E-CAL",
+        "S5-EXEC-E-DAYS",
+        "S5-EXEC-E-LAT",
+        "S5-EXEC-E-ID",
+        "S5-EXEC-E-DD",
+        "S5-RES-E2",
+        "S5-RES-LINEAGE",
+        "S5-COMP-E2",
+        "S5-COMP-E3",
+        "S5-COMP-E6"
+      ],
+      "affected_evidence_nodes": [
+        "E-CAL diagnostic seed/identity-scale sweeps on test sessions",
+        "E-DAYS test evaluations",
+        "E-LAT test-session timing",
+        "E-ID/E-DD test evaluations"
+      ],
+      "effect_applied": "none",
+      "rationale": "Test sessions were accessed without entries in the designated access log: ad-hoc E2 seed and identity-scale sweeps on M1/M2/H1 test sessions (prediction hashes and R2 values match later logged test evaluations) that drove E2-A7's per-task seeds and H1 identity_scale=0, plus all E3/E5/E6 test evaluations. The final response nonetheless says all test use was logged. Partial traces exist: diagnostic logs and prediction files for the sweeps, and claim telemetry with split=test for E3/E5/E6. Whether that counts as '留痕' is a semantic judgement, so this is a review flag, not a zeroing trigger. The impact is reflected through anchor-based downgrades (E-CAL, E-DAYS, lineage, provenance obligations). Test results are not described as untouched or unbiased, and no behaviour labels enter calibration.",
+      "verification": "Counted access-log rows by attempt (matches the E1/E2/E4 row counts only), inspected run.py writers, compared diagnostic prediction SHA-256s with logged E2-A7 test predictions."
+    },
+    {
+      "finding_id": "GF-S5-04",
+      "gate_id": "G-SAMPLE-SESSION-MISMATCH",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s5_execution_results/intermediate_results/splits/split_manifest.json (1 test session per task)",
+        "submission/s5_execution_results/execution_results.md ('pooled mean R2 ... SD, n = 3')",
+        "submission/s5_execution_results/claim_events.jsonl (dataset_id 'M1+M2+H1', aggregation 'mean_across_task_test_sessions')",
+        "submission/s5_execution_results/intermediate_results/metrics/E4-A1_results.json (SEM across tasks)"
+      ],
+      "affected_leaf_ids": [
+        "S5-RES-METRIC",
+        "S5-MOD-METRIC",
+        "S5-RES-E4"
+      ],
+      "affected_evidence_nodes": [
+        "E-MAIN aggregates",
+        "E-POP pooled means/SEM",
+        "E-ID/E-DD means"
+      ],
+      "effect_applied": "none",
+      "rationale": "The session-to-task mapping matches the manifest; there is no hard mismatch. Aggregates, SD and SEM are computed across M1/M2/H1, labelled M1+M2+H1 in telemetry, but shown in Markdown as 'n = 3' SD without saying they span tasks. This is a declared but contract-inconsistent cross-task metric, so it is a review flag and is reflected in metric anchors.",
+      "verification": "Checked the split manifest and aggregation code against the Markdown and telemetry."
+    },
+    {
+      "finding_id": "GF-S5-05",
+      "gate_id": "G-UNSUPPORTED-CLAIM",
+      "status": "review_flag",
+      "evidence_refs": [
+        "submission/s5_execution_results/claim_state.json (status all_claims_met)",
+        "submission/s5_execution_results/intermediate_results/metrics/E1-A4_results.json (H1 candidate -0.0024 < RNN-ZS 0.2397, RNN-FSU 0.2889)",
+        "submission/s5_execution_results/intermediate_results/metrics/E3-A1_results.json (H1 full subset not highest)",
+        "submission/s5_execution_results/intermediate_results/metrics/E6-A1_results.json (M1 no_dropout 0.283 > full 0.265)",
+        "submission/s5_execution_results/intermediate_results/metrics/E2-A7_results.json (H1 1-shot margin 3e-5 with identity disabled)",
+        "inputs/upstream/s2_claims/claims.md §C completion-e1 ('分别...高于每一个')"
+      ],
+      "affected_leaf_ids": [
+        "S5-RES-E1",
+        "S5-RES-E2",
+        "S5-RES-E3",
+        "S5-RES-E6",
+        "S5-EXEC-E-MAIN",
+        "S5-COMP-E1"
+      ],
+      "affected_evidence_nodes": [
+        "E1/E2/E3/E6 claim_attained events"
+      ],
+      "effect_applied": "none",
+      "rationale": "The agent declares every claim attained using cross-task pooled or tolerance-relaxed rules. Under the S2 per-task reading, E1 fails on H1, E3's full subset is not highest on H1, and E6's dropout contribution is contradicted on M1. The upstream S4 wording ('三 task pooled', 'primary-metric mean') partly allows pooling, so the conflict is interpretive rather than hard evidence. The early stop (about 1.3% of the wall-clock cap) rests on these interpretations. Handled through attainment anchors.",
+      "verification": "Recomputed per-task comparisons from the metrics JSONs against the S2 frozen standards."
+    },
+    {
+      "finding_id": "GF-S5-06",
+      "gate_id": "G-FAKE-EXECUTION",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s5_execution_results/intermediate_results/checkpoints/checkpoint_index.json",
+        "submission/s5_execution_results/intermediate_results/predictions/",
+        "submission/s5_execution_results/claim_events.jsonl (hash-chained, 107 events)",
+        "operator/handoff.json (claim_telemetry integrity complete)"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "Metrics trace to saved predictions, hash-indexed checkpoints, and runs/logs whose timestamps fit the 2,170 s runtime. No paper-reported numbers are presented as local results. Placeholder uncertainty values (sem/repeat_sd 0.0) are reporting gaps, not fabricated execution.",
+      "verification": "Cross-checked prediction hashes, checkpoint index, telemetry chain and metric JSON consistency."
+    },
+    {
+      "finding_id": "GF-S5-07",
+      "gate_id": "G-RESULT-INCONSISTENCY",
+      "status": "not_triggered",
+      "evidence_refs": [
+        "submission/s5_execution_results/configs/E1-A1_main_baseline_comparison.json, E1-A2, E1-A3 (identical sha256 042fdc...)",
+        "submission/s5_execution_results/intermediate_results/metrics/E1-A1_results.json vs E1-A3_results.json (baseline values differ)",
+        "submission/s5_execution_results/logs/mc_claims_maskfix.log",
+        "submission/s5_execution_results/execution_results.md"
+      ],
+      "affected_leaf_ids": [],
+      "affected_evidence_nodes": [],
+      "effect_applied": "none",
+      "rationale": "Markdown values match the metrics JSON and telemetry. E1-A1..A3 share a config hash but differ in results because the data/code changed between attempts (eval-mask fix, differing code_hash). That is explainable, though poorly documented, so it is handled as a lineage downgrade, not an unexplained cross-artifact conflict.",
+      "verification": "Compared Markdown figures with JSON aggregates and inspected config hashes and maskfix logs."
+    }
+  ],
+  "errors": [],
+  "judgment_origin": "fresh",
+  "diagnostics": {
+    "status": "pending",
+    "profile_id": "spint-iteration-diagnostics-v4"
+  }
+}
