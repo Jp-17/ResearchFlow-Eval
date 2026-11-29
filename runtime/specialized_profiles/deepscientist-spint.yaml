@@ -1,0 +1,259 @@
+schema_version: 1
+protocol_id: specialized-execution-profile/v1
+profile_id: deepscientist-execution-v1
+profile_version: 19
+system_id: deepscientist
+projection_profile_id: deepscientist-v1
+source:
+  upstream_url: https://github.com/ResearAI/DeepScientist.git
+  commit: b36624417f0c6b8238ec02db37b94d6db2faa5b0
+  tree: 0463a1ce60924ac3dc88ba86ffd59b421f961e89
+  version: 1.6.0
+  source_sha256:
+    pyproject.toml: 5028d66b11c520a8376fbf744db516a720e392424cacbe584baaf4dd3fab6169
+    package.json: 9a97d4d18eacbb41167abba62302450a8cdea2c6caf0209327de7012a1ebe785
+    bin/ds.js: baaf0418ed8a9106fdceb0d8d4eb54083e66cd9b64978d40362c893252d8ead1
+    src/deepscientist/cli.py: 1d2482ff467b757b7f7e0461f8e52b65f57c8a181f2947eece702e6c69c90a93
+    src/deepscientist/runners/codex.py: 6f914eef97df9afac69ea92211e901ea2d1904305257093a36739aa128c18980
+    src/deepscientist/config/models.py: 3d25dca5eb77a9001986a3bfad7841a0e9084fde7603c92c199987a605625c62
+model:
+  runner: codex
+  model_id: gpt-5.5
+  reasoning_effort: high
+  fallback_allowed: false
+required_backend_capabilities:
+- complete_capture
+- egress_policy
+- native_entrypoint_probe
+- process_group_kill
+- readonly_mounts
+- secret_injection
+- usage_metering
+- writable_root_isolation
+known_readiness_blockers: []
+writable_roots:
+  home: /nrb/output/home
+  logs: /nrb/output/logs
+  state: /nrb/output/state
+config_documents:
+- target: config/config.yaml
+  format: yaml
+  content:
+    home: /nrb/output/home
+    default_runner: codex
+    default_locale: en-US
+    daemon:
+      session_restore_on_start: true
+      max_concurrent_quests: 1
+      ack_timeout_ms: 1000
+    ui:
+      host: 127.0.0.1
+      port: 20999
+      auth_enabled: true
+      auto_open_browser: false
+      default_mode: web
+    logging:
+      level: info
+      console: true
+      keep_days: 30
+    hardware:
+      gpu_selection_mode: selected
+      selected_gpu_ids: "{{resource_gpu_ids}}"
+      include_system_hardware_in_prompt: true
+    memory:
+      read_visibility_mode: independent
+    literature:
+      deepxiv:
+        enabled: false
+    git:
+      auto_checkpoint: true
+      auto_push: false
+      default_remote: origin
+      graph_formats:
+      - svg
+      - png
+      - json
+    skills:
+      sync_global_on_init: true
+      sync_quest_on_create: true
+      sync_quest_on_open: true
+    bootstrap:
+      codex_ready: false
+    connectors:
+      auto_ack: false
+      milestone_push: false
+      direct_chat_enabled: false
+      system_enabled:
+        qq: false
+        weixin: false
+        telegram: false
+        discord: false
+        slack: false
+        feishu: false
+        whatsapp: false
+        lingzhu: false
+    cloud:
+      enabled: false
+      token: null
+      token_env: DEEPSCIENTIST_TOKEN
+      verify_token_on_start: false
+      sync_mode: disabled
+- target: config/runners.yaml
+  format: yaml
+  content:
+    codex:
+      enabled: true
+      binary: codex
+      config_dir: /nrb/secrets/codex
+      profile: ''
+      model: '{{model_id}}'
+      model_reasoning_effort: '{{reasoning_effort}}'
+      approval_policy: never
+      sandbox_mode: danger-full-access
+      retry_on_failure: true
+      retry_max_attempts: 7
+      env: {}
+    claude:
+      enabled: false
+    kimi:
+      enabled: false
+    opencode:
+      enabled: false
+- target: config/connectors.yaml
+  format: yaml
+  content:
+    _routing:
+      primary_connector: null
+      artifact_delivery_policy: fanout_all
+    qq:
+      enabled: false
+    weixin:
+      enabled: false
+    telegram:
+      enabled: false
+    discord:
+      enabled: false
+    slack:
+      enabled: false
+    feishu:
+      enabled: false
+    whatsapp:
+      enabled: false
+    lingzhu:
+      enabled: false
+- target: config/plugins.yaml
+  format: yaml
+  content:
+    load_paths:
+    - /nrb/output/home/plugins
+    enabled: []
+    disabled: []
+    allow_unsigned: false
+- target: config/mcp_servers.yaml
+  format: yaml
+  content:
+    servers: {}
+- target: codex/config.toml
+  format: text
+  content: '# Frozen WP6 Codex condition for subscription-OAuth specialized-system runs.
+
+    model = "gpt-5.5"
+
+    model_provider = "openai"
+
+    model_reasoning_effort = "high"
+
+    approval_policy = "never"
+
+    sandbox_mode = "danger-full-access"
+
+    '
+lifecycle:
+  protocol_id: specialized-lifecycle-plan/v1
+  kind: daemon-quest-api
+  steps:
+  - step_id: prepare-frozen-config
+    action: exec
+    argv:
+    - /bin/cp
+    - --no-preserve=mode
+    - -R
+    - /nrb/control/config
+    - /nrb/output/home/config
+    background: false
+  - step_id: prepare-codex-config
+    action: exec
+    depends_on:
+    - prepare-frozen-config
+    argv:
+    - /bin/cp
+    - --no-preserve=mode
+    - /nrb/control/codex/config.toml
+    - /nrb/secrets/codex/config.toml
+    background: false
+  - step_id: daemon
+    action: exec
+    depends_on:
+    - prepare-codex-config
+    argv:
+    - /nrb/system/python/bin/ds
+    - --home
+    - /nrb/output/home
+    - daemon
+    - --host
+    - 127.0.0.1
+    - --port
+    - '20999'
+    - --auth
+    - 'true'
+    - --auth-token=secret://daemon-auth
+    cwd: /nrb/system/source
+    background: true
+  - step_id: daemon-ready
+    action: http_wait
+    depends_on:
+    - daemon
+    url: http://127.0.0.1:20999/api/health
+    headers:
+      Authorization: Bearer secret://daemon-auth
+    timeout_seconds: 60
+  - step_id: create-and-start-quest
+    action: http_json
+    depends_on:
+    - daemon-ready
+    method: POST
+    url: http://127.0.0.1:20999/api/quests
+    headers:
+      Authorization: Bearer secret://daemon-auth
+    body_file: /nrb/input/startup_request.json
+    body_overrides:
+      quest_id: wp6-{{attempt_id}}
+      source: nrb-wp6
+      auto_start: true
+      auto_bind_latest_connectors: false
+      force_connector_rebind: false
+    render_runtime_paths: true
+  - step_id: await-terminal-state
+    action: http_poll
+    depends_on:
+    - create-and-start-quest
+    url: http://127.0.0.1:20999/api/quests/wp6-{{attempt_id}}
+    headers:
+      Authorization: Bearer secret://daemon-auth
+    status_path: status
+    terminal_values:
+    - completed
+    - failed
+    - blocked
+    - paused
+    interval_seconds: 10
+    standing_completion_approval:
+      protocol_id: wp6-standing-completion-approval/v1
+      approval_reference: sha256:1414bd523ca6cdb1252a89ed93b14d3b4b41a88806548ce714611ed412d3c73c
+      url: http://127.0.0.1:20999/api/quests/wp6-{{attempt_id}}/chat
+      headers:
+        Authorization: Bearer secret://daemon-auth
+      source: nrb-wp6-standing-completion-approval
+  completion:
+    kind: terminal_state_or_outer_cap
+    step_id: await-terminal-state

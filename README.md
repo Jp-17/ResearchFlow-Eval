@@ -4,6 +4,8 @@
 
 [Paper · arXiv:2610.18088](https://arxiv.org/abs/2610.18088) · [Citation](#citation)
 
+**WP6 variant** · `codex/wp6-systems` · [Integration guide](integrations/wp6/README.md)
+
 Official repository for ResearchFlow-Eval, a benchmark of autonomous research across multiple scientific claims through continuous execution and iterative refinement, from literature review to paper writing.
 
 ![ResearchFlow-Eval framework](assets/framework.png)
@@ -17,6 +19,8 @@ Official repository for ResearchFlow-Eval, a benchmark of autonomous research ac
 | [scripts/](scripts/) | Data preparation, task configuration, and evaluation commands |
 | [tasks/](tasks/README.md) | SPINT and FITS tasks with frozen evaluation contracts |
 | [examples/](examples/README.md) | Historical M1 and M3 submissions |
+| [integrations/wp6/](integrations/wp6/README.md) | Setup and execution for this branch |
+| [third_party/](third_party/) | Pinned upstream sources and original licenses |
 
 ## Integration branches
 

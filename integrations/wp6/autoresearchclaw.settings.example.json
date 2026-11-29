@@ -1,0 +1,35 @@
+{
+  "system": "autoresearchclaw",
+  "task": "fits",
+  "attempt_id": "autoresearchclaw-fits-001",
+  "run_uid": 62001,
+  "projection": "/absolute/path/to/native-projection",
+  "resources": "/absolute/path/to/native-resources.json",
+  "execution_parent": "/absolute/path/to/execution-parent",
+  "capture": "/absolute/path/to/new-capture",
+  "system_paths": {
+    "python": "/absolute/path/to/system-python-env",
+    "node": "/absolute/path/to/node-tools",
+    "science": "/absolute/path/to/science-packages"
+  },
+  "capture_symlink_roots": {},
+  "secret_files_from_env": {
+    "secret://codex-auth": "RFE_CODEX_AUTH_FILE"
+  },
+  "secret_values_from_env": {},
+  "secrets": {
+    "credential_refs": [
+      "secret://codex-auth"
+    ],
+    "environment": {},
+    "files": [
+      {
+        "reference": "secret://codex-auth",
+        "target": "codex/auth.json"
+      }
+    ],
+    "path_environment": {
+      "CODEX_HOME": "codex"
+    }
+  }
+}

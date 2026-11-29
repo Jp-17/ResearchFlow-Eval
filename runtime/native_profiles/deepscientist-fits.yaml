@@ -1,0 +1,28 @@
+schema_version: 1
+protocol_id: native-projection-profile/v1
+profile_id: deepscientist-c-t1-v2
+profile_version: 2
+system_id: deepscientist
+mode: M1
+documents:
+- target: native/startup_request.json
+  template: runtime/native_templates/deepscientist_startup_request.json_c_t1.tmpl
+  values:
+  - agent_task_id_json
+  - research_overview_json
+  - runtime_constraints_json
+  - task_delivery_message_json
+  - task_navigation_json
+  - time_budget_hours_json
+- target: native/evidence_requirements.json
+  template: runtime/native_templates/evidence_requirements.json_c_t1.tmpl
+  values:
+  - condition_id_json
+  - agent_task_id_json
+  - cutoff_json
+  - evaluation_mode_json
+  - stage_order_json
+  - obligations_json
+  - budget_json
+  - network_rules_json
+  - resource_locators_json

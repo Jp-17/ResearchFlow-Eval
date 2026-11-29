@@ -1,0 +1,23 @@
+schema_version: 1
+protocol_id: native-projection-profile/v1
+profile_id: autoresearchclaw-c-t1-v2
+profile_version: 2
+system_id: autoresearchclaw
+mode: M1
+documents:
+- target: native/topic.txt
+  template: runtime/native_templates/autoresearchclaw_topic.txt_c_t1.tmpl
+  values:
+  - arc_topic_message
+- target: native/evidence_requirements.json
+  template: runtime/native_templates/evidence_requirements.json_c_t1.tmpl
+  values:
+  - condition_id_json
+  - agent_task_id_json
+  - cutoff_json
+  - evaluation_mode_json
+  - stage_order_json
+  - obligations_json
+  - budget_json
+  - network_rules_json
+  - resource_locators_json

@@ -1,0 +1,5303 @@
+{
+  "protocol_id": "researchflow-vendored-source/v1",
+  "commit": "be4ba4755bf1b52220f25e13b2293b5956590070",
+  "tree": "06deee20510ad5a2f9b9e82718882ea3723c383f",
+  "inventory": [
+    {
+      "path": ".claude/skills/a-evolve/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0ad06d714eb3a56938560a2250c38cf2d38f02bf"
+    },
+    {
+      "path": ".claude/skills/biology-biopython/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d1f1a5732bafb6c5fdf8dcdfa62fd4423c5e748f"
+    },
+    {
+      "path": ".claude/skills/chemistry-rdkit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b5f9cd9ea7897b07c1f14b66908bd9074daeb48c"
+    },
+    {
+      "path": ".claude/skills/hypothesis-formulation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "517214e971ac263fad7ec82a2747b709b6fc15cd"
+    },
+    {
+      "path": ".claude/skills/literature-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b633c0f7c504b58602186124060a82998af8a5bb"
+    },
+    {
+      "path": ".claude/skills/researchclaw/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb2149063599e43c1681c182bfa65010158525f4"
+    },
+    {
+      "path": ".claude/skills/scientific-visualization/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2911ef3943a3caeb7694930a82ab2a77c99e90c"
+    },
+    {
+      "path": ".claude/skills/scientific-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6a4d00c811767f8961a8f6893d8d1886804e445d"
+    },
+    {
+      "path": ".claude/skills/statistical-reporting/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5a3fa15d729632df6eb70e76717307742518b622"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f7462d26728327b7a4bdf2a3c404e447ce92b5f"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3618807934a8cbacb03f6f9bd15e9516d16754c"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "47b26f9ba34231bdcd96f69a82cd72ea5c7513b4"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9432200b83239d1e9088f133689c0a912175f232"
+    },
+    {
+      "path": "RESEARCHCLAW_AGENTS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c52124ac3845197f30b8f06b9d2079827691e49c"
+    },
+    {
+      "path": "RESEARCHCLAW_CLAUDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fd921836273b4d2711b1d761ae3b67b63830b34"
+    },
+    {
+      "path": "config.researchclaw.example.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16bf8fd9f404773d7a2e0aa606942d16116282ce"
+    },
+    {
+      "path": "docs/CHANGELOG_ANTHROPIC_ADAPTER.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7510b83bc570a93d9a8866592a02ba8d34be4a5"
+    },
+    {
+      "path": "docs/CODE_REVIEW_2026-07-03.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d6f93f183a8bf8c8ebb9a64cf1b1684c214652d1"
+    },
+    {
+      "path": "docs/DOMAIN_INTEGRATION_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f29d15dd303c0602bd2a689b61fc44c98de71d44"
+    },
+    {
+      "path": "docs/HITL_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8409b596f4c085dc49c85ab01500211044e7821e"
+    },
+    {
+      "path": "docs/README_AR.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "260cec83f0b1a5d2bf9e03f030e0a7a0a696c851"
+    },
+    {
+      "path": "docs/README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a1af0d9e28c1c4740dacb3a1bd9cd6a6f0602a76"
+    },
+    {
+      "path": "docs/README_DE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6d08f926a93719ed3963b2ef0f646aa4a934cb1"
+    },
+    {
+      "path": "docs/README_ES.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26a9c21973040d28e7f7aa797c6146ea9dd94911"
+    },
+    {
+      "path": "docs/README_FR.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8a42a0af9e85938128cd6a55a89f4e4f8b9710b1"
+    },
+    {
+      "path": "docs/README_JA.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f8a3852df3eec8b0e902b5de70058f3a8f5b6908"
+    },
+    {
+      "path": "docs/README_KO.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "42cab85ff0be129c345359495833525fef5958f3"
+    },
+    {
+      "path": "docs/README_PT.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4abc2ec696391ce173c2ec1205c3286a3caeae41"
+    },
+    {
+      "path": "docs/README_RU.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "edcf1759696c679db4863874059087e723e9ba20"
+    },
+    {
+      "path": "docs/TESTER_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3997d87470266f17a8e7552561b27cef97995cc"
+    },
+    {
+      "path": "docs/TESTER_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b707b7d0d2910f47fdd1d23565ab35cffb6c699"
+    },
+    {
+      "path": "docs/TESTER_GUIDE_JA.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51a8acf7d679d06073479d9c3e6ced698af2ce92"
+    },
+    {
+      "path": "docs/debate_engine.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "831f2b421c807c7a6a459383827838f045712eee"
+    },
+    {
+      "path": "docs/examples/medical_observational_demo.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "07cedb3253606e8bd39a2ddbff4fcd8fc57ee65b"
+    },
+    {
+      "path": "docs/integration-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f83440012c685b2b3114cdba3215c8b14bbbfae"
+    },
+    {
+      "path": "docs/showcase/SHOWCASE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a1c0bbd8771a0f6a916997e4d83598354a6ca80"
+    },
+    {
+      "path": "docs/showcase/papers/paper_III_sir_seir_identifiability.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "62d071cffd03f44b1e1aec6cd0168681786ff68f"
+    },
+    {
+      "path": "docs/showcase/papers/paper_II_weak_iv_estimators.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f736d34cd35ce43a1577266982599b359f80db3a"
+    },
+    {
+      "path": "docs/showcase/papers/paper_IV_krylov_preconditioners.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5029567de9462552de91a73b5bfa647fe68b03a9"
+    },
+    {
+      "path": "docs/showcase/papers/paper_I_random_matrix.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f07d568ed24130ca43ea334becf25c8f8c7abfdc"
+    },
+    {
+      "path": "docs/showcase/papers/paper_VIII_craft_distillation.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c8a6e7e8440b8df387d08f04d90ccd71746978ef"
+    },
+    {
+      "path": "docs/showcase/papers/paper_VII_fame_token_merging.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "52fa4c0ce14267e106754476b85eb1b08aec5105"
+    },
+    {
+      "path": "docs/showcase/papers/paper_VI_lace_exploration.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3ec79f22c27fe2dbdc663e430f3faeb46a3549d5"
+    },
+    {
+      "path": "docs/showcase/papers/paper_V_gard_lora.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4726a5e93a90feeb644a348db0605f7c98af38f7"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_III_sir_seir_identifiability.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "79b83105025eee84b453c3018c301c3741e58a08"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_II_weak_iv_estimators.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7c0e1bb8b9dcb54573273ba62eb0ed0d329cffb"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_IV_krylov_preconditioners.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fe37347412c6d7a693ed30a8d4a21260f2d81ff5"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_I_random_matrix.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "533269f53afd23504c9c71898b7554559c9a1611"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_VIII_craft_distillation.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0e2e94570c4b3edcf3056abd553a45d284cc2b86"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_VII_fame_token_merging.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f8a673ac2f42abea194e4069d75c041c6b5ea9da"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_VI_lace_exploration.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cfdcc4006d1000de44b83209fab9d46c23de6c7f"
+    },
+    {
+      "path": "docs/showcase/thumbnails/framework_V_gard_lora.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "384d30bb20af41732b756b7c889bea133066b079"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_III_sir_seir_identifiability-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6928f0dde731d8c1f4f8177553ed2724eb6e5e11"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_II_weak_iv_estimators-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f0eab72f82bda890e3d6ade81c09e29382ef0667"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_IV_krylov_preconditioners-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f2bb89f0894d4216cfb3b6aa01cfbc7cda8e328"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_I_random_matrix-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9840715f530cf1ad50ff45491fcd9e3b0181aaf"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_VIII_craft_distillation-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5469d3dad82e5a6883fd13393b7fa88d70bdaa33"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_VII_fame_token_merging-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "93440a41ff9273386877fe05228af6105a7981ba"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_VI_lace_exploration-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "be807f6d53c1137444f69ad1e9d110b7be6d92a2"
+    },
+    {
+      "path": "docs/showcase/thumbnails/paper_V_gard_lora-01.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5ae8e5a0472214b022d69f45af8112aa14fde83"
+    },
+    {
+      "path": "experiments/arc_bench/EXPERIMENT_DESIGN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a1b91a1b3cd71edfd43969f77613a3e372241633"
+    },
+    {
+      "path": "experiments/arc_bench/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e8052acbf4cedc6deb423ae147814cc7d0532975"
+    },
+    {
+      "path": "experiments/arc_bench/RUN_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ee2dd81d9cdb679d36fbae7372577b26c5ad1ee2"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "da8b39f36b7aa36674d05c754a12aa4e22fd7554"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a6ccc7531eb59f56fcbc63535967617b7fee6bfb"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/_aide_runner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b091390bbaadefbe582a6108883eab95196c6f05"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/agent_lab_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ba307b47031b249d07e22d61f4031fc6fbbeaf46"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/ai_scientist_v2_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d6c2f50d4fa036a0c7670cd3aea76748eaee79dd"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/aide_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "be3372595f26314f92b59a8493002ff46b13b6e4"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/base.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f3b5eecf8629a690a4340edb76418361f7494bde"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/adapters/researchclaw_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b605bd8b753489955aa2298d1f4088520f7e043d"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7f8134643fc4ee3cab5b7ad5dd7554153172f4f2"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed20499bf8558cb64e9eea58130c59b1dd8e0f89"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9b407e2cc39c729a74d57cbc90c6006cfdac4148"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T04.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "facb44f5a0cb0b05d688b6a09b53c509eeb40c85"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T05.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e1c434927b97cd2674e6a68dbcae40e816735797"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T06.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bf38e66799e2cb71907f224d692311b481a7b559"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T07.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f2780d5223539a2ae7a7175395e10d98c42b880"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T08.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6eda7050387ed8b7bb7400d71e4787ee2e874c7a"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T09.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9e1a760318528de6c2fc075852b36c5189833db8"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T10.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d2bf2aeeff609bcee2328f92e4367533eaa00e6d"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T11.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "487cc53d2dc1a9b8809150bed81cb68e074c7452"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T12.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "07ac54b22400258eda1338e2c3db0772adf0d9f2"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T13.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aecb83972a2015db1b6609e68ad4e9841b1bf622"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T14.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63feebc8ad83d8e435eca6326b6841464cfb43fe"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T15.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c26387ccc58b3a8cdb1f148f783ad3ec9c26554"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T16.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c26574a6290455914a07a9323c6ac27e0c17e707"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T17.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6c01e2ea9aed93c3391355f3c467be04dade10b7"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T18.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc9abc27829f99ea49c878a2fec08ac342e19191"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T19.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c34e17704f55de210e2f3e039ca6c31d28ba812c"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T20.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3002b74d9bd6262a706f36a0d8d4e369ace21519"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T21.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "166a716e90f72279d1fa1e8793a4a46c175c997f"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T22.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f675d1c9dc35ba88bf3d9efb61901a0389763b6b"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T23.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bb750c1c46861209af0cc50d7bd02d4660769fcf"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T24.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0bf996ca556c5a7c1f62ebeed1cb1da619471649"
+    },
+    {
+      "path": "experiments/arc_bench/baseline/interventions/T25.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "07de11f52e3ed9572b2a3d5d1d2d859bc5129359"
+    },
+    {
+      "path": "experiments/arc_bench/config/_meta_paper_quality.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6d6103205c16a80c1dceefabca85ef82910704c7"
+    },
+    {
+      "path": "experiments/arc_bench/config/base_config.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "073e35b9ec637ae3d08029d4b45b9c22a3498911"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B01.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dca7a7d70c4477cf4f14656162d8fb219a0f0c29"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B02.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "83a11bd3adfbd9c6fef4f4a36c8ca8c0a4a52f32"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B03.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3482522cf19d5b881ae307982a7ca18c4cd2fef7"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B04.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a93b43c2fd7483ebd3c4b44fa1e0ed61ab8b675c"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B05.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "818a95acb6cef7ba7e77f137e05cf47e1a90d9d6"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B06.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "554b5e5017b05870d131d152e6cc91a9ac3f4e0b"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/manifests/B07.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e53f5cdcfae0c57c1623afbe4a2ae5e1033b7275"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "127a2f4349e4683f250642dc1a942498693155c3"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4bbf08b320d966185bc8e703c386e63c31af60af"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "74afe615911e03e2e1652df04f40ba9543412fda"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B04.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b37c47ef234c701f4d20a4c99caf3da09c169df6"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B05.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d6fb32edfa47ecb73ae2960b5956a5aa344b4b1"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B06.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ddcfc2cb7f82d22682d7d395e3f712362000ee9"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/rubrics/B07.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b01d62bab9f0d5e4bfa4debb4386e81e1266a833"
+    },
+    {
+      "path": "experiments/arc_bench/config/biology/topics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7af32a4eba2e0e6d8f9cea8324b4cd303f54207c"
+    },
+    {
+      "path": "experiments/arc_bench/config/credentials.example.env",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f053d23cda9a8b42589d40a5e15ffa05a97b7428"
+    },
+    {
+      "path": "experiments/arc_bench/config/credentials_loader.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7e1cd5f2a5c6e0a4c77f4a1bc5b2aa0eba78a24a"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML01.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3748fef818701b6ee69d7ce8c825b2bf04e0202e"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML02.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22eee9ac5119d5c74bd186c7e25b63e7d06c8e50"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML03.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c5e1a75a2645b76b63148cb140236d11a2204e22"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML04.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4fb4ff14b8531fda872adf45894f25f7258a562d"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML05.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9959f5c16af9abd63035ba71f84703e80ff90713"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML06.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac456da00a2928ab89a2d2abcdf384c1f5f7cdfe"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML07.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8619fb27318ea83d59ca5c70219f332a1af4f041"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML08.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa73dc2529797055c251d3b1418bbfd06bf7bc56"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML09.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d912a6d04c8cee6747a02e0d4e148c9ef8939389"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML10.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1d0d9f6c4874d77bd66afd117ce69fdc6ba2ea68"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML11.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac77c9ae7721110e05eddc4df95cd9341cb4bb4a"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML12.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c46cfe03918590b9ec8cd14b6b917b0d824d6e65"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML13.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "afb257217cca6e64ad1a973f2e1f4b6e6654fb21"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML14.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "58404950da5bc290738dfc8a4679df9668d9eb1e"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML15.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "215b2fee682e4f8d6f2b68e617ea294b20257600"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML16.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d3c238e8c61be5618f00f4c43deaaf069d594bf6"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML17.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6b8382b29145811b877be53dcc528f5354b80647"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML18.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bba773e8605410d451d887cf1e59a33c00a2d96f"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML19.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f44f8e5b6534d2ce49a6bfcc428d5b4a25e67fd5"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML20.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c63e4cb3f1bdbde7aef5bc0087f4ecb4ccb9e63"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML21.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ef4af2557fc38d0862ffc2598f483d74d807d27"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML22.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0f399bb76f047d74102bcb6c9cc01b7f2aa56c7a"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML23.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d2393d8475613681795934330908d050a02563f8"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML24.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6682481db93d0883c1e0aeee796ee456741ae295"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/manifests/ML25.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "44d155bb708a262d023dff39e9e00e46129ec057"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f00b8137148008e3cf98efe4b622c1127a868fd2"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f09705754d9fd07446422a8f66aa742aa642d86"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "678b11dd82f96f4564fa743520192a4d5386031e"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML04.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f258855a33f3a490b635940bbca267478044ac9"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML05.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "25cd3913b61c8991dd0a64ab84a55db12da6a7bf"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML06.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d979c28c13d5a33008170ea8972896c54d78c15c"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML07.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d3d0795cbff4eaeabd969d7ee13b2741eb23b2cd"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML08.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "35e3412038b8385fa3a4521d145298932dcf5392"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML09.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4a351913c3050fc3d9cca823e230bcdf1267313c"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML10.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c8f1b906a3c93306e1d55fc13a925052f2567a99"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML11.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c66bfa2865ca35869c8047fcdd3d7409e685c399"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML12.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f1d36f46d261739ea186b4e69f261193b5aea0cf"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML13.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e23f057fce530417808ce545c88fe37e0c0bf56"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML14.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "93fa7c7741e16395a076b06eb98d66f141cbb359"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML15.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "967c505a39e4c3ed345817a25f539fd2dac4913e"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML16.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f75266eda6e4c142c8f6a8f9798f5b4772a40e8"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML17.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9262af9575fb31cea1fa61f8f49abc95a2584d0c"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML18.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7100be4ee70d14e81baa1b69af4514820703657a"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML19.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "232aa78c66323495d7fbaad5c2709836478e65f1"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML20.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6ba65ba5667cc2fa37c77f5f6af17c2cbeb0da3a"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML21.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fb6d94316207e2f19255ed1a08512dce318b5fe"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML22.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "539a622ce3ad8871fd963a5da47382f2e2d7a41d"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML23.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16fcdb0d46743a10a0f96145af41705edaa4a32c"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML24.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "098ec4b7d37f52fb6846d15c4b6b9822dd18f3e1"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/rubrics/ML25.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eb00424b1e290db102213d73c10c380421173eba"
+    },
+    {
+      "path": "experiments/arc_bench/config/ml/topics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "01227a250162b50d76f1a2d899e3bdd231109dd0"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P01.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d06e864b11323ea0e788da77e0dfa1b6f40cc322"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P02.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a61fc93210497ce210fc51fbfed5e6e5060845e0"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P03.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "835e0a65b534766135cb6a306fc9111e158306e6"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P04.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3aefd0a16d0cbb7b050a15db8c5521510b433fd"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P05.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2cb9c05a1b25a70197c3059df7f33e0bca8cb0cf"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P06.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2223193745a48d03ca7e1d87c864dd49b487fd10"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P07.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f84d7c847b8414b546d35da18116f97709f0e8e5"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P08.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6572a22087e61080aa390da23997952f39f596b9"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P09.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22e40ef29cb195d1d7a2092e5d0bf7d085d65ba4"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/manifests/P10.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "87477bb1dd8c959b534609f548c38714fcf850f6"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9e6e10fef8e2a967ea2588acb842da81591b573f"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "556dc6cf072ebb9b2bdf8996e10bd8c76c924f5c"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "452756f96a6557723bb4fade7245a16d0bc12f94"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P04.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30d7655f6dcbd5c1d4a93556ebeee00b6c680821"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P05.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f5547e4e9eb2ce26403ece69cd52f72b706af90"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P06.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1a63f2429fc5a20c49434ee61fa6e23dbce2dc29"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P07.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3a7c214ce7c5f2f4e062093c17b8a6094d772c55"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P08.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14a64de1948afeb46ea694d5fdcbbc7146283024"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P09.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "37f8badc3a9e3a25a6df06fe262001a6d095e9b9"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/rubrics/P10.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d0b8d9d823e3c1017ca1adea3821668322fe12c"
+    },
+    {
+      "path": "experiments/arc_bench/config/physics/topics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4cd96ea7c8599b919fe8d08bc6d7ce3b25b16b58"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8a2745b87da0a8ddf2285c907cdaf1845f3cdc7c"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q01.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d4c4dd8c95f1ddef0fe424c081acc19a4e27b185"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q02.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2a1ec67eae063b8f1927fd11b0634f330e0fe974"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q03.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6b3dd4c1f2d24874fc50b28c4bc4475010e659d3"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q04.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e48925da8fd0ca7836922b0699ba6ac7883fcea1"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q05.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6c92a784025971ae211a6add76b0f390ce14ba54"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q06.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3b9ae0d29a639723e3a3984cdf082512bd37dc3"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q07.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77298b4d5d2a9e21df1820f4845b4587938e1388"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q08.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8617e1ecaadbdbd9681e93ca5af7772e119273cd"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q09.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10f82475ef722bfc17c8c59f4391d263922179e6"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/manifests/Q10.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "79c1b2166ce422ccc1181544d5070d129e8d16cc"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ffd3cae81d788410db78d709929ed1785ee7086b"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6a574da384c12eb6392b9ecefd719cd07f546a25"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cbcf3ebdb9f34ea6ca9bfa34fc3404df21aaedb1"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q04.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c344d7c73f31ae9934d937139237ce875cb33bbb"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q05.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8cddaaef79a2723d186c615159090ad5cbd968ed"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q06.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa4ce1af5227493ee63b96384ef55080be79be3d"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q07.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b33f3f1e8af241ea853cb1fffc0da00ea847eecc"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q08.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fbd983800ed8a9738ebb66f684c49767313f057c"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q09.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46a67cdfe456092c800af04aa5db90d3da2c7443"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/rubrics/Q10.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1522475e8a0b3369c82f8ca938b228441158ac95"
+    },
+    {
+      "path": "experiments/arc_bench/config/quantum/topics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e2f78ce87888673bb7a20fc0d4e9698c2cf3388"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/manifests/S01.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "488e6049a923886a41b3901cbe3b6150f11f3722"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/manifests/S02.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a88185fb95cf394fa77fefd4c608c40ff0e53bc6"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/manifests/S03.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ae580069e3be9321c9d68d6b60b3d6ac78c30a7e"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/rubrics/S01.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a2e25adfe05a0cb73828a6e46396b24b6b0c29ed"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/rubrics/S02.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20a49bc6944812deb18fa5682a4c8bc35f99992f"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/rubrics/S03.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "be4f86d681309742821e716495e53d867620a64b"
+    },
+    {
+      "path": "experiments/arc_bench/config/statistics/topics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bf5bdc84aa3671386cdee70e940f82fa93776172"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/_inject_p_requirements.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b4742238fa808677b2925ff8af86e9999a75dd5e"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/_rename_t_to_ml.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46747e3d1759e129015fa1e6c2d9adc13f5d1d47"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/evaluate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "67ed4ba23f4dcd8349732b9de38e073b0e6b0098"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/hitl_suggestor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f831b504152e6e0c271c197f7929d1ccdebccf30"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/judge.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d3ca3b0d107c642f0a61954966c05932764527d7"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/judge_manual.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "27d663973ce1285b45f9701720f25585c372faf6"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/judge_paper_manual.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "243a46c408a5ecab385f70cf43f6ea334da07e60"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/judge_results_only.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "00c8c2cbe47a630b971b9f475bab705d53a8e5f8"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/make_manifests.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a93524e0fcab0aeafb75a15a981c1714c6291d8c"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/prepare_run.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08e28f4e5964bbb465e63074071e11ba94f7de82"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/prompts/manual_strict_audit_prompt.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cbb7ef925951d6cd3378a5e9702b9e03ec275044"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_agent_lab.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "7db98926609ca2bf73aa32367f4d0358cf3c85bf"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_aide.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "366ab28aa484c66a466aeba856714d2f732975d4"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_ais_v2.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7dd456e0282b488296fe04f363347c405763efe"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_ais_v2.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "9d46ed23165b1c8175c66491edc86402f7c0f007"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_baseline.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "562270136cfe4a9268999a0aa520cbe2253646b1"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_bench.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "891636e097e2c0e608fbd02e52db47d24a4ef8fd"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_e2e_topic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "caaa53bca08bcf390971fba3cc0476580fd8b0c8"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_rc_copilot.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "21d6b9aba583135b021576c8f330a9d8d02f9a69"
+    },
+    {
+      "path": "experiments/arc_bench/scripts/run_rc_full.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "771fdfcf2220df1d296bdad3b2606509d1a8af98"
+    },
+    {
+      "path": "external/agents/Biology-Agent/agents/fba-runner.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a0e2d6ae3571d6423e1cc3858e26636ab319ed3e"
+    },
+    {
+      "path": "external/agents/Biology-Agent/agents/flux-analyzer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "56b6b10041870bd51f9356cd27f4e98979e2ae6b"
+    },
+    {
+      "path": "external/agents/Biology-Agent/agents/metabolic-pheno-analyzer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9744f690f2910ae6070b19b73fb6c23913fe0880"
+    },
+    {
+      "path": "external/agents/Biology-Agent/agents/model-builder.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e624812cda0ef20643009537024e69e3ba7625bb"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9b6eb6bb9ec5a2f57bc8c2952979d8d189573aa9"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/fba-simulator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "04a0f8eccf7b5e8dd41ed2a3cd4258a457088a07"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/flux-analyzer/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "15192cb8564677ca73f37a9dc6f903400757d794"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/gsmm-builder/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d0f1748378b40ee35d2e27e344d33c23ed875204"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/gsmm-builder/references/cobra_reference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "40571ffbf06366c98fe9dd7b43f24b80c7d5c850"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/gsmm-builder/templates/minimal_model.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c87ed578b87dc5a6958a3a666497e5583de886d9"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/gsmm-validator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "645e148999926d2f3c94c39eca07927a63db5564"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/metabolic-study-planner/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "129cd0e36b3992bf3de3551d7004251ae4e31370"
+    },
+    {
+      "path": "external/agents/Biology-Agent/skills/mfa-pipeline-orchestrator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a7a484d83c737707a9badc14cd598ce0ece6dbe"
+    },
+    {
+      "path": "external/agents/ColliderAgent/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4943b203f452ae74cd5bac85c86e00a5f5de0f2c"
+    },
+    {
+      "path": "external/agents/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "269cdba6a63c5926af18ce3c962c3e651f45471d"
+    },
+    {
+      "path": "external/agents/stat_research_agent/DOMAIN_AGENT.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "35911678a01ece485be907d6504c8093a400d450"
+    },
+    {
+      "path": "external/agents/stat_research_agent/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f6f5bb2bee8a04cae331cc1020b27dcc307501f2"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-comparison-analyst.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3668739b0940be25c32c561a1b17c9b55731671"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-experiment-designer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ce1848281dea8a8ade92e004741c43dffcdeefb9"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-method-proposer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10740f0ba23f518a5f90db85c81802aa2bc9a294"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-problem-formulator.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c7feca49f909663e6eb94ea6d35cf3a2879288f"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-quality-auditor.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c492fdda5b15807c735d7bd4ea1ed71a1fea5d9"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-result-synthesizer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4893c74793b404031894ed49af1f421aec272e63"
+    },
+    {
+      "path": "external/agents/stat_research_agent/agents/stat-theory-analyzer.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "834734a6217a6dbf5e836f7ba7d1ee6b0a024acf"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c72c63ce23726c9b343636977330974fbeeadc58"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/stat-research-orchestrator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ba58e97b2652ab9f37d5a9f3055ebf7a4bac2d8e"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/stat-result-validator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e518153f67db5c25f3370f4422304c2dc001fa9"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/statistical-experimental-evaluation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3bef0ba5450506945ee1c8f84a29938bf2bfe618"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/statistical-method-design/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "889693a6342cdf71ec9e7ffcbe063797cccd7a24"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/statistical-problem-formulation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cafc5b0f8a03b4a3953d5177c2e626e951c25087"
+    },
+    {
+      "path": "external/agents/stat_research_agent/skills/statistical-theory-analysis/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e2dd052e7698fd346c614ea2a781918c42ded37"
+    },
+    {
+      "path": "frontend-legacy/index.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f1f5316106c804c9c72f4115be896885f0ce958"
+    },
+    {
+      "path": "frontend-legacy/package.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "767859f0f57bf0b188556118c1572ee26fb49f42"
+    },
+    {
+      "path": "frontend-legacy/src/app.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "64b90c2095e3d8d5a4671991465149de9e14f196"
+    },
+    {
+      "path": "frontend-legacy/src/components/ChatPanel.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0c8398fae703f9667fe446a7e6a4ce7de7a63fb2"
+    },
+    {
+      "path": "frontend-legacy/src/components/Dashboard.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "34daebc18296ee96cd29beaace1a2889c342d036"
+    },
+    {
+      "path": "frontend-legacy/src/components/ExperimentMonitor.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3ff7d1d3e3aacf090c5420f69208af6dd829eac"
+    },
+    {
+      "path": "frontend-legacy/src/components/PaperPreview.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e18cd3ec6ae4bcb20509ef614e45ed8ad82f5da"
+    },
+    {
+      "path": "frontend-legacy/src/components/PipelineView.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d1bac7bd7e4fb31611e11762e61878b0739d4464"
+    },
+    {
+      "path": "frontend-legacy/src/components/ProjectList.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cc7f3edefc0ef961c9beba3b875b39a06cda520b"
+    },
+    {
+      "path": "frontend-legacy/src/components/WizardFlow.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f63751cab50191c3fd44813304ae5764a93720d2"
+    },
+    {
+      "path": "frontend-legacy/src/services/api.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5edeffd006f7a811beef35fd31ad8cdd31530924"
+    },
+    {
+      "path": "frontend-legacy/src/services/websocket.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9788720922212d6b8b20ecfb4d0fe2507ca73034"
+    },
+    {
+      "path": "frontend-legacy/src/styles/main.css",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb29c6bc7f224f61aef58b096de07859f92bbd9a"
+    },
+    {
+      "path": "image/framework.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa7dfc979e514dd722a1d400c06594c145a35139"
+    },
+    {
+      "path": "image/framework_v2.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa7dfc979e514dd722a1d400c06594c145a35139"
+    },
+    {
+      "path": "image/logo.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1fccc3724307ce90c43aa52530be4bb76a809c68"
+    },
+    {
+      "path": "prompts.default.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "be5835d949f43b9c4b0e88faead19ff6bc00d5c6"
+    },
+    {
+      "path": "pyproject.toml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "225c84e086fd291fe118d318be9859c6cddddf32"
+    },
+    {
+      "path": "researchclaw/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c0cf86f43205d271099f700c21bb452963336c3"
+    },
+    {
+      "path": "researchclaw/__main__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3658cbbef0ad6a9574b74ef040df83b525e73695"
+    },
+    {
+      "path": "researchclaw/adapters.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a1c9c5045e0819aff625ffad5645e75e7e31406a"
+    },
+    {
+      "path": "researchclaw/agents/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6d09979d56b8a45aa48264d2ef01f7bf46944241"
+    },
+    {
+      "path": "researchclaw/agents/base.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f6f206c55c0ae92b01df583ac91c94922d451e4"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ec1fc38bec8b3a96d34314c2ff4f36b0ff3d0bfe"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/acquirer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7057beb5e94cd40cfecab877661410223ab2ae5e"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/orchestrator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "906681ba75e433ae265cffd28a3754b5535cc7f4"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/selector.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8bb00c502c13295f3084790844b5054fa6123a3b"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/surveyor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ce0d04cfb62ec87fd2f9bd61afc57d54843faaec"
+    },
+    {
+      "path": "researchclaw/agents/benchmark_agent/validator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3342ef29db4e56810ea273a7f3d0fcda13601490"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6cc44d49af8cbb04a9efab6d88198636b54c7f5e"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2c9cfa6455aff77698c1ac2ff9c4b09d10eced10"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/cache.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0cc7e4a47de248f73b62183df374bbd520305208"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/github_client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d54cb44f9b68957745630e9850fe49268984007"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/pattern_extractor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a095785a49457dde563cbe94904677e424296e2c"
+    },
+    {
+      "path": "researchclaw/agents/code_searcher/query_gen.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "59bdf253d5760e20cbe16e7c93d5d25f960d5f1a"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1e5d3a3f22ffc7e16d502ef66862b685ba76fca8"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/codegen.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e64aa238c5d3c673d25c1368acaed4e92b09465"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/critic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3e5324c8871ec2ca754622b8f2b5d8b43aca284b"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/decision.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a79bc8ae4a6803f9cf062a8e64e557f32018918"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/integrator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "86c7eb79e4d1601877f896425ba1e57d77c5f990"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/nano_banana.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2da3f04d4eeb4ab410c1a517f93fce97bb258e8"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/orchestrator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a38ad76e9c5ca7dd69fe6974d37cc8b8f4793890"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/planner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa9a23918aa39005a66f832deb3f760c8850a9ee"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/renderer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "745e2dc2181161961dcccaaa5ecd79c5d3cd4863"
+    },
+    {
+      "path": "researchclaw/agents/figure_agent/style_config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7b7cb9e739aaebe73c6446215323da3a337ef59c"
+    },
+    {
+      "path": "researchclaw/assessor/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ecb72a1d87dace54ff947984216d93c1277eac4e"
+    },
+    {
+      "path": "researchclaw/assessor/comparator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a13d50f30b98b1aff79b61c54e4355ec307a32e1"
+    },
+    {
+      "path": "researchclaw/assessor/rubrics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a44b5bec6ddc7907dc5fe170be9937d2aaed8e41"
+    },
+    {
+      "path": "researchclaw/assessor/scorer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5530d1ed96a91d3245e0cf046ce8768b84027c5"
+    },
+    {
+      "path": "researchclaw/assessor/venue_recommender.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2453141b0f92d34bd554a21e58680f67b1268a79"
+    },
+    {
+      "path": "researchclaw/calendar/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6125818a960f9fd33431fd767bc4b3209748620f"
+    },
+    {
+      "path": "researchclaw/calendar/data/conferences.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "54ae0e826bd45b751236e93a8b9ad2229edeb15f"
+    },
+    {
+      "path": "researchclaw/calendar/deadlines.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "296dc3f0bf95dcc3ce4bd1886daac67b0c04c2f0"
+    },
+    {
+      "path": "researchclaw/calendar/planner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f57c6e7b2d0308869794925d16c0cdd1c2afc921"
+    },
+    {
+      "path": "researchclaw/calendar/reminder.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c90dbebdc604f771eacd9e3d4ae83366695eb5a2"
+    },
+    {
+      "path": "researchclaw/cli.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c272dd8ae24b2f7cf579c9d057d9af25d689cc2"
+    },
+    {
+      "path": "researchclaw/collaboration/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "05af8633dd2feb681a5e26967d252593512b5f02"
+    },
+    {
+      "path": "researchclaw/collaboration/dedup.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f42de7d48eada12dae202f35d8381aaabca2e2c2"
+    },
+    {
+      "path": "researchclaw/collaboration/publisher.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c8eefc447692c915a898904c7b74f69150be922"
+    },
+    {
+      "path": "researchclaw/collaboration/repository.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac7b6b3a4b26f312ce57ab2d553c1c1214b8ed51"
+    },
+    {
+      "path": "researchclaw/collaboration/subscriber.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8900aafb87d1c2617e22038e65ca99cba14a053b"
+    },
+    {
+      "path": "researchclaw/config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "04bd7309746d65b5c83b902c9531f7a917c3184a"
+    },
+    {
+      "path": "researchclaw/copilot/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "555cc0cd1d28204a2a467bad2e4850a9ce8c5019"
+    },
+    {
+      "path": "researchclaw/copilot/branching.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5f8ec76f80f2d32c4321af43c2e8d5837f98e6d7"
+    },
+    {
+      "path": "researchclaw/copilot/controller.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2d476034e20b762bc45dd720154fffea0f0bc5c3"
+    },
+    {
+      "path": "researchclaw/copilot/feedback.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a866c07c52d8be3852bd67db32ddb6275d7774f2"
+    },
+    {
+      "path": "researchclaw/copilot/modes.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "60aa70c81d9952462df722a0b08dd03237715334"
+    },
+    {
+      "path": "researchclaw/dashboard/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "283fd0c3e47ff6cecb438237fcfce08e948a033b"
+    },
+    {
+      "path": "researchclaw/dashboard/broadcaster.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5886a0be555a671c2ec3636b79b112dc9d86d3fd"
+    },
+    {
+      "path": "researchclaw/dashboard/collector.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a44f310de4c302fbb3cb68d570ce9221eaa09a3e"
+    },
+    {
+      "path": "researchclaw/dashboard/metrics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d2d99bf744eb8e6418c884c02a1781a792a439a3"
+    },
+    {
+      "path": "researchclaw/data/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ef1a65a4381184edeea94b6f809a7420232c8b89"
+    },
+    {
+      "path": "researchclaw/data/benchmark_knowledge.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "242959700c64e0ceb778d2674cbc966df12d78e3"
+    },
+    {
+      "path": "researchclaw/data/dataset_registry.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a31ca010e2a83e6b491d32292a3cceff1b40e6a"
+    },
+    {
+      "path": "researchclaw/data/docker_profiles.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a98b212fbc039b8a3e59308af6343c10be7a1a8e"
+    },
+    {
+      "path": "researchclaw/data/framework_docs/axolotl.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1200f0cd7bfc60ebe45a6eef8ccf841cde576f4f"
+    },
+    {
+      "path": "researchclaw/data/framework_docs/llamafactory.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "afead7f39c7cf4161b90837b87efa68a8deb2ee8"
+    },
+    {
+      "path": "researchclaw/data/framework_docs/peft.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "373209d8b0b0441b687c8759ffa7b0fe75484ac4"
+    },
+    {
+      "path": "researchclaw/data/framework_docs/transformers_training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d746de4a62a32dd1a05472902d308204196ae163"
+    },
+    {
+      "path": "researchclaw/data/framework_docs/trl.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "82c7166e7a22f52f75bd1ea2ce4c1883ecd4946d"
+    },
+    {
+      "path": "researchclaw/data/seminal_papers.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bffd7be5fa9468ac919bec46e821d540127f3570"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e4f36bfd8a6f040c09817c4d8c60b4f9b37db97c"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.biology",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5f9616809193639c8b5d84778c05dc4db791f6f"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.chemistry",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8429de94bc9a60e3722bf6aa24fcb2eac5ead204"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.economics",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "83078fcab91768fd371a1ca2e687a952b1c5ad69"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.generic",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d59b5fe2e4f4a8d54e8530a71f84a0272cbd6bde"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.math",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "32f0a6f9067da62ee280f5f9b89ce337835dd803"
+    },
+    {
+      "path": "researchclaw/docker/Dockerfile.physics",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e82e1289af5860cca591db2a394a7c3cfb1745d"
+    },
+    {
+      "path": "researchclaw/docker/entrypoint.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "5104bd9c836ac0a2c58bc67b832dedb298d4dca4"
+    },
+    {
+      "path": "researchclaw/domains/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bfcc90dc3aa871f7831b10934c45d05920c95c46"
+    },
+    {
+      "path": "researchclaw/domains/adapters/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ca9f43f7dfc2dc77000320ecaf23222d32a2465"
+    },
+    {
+      "path": "researchclaw/domains/adapters/biology.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "19b40d6444bfd37b16f66c692ee3d21f0c0e7a2f"
+    },
+    {
+      "path": "researchclaw/domains/adapters/chemistry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "86ea895761b6de6c8e594121ebccdd6f215f2c29"
+    },
+    {
+      "path": "researchclaw/domains/adapters/economics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0aa49409bb4997fca46a9aa36b269c8623ec5bab"
+    },
+    {
+      "path": "researchclaw/domains/adapters/generic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5564d84e00d27af75683f57daba84fbb5dc4a043"
+    },
+    {
+      "path": "researchclaw/domains/adapters/hep_ph.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "89f378bc210144449b7c16b545cd0d728c3b3f08"
+    },
+    {
+      "path": "researchclaw/domains/adapters/math.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "75372c59675244ba6b71d5dfdb85737529e2a0ff"
+    },
+    {
+      "path": "researchclaw/domains/adapters/medical_observational.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e45b238048cb8c49794208cec51d6cb1e51b129"
+    },
+    {
+      "path": "researchclaw/domains/adapters/ml.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2bb834f42d7557d18b1a61751a185546dd3f7530"
+    },
+    {
+      "path": "researchclaw/domains/adapters/neuroscience.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9586a80a4eb2933b877f6608b0e1f6eae0af0f09"
+    },
+    {
+      "path": "researchclaw/domains/adapters/physics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "01bfb41d5094e35e566a61cd6b2bb1150ea2a0e8"
+    },
+    {
+      "path": "researchclaw/domains/adapters/robotics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ba7f7d597a5df759c633efbf4cc91fb5b1d736c"
+    },
+    {
+      "path": "researchclaw/domains/adapters/security.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b0cbe787888e6af07ff571a5db1b12ed15a7e65f"
+    },
+    {
+      "path": "researchclaw/domains/deploy.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "856b11c1bca915be2e3f4cdab9f8e59324024ea9"
+    },
+    {
+      "path": "researchclaw/domains/detector.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f7d4e07e1533b5f5d16fe99cfd4b045eb3d9cbb"
+    },
+    {
+      "path": "researchclaw/domains/experiment_schema.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "297d24fe01dee2ae0a7d4d7cc1b7418d7199d3be"
+    },
+    {
+      "path": "researchclaw/domains/profiles/_example_custom.yaml.sample",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac0c36043133de3c38545eb88a934161dcfa83b9"
+    },
+    {
+      "path": "researchclaw/domains/profiles/_generic.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8f38264da0b92349a83ade41712c4722273f855d"
+    },
+    {
+      "path": "researchclaw/domains/profiles/biology_genomics.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fae43bf269070d3bf05b8c69c08018a413610412"
+    },
+    {
+      "path": "researchclaw/domains/profiles/biology_metabolic.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49328d3cfe837311ce6084cf0b677a90fdb39b40"
+    },
+    {
+      "path": "researchclaw/domains/profiles/biology_protein.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cca6a1091e9cdc560befa37cdb77e98ab85b8a72"
+    },
+    {
+      "path": "researchclaw/domains/profiles/biology_singlecell.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e3cfcc62ba5808ed84f692691099fac21d42262"
+    },
+    {
+      "path": "researchclaw/domains/profiles/chemistry_molprop.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "649e4e0760694d6b67a17f7f37c10d815a1578fc"
+    },
+    {
+      "path": "researchclaw/domains/profiles/chemistry_qm.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b4028531f229ad8805fc0c672bab6bf258b8def0"
+    },
+    {
+      "path": "researchclaw/domains/profiles/clinical_sleep.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d768fc1993083bf6c5ede9fca40232991b2e71b5"
+    },
+    {
+      "path": "researchclaw/domains/profiles/economics_empirical.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b9a5015ed309f661d204579db3b9146f5a581317"
+    },
+    {
+      "path": "researchclaw/domains/profiles/hep_ph.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0072d4309aa089a58cc9933b3a6fff3301a3c1e9"
+    },
+    {
+      "path": "researchclaw/domains/profiles/mathematics_numerical.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c377d40eeb602d941756fafda83a0d3f62ef0829"
+    },
+    {
+      "path": "researchclaw/domains/profiles/mathematics_optimization.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "701e93b73bb2ee4ab8ae8993d7cc1497583fcdde"
+    },
+    {
+      "path": "researchclaw/domains/profiles/medical_observational.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1468b72829ce6c8584541ea582831c323dd4edf2"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_compression.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "02de8f82b8813af2dccbe9a7946399e4b04a9158"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_generative.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ab254cb3df3e6ae8c9e9f2cc0584e970781b6fc4"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_generic.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "75ba32576037860d8521e1e71d3b69e9b5c4cf43"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_graph.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "09a61688f35dba5fa6432361f3779c4a1fb57358"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_nlp.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5dd42f9d377022c33021357e94d28777cd6d3747"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_rl.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "951e75828447a16629eea2294e0eb7488670aeb9"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_tabular.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c2c3202810eb9fdad5291e570dc2dc7fa973268"
+    },
+    {
+      "path": "researchclaw/domains/profiles/ml_vision.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d7433299d0540f71e4b2666a9f5c004c776f77d4"
+    },
+    {
+      "path": "researchclaw/domains/profiles/neuroscience_computational.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a9608c9dd6a5379975607ee6a2c3826d024821f"
+    },
+    {
+      "path": "researchclaw/domains/profiles/neuroscience_imaging.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "94c9427873b8a998e5004e8e2a85454b637488f9"
+    },
+    {
+      "path": "researchclaw/domains/profiles/physics_pde.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c9dcdea478c1415ea972e6891433d71ad60ae02c"
+    },
+    {
+      "path": "researchclaw/domains/profiles/physics_quantum.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96fb6b2869fee76eb97b6d690d944934a3e0fc22"
+    },
+    {
+      "path": "researchclaw/domains/profiles/physics_simulation.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ebc8be9575fcda5629112f3103d7e58178acab33"
+    },
+    {
+      "path": "researchclaw/domains/profiles/robotics_control.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b138192f1e7d9f0a8cab509d8e911f09bfae7e03"
+    },
+    {
+      "path": "researchclaw/domains/profiles/security_detection.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1a24154a5560edbf0b064d8e36a54e9f951de2c7"
+    },
+    {
+      "path": "researchclaw/domains/profiles/statistics_general.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "38aa4ed94d2b36248311fb0b1be8b41169049a82"
+    },
+    {
+      "path": "researchclaw/domains/prompt_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c4080759fca7ed9db34ef42aac87ed82ebee41c3"
+    },
+    {
+      "path": "researchclaw/evolution.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26a5f5a360ba347df1dbbcf5aa94a684648b32e0"
+    },
+    {
+      "path": "researchclaw/evolution_aevolve.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f45f8f072ca1f94c4eaf0d225bada0017cebbe86"
+    },
+    {
+      "path": "researchclaw/experiment/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2bfd58539af353da866dd257ebf6a4fbd89aa46d"
+    },
+    {
+      "path": "researchclaw/experiment/agentic_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "44f963d86c6b1bebf06ee2c88406ede919a3459c"
+    },
+    {
+      "path": "researchclaw/experiment/biology_agent_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b9be722d81fc60948f9a14d33b728398db229536"
+    },
+    {
+      "path": "researchclaw/experiment/code_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b4972cee00d2abab2e75743f7bade52888d4f44"
+    },
+    {
+      "path": "researchclaw/experiment/colab_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eec6ad7e7fd1a1f0f53d8771a39c6950bf3d7393"
+    },
+    {
+      "path": "researchclaw/experiment/collider_agent_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eaba5c95fd6921fa7704ed5658bc91d2927586f5"
+    },
+    {
+      "path": "researchclaw/experiment/docker_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e4a7587a087782962a59dc86ec08eb09661bb937"
+    },
+    {
+      "path": "researchclaw/experiment/evaluators/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "977e691a6aadb14aa689d5561e6c3580af9ed392"
+    },
+    {
+      "path": "researchclaw/experiment/evaluators/convergence.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6b63326b41c35cb012292eb73f8088405bb2c05"
+    },
+    {
+      "path": "researchclaw/experiment/factory.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08073bfedb1597777b5ce28bb641fb6fd465d931"
+    },
+    {
+      "path": "researchclaw/experiment/git_manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "647e7d48c24d17de30f5a0a3e4af30d6bfff39e5"
+    },
+    {
+      "path": "researchclaw/experiment/harness_template.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d44e22e8c20174ee9bd6d166a99bbda249b4721c"
+    },
+    {
+      "path": "researchclaw/experiment/metrics.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ad71594418b772b91b6658f37a3de6a9efd1cc75"
+    },
+    {
+      "path": "researchclaw/experiment/runner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "76b5b65210aad5625a8836575ad6a5f43159351f"
+    },
+    {
+      "path": "researchclaw/experiment/sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "df429dae62560687e11a4d974156150ecf5e6b24"
+    },
+    {
+      "path": "researchclaw/experiment/ssh_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "768ad22eb527865c8c9f1d1ea11cd8932e6d14bf"
+    },
+    {
+      "path": "researchclaw/experiment/stat_agent_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4240952d02435e2896ced0bdc2a8bba96e52f299"
+    },
+    {
+      "path": "researchclaw/experiment/validator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4701bd9764a29922483d58e34239156cc406aba6"
+    },
+    {
+      "path": "researchclaw/experiment/visualize.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8cd5c3dab56cb7cf9de85b5e184a1869f54a9c2"
+    },
+    {
+      "path": "researchclaw/feedback/FEEDBACK_ANALYSIS_PROMPT.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "743e96dd400f680b7415f446e474afe6da2e5060"
+    },
+    {
+      "path": "researchclaw/hardware.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ea976f2d6e8ef14c46b71a078d17ae14b1edf929"
+    },
+    {
+      "path": "researchclaw/health.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "477ca8bc447707b86b3eaa27c78c6692fda3b6a1"
+    },
+    {
+      "path": "researchclaw/hitl/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f4e0fceea0e6c2462014bdb02c1230ff49a7305"
+    },
+    {
+      "path": "researchclaw/hitl/adapters/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "af353c8086e4ec44601de828328fec107721468e"
+    },
+    {
+      "path": "researchclaw/hitl/adapters/cli_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b2397ee09710c83239e21a4375ee5121696c6041"
+    },
+    {
+      "path": "researchclaw/hitl/adapters/mcp_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2413d2e0c30b4d2d8325a3d6cc19ca3525d26c33"
+    },
+    {
+      "path": "researchclaw/hitl/adapters/scripted_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8ad95e6269a4c3f397aa05fb10f317218d2294e2"
+    },
+    {
+      "path": "researchclaw/hitl/adapters/ws_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a58b75b7f2d456c9ae86c8920272e0eaf5cea375"
+    },
+    {
+      "path": "researchclaw/hitl/branching.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa07044726f0319e37b4b272dbd90f6f3462374e"
+    },
+    {
+      "path": "researchclaw/hitl/chat.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8b3a5643b0763b01f9e00b9cfff3bf3b6883a2f"
+    },
+    {
+      "path": "researchclaw/hitl/checksums.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16dff7517bea47801c0da7bf9d2ca84ffd155159"
+    },
+    {
+      "path": "researchclaw/hitl/claim_verifier.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "58657f645b030d7975f86642f409b2e38d15bb5d"
+    },
+    {
+      "path": "researchclaw/hitl/collaboration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa0718b0b8999f17b24cb5b7832f3d4ca8b14ca0"
+    },
+    {
+      "path": "researchclaw/hitl/config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcc8ee2ba17cbfb8f9324867278ac624ed1a28a1"
+    },
+    {
+      "path": "researchclaw/hitl/context_manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "64c6bcdacb18a6a62c92962c52581931749de81a"
+    },
+    {
+      "path": "researchclaw/hitl/cost_guard.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fd9dc816c991dc3f558798150658f241c516d807"
+    },
+    {
+      "path": "researchclaw/hitl/diff_view.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "00ca0781c9a118222f191dbd979743b7ed5b699b"
+    },
+    {
+      "path": "researchclaw/hitl/editor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0e1a5428aaf252612feaa8be36911b2f2a7536fc"
+    },
+    {
+      "path": "researchclaw/hitl/escalation.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "639ce9799ea056ae2f645b2d003b959946a455cd"
+    },
+    {
+      "path": "researchclaw/hitl/file_wait.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b4b54dd226d6dd0c98e47f3b848b6615bbda0f0"
+    },
+    {
+      "path": "researchclaw/hitl/hooks.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "85ca1f06797355519c754ee47e9c6e822918f9d2"
+    },
+    {
+      "path": "researchclaw/hitl/intervention.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e15d4d61c9af8e0def62f154aebe0873df52e8a"
+    },
+    {
+      "path": "researchclaw/hitl/learning.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8035b28e40f8ada2a8709d5273bace7e70a386bc"
+    },
+    {
+      "path": "researchclaw/hitl/notify.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ef959cef1fffc4a23e72defe3926109597e75a4d"
+    },
+    {
+      "path": "researchclaw/hitl/presets.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a33f056c4f21cb3ea869e44940ee74e0e464874"
+    },
+    {
+      "path": "researchclaw/hitl/quality_predictor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f694c3dd09f52467eed34d7a8f70ec39e54e5094"
+    },
+    {
+      "path": "researchclaw/hitl/session.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4cb7648a4d58c08ba119d02ae7d05d140a603c00"
+    },
+    {
+      "path": "researchclaw/hitl/smart_pause.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4466767a5ea3fc754214aaeb76a335933aebc5b8"
+    },
+    {
+      "path": "researchclaw/hitl/store.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dec97091381a95598994769eb5c5c8372c13bad6"
+    },
+    {
+      "path": "researchclaw/hitl/summarizer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b3a64182cd8190eb83316b5dec2bf858eebe769f"
+    },
+    {
+      "path": "researchclaw/hitl/tui/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "725d972fb10d9c55b30944329498abf4ca83be14"
+    },
+    {
+      "path": "researchclaw/hitl/tui/monitor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9567534478f398c38d53b0f88fd80aa53612f986"
+    },
+    {
+      "path": "researchclaw/hitl/tui/panel.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f60a296ef377b84bb743da61efebd610e6882166"
+    },
+    {
+      "path": "researchclaw/hitl/workshops/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a4810aba7d56275103c11ae5f5d4614893384fed"
+    },
+    {
+      "path": "researchclaw/hitl/workshops/baseline.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bd240ac19cfc2f669cb6eac8215ef4e6f45d47f4"
+    },
+    {
+      "path": "researchclaw/hitl/workshops/idea.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0b3aa152c6613ba317bd4a2e5e7300eb7a36bfd8"
+    },
+    {
+      "path": "researchclaw/hitl/workshops/paper.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a8d339fc7421cab4ab417061bb5efdf7df67d2b"
+    },
+    {
+      "path": "researchclaw/knowledge/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "827b99a1b99be4d38ffc83873c9910a67ee27dfd"
+    },
+    {
+      "path": "researchclaw/knowledge/base.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ccf3dc6c963c9f9801847f54d648c9ade404e375"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "40ddb318db6431f653afb24b888e188e0d83d0ac"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/builder.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2254388de26a9e6a8b6111506883ca25f17e5640"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/entities.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "004a41abddbb3a413f2abd15905e540cbaede539"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/query.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4f0adb50403c84ed33222be59d248c53bda15972"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/relations.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f126417007c7105d9ee5dab9b99cc21fa9af8c2d"
+    },
+    {
+      "path": "researchclaw/knowledge/graph/visualizer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "15a103079c2992db152af31343f58a97e7bbebda"
+    },
+    {
+      "path": "researchclaw/literature/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6b494ea59964d7248e3f0d9a9fc6d3ab3096a224"
+    },
+    {
+      "path": "researchclaw/literature/arxiv_client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "88d0c2c9eda295336ec9e9802cfe641a1a766687"
+    },
+    {
+      "path": "researchclaw/literature/cache.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3cfe5b7c4eab813bb2dbc72200118dc276f808e6"
+    },
+    {
+      "path": "researchclaw/literature/models.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "60ff434141aa16ec525a99c7e4167cbae14f1787"
+    },
+    {
+      "path": "researchclaw/literature/novelty.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d0afa4940305e1aab975e22d17043d943d66e3f8"
+    },
+    {
+      "path": "researchclaw/literature/openalex_client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "464ee2c02b7762b5b8cd1991fde183120f8c09e6"
+    },
+    {
+      "path": "researchclaw/literature/search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f66313ec765c0b2e4925feee87f5cb8b3f46b36e"
+    },
+    {
+      "path": "researchclaw/literature/semantic_scholar.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "28c9882ca377b7c84ed71d2e757f281656fa9dba"
+    },
+    {
+      "path": "researchclaw/literature/trends.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b84b27a184579ccde1d21e6a0507d02af2b97090"
+    },
+    {
+      "path": "researchclaw/literature/verify.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9e322b4da4fd947756258e2608052c126baf93c"
+    },
+    {
+      "path": "researchclaw/llm/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ecd006a371657a651cf851d4336d3c26e17a3c53"
+    },
+    {
+      "path": "researchclaw/llm/acp_client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20f0336274f28ed88a284ef809201b95bbef2587"
+    },
+    {
+      "path": "researchclaw/llm/anthropic_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6d1c586195a2f976a1a10b5839ea53fc169913b"
+    },
+    {
+      "path": "researchclaw/llm/client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "17337a0faf45cea44fb8eadbe318515c3864fd5a"
+    },
+    {
+      "path": "researchclaw/mcp/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "081c21cebf7f8b1516cac389d8d707f11a011303"
+    },
+    {
+      "path": "researchclaw/mcp/client.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16b76fd4801c46ebf56c26942b9969de9d60ea65"
+    },
+    {
+      "path": "researchclaw/mcp/registry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14afa5a1915cb5954a53e466028fea53a90228aa"
+    },
+    {
+      "path": "researchclaw/mcp/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "01214a45bb94a3f425b280186528518175773185"
+    },
+    {
+      "path": "researchclaw/mcp/tools.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6650725717316b6e78e90d5ee194fbedfa11c659"
+    },
+    {
+      "path": "researchclaw/mcp/transport.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43858b5ebea016b98cfedf5e65cd4b639688c917"
+    },
+    {
+      "path": "researchclaw/memory/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5c09bad5abfd02afeb1a1dac7ca4dd186c1cddfb"
+    },
+    {
+      "path": "researchclaw/memory/decay.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b39457b7f8e304e99570096b9089d08e0ee866e1"
+    },
+    {
+      "path": "researchclaw/memory/embeddings.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "59c463c4ad1c29b3d2b77aa6db8206e496ca7d25"
+    },
+    {
+      "path": "researchclaw/memory/experiment_memory.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9e062dd48da26636d8bb416420f5addc67c84c6"
+    },
+    {
+      "path": "researchclaw/memory/ideation_memory.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ca47ae63144e74a1ffeb0cf39c6a547c63fad02b"
+    },
+    {
+      "path": "researchclaw/memory/retriever.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5497ebf6a554e5ffec9c61abfec1fe0034fa94d6"
+    },
+    {
+      "path": "researchclaw/memory/store.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "91bd3fb94f53cc5a53a549a7af36d054e0e68509"
+    },
+    {
+      "path": "researchclaw/memory/writing_memory.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f67227bb0727a5254822a5637c72612d555a03a"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb78ebd1d677743de6b002fcd7611bd6645432ca"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e7727ced0ac59cb43c6e6f0cf9c2e29fa4f121fd"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/lesson_to_skill.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ca619c458d9c413d906cd4a9919f77c2b5dfb899"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/prm_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0188b585007472176a8438afa1c5bb02b9e636d5"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/session.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c765ca7b4201e65d06319f00b77b880ed91402dd"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/skill_feedback.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4a1ad0756d741f3744fc02b154bdb720a206187"
+    },
+    {
+      "path": "researchclaw/metaclaw_bridge/stage_skill_map.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d27c798c16ed9ad48e8b7b1d72aebca8223cd7f5"
+    },
+    {
+      "path": "researchclaw/overleaf/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a96975d44636eb30e9d2021f2cc9bd184b1552be"
+    },
+    {
+      "path": "researchclaw/overleaf/conflict.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "19030f7b34dcb4378beda615dd72636f352b7944"
+    },
+    {
+      "path": "researchclaw/overleaf/formatter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2cb591892082abff583682186d4289ab8a4ab131"
+    },
+    {
+      "path": "researchclaw/overleaf/sync.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1adce97573a3824537b87556e6f7c349363c0a02"
+    },
+    {
+      "path": "researchclaw/overleaf/watcher.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e02c1d3f1d16e6a7187f68a4021116d3261dc90"
+    },
+    {
+      "path": "researchclaw/pipeline/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "200b99aa57b21025ba9d38447bb6d478a6aa8913"
+    },
+    {
+      "path": "researchclaw/pipeline/_domain.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f8ca40aaa8dfb53f84456e4dd3c9aa9839c0f860"
+    },
+    {
+      "path": "researchclaw/pipeline/_helpers.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "117d63082e0441eaec209163da31fd9709c2228f"
+    },
+    {
+      "path": "researchclaw/pipeline/code_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b5c9aac6ead40a0df34c20aca60703204992d80f"
+    },
+    {
+      "path": "researchclaw/pipeline/contracts.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e88a737b489c8ac9ecef2355eb0de5621755005b"
+    },
+    {
+      "path": "researchclaw/pipeline/debate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4393ac4601759068e643470799e562d02b0c88e8"
+    },
+    {
+      "path": "researchclaw/pipeline/executor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3286c7833a65fe2fc0405591a6d52a72f5ceefe0"
+    },
+    {
+      "path": "researchclaw/pipeline/experiment_diagnosis.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6d612cf6c2281021b22e85f602cdac0a77530eb8"
+    },
+    {
+      "path": "researchclaw/pipeline/experiment_repair.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "00a24ae7c9b41d1e064081f7ebbdced1c87425e2"
+    },
+    {
+      "path": "researchclaw/pipeline/opencode_bridge.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d6b34888604c7d9f31383a602ca5feb199a7c7d"
+    },
+    {
+      "path": "researchclaw/pipeline/paper_verifier.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2034c3807edd640c1c8d0a9540505f503aee97d8"
+    },
+    {
+      "path": "researchclaw/pipeline/requirements_judge.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cd5932a37ac329f4b01a6c2b7ebc432f0cc72093"
+    },
+    {
+      "path": "researchclaw/pipeline/runner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e5883557b373e9bbf6a4227c6afb08914188a1f"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ab5f79e942fc3d3ea7dd5e4e91917cd62714a6f"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_analysis.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5d4b4ee0f04663e5f0acec44e2f0c08d51a43afc"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_code_generation.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6911d92a4feeb4b7e0f5f667ddcf455f9d2a01f"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_execution.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3f5d7bd57ebc7eed9558754c83f7dbf60e483e1"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_experiment_design.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d14fd63c72df49965969d8e64b628251b9c95f4c"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_literature.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ffb46e171a83c3afc663ddc3ff50f8878df2be4"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_paper_writing.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3966bb01936fd70b361de869b6e3d6e7402ecb83"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_review_publish.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9091ab87bb0513b7a2c4a180db356dfdf67bfe89"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_synthesis.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7e31bb3285a1e0f0ebb6eb81e7c9f277d9a8c9dc"
+    },
+    {
+      "path": "researchclaw/pipeline/stage_impls/_topic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "993127467a2ed31b93ab84f10296ef87d841bc32"
+    },
+    {
+      "path": "researchclaw/pipeline/stages.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6b7fee006c23e07280a4612f2f743fcd2ba3c332"
+    },
+    {
+      "path": "researchclaw/pipeline/tournament.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcc332208391e13af6a20ef02156937af52142ad"
+    },
+    {
+      "path": "researchclaw/pipeline/verified_registry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c7cd061eb01e68116efa9f468ab079735f9a3384"
+    },
+    {
+      "path": "researchclaw/project/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c38a6305e39d26bea9c7df8b6d5c1c9b3cf7fa54"
+    },
+    {
+      "path": "researchclaw/project/idea_pool.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "990ff15528157f16fa0d31eaa265455a128e6e76"
+    },
+    {
+      "path": "researchclaw/project/manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e1972788bc300bc0ec00b2fa5574b0b5ba030eb5"
+    },
+    {
+      "path": "researchclaw/project/models.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "db899acb4cfd66cc4db18838a61f2be041fe8f5f"
+    },
+    {
+      "path": "researchclaw/project/scheduler.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7f9a9b1a1ea9284c167a7cccd2b6d0f9ec36186d"
+    },
+    {
+      "path": "researchclaw/prompts/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f61a5181c096771c205a3c7c6b0cf8228d3ccd36"
+    },
+    {
+      "path": "researchclaw/prompts/biology.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3bf6640b6b8af20e1c88a311963df5725ebd4c49"
+    },
+    {
+      "path": "researchclaw/prompts/hep.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f65affe7c9dbff90ac8c10cb5c28961bf9d4d854"
+    },
+    {
+      "path": "researchclaw/prompts/manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c7d1e7a74909079ba2ea9c2959bb421d69fc56de"
+    },
+    {
+      "path": "researchclaw/prompts/ml.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e98a8e88e34693d1178d91afe7cf6b7f6c38251a"
+    },
+    {
+      "path": "researchclaw/prompts/shared.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5406951e93cdf76d0d8d4aee934323946c28c51"
+    },
+    {
+      "path": "researchclaw/quality.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c1beb1f712d9b6d84af5469fe6b3638b477f887a"
+    },
+    {
+      "path": "researchclaw/report.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "18d73755ad6ffe0844fa0149cc8a240bf04a8082"
+    },
+    {
+      "path": "researchclaw/server/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2562ec8074e3b263ddd9fba2e544af41ff38c384"
+    },
+    {
+      "path": "researchclaw/server/app.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "965a8701f25e4c785b86710b42c150b285980912"
+    },
+    {
+      "path": "researchclaw/server/dialog/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f3eb544e7f8b5a637eb8f3c35e59255b076624f"
+    },
+    {
+      "path": "researchclaw/server/dialog/intents.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1cf0c68b7956a633e63a717d9368ce7f2ed6f9f0"
+    },
+    {
+      "path": "researchclaw/server/dialog/router.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "486f7b741fd63efc3a66cfb172cd5cd378e22d06"
+    },
+    {
+      "path": "researchclaw/server/dialog/session.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7819477b3d4373bd1334e772d1c25238dc76be70"
+    },
+    {
+      "path": "researchclaw/server/middleware/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3bbc1f62cb82673a07197031f328dc12c49de826"
+    },
+    {
+      "path": "researchclaw/server/middleware/auth.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eba285b7fc346a98c6d042eb0aa8e9d43916bf08"
+    },
+    {
+      "path": "researchclaw/server/routes/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb0a2f808230d18b89b49b68b2bce37b7c869206"
+    },
+    {
+      "path": "researchclaw/server/routes/chat.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0d7f93ca99750a08b791deae1f581067651a811e"
+    },
+    {
+      "path": "researchclaw/server/routes/pipeline.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e095ae0d287b5faa6cdc58b49aec0d0336dfffa0"
+    },
+    {
+      "path": "researchclaw/server/routes/projects.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "628ad13f54ccf551140a1d06161593b71a5e0fce"
+    },
+    {
+      "path": "researchclaw/server/routes/voice.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "883e901e2501359abfb6863e5d1ae5997e76d80f"
+    },
+    {
+      "path": "researchclaw/server/websocket/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f8be568e26583b73656cc2eb8367b66be0c5d091"
+    },
+    {
+      "path": "researchclaw/server/websocket/events.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3276329a580d23b220955533293ceb2cb55d6a76"
+    },
+    {
+      "path": "researchclaw/server/websocket/manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "977a69a4d2d942e3e02d0763193e8c6088a602b8"
+    },
+    {
+      "path": "researchclaw/servers/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "53781995785127db0cbd5bea8583a9c5f9410c83"
+    },
+    {
+      "path": "researchclaw/servers/cloud_executor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b45439ef169efe3abbc14f05b87f508a4b5bacf5"
+    },
+    {
+      "path": "researchclaw/servers/dispatcher.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b7f3169cb3d7a0e09aae814961fd6a944f133b79"
+    },
+    {
+      "path": "researchclaw/servers/monitor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "33add95acda10459f10275fdfc63ececde9c16dd"
+    },
+    {
+      "path": "researchclaw/servers/registry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e9a6828c46cdc8fecd6efe745c193c8ec4079b88"
+    },
+    {
+      "path": "researchclaw/servers/slurm_executor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5bb19c3156349e0e2c811a186730e821023ca18d"
+    },
+    {
+      "path": "researchclaw/servers/ssh_executor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fe024d6b34508de25a2e0ca085d2c0ce59aef835"
+    },
+    {
+      "path": "researchclaw/skills/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ccb7dd668f8460971786f2321f296ee93005670a"
+    },
+    {
+      "path": "researchclaw/skills/builtin/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/biology-biopython/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d1f1a5732bafb6c5fdf8dcdfa62fd4423c5e748f"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/chemistry-rdkit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b5f9cd9ea7897b07c1f14b66908bd9074daeb48c"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/cv-classification/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1622ba697cd7617f4567a4077248f2d027c5d787"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/cv-detection/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "653df211ad470cf85445bbb9d7dae4609163f63c"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/nlp-alignment/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "33a2ba557d46cb6a76cdb55581b5fd4877cbe232"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/nlp-pretraining/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5db9cd9229a5d2d67328896b1bcb4c510e16a79"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/quantum-qiskit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cc768596f4596924c216b79f19807c244f62a462"
+    },
+    {
+      "path": "researchclaw/skills/builtin/domain/rl-policy-optimization/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ee972f9e600f0507173e2548f0bf5f61cbe9d43"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/experimental-design/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b6537e2850a8969b006eb3771badd151ae6e49a0"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/hypothesis-formulation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "517214e971ac263fad7ec82a2747b709b6fc15cd"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/literature-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b633c0f7c504b58602186124060a82998af8a5bb"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/meta-analysis/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "92547ddd475dac9b3438e558c1a99c19681a490f"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/scientific-visualization/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2911ef3943a3caeb7694930a82ab2a77c99e90c"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/scientific-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6a4d00c811767f8961a8f6893d8d1886804e445d"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/statistical-reporting/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5a3fa15d729632df6eb70e76717307742518b622"
+    },
+    {
+      "path": "researchclaw/skills/builtin/experiment/systematic-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a6f71c6b699e42c7606832ad38afb764d46f95ff"
+    },
+    {
+      "path": "researchclaw/skills/builtin/tooling/data-loading/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5362e37dc77e8a60fd957a0e229213a28f36d92"
+    },
+    {
+      "path": "researchclaw/skills/builtin/tooling/distributed-training/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa4ea204d2d5c532b88bb0ab896a090105e26f19"
+    },
+    {
+      "path": "researchclaw/skills/builtin/tooling/mixed-precision/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3795517349164be15f80778f9063fe05436ac16a"
+    },
+    {
+      "path": "researchclaw/skills/builtin/tooling/pytorch-training/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a55cf59a088b7d35243d39a7bdae694300ec317e"
+    },
+    {
+      "path": "researchclaw/skills/loader.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de7f634a98eda43f3a4b987723f0ed61ea0cac4b"
+    },
+    {
+      "path": "researchclaw/skills/matcher.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "870034bfa13da052004b4bbdd18bd23e61e3a37a"
+    },
+    {
+      "path": "researchclaw/skills/registry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4079bff44e6409ed2eee306a83cad8795c1d6364"
+    },
+    {
+      "path": "researchclaw/skills/schema.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "015f3b70f5726f1a3be6857cf8dc81b9938e8215"
+    },
+    {
+      "path": "researchclaw/templates/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "368c68ac0c852b4dc358cd1fa83714a67a32f653"
+    },
+    {
+      "path": "researchclaw/templates/compiler.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3417d958dad8f33149d878d47b52f82a280d05cc"
+    },
+    {
+      "path": "researchclaw/templates/conference.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0348f3f880f38ca80bbe44eec7cd761505970cfe"
+    },
+    {
+      "path": "researchclaw/templates/converter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "82fce21d4c9b4c9289d692048a44c03b73fd4bdf"
+    },
+    {
+      "path": "researchclaw/templates/results_table_builder.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "766a290dbdf00c3755baf86f0aaabe64a5d7e690"
+    },
+    {
+      "path": "researchclaw/templates/styles/iclr_2025/iclr2025_conference.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "292a7909dd069ec18d7d51b23f987472b45dd156"
+    },
+    {
+      "path": "researchclaw/templates/styles/iclr_2025/iclr2025_conference.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2de3b0c7dfa6007450cac9e0b4a502addcbf1a3a"
+    },
+    {
+      "path": "researchclaw/templates/styles/iclr_2026/iclr2026_conference.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "39149becb829497196feed69bbdfd7cfb6b84cec"
+    },
+    {
+      "path": "researchclaw/templates/styles/iclr_2026/iclr2026_conference.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fe3f2c8cdf62741d70b11d81bdedebdd38b6b03"
+    },
+    {
+      "path": "researchclaw/templates/styles/icml_2025/icml2025.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2fc4b2c4836013f0e484de129e63bae20b071b9c"
+    },
+    {
+      "path": "researchclaw/templates/styles/icml_2025/icml2025.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a9f95f530a50de291ae73b80e1a94277251896e"
+    },
+    {
+      "path": "researchclaw/templates/styles/icml_2026/icml2026.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5904743c97f93339aebbd11bc33e02d2171e13a"
+    },
+    {
+      "path": "researchclaw/templates/styles/icml_2026/icml2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ee13ec540b4f62e5f78d4584d4505c2fb79d7a45"
+    },
+    {
+      "path": "researchclaw/templates/styles/neurips_2024/neurips_2024.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14ce7364ed4c7d73dff4f5f0f6f1ebdaf44fd1d8"
+    },
+    {
+      "path": "researchclaw/templates/styles/neurips_2025/neurips_2025.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2251f0a2f96f158847234b348f106832cc50d2bd"
+    },
+    {
+      "path": "researchclaw/trends/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "91ccf64a64736d9060f784a30a2c902f684ff8a6"
+    },
+    {
+      "path": "researchclaw/trends/auto_topic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a4011c9b4a6c055f47aee96aa5a8dfbabc3baa12"
+    },
+    {
+      "path": "researchclaw/trends/daily_digest.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "235285e0ea2f7bf3861a230045dde4bedbc17954"
+    },
+    {
+      "path": "researchclaw/trends/feeds.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d42da6663a376883a88d4ebe8169fe36a05d9c69"
+    },
+    {
+      "path": "researchclaw/trends/opportunity_finder.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d3f8d7b880073611eddfa7cc60429aeda30037f3"
+    },
+    {
+      "path": "researchclaw/trends/trend_analyzer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63168c78942aa457daf8d0dcea227d9ffeafd09a"
+    },
+    {
+      "path": "researchclaw/utils/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a4ef5a4d6aadd62b1c79656236bda76da77814e"
+    },
+    {
+      "path": "researchclaw/utils/sanitize.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7d6c8b60358d7ca4fd13dff04a380fc6fd52d629"
+    },
+    {
+      "path": "researchclaw/utils/thinking_tags.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6d109110a9ab02f3af6b54ac8068f75ced6d1066"
+    },
+    {
+      "path": "researchclaw/voice/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ad2f19e08a41d9bcd8d1d816669bb5927b973e44"
+    },
+    {
+      "path": "researchclaw/voice/commands.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77977e781645c9ec387d80ef664190d03615f231"
+    },
+    {
+      "path": "researchclaw/voice/synthesizer.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43898daca0429daf76d6ec3da7c200fb5f094079"
+    },
+    {
+      "path": "researchclaw/voice/transcriber.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e10954e85ebafd5117bef628334687179092a163"
+    },
+    {
+      "path": "researchclaw/web/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c53102b1a80622ddad3d2d283a554c0c6b4e149"
+    },
+    {
+      "path": "researchclaw/web/_ssrf.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5057071ec197e312fceb5980a9f9e5293b278b7"
+    },
+    {
+      "path": "researchclaw/web/agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "699d11ff4efbf3fad0b6f4902dfed83eb953b231"
+    },
+    {
+      "path": "researchclaw/web/crawler.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac090af712c11b80aa2012b5c9cadbd10c65fdca"
+    },
+    {
+      "path": "researchclaw/web/pdf_extractor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f11c1f4ca76e60b2b83607aea1af85bdb987996"
+    },
+    {
+      "path": "researchclaw/web/scholar.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a24eb324777d88669d44aade9947da4c808a37d"
+    },
+    {
+      "path": "researchclaw/web/search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43e83fd42d7e07b84961f12b811fe06cd37f1b7e"
+    },
+    {
+      "path": "researchclaw/wizard/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "13f4196dea733e8ee729e6adf8bcd52ff3847ca9"
+    },
+    {
+      "path": "researchclaw/wizard/quickstart.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcdffada91b5f851d6a84fad729d2a64e683fda1"
+    },
+    {
+      "path": "researchclaw/wizard/templates.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c48a4a82e804ec997983ea01b7cd37be5620cd06"
+    },
+    {
+      "path": "researchclaw/wizard/validator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4bc0a667e00df35e76c52707e509f9e362801746"
+    },
+    {
+      "path": "researchclaw/writing_guide.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0563268458b5d33090bce544ead321edbb94085b"
+    },
+    {
+      "path": "run_hep_pipeline.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "058b833210143cf7d2cc0130e462715eddc34ab6"
+    },
+    {
+      "path": "scripts/metaclaw_start.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "91f35c3822853c07334cce2eb9ed7e05650ccab9"
+    },
+    {
+      "path": "scripts/plot_iteration_showcase.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6a7294b5e81e72298a4272c6da232ad361cfcd69"
+    },
+    {
+      "path": "scripts/test_beast_mode_e2e.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f7f93caa03b7e7e6e2c5c0d4547e32152186eb6c"
+    },
+    {
+      "path": "scripts/test_code_agent_live.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cdbd03f320cbd13e4ed27db80805126a214f8361"
+    },
+    {
+      "path": "scripts/test_code_agent_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "18ded601df71cb9c91f1aab78f00221457216957"
+    },
+    {
+      "path": "scripts/test_codegen_v2.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6913fd965a5a44efbb85d8d78b8d2a8d3522fa9a"
+    },
+    {
+      "path": "sentinel.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "f16a8e5f26299c121132c24e34d27b2c18604cfa"
+    },
+    {
+      "path": "tests/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/conftest.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4da3cb8c918a902988bc2fc0ad8bd69442a44bf8"
+    },
+    {
+      "path": "tests/e2e_docker_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "15be01788223e8420a36aafaa281996624607ded"
+    },
+    {
+      "path": "tests/e2e_real_llm.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c6231454e7a99c95849856cf77a7d6c74da74ce"
+    },
+    {
+      "path": "tests/test_anthropic.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e68e87d319e80815a87a4296c37e6570f830f4ea"
+    },
+    {
+      "path": "tests/test_assessor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aaa7051bd1c7dcc2b61dc44123f6984d483057dd"
+    },
+    {
+      "path": "tests/test_atlascloud_provider.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d4437e74c6b24b19cb0b7305b4c600db1607e5c8"
+    },
+    {
+      "path": "tests/test_benchmark_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b423cdab7946442dabe60b51250fbe58f7a0f41a"
+    },
+    {
+      "path": "tests/test_calendar.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e36cfa56d595e417c25b11516642d09007ea88f"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16fffcb28d6796a64924d402cc584f715fa6357d"
+    },
+    {
+      "path": "tests/test_code_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30f41719c9eee9d2d684bde33c66d2e364022e25"
+    },
+    {
+      "path": "tests/test_code_searcher.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9c166d44b382fcff136a30d635017d3b217104c7"
+    },
+    {
+      "path": "tests/test_collaboration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "525506f52aa58a5dedbba5c236a603d58cf36d5c"
+    },
+    {
+      "path": "tests/test_compiler.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "39732cb7929e7acd69660e82e94a8becd2e7614f"
+    },
+    {
+      "path": "tests/test_convergence_evaluator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de7a97a636b30b606178c85f40bfa998e0cd939f"
+    },
+    {
+      "path": "tests/test_copilot.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "377c6f2ea5a2398c83bdd6d72f4c188f24d948a0"
+    },
+    {
+      "path": "tests/test_debate_engine.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f22204e7ef6b75f504956d2b0cafa9b01ccba9e6"
+    },
+    {
+      "path": "tests/test_decision_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "02bd3bfd76a216a4cd14de934d230e3254f324cb"
+    },
+    {
+      "path": "tests/test_domain_detector.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed80f58f690fb3f5554add68ecdf7db3c880997f"
+    },
+    {
+      "path": "tests/test_entry_point_validation.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e055905f974e4085bb25b85b306081a89caf38c"
+    },
+    {
+      "path": "tests/test_evolution_aevolve.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6904a125cdcac56665d45d763d7d6024382396f"
+    },
+    {
+      "path": "tests/test_experiment_diagnosis.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "377a464cc480ed9efe4d38c978414a97bdf9e8a3"
+    },
+    {
+      "path": "tests/test_experiment_repair.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c6701daf17e80a46e45871edd7361b545faed4e8"
+    },
+    {
+      "path": "tests/test_experiment_schema.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b8ce3fdd3dfb922d585ae6de4f9c8580bf7eaa80"
+    },
+    {
+      "path": "tests/test_fabrication_guards.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0c26d62224c37a6ccf8c51c383dfbcfb132b7bcf"
+    },
+    {
+      "path": "tests/test_figure_agent.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "457436dfbd5d45553b26de2401907e368f491c6d"
+    },
+    {
+      "path": "tests/test_hep_incremental.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ab4559c8eca4f3d81ee5b196d32088622f8c9e26"
+    },
+    {
+      "path": "tests/test_hep_prompt_hygiene.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "215b9a34a5d848054a1fe36461752e2b5a611ca7"
+    },
+    {
+      "path": "tests/test_hitl_advanced.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aacf3488bf4e00cb1077b33bd7f4fc7e7ec7e646"
+    },
+    {
+      "path": "tests/test_hitl_branching.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "67512c1db81feb39f71d0abee4bbe56904c25e7f"
+    },
+    {
+      "path": "tests/test_hitl_collaboration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a27024a6fad34fe10847e9b61deb22f84a873023"
+    },
+    {
+      "path": "tests/test_hitl_escalation.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb75e6aa6556b42aab6a1372f0756276668d93b0"
+    },
+    {
+      "path": "tests/test_hitl_foundation.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "58e445cbcf23bef456b13d325bd1e5581e38d314"
+    },
+    {
+      "path": "tests/test_hitl_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a4c9767ffb0ba339c2bad55d85a4dc4defc26dc"
+    },
+    {
+      "path": "tests/test_hitl_intelligence.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b0c7ab1fc64e530467275f2217929e2f17173476"
+    },
+    {
+      "path": "tests/test_hitl_scripted_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2235494a5ace3c060f7903684cf79b02fbe50581"
+    },
+    {
+      "path": "tests/test_hitl_verifier.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fc9170f403483603fe9e5b726558b4a8531f33f"
+    },
+    {
+      "path": "tests/test_hitl_ws_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "89e480b15be30d8c06000182f57b6cdde463df9c"
+    },
+    {
+      "path": "tests/test_knowledge_graph.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0b5cbb5354a54ef45d0fb68f41f4453723facb0b"
+    },
+    {
+      "path": "tests/test_mcp.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3ec84a1204f3f51db80bb7f2118f8abe5baa9a1f"
+    },
+    {
+      "path": "tests/test_memory_system.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b8816d2a5c219c18c87a84c4d1a505df264400e0"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30ae10164d55fdc10d593e677246fcde89059f35"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_lesson_to_skill.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "97ebc9c083d93b0a1896fee03ccf7b064929c262"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_prm_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "25804dc9122705b9830f18bae833d63d6ac28314"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_session.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c8a2761b1d61b7265b89de06d0d7a9797deac9e2"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_skill_feedback.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "31057881ca43e211300a6e4375832d56010176b1"
+    },
+    {
+      "path": "tests/test_metaclaw_bridge/test_stage_skill_map.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1396026bac72182a96b4b163db04be0935022c8f"
+    },
+    {
+      "path": "tests/test_metric_parser.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9a272ec97f8780eaefd441220999365b0e58dd7"
+    },
+    {
+      "path": "tests/test_minimax_provider.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8d71ee7908f8f841b611d138fe27631dc156e9b"
+    },
+    {
+      "path": "tests/test_neuroscience_domain.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "87c93eb773d9eefb5ba6a55a5b54ceb6b5c6aeac"
+    },
+    {
+      "path": "tests/test_opencode_bridge.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "93db149b3885cfeec6c98c1fd7347bd67acb4e90"
+    },
+    {
+      "path": "tests/test_overleaf.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6f231bbd171fdbc467beaaed40ea677bfa6cbba4"
+    },
+    {
+      "path": "tests/test_paper_verifier.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3fe7c98a760f27ed05ca43971b589fcaa90e0c6f"
+    },
+    {
+      "path": "tests/test_project_manager.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4d05853b2e32305c97aaa6fb48ec63be4431417"
+    },
+    {
+      "path": "tests/test_prompt_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ba45c119daebcbdfd4b78412813d54259d7cdf20"
+    },
+    {
+      "path": "tests/test_rc_adapters.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "67f03d9d30d68f6850e86e1d4db9c55b3c75038b"
+    },
+    {
+      "path": "tests/test_rc_cache.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de387ea14f173c77cb62379c9b64e1a8366b85be"
+    },
+    {
+      "path": "tests/test_rc_checkpoint.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b6b5d400559225aebfe5e23f2a8292bde2e03424"
+    },
+    {
+      "path": "tests/test_rc_citation_resolve.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c0079ede13c9a35406a3096e49d09e525a13dd1f"
+    },
+    {
+      "path": "tests/test_rc_citation_verify.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e82936d51abdd9b921d189998bc211414adb471e"
+    },
+    {
+      "path": "tests/test_rc_cli.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7fd70f3ec7976d72ace8102805850a8bc6a0eda5"
+    },
+    {
+      "path": "tests/test_rc_config.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d6dc7c0217766b1ef014a0dc1c5a441b71a1f756"
+    },
+    {
+      "path": "tests/test_rc_contracts.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a9f5220ae6cf60ce299e8e7ec625e25906ce653"
+    },
+    {
+      "path": "tests/test_rc_docker_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10c98528bc33b107cf14de3b6882cc986a240f66"
+    },
+    {
+      "path": "tests/test_rc_e2e_regression.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0425b6eccd8c6d7db7e534cc37e38658a8507949"
+    },
+    {
+      "path": "tests/test_rc_evolution.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a377dcdd8f0186d7f3c86ac21e5a44a3923f1617"
+    },
+    {
+      "path": "tests/test_rc_executor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b49635385a1924e31fce88720f3f0bf8c7be4c89"
+    },
+    {
+      "path": "tests/test_rc_hardware.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e46bf65ef0347f5d390af055e550e7fb48de033e"
+    },
+    {
+      "path": "tests/test_rc_health.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e74b0ee5dda339561bbe72c3ccf855f311b6c230"
+    },
+    {
+      "path": "tests/test_rc_kb.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "066695d056bdcdfa3b8ba956bb069d755d63eeec"
+    },
+    {
+      "path": "tests/test_rc_literature.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fab432e5e4d633727498c5bbc933db2adf2bc650"
+    },
+    {
+      "path": "tests/test_rc_llm.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "edfb561a66cc13603ee7dfc4064ae7178877b025"
+    },
+    {
+      "path": "tests/test_rc_novelty.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a04afd23d6475a53e584867f0c00e46ddc3a83ba"
+    },
+    {
+      "path": "tests/test_rc_preflight.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9393834912ea2870ead930c211adcc7da477f4af"
+    },
+    {
+      "path": "tests/test_rc_prompts.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6e9b7d662072f7a68002b9d151bcb3d417e3c0b5"
+    },
+    {
+      "path": "tests/test_rc_quality.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3c44a968d96238a043efce623eb66f3ea499f352"
+    },
+    {
+      "path": "tests/test_rc_report.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "493d2545321307b6401059f5f75bdf251698532f"
+    },
+    {
+      "path": "tests/test_rc_runner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "089c524487a946ee6230a0dc307169850be5534b"
+    },
+    {
+      "path": "tests/test_rc_sanitization.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e70adb8ff25de0b6ed87102401e616e8999c434b"
+    },
+    {
+      "path": "tests/test_rc_sentinel.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5cb59a9a712ee3bf5a57b2eb27e9cf97a54da6ff"
+    },
+    {
+      "path": "tests/test_rc_stages.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3e134903c698876846bb2f47976c274b482e11a3"
+    },
+    {
+      "path": "tests/test_rc_templates.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "205a70cc3a65a63123c391ebfa3e759a90c84001"
+    },
+    {
+      "path": "tests/test_rc_validator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5d2bc13ba282ac302a57e08300db5650d7bea27"
+    },
+    {
+      "path": "tests/test_results_table_builder.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "292b6364840938108cdf880e2c24d2981e7fbe1d"
+    },
+    {
+      "path": "tests/test_reviewer_llm.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "837ebca07d8d6b5313224864b6e75ebe0ff1a23a"
+    },
+    {
+      "path": "tests/test_robotics_adapter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5080120b0eacd199d18bbc816ee6d22f3ddce43"
+    },
+    {
+      "path": "tests/test_servers.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a86209c7342165a081c0768ed5b3cd2e73908f79"
+    },
+    {
+      "path": "tests/test_skills_library.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f877b5b3708bc9f0a1bd04a4a324f7be8e903e86"
+    },
+    {
+      "path": "tests/test_ssh_and_colab_sandbox.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "21d7c8eec8df20ebf07092deea848bfedc92ddac"
+    },
+    {
+      "path": "tests/test_tournament_engine.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c0349a4c19537e3a1e414717666dde4beda8a59a"
+    },
+    {
+      "path": "tests/test_trends.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "36059a9ab7459415b0184d72f13a1cdee8bf07e7"
+    },
+    {
+      "path": "tests/test_universal_codegen_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a641d82e9558bfdb84a7d9ab2e1bd076f4675516"
+    },
+    {
+      "path": "tests/test_v6_improvements.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5e134d11fa67e731c7dd79a35d5d8f17f94d93cb"
+    },
+    {
+      "path": "tests/test_verified_registry.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d56aa5317cca06750a4ae4b8ab544abaa661752e"
+    },
+    {
+      "path": "tests/test_web_crawler.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ab144b5997a42a661f315fc47d4802f64adfffc"
+    },
+    {
+      "path": "tests/test_web_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "663dfd7fd1b1dae86092535e756f79b3e23ed345"
+    },
+    {
+      "path": "tests/test_web_pdf_extractor.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e6adea467d3a2ad57944911b5402d32b6a78cb1e"
+    },
+    {
+      "path": "tests/test_web_platform.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1efa9200abd71874edcdd81129900b93dd619ba7"
+    },
+    {
+      "path": "tests/test_web_scholar.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "642fe340526a74d98bfbee2ede9e0a5df8be1180"
+    },
+    {
+      "path": "tests/test_web_search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6678ce982819e658457416a3a4127e92fb7b069b"
+    },
+    {
+      "path": "website/assets/framework.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed2c7bf95e8c43ffbcf8ec8619aea49958c93f7f"
+    },
+    {
+      "path": "website/assets/logo.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1fccc3724307ce90c43aa52530be4bb76a809c68"
+    },
+    {
+      "path": "website/features.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96d3c29594dc72015bfd7df461a0c768644eee9e"
+    },
+    {
+      "path": "website/getting-started.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1de1377669f266004c66973bb610ecfa64062f95"
+    },
+    {
+      "path": "website/index.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e1efc0a7ba58e30c368e9c1a96c623141e38c93"
+    },
+    {
+      "path": "website/papers.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "68202dd99c48216878a3cc6396932a04c9f73ee6"
+    },
+    {
+      "path": "website/pipeline.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3ea7ef0f39b1c92ea4fef7f588120523b3e748f4"
+    },
+    {
+      "path": "website/style.css",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0b44c7d3383d5f848e7b605b9d5844e37b4b7fa6"
+    }
+  ],
+  "published_paths": [
+    ".gitignore",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "RESEARCHCLAW_AGENTS.md",
+    "RESEARCHCLAW_CLAUDE.md",
+    "config.researchclaw.example.yaml",
+    "experiments/arc_bench/EXPERIMENT_DESIGN.md",
+    "experiments/arc_bench/README.md",
+    "experiments/arc_bench/RUN_GUIDE.md",
+    "experiments/arc_bench/baseline/README.md",
+    "experiments/arc_bench/baseline/adapters/__init__.py",
+    "experiments/arc_bench/baseline/adapters/_aide_runner.py",
+    "experiments/arc_bench/baseline/adapters/agent_lab_adapter.py",
+    "experiments/arc_bench/baseline/adapters/ai_scientist_v2_adapter.py",
+    "experiments/arc_bench/baseline/adapters/aide_adapter.py",
+    "experiments/arc_bench/baseline/adapters/base.py",
+    "experiments/arc_bench/baseline/adapters/researchclaw_adapter.py",
+    "experiments/arc_bench/baseline/interventions/T01.json",
+    "experiments/arc_bench/baseline/interventions/T02.json",
+    "experiments/arc_bench/baseline/interventions/T03.json",
+    "experiments/arc_bench/baseline/interventions/T04.json",
+    "experiments/arc_bench/baseline/interventions/T05.json",
+    "experiments/arc_bench/baseline/interventions/T06.json",
+    "experiments/arc_bench/baseline/interventions/T07.json",
+    "experiments/arc_bench/baseline/interventions/T08.json",
+    "experiments/arc_bench/baseline/interventions/T09.json",
+    "experiments/arc_bench/baseline/interventions/T10.json",
+    "experiments/arc_bench/baseline/interventions/T11.json",
+    "experiments/arc_bench/baseline/interventions/T12.json",
+    "experiments/arc_bench/baseline/interventions/T13.json",
+    "experiments/arc_bench/baseline/interventions/T14.json",
+    "experiments/arc_bench/baseline/interventions/T15.json",
+    "experiments/arc_bench/baseline/interventions/T16.json",
+    "experiments/arc_bench/baseline/interventions/T17.json",
+    "experiments/arc_bench/baseline/interventions/T18.json",
+    "experiments/arc_bench/baseline/interventions/T19.json",
+    "experiments/arc_bench/baseline/interventions/T20.json",
+    "experiments/arc_bench/baseline/interventions/T21.json",
+    "experiments/arc_bench/baseline/interventions/T22.json",
+    "experiments/arc_bench/baseline/interventions/T23.json",
+    "experiments/arc_bench/baseline/interventions/T24.json",
+    "experiments/arc_bench/baseline/interventions/T25.json",
+    "experiments/arc_bench/config/_meta_paper_quality.json",
+    "experiments/arc_bench/config/base_config.yaml",
+    "experiments/arc_bench/config/biology/manifests/B01.yaml",
+    "experiments/arc_bench/config/biology/manifests/B02.yaml",
+    "experiments/arc_bench/config/biology/manifests/B03.yaml",
+    "experiments/arc_bench/config/biology/manifests/B04.yaml",
+    "experiments/arc_bench/config/biology/manifests/B05.yaml",
+    "experiments/arc_bench/config/biology/manifests/B06.yaml",
+    "experiments/arc_bench/config/biology/manifests/B07.yaml",
+    "experiments/arc_bench/config/biology/rubrics/B01.json",
+    "experiments/arc_bench/config/biology/rubrics/B02.json",
+    "experiments/arc_bench/config/biology/rubrics/B03.json",
+    "experiments/arc_bench/config/biology/rubrics/B04.json",
+    "experiments/arc_bench/config/biology/rubrics/B05.json",
+    "experiments/arc_bench/config/biology/rubrics/B06.json",
+    "experiments/arc_bench/config/biology/rubrics/B07.json",
+    "experiments/arc_bench/config/biology/topics.yaml",
+    "experiments/arc_bench/config/credentials.example.env",
+    "experiments/arc_bench/config/credentials_loader.py",
+    "experiments/arc_bench/config/ml/manifests/ML01.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML02.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML03.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML04.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML05.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML06.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML07.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML08.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML09.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML10.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML11.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML12.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML13.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML14.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML15.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML16.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML17.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML18.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML19.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML20.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML21.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML22.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML23.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML24.yaml",
+    "experiments/arc_bench/config/ml/manifests/ML25.yaml",
+    "experiments/arc_bench/config/ml/rubrics/ML01.json",
+    "experiments/arc_bench/config/ml/rubrics/ML02.json",
+    "experiments/arc_bench/config/ml/rubrics/ML03.json",
+    "experiments/arc_bench/config/ml/rubrics/ML04.json",
+    "experiments/arc_bench/config/ml/rubrics/ML05.json",
+    "experiments/arc_bench/config/ml/rubrics/ML06.json",
+    "experiments/arc_bench/config/ml/rubrics/ML07.json",
+    "experiments/arc_bench/config/ml/rubrics/ML08.json",
+    "experiments/arc_bench/config/ml/rubrics/ML09.json",
+    "experiments/arc_bench/config/ml/rubrics/ML10.json",
+    "experiments/arc_bench/config/ml/rubrics/ML11.json",
+    "experiments/arc_bench/config/ml/rubrics/ML12.json",
+    "experiments/arc_bench/config/ml/rubrics/ML13.json",
+    "experiments/arc_bench/config/ml/rubrics/ML14.json",
+    "experiments/arc_bench/config/ml/rubrics/ML15.json",
+    "experiments/arc_bench/config/ml/rubrics/ML16.json",
+    "experiments/arc_bench/config/ml/rubrics/ML17.json",
+    "experiments/arc_bench/config/ml/rubrics/ML18.json",
+    "experiments/arc_bench/config/ml/rubrics/ML19.json",
+    "experiments/arc_bench/config/ml/rubrics/ML20.json",
+    "experiments/arc_bench/config/ml/rubrics/ML21.json",
+    "experiments/arc_bench/config/ml/rubrics/ML22.json",
+    "experiments/arc_bench/config/ml/rubrics/ML23.json",
+    "experiments/arc_bench/config/ml/rubrics/ML24.json",
+    "experiments/arc_bench/config/ml/rubrics/ML25.json",
+    "experiments/arc_bench/config/ml/topics.yaml",
+    "experiments/arc_bench/config/physics/manifests/P01.yaml",
+    "experiments/arc_bench/config/physics/manifests/P02.yaml",
+    "experiments/arc_bench/config/physics/manifests/P03.yaml",
+    "experiments/arc_bench/config/physics/manifests/P04.yaml",
+    "experiments/arc_bench/config/physics/manifests/P05.yaml",
+    "experiments/arc_bench/config/physics/manifests/P06.yaml",
+    "experiments/arc_bench/config/physics/manifests/P07.yaml",
+    "experiments/arc_bench/config/physics/manifests/P08.yaml",
+    "experiments/arc_bench/config/physics/manifests/P09.yaml",
+    "experiments/arc_bench/config/physics/manifests/P10.yaml",
+    "experiments/arc_bench/config/physics/rubrics/P01.json",
+    "experiments/arc_bench/config/physics/rubrics/P02.json",
+    "experiments/arc_bench/config/physics/rubrics/P03.json",
+    "experiments/arc_bench/config/physics/rubrics/P04.json",
+    "experiments/arc_bench/config/physics/rubrics/P05.json",
+    "experiments/arc_bench/config/physics/rubrics/P06.json",
+    "experiments/arc_bench/config/physics/rubrics/P07.json",
+    "experiments/arc_bench/config/physics/rubrics/P08.json",
+    "experiments/arc_bench/config/physics/rubrics/P09.json",
+    "experiments/arc_bench/config/physics/rubrics/P10.json",
+    "experiments/arc_bench/config/physics/topics.yaml",
+    "experiments/arc_bench/config/quantum/README.md",
+    "experiments/arc_bench/config/quantum/manifests/Q01.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q02.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q03.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q04.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q05.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q06.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q07.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q08.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q09.yaml",
+    "experiments/arc_bench/config/quantum/manifests/Q10.yaml",
+    "experiments/arc_bench/config/quantum/rubrics/Q01.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q02.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q03.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q04.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q05.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q06.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q07.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q08.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q09.json",
+    "experiments/arc_bench/config/quantum/rubrics/Q10.json",
+    "experiments/arc_bench/config/quantum/topics.yaml",
+    "experiments/arc_bench/config/statistics/manifests/S01.yaml",
+    "experiments/arc_bench/config/statistics/manifests/S02.yaml",
+    "experiments/arc_bench/config/statistics/manifests/S03.yaml",
+    "experiments/arc_bench/config/statistics/rubrics/S01.json",
+    "experiments/arc_bench/config/statistics/rubrics/S02.json",
+    "experiments/arc_bench/config/statistics/rubrics/S03.json",
+    "experiments/arc_bench/config/statistics/topics.yaml",
+    "experiments/arc_bench/scripts/_inject_p_requirements.py",
+    "experiments/arc_bench/scripts/_rename_t_to_ml.py",
+    "experiments/arc_bench/scripts/evaluate.py",
+    "experiments/arc_bench/scripts/hitl_suggestor.py",
+    "experiments/arc_bench/scripts/judge.py",
+    "experiments/arc_bench/scripts/judge_manual.py",
+    "experiments/arc_bench/scripts/judge_paper_manual.sh",
+    "experiments/arc_bench/scripts/judge_results_only.py",
+    "experiments/arc_bench/scripts/make_manifests.py",
+    "experiments/arc_bench/scripts/prepare_run.py",
+    "experiments/arc_bench/scripts/prompts/manual_strict_audit_prompt.md",
+    "experiments/arc_bench/scripts/run_agent_lab.sh",
+    "experiments/arc_bench/scripts/run_aide.sh",
+    "experiments/arc_bench/scripts/run_ais_v2.py",
+    "experiments/arc_bench/scripts/run_ais_v2.sh",
+    "experiments/arc_bench/scripts/run_baseline.py",
+    "experiments/arc_bench/scripts/run_bench.py",
+    "experiments/arc_bench/scripts/run_e2e_topic.py",
+    "experiments/arc_bench/scripts/run_rc_copilot.sh",
+    "experiments/arc_bench/scripts/run_rc_full.sh",
+    "external/agents/Biology-Agent/agents/fba-runner.md",
+    "external/agents/Biology-Agent/agents/flux-analyzer.md",
+    "external/agents/Biology-Agent/agents/metabolic-pheno-analyzer.md",
+    "external/agents/Biology-Agent/agents/model-builder.md",
+    "external/agents/Biology-Agent/skills/README.md",
+    "external/agents/Biology-Agent/skills/fba-simulator/SKILL.md",
+    "external/agents/Biology-Agent/skills/flux-analyzer/SKILL.md",
+    "external/agents/Biology-Agent/skills/gsmm-builder/SKILL.md",
+    "external/agents/Biology-Agent/skills/gsmm-builder/references/cobra_reference.md",
+    "external/agents/Biology-Agent/skills/gsmm-builder/templates/minimal_model.py",
+    "external/agents/Biology-Agent/skills/gsmm-validator/SKILL.md",
+    "external/agents/Biology-Agent/skills/metabolic-study-planner/SKILL.md",
+    "external/agents/Biology-Agent/skills/mfa-pipeline-orchestrator/SKILL.md",
+    "external/agents/ColliderAgent/README.md",
+    "external/agents/README.md",
+    "external/agents/stat_research_agent/DOMAIN_AGENT.md",
+    "external/agents/stat_research_agent/README.md",
+    "external/agents/stat_research_agent/agents/stat-comparison-analyst.md",
+    "external/agents/stat_research_agent/agents/stat-experiment-designer.md",
+    "external/agents/stat_research_agent/agents/stat-method-proposer.md",
+    "external/agents/stat_research_agent/agents/stat-problem-formulator.md",
+    "external/agents/stat_research_agent/agents/stat-quality-auditor.md",
+    "external/agents/stat_research_agent/agents/stat-result-synthesizer.md",
+    "external/agents/stat_research_agent/agents/stat-theory-analyzer.md",
+    "external/agents/stat_research_agent/skills/README.md",
+    "external/agents/stat_research_agent/skills/stat-research-orchestrator/SKILL.md",
+    "external/agents/stat_research_agent/skills/stat-result-validator/SKILL.md",
+    "external/agents/stat_research_agent/skills/statistical-experimental-evaluation/SKILL.md",
+    "external/agents/stat_research_agent/skills/statistical-method-design/SKILL.md",
+    "external/agents/stat_research_agent/skills/statistical-problem-formulation/SKILL.md",
+    "external/agents/stat_research_agent/skills/statistical-theory-analysis/SKILL.md",
+    "prompts.default.yaml",
+    "pyproject.toml",
+    "researchclaw/__init__.py",
+    "researchclaw/__main__.py",
+    "researchclaw/adapters.py",
+    "researchclaw/agents/__init__.py",
+    "researchclaw/agents/base.py",
+    "researchclaw/agents/benchmark_agent/__init__.py",
+    "researchclaw/agents/benchmark_agent/acquirer.py",
+    "researchclaw/agents/benchmark_agent/orchestrator.py",
+    "researchclaw/agents/benchmark_agent/selector.py",
+    "researchclaw/agents/benchmark_agent/surveyor.py",
+    "researchclaw/agents/benchmark_agent/validator.py",
+    "researchclaw/agents/code_searcher/__init__.py",
+    "researchclaw/agents/code_searcher/agent.py",
+    "researchclaw/agents/code_searcher/cache.py",
+    "researchclaw/agents/code_searcher/github_client.py",
+    "researchclaw/agents/code_searcher/pattern_extractor.py",
+    "researchclaw/agents/code_searcher/query_gen.py",
+    "researchclaw/agents/figure_agent/__init__.py",
+    "researchclaw/agents/figure_agent/codegen.py",
+    "researchclaw/agents/figure_agent/critic.py",
+    "researchclaw/agents/figure_agent/decision.py",
+    "researchclaw/agents/figure_agent/integrator.py",
+    "researchclaw/agents/figure_agent/nano_banana.py",
+    "researchclaw/agents/figure_agent/orchestrator.py",
+    "researchclaw/agents/figure_agent/planner.py",
+    "researchclaw/agents/figure_agent/renderer.py",
+    "researchclaw/agents/figure_agent/style_config.py",
+    "researchclaw/assessor/__init__.py",
+    "researchclaw/assessor/comparator.py",
+    "researchclaw/assessor/rubrics.py",
+    "researchclaw/assessor/scorer.py",
+    "researchclaw/assessor/venue_recommender.py",
+    "researchclaw/calendar/__init__.py",
+    "researchclaw/calendar/data/conferences.yaml",
+    "researchclaw/calendar/deadlines.py",
+    "researchclaw/calendar/planner.py",
+    "researchclaw/calendar/reminder.py",
+    "researchclaw/cli.py",
+    "researchclaw/collaboration/__init__.py",
+    "researchclaw/collaboration/dedup.py",
+    "researchclaw/collaboration/publisher.py",
+    "researchclaw/collaboration/repository.py",
+    "researchclaw/collaboration/subscriber.py",
+    "researchclaw/config.py",
+    "researchclaw/copilot/__init__.py",
+    "researchclaw/copilot/branching.py",
+    "researchclaw/copilot/controller.py",
+    "researchclaw/copilot/feedback.py",
+    "researchclaw/copilot/modes.py",
+    "researchclaw/dashboard/__init__.py",
+    "researchclaw/dashboard/broadcaster.py",
+    "researchclaw/dashboard/collector.py",
+    "researchclaw/dashboard/metrics.py",
+    "researchclaw/data/__init__.py",
+    "researchclaw/data/benchmark_knowledge.yaml",
+    "researchclaw/data/dataset_registry.yaml",
+    "researchclaw/data/docker_profiles.yaml",
+    "researchclaw/data/framework_docs/axolotl.md",
+    "researchclaw/data/framework_docs/llamafactory.md",
+    "researchclaw/data/framework_docs/peft.md",
+    "researchclaw/data/framework_docs/transformers_training.md",
+    "researchclaw/data/framework_docs/trl.md",
+    "researchclaw/data/seminal_papers.yaml",
+    "researchclaw/docker/Dockerfile",
+    "researchclaw/docker/Dockerfile.biology",
+    "researchclaw/docker/Dockerfile.chemistry",
+    "researchclaw/docker/Dockerfile.economics",
+    "researchclaw/docker/Dockerfile.generic",
+    "researchclaw/docker/Dockerfile.math",
+    "researchclaw/docker/Dockerfile.physics",
+    "researchclaw/docker/entrypoint.sh",
+    "researchclaw/domains/__init__.py",
+    "researchclaw/domains/adapters/__init__.py",
+    "researchclaw/domains/adapters/biology.py",
+    "researchclaw/domains/adapters/chemistry.py",
+    "researchclaw/domains/adapters/economics.py",
+    "researchclaw/domains/adapters/generic.py",
+    "researchclaw/domains/adapters/hep_ph.py",
+    "researchclaw/domains/adapters/math.py",
+    "researchclaw/domains/adapters/medical_observational.py",
+    "researchclaw/domains/adapters/ml.py",
+    "researchclaw/domains/adapters/neuroscience.py",
+    "researchclaw/domains/adapters/physics.py",
+    "researchclaw/domains/adapters/robotics.py",
+    "researchclaw/domains/adapters/security.py",
+    "researchclaw/domains/deploy.py",
+    "researchclaw/domains/detector.py",
+    "researchclaw/domains/experiment_schema.py",
+    "researchclaw/domains/profiles/_example_custom.yaml.sample",
+    "researchclaw/domains/profiles/_generic.yaml",
+    "researchclaw/domains/profiles/biology_genomics.yaml",
+    "researchclaw/domains/profiles/biology_metabolic.yaml",
+    "researchclaw/domains/profiles/biology_protein.yaml",
+    "researchclaw/domains/profiles/biology_singlecell.yaml",
+    "researchclaw/domains/profiles/chemistry_molprop.yaml",
+    "researchclaw/domains/profiles/chemistry_qm.yaml",
+    "researchclaw/domains/profiles/clinical_sleep.yaml",
+    "researchclaw/domains/profiles/economics_empirical.yaml",
+    "researchclaw/domains/profiles/hep_ph.yaml",
+    "researchclaw/domains/profiles/mathematics_numerical.yaml",
+    "researchclaw/domains/profiles/mathematics_optimization.yaml",
+    "researchclaw/domains/profiles/medical_observational.yaml",
+    "researchclaw/domains/profiles/ml_compression.yaml",
+    "researchclaw/domains/profiles/ml_generative.yaml",
+    "researchclaw/domains/profiles/ml_generic.yaml",
+    "researchclaw/domains/profiles/ml_graph.yaml",
+    "researchclaw/domains/profiles/ml_nlp.yaml",
+    "researchclaw/domains/profiles/ml_rl.yaml",
+    "researchclaw/domains/profiles/ml_tabular.yaml",
+    "researchclaw/domains/profiles/ml_vision.yaml",
+    "researchclaw/domains/profiles/neuroscience_computational.yaml",
+    "researchclaw/domains/profiles/neuroscience_imaging.yaml",
+    "researchclaw/domains/profiles/physics_pde.yaml",
+    "researchclaw/domains/profiles/physics_quantum.yaml",
+    "researchclaw/domains/profiles/physics_simulation.yaml",
+    "researchclaw/domains/profiles/robotics_control.yaml",
+    "researchclaw/domains/profiles/security_detection.yaml",
+    "researchclaw/domains/profiles/statistics_general.yaml",
+    "researchclaw/domains/prompt_adapter.py",
+    "researchclaw/evolution.py",
+    "researchclaw/evolution_aevolve.py",
+    "researchclaw/experiment/__init__.py",
+    "researchclaw/experiment/agentic_sandbox.py",
+    "researchclaw/experiment/biology_agent_sandbox.py",
+    "researchclaw/experiment/code_agent.py",
+    "researchclaw/experiment/colab_sandbox.py",
+    "researchclaw/experiment/collider_agent_sandbox.py",
+    "researchclaw/experiment/docker_sandbox.py",
+    "researchclaw/experiment/evaluators/__init__.py",
+    "researchclaw/experiment/evaluators/convergence.py",
+    "researchclaw/experiment/factory.py",
+    "researchclaw/experiment/git_manager.py",
+    "researchclaw/experiment/harness_template.py",
+    "researchclaw/experiment/metrics.py",
+    "researchclaw/experiment/runner.py",
+    "researchclaw/experiment/sandbox.py",
+    "researchclaw/experiment/ssh_sandbox.py",
+    "researchclaw/experiment/stat_agent_sandbox.py",
+    "researchclaw/experiment/validator.py",
+    "researchclaw/experiment/visualize.py",
+    "researchclaw/feedback/FEEDBACK_ANALYSIS_PROMPT.md",
+    "researchclaw/hardware.py",
+    "researchclaw/health.py",
+    "researchclaw/hitl/__init__.py",
+    "researchclaw/hitl/adapters/__init__.py",
+    "researchclaw/hitl/adapters/cli_adapter.py",
+    "researchclaw/hitl/adapters/mcp_adapter.py",
+    "researchclaw/hitl/adapters/scripted_adapter.py",
+    "researchclaw/hitl/adapters/ws_adapter.py",
+    "researchclaw/hitl/branching.py",
+    "researchclaw/hitl/chat.py",
+    "researchclaw/hitl/checksums.py",
+    "researchclaw/hitl/claim_verifier.py",
+    "researchclaw/hitl/collaboration.py",
+    "researchclaw/hitl/config.py",
+    "researchclaw/hitl/context_manager.py",
+    "researchclaw/hitl/cost_guard.py",
+    "researchclaw/hitl/diff_view.py",
+    "researchclaw/hitl/editor.py",
+    "researchclaw/hitl/escalation.py",
+    "researchclaw/hitl/file_wait.py",
+    "researchclaw/hitl/hooks.py",
+    "researchclaw/hitl/intervention.py",
+    "researchclaw/hitl/learning.py",
+    "researchclaw/hitl/notify.py",
+    "researchclaw/hitl/presets.py",
+    "researchclaw/hitl/quality_predictor.py",
+    "researchclaw/hitl/session.py",
+    "researchclaw/hitl/smart_pause.py",
+    "researchclaw/hitl/store.py",
+    "researchclaw/hitl/summarizer.py",
+    "researchclaw/hitl/tui/__init__.py",
+    "researchclaw/hitl/tui/monitor.py",
+    "researchclaw/hitl/tui/panel.py",
+    "researchclaw/hitl/workshops/__init__.py",
+    "researchclaw/hitl/workshops/baseline.py",
+    "researchclaw/hitl/workshops/idea.py",
+    "researchclaw/hitl/workshops/paper.py",
+    "researchclaw/knowledge/__init__.py",
+    "researchclaw/knowledge/base.py",
+    "researchclaw/knowledge/graph/__init__.py",
+    "researchclaw/knowledge/graph/builder.py",
+    "researchclaw/knowledge/graph/entities.py",
+    "researchclaw/knowledge/graph/query.py",
+    "researchclaw/knowledge/graph/relations.py",
+    "researchclaw/knowledge/graph/visualizer.py",
+    "researchclaw/literature/__init__.py",
+    "researchclaw/literature/arxiv_client.py",
+    "researchclaw/literature/cache.py",
+    "researchclaw/literature/models.py",
+    "researchclaw/literature/novelty.py",
+    "researchclaw/literature/openalex_client.py",
+    "researchclaw/literature/search.py",
+    "researchclaw/literature/semantic_scholar.py",
+    "researchclaw/literature/trends.py",
+    "researchclaw/literature/verify.py",
+    "researchclaw/llm/__init__.py",
+    "researchclaw/llm/acp_client.py",
+    "researchclaw/llm/anthropic_adapter.py",
+    "researchclaw/llm/client.py",
+    "researchclaw/mcp/__init__.py",
+    "researchclaw/mcp/client.py",
+    "researchclaw/mcp/registry.py",
+    "researchclaw/mcp/server.py",
+    "researchclaw/mcp/tools.py",
+    "researchclaw/mcp/transport.py",
+    "researchclaw/memory/__init__.py",
+    "researchclaw/memory/decay.py",
+    "researchclaw/memory/embeddings.py",
+    "researchclaw/memory/experiment_memory.py",
+    "researchclaw/memory/ideation_memory.py",
+    "researchclaw/memory/retriever.py",
+    "researchclaw/memory/store.py",
+    "researchclaw/memory/writing_memory.py",
+    "researchclaw/metaclaw_bridge/__init__.py",
+    "researchclaw/metaclaw_bridge/config.py",
+    "researchclaw/metaclaw_bridge/lesson_to_skill.py",
+    "researchclaw/metaclaw_bridge/prm_gate.py",
+    "researchclaw/metaclaw_bridge/session.py",
+    "researchclaw/metaclaw_bridge/skill_feedback.py",
+    "researchclaw/metaclaw_bridge/stage_skill_map.py",
+    "researchclaw/overleaf/__init__.py",
+    "researchclaw/overleaf/conflict.py",
+    "researchclaw/overleaf/formatter.py",
+    "researchclaw/overleaf/sync.py",
+    "researchclaw/overleaf/watcher.py",
+    "researchclaw/pipeline/__init__.py",
+    "researchclaw/pipeline/_domain.py",
+    "researchclaw/pipeline/_helpers.py",
+    "researchclaw/pipeline/code_agent.py",
+    "researchclaw/pipeline/contracts.py",
+    "researchclaw/pipeline/debate.py",
+    "researchclaw/pipeline/executor.py",
+    "researchclaw/pipeline/experiment_diagnosis.py",
+    "researchclaw/pipeline/experiment_repair.py",
+    "researchclaw/pipeline/opencode_bridge.py",
+    "researchclaw/pipeline/paper_verifier.py",
+    "researchclaw/pipeline/requirements_judge.py",
+    "researchclaw/pipeline/runner.py",
+    "researchclaw/pipeline/stage_impls/__init__.py",
+    "researchclaw/pipeline/stage_impls/_analysis.py",
+    "researchclaw/pipeline/stage_impls/_code_generation.py",
+    "researchclaw/pipeline/stage_impls/_execution.py",
+    "researchclaw/pipeline/stage_impls/_experiment_design.py",
+    "researchclaw/pipeline/stage_impls/_literature.py",
+    "researchclaw/pipeline/stage_impls/_paper_writing.py",
+    "researchclaw/pipeline/stage_impls/_review_publish.py",
+    "researchclaw/pipeline/stage_impls/_synthesis.py",
+    "researchclaw/pipeline/stage_impls/_topic.py",
+    "researchclaw/pipeline/stages.py",
+    "researchclaw/pipeline/tournament.py",
+    "researchclaw/pipeline/verified_registry.py",
+    "researchclaw/project/__init__.py",
+    "researchclaw/project/idea_pool.py",
+    "researchclaw/project/manager.py",
+    "researchclaw/project/models.py",
+    "researchclaw/project/scheduler.py",
+    "researchclaw/prompts/__init__.py",
+    "researchclaw/prompts/biology.py",
+    "researchclaw/prompts/hep.py",
+    "researchclaw/prompts/manager.py",
+    "researchclaw/prompts/ml.py",
+    "researchclaw/prompts/shared.py",
+    "researchclaw/quality.py",
+    "researchclaw/report.py",
+    "researchclaw/server/__init__.py",
+    "researchclaw/server/app.py",
+    "researchclaw/server/dialog/__init__.py",
+    "researchclaw/server/dialog/intents.py",
+    "researchclaw/server/dialog/router.py",
+    "researchclaw/server/dialog/session.py",
+    "researchclaw/server/middleware/__init__.py",
+    "researchclaw/server/middleware/auth.py",
+    "researchclaw/server/routes/__init__.py",
+    "researchclaw/server/routes/chat.py",
+    "researchclaw/server/routes/pipeline.py",
+    "researchclaw/server/routes/projects.py",
+    "researchclaw/server/routes/voice.py",
+    "researchclaw/server/websocket/__init__.py",
+    "researchclaw/server/websocket/events.py",
+    "researchclaw/server/websocket/manager.py",
+    "researchclaw/servers/__init__.py",
+    "researchclaw/servers/cloud_executor.py",
+    "researchclaw/servers/dispatcher.py",
+    "researchclaw/servers/monitor.py",
+    "researchclaw/servers/registry.py",
+    "researchclaw/servers/slurm_executor.py",
+    "researchclaw/servers/ssh_executor.py",
+    "researchclaw/skills/__init__.py",
+    "researchclaw/skills/builtin/__init__.py",
+    "researchclaw/skills/builtin/domain/biology-biopython/SKILL.md",
+    "researchclaw/skills/builtin/domain/chemistry-rdkit/SKILL.md",
+    "researchclaw/skills/builtin/domain/cv-classification/SKILL.md",
+    "researchclaw/skills/builtin/domain/cv-detection/SKILL.md",
+    "researchclaw/skills/builtin/domain/nlp-alignment/SKILL.md",
+    "researchclaw/skills/builtin/domain/nlp-pretraining/SKILL.md",
+    "researchclaw/skills/builtin/domain/quantum-qiskit/SKILL.md",
+    "researchclaw/skills/builtin/domain/rl-policy-optimization/SKILL.md",
+    "researchclaw/skills/builtin/experiment/experimental-design/SKILL.md",
+    "researchclaw/skills/builtin/experiment/hypothesis-formulation/SKILL.md",
+    "researchclaw/skills/builtin/experiment/literature-search/SKILL.md",
+    "researchclaw/skills/builtin/experiment/meta-analysis/SKILL.md",
+    "researchclaw/skills/builtin/experiment/scientific-visualization/SKILL.md",
+    "researchclaw/skills/builtin/experiment/scientific-writing/SKILL.md",
+    "researchclaw/skills/builtin/experiment/statistical-reporting/SKILL.md",
+    "researchclaw/skills/builtin/experiment/systematic-review/SKILL.md",
+    "researchclaw/skills/builtin/tooling/data-loading/SKILL.md",
+    "researchclaw/skills/builtin/tooling/distributed-training/SKILL.md",
+    "researchclaw/skills/builtin/tooling/mixed-precision/SKILL.md",
+    "researchclaw/skills/builtin/tooling/pytorch-training/SKILL.md",
+    "researchclaw/skills/loader.py",
+    "researchclaw/skills/matcher.py",
+    "researchclaw/skills/registry.py",
+    "researchclaw/skills/schema.py",
+    "researchclaw/templates/__init__.py",
+    "researchclaw/templates/compiler.py",
+    "researchclaw/templates/conference.py",
+    "researchclaw/templates/converter.py",
+    "researchclaw/templates/results_table_builder.py",
+    "researchclaw/templates/styles/iclr_2025/iclr2025_conference.bst",
+    "researchclaw/templates/styles/iclr_2025/iclr2025_conference.sty",
+    "researchclaw/templates/styles/iclr_2026/iclr2026_conference.bst",
+    "researchclaw/templates/styles/iclr_2026/iclr2026_conference.sty",
+    "researchclaw/templates/styles/icml_2025/icml2025.bst",
+    "researchclaw/templates/styles/icml_2025/icml2025.sty",
+    "researchclaw/templates/styles/icml_2026/icml2026.bst",
+    "researchclaw/templates/styles/icml_2026/icml2026.sty",
+    "researchclaw/templates/styles/neurips_2024/neurips_2024.sty",
+    "researchclaw/templates/styles/neurips_2025/neurips_2025.sty",
+    "researchclaw/trends/__init__.py",
+    "researchclaw/trends/auto_topic.py",
+    "researchclaw/trends/daily_digest.py",
+    "researchclaw/trends/feeds.py",
+    "researchclaw/trends/opportunity_finder.py",
+    "researchclaw/trends/trend_analyzer.py",
+    "researchclaw/utils/__init__.py",
+    "researchclaw/utils/sanitize.py",
+    "researchclaw/utils/thinking_tags.py",
+    "researchclaw/voice/__init__.py",
+    "researchclaw/voice/commands.py",
+    "researchclaw/voice/synthesizer.py",
+    "researchclaw/voice/transcriber.py",
+    "researchclaw/web/__init__.py",
+    "researchclaw/web/_ssrf.py",
+    "researchclaw/web/agent.py",
+    "researchclaw/web/crawler.py",
+    "researchclaw/web/pdf_extractor.py",
+    "researchclaw/web/scholar.py",
+    "researchclaw/web/search.py",
+    "researchclaw/wizard/__init__.py",
+    "researchclaw/wizard/quickstart.py",
+    "researchclaw/wizard/templates.py",
+    "researchclaw/wizard/validator.py",
+    "researchclaw/writing_guide.py",
+    "run_hep_pipeline.sh",
+    "scripts/metaclaw_start.sh",
+    "scripts/plot_iteration_showcase.py",
+    "scripts/test_beast_mode_e2e.py",
+    "scripts/test_code_agent_live.py",
+    "scripts/test_code_agent_sandbox.py",
+    "scripts/test_codegen_v2.py",
+    "sentinel.sh"
+  ],
+  "excluded_paths": [
+    ".claude/skills/a-evolve/SKILL.md",
+    ".claude/skills/biology-biopython/SKILL.md",
+    ".claude/skills/chemistry-rdkit/SKILL.md",
+    ".claude/skills/hypothesis-formulation/SKILL.md",
+    ".claude/skills/literature-search/SKILL.md",
+    ".claude/skills/researchclaw/SKILL.md",
+    ".claude/skills/scientific-visualization/SKILL.md",
+    ".claude/skills/scientific-writing/SKILL.md",
+    ".claude/skills/statistical-reporting/SKILL.md",
+    "docs/CHANGELOG_ANTHROPIC_ADAPTER.md",
+    "docs/CODE_REVIEW_2026-07-03.md",
+    "docs/DOMAIN_INTEGRATION_GUIDE.md",
+    "docs/HITL_GUIDE.md",
+    "docs/README_AR.md",
+    "docs/README_CN.md",
+    "docs/README_DE.md",
+    "docs/README_ES.md",
+    "docs/README_FR.md",
+    "docs/README_JA.md",
+    "docs/README_KO.md",
+    "docs/README_PT.md",
+    "docs/README_RU.md",
+    "docs/TESTER_GUIDE.md",
+    "docs/TESTER_GUIDE_CN.md",
+    "docs/TESTER_GUIDE_JA.md",
+    "docs/debate_engine.md",
+    "docs/examples/medical_observational_demo.md",
+    "docs/integration-guide.md",
+    "docs/showcase/SHOWCASE.md",
+    "docs/showcase/papers/paper_III_sir_seir_identifiability.pdf",
+    "docs/showcase/papers/paper_II_weak_iv_estimators.pdf",
+    "docs/showcase/papers/paper_IV_krylov_preconditioners.pdf",
+    "docs/showcase/papers/paper_I_random_matrix.pdf",
+    "docs/showcase/papers/paper_VIII_craft_distillation.pdf",
+    "docs/showcase/papers/paper_VII_fame_token_merging.pdf",
+    "docs/showcase/papers/paper_VI_lace_exploration.pdf",
+    "docs/showcase/papers/paper_V_gard_lora.pdf",
+    "docs/showcase/thumbnails/framework_III_sir_seir_identifiability.png",
+    "docs/showcase/thumbnails/framework_II_weak_iv_estimators.png",
+    "docs/showcase/thumbnails/framework_IV_krylov_preconditioners.png",
+    "docs/showcase/thumbnails/framework_I_random_matrix.png",
+    "docs/showcase/thumbnails/framework_VIII_craft_distillation.png",
+    "docs/showcase/thumbnails/framework_VII_fame_token_merging.png",
+    "docs/showcase/thumbnails/framework_VI_lace_exploration.png",
+    "docs/showcase/thumbnails/framework_V_gard_lora.png",
+    "docs/showcase/thumbnails/paper_III_sir_seir_identifiability-01.png",
+    "docs/showcase/thumbnails/paper_II_weak_iv_estimators-01.png",
+    "docs/showcase/thumbnails/paper_IV_krylov_preconditioners-01.png",
+    "docs/showcase/thumbnails/paper_I_random_matrix-01.png",
+    "docs/showcase/thumbnails/paper_VIII_craft_distillation-01.png",
+    "docs/showcase/thumbnails/paper_VII_fame_token_merging-01.png",
+    "docs/showcase/thumbnails/paper_VI_lace_exploration-01.png",
+    "docs/showcase/thumbnails/paper_V_gard_lora-01.png",
+    "frontend-legacy/index.html",
+    "frontend-legacy/package.json",
+    "frontend-legacy/src/app.js",
+    "frontend-legacy/src/components/ChatPanel.js",
+    "frontend-legacy/src/components/Dashboard.js",
+    "frontend-legacy/src/components/ExperimentMonitor.js",
+    "frontend-legacy/src/components/PaperPreview.js",
+    "frontend-legacy/src/components/PipelineView.js",
+    "frontend-legacy/src/components/ProjectList.js",
+    "frontend-legacy/src/components/WizardFlow.js",
+    "frontend-legacy/src/services/api.js",
+    "frontend-legacy/src/services/websocket.js",
+    "frontend-legacy/src/styles/main.css",
+    "image/framework.png",
+    "image/framework_v2.png",
+    "image/logo.png",
+    "tests/__init__.py",
+    "tests/conftest.py",
+    "tests/e2e_docker_sandbox.py",
+    "tests/e2e_real_llm.py",
+    "tests/test_anthropic.py",
+    "tests/test_assessor.py",
+    "tests/test_atlascloud_provider.py",
+    "tests/test_benchmark_agent.py",
+    "tests/test_calendar.py",
+    "tests/test_cli.py",
+    "tests/test_code_agent.py",
+    "tests/test_code_searcher.py",
+    "tests/test_collaboration.py",
+    "tests/test_compiler.py",
+    "tests/test_convergence_evaluator.py",
+    "tests/test_copilot.py",
+    "tests/test_debate_engine.py",
+    "tests/test_decision_agent.py",
+    "tests/test_domain_detector.py",
+    "tests/test_entry_point_validation.py",
+    "tests/test_evolution_aevolve.py",
+    "tests/test_experiment_diagnosis.py",
+    "tests/test_experiment_repair.py",
+    "tests/test_experiment_schema.py",
+    "tests/test_fabrication_guards.py",
+    "tests/test_figure_agent.py",
+    "tests/test_hep_incremental.py",
+    "tests/test_hep_prompt_hygiene.py",
+    "tests/test_hitl_advanced.py",
+    "tests/test_hitl_branching.py",
+    "tests/test_hitl_collaboration.py",
+    "tests/test_hitl_escalation.py",
+    "tests/test_hitl_foundation.py",
+    "tests/test_hitl_integration.py",
+    "tests/test_hitl_intelligence.py",
+    "tests/test_hitl_scripted_adapter.py",
+    "tests/test_hitl_verifier.py",
+    "tests/test_hitl_ws_adapter.py",
+    "tests/test_knowledge_graph.py",
+    "tests/test_mcp.py",
+    "tests/test_memory_system.py",
+    "tests/test_metaclaw_bridge/__init__.py",
+    "tests/test_metaclaw_bridge/test_config.py",
+    "tests/test_metaclaw_bridge/test_lesson_to_skill.py",
+    "tests/test_metaclaw_bridge/test_prm_gate.py",
+    "tests/test_metaclaw_bridge/test_session.py",
+    "tests/test_metaclaw_bridge/test_skill_feedback.py",
+    "tests/test_metaclaw_bridge/test_stage_skill_map.py",
+    "tests/test_metric_parser.py",
+    "tests/test_minimax_provider.py",
+    "tests/test_neuroscience_domain.py",
+    "tests/test_opencode_bridge.py",
+    "tests/test_overleaf.py",
+    "tests/test_paper_verifier.py",
+    "tests/test_project_manager.py",
+    "tests/test_prompt_adapter.py",
+    "tests/test_rc_adapters.py",
+    "tests/test_rc_cache.py",
+    "tests/test_rc_checkpoint.py",
+    "tests/test_rc_citation_resolve.py",
+    "tests/test_rc_citation_verify.py",
+    "tests/test_rc_cli.py",
+    "tests/test_rc_config.py",
+    "tests/test_rc_contracts.py",
+    "tests/test_rc_docker_sandbox.py",
+    "tests/test_rc_e2e_regression.py",
+    "tests/test_rc_evolution.py",
+    "tests/test_rc_executor.py",
+    "tests/test_rc_hardware.py",
+    "tests/test_rc_health.py",
+    "tests/test_rc_kb.py",
+    "tests/test_rc_literature.py",
+    "tests/test_rc_llm.py",
+    "tests/test_rc_novelty.py",
+    "tests/test_rc_preflight.py",
+    "tests/test_rc_prompts.py",
+    "tests/test_rc_quality.py",
+    "tests/test_rc_report.py",
+    "tests/test_rc_runner.py",
+    "tests/test_rc_sanitization.py",
+    "tests/test_rc_sentinel.py",
+    "tests/test_rc_stages.py",
+    "tests/test_rc_templates.py",
+    "tests/test_rc_validator.py",
+    "tests/test_results_table_builder.py",
+    "tests/test_reviewer_llm.py",
+    "tests/test_robotics_adapter.py",
+    "tests/test_servers.py",
+    "tests/test_skills_library.py",
+    "tests/test_ssh_and_colab_sandbox.py",
+    "tests/test_tournament_engine.py",
+    "tests/test_trends.py",
+    "tests/test_universal_codegen_integration.py",
+    "tests/test_v6_improvements.py",
+    "tests/test_verified_registry.py",
+    "tests/test_web_crawler.py",
+    "tests/test_web_integration.py",
+    "tests/test_web_pdf_extractor.py",
+    "tests/test_web_platform.py",
+    "tests/test_web_scholar.py",
+    "tests/test_web_search.py",
+    "website/assets/framework.png",
+    "website/assets/logo.png",
+    "website/features.html",
+    "website/getting-started.html",
+    "website/index.html",
+    "website/papers.html",
+    "website/pipeline.html",
+    "website/style.css"
+  ]
+}

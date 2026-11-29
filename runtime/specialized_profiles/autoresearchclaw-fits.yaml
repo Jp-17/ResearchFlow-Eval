@@ -1,0 +1,175 @@
+schema_version: 1
+protocol_id: specialized-execution-profile/v1
+profile_id: autoresearchclaw-execution-c-t1-v3
+profile_version: 3
+system_id: autoresearchclaw
+projection_profile_id: autoresearchclaw-c-t1-v2
+source:
+  upstream_url: https://github.com/aiming-lab/AutoResearchClaw.git
+  commit: be4ba4755bf1b52220f25e13b2293b5956590070
+  tree: 06deee20510ad5a2f9b9e82718882ea3723c383f
+  version: 0.5.0
+  source_sha256:
+    pyproject.toml: 687ff13f9efbc68d0d3ab9ef3ee9f613bc9182fe1d047de80e552faccc549601
+    researchclaw/cli.py: 904277e39a4a56610d5c36eec6b2967f66898ee5a9dde1d0cafacf56147b9a87
+    researchclaw/config.py: 4603ad53f3420515395a9dbf1d0fbe434129665029ad6891d004de59528c1310
+    researchclaw/llm/acp_client.py: f8c39fb0106348ad992b680445468da281c6a44711effb2a91c033d7983d17ef
+    researchclaw/experiment/sandbox.py: a834a91bf2e87ad991c766559a742e655546ea24011f7ea2c77acad155d6367b
+    researchclaw/pipeline/stage_impls/_paper_writing.py: de3a4dd6b33579fef9c4994b45f5055aad4e026e8a4509ebd560684210eae0c9
+    researchclaw/pipeline/stage_impls/_review_publish.py: 4678c6ff5fae897dc74329623d04deffa5a0b042d76d0b6e99e855f52e80c062
+model:
+  runner: codex-acp
+  model_id: gpt-5.6-sol
+  reasoning_effort: high
+  fallback_allowed: false
+required_backend_capabilities:
+- complete_capture
+- egress_policy
+- native_entrypoint_probe
+- process_group_kill
+- readonly_mounts
+- secret_injection
+- usage_metering
+- writable_root_isolation
+known_readiness_blockers: []
+writable_roots:
+  workspace: /nrb/output/workspace
+  logs: /nrb/output/logs
+  state: /nrb/output/state
+config_documents:
+- target: config/researchclaw.yaml
+  format: yaml
+  content:
+    project:
+      name: nrb-wp6-readiness
+      mode: full-auto
+    research:
+      topic: supplied-by-readonly-topic-file
+      graceful_degradation: true
+    runtime:
+      timezone: UTC
+      max_parallel_tasks: 1
+      approval_timeout_hours: 1
+      retry_limit: 0
+    notifications:
+      channel: console
+      on_stage_start: false
+      on_stage_fail: false
+      on_gate_required: false
+    knowledge_base:
+      backend: markdown
+      root: /nrb/output/workspace/kb
+    openclaw_bridge:
+      use_cron: false
+      use_message: false
+      use_memory: false
+      use_sessions_spawn: false
+      use_web_fetch: false
+      use_browser: false
+    llm:
+      provider: acp
+      base_url: ''
+      api_key_env: ''
+      primary_model: '{{model_id}}'
+      fallback_models: []
+      reviewer_model: ''
+      reviewer_provider: ''
+      debate_enabled: false
+      tournament_enabled: false
+      acp:
+        agent: codex
+        cwd: /nrb/output/workspace
+        acpx_command: /nrb/system/node/node_modules/.bin/acpx
+        session_name: nrb-wp6-{{attempt_id}}
+        timeout_sec: 7200
+        max_turns: 1
+    security:
+      hitl_required_stages: []
+      allow_publish_without_approval: false
+      redact_sensitive_logs: true
+    experiment:
+      mode: sandbox
+      time_budget_sec: 1800
+      max_iterations: 3
+      sandbox:
+        python_path: /nrb/system/sandbox-python/bin/python
+        gpu_required: false
+        max_memory_mb: 8192
+      cli_agent:
+        provider: codex
+        model: '{{model_id}}'
+        max_budget_usd: 1.0
+        timeout_sec: 1800
+        extra_args: []
+    metaclaw_bridge:
+      enabled: false
+      fallback_url: ''
+      fallback_api_key: ''
+      prm:
+        enabled: false
+      lesson_to_skill:
+        enabled: false
+    memory:
+      enabled: true
+      store_dir: /nrb/output/workspace/memory
+    skills:
+      enabled: true
+      custom_dirs: []
+      external_dirs: []
+      auto_match: true
+      fallback_matching: true
+    knowledge_graph:
+      enabled: false
+    multi_project:
+      enabled: false
+      shared_knowledge: false
+    compute_servers:
+      enabled: false
+      servers: []
+      failover: false
+    mcp:
+      server_enabled: false
+      external_servers: []
+    overleaf:
+      enabled: false
+      auto_push: false
+      auto_pull: false
+    server:
+      enabled: false
+    dashboard:
+      enabled: false
+      browser_notifications: false
+- target: codex/model.toml
+  format: text
+  content: 'model = "gpt-5.6-sol"
+
+    model_reasoning_effort = "high"
+
+    '
+lifecycle:
+  protocol_id: specialized-lifecycle-plan/v1
+  kind: one-shot-pipeline
+  steps:
+  - step_id: pipeline
+    action: exec
+    argv:
+    - /nrb/system/python/bin/python
+    - -m
+    - researchclaw.cli
+    - run
+    - --config
+    - /nrb/control/config/researchclaw.yaml
+    - --output
+    - /nrb/output/workspace/run
+    - --auto-approve
+    cwd: /nrb/output/workspace
+    arguments_from_files:
+    - flag: --topic
+      path: /nrb/input/topic.txt
+      encoding: utf-8
+      max_bytes: 131072
+      render_runtime_paths: true
+    background: false
+  completion:
+    kind: process_exit
+    step_id: pipeline

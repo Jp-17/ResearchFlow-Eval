@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+
+: "${NRB_INPUT_ROOT:?NRB_INPUT_ROOT is required}"
+
+# ARC itself needs its frozen Python 3.12 science path. The task interpreter is
+# Python 3.10, so do not leak the parent interpreter's ABI-specific packages.
+unset PYTHONPATH
+unset PYTHONHOME
+export PYTHONNOUSERSITE=1
+exec "${NRB_INPUT_ROOT}/mounts/approved-read-02/bin/python" "$@"
