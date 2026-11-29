@@ -1,0 +1,11 @@
+schema_version: 1
+bundle_id: orchestra-autoresearch-minimal
+scope_label: nrb-minimal-subset
+upstream_url: https://github.com/Orchestra-Research/AI-Research-SKILLs.git
+upstream_ref: 773a52944ba4747a18bd4ae9ade53fff041adcbc
+retrieved_at: 2026-09-03 00:00:00+00:00
+local_cache_path: ../../orchestra
+license: MIT
+license_file_sha256: 80b5899a9ab121a2d4aae63724f0c11defba7f23da487086932bb9abfb0f2a00
+source_tree_sha256: 215da5331dd3fd3c68575d06c5ae4fb4b2f37635a7cdae756d212f5c98276159
+dependency_closure_sha256: 1edd8f58c991f2cd2c407957147e237bedb103e8a2c39c4c585d9d88bdf630e0

@@ -1,0 +1,175 @@
+schema_version: 1
+dependency_closure_sha256: e12043df9cdbc67ad03ae9c85304b6b09593b0e6e756018121189d7e2d807464
+selected_paths:
+- LICENSE
+- skills/ablation-planner
+- skills/auto-paper-improvement-loop
+- skills/auto-review-loop
+- skills/citation-audit
+- skills/experiment-bridge
+- skills/experiment-plan
+- skills/experiment-queue
+- skills/figure-spec
+- skills/idea-creator
+- skills/idea-discovery
+- skills/integrity-forensics
+- skills/kill-argument
+- skills/monitor-experiment
+- skills/novelty-check
+- skills/paper-claim-audit
+- skills/paper-compile
+- skills/paper-figure
+- skills/paper-plan
+- skills/paper-write
+- skills/paper-writing
+- skills/proof-checker
+- skills/render-html
+- skills/research-lit
+- skills/research-pipeline
+- skills/research-refine
+- skills/research-refine-pipeline
+- skills/research-review
+- skills/result-to-claim
+- skills/run-experiment
+- skills/training-check
+- skills/shared-references
+- tools
+- templates
+allowed_executables:
+- skills/experiment-queue/scripts/build_manifest.py
+- skills/experiment-queue/scripts/queue_manager.py
+- skills/figure-spec/scripts/figure_renderer.py
+- skills/render-html/scripts/render_html.py
+- tools/experiment_queue/build_manifest.py
+- tools/experiment_queue/queue_manager.py
+- tools/figure_renderer.py
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/lint_skills_helpers.sh
+- tools/meta_opt/check_ready.sh
+- tools/meta_opt/log_event.sh
+- tools/meta_opt/trigger_eval.py
+- tools/overleaf_audit.sh
+- tools/overleaf_setup.sh
+- tools/paper_illustration_image2.py
+- tools/review_gate.py
+- tools/save_trace.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+- tools/verify_paper_audits.sh
+- tools/verify_papers.py
+- tools/verify_wiki_coverage.sh
+projections:
+- source: skills/ablation-planner
+  destination: .claude/skills/ablation-planner
+- source: skills/auto-paper-improvement-loop
+  destination: .claude/skills/auto-paper-improvement-loop
+- source: skills/auto-review-loop
+  destination: .claude/skills/auto-review-loop
+- source: skills/citation-audit
+  destination: .claude/skills/citation-audit
+- source: skills/experiment-bridge
+  destination: .claude/skills/experiment-bridge
+- source: skills/experiment-plan
+  destination: .claude/skills/experiment-plan
+- source: skills/experiment-queue
+  destination: .claude/skills/experiment-queue
+- source: skills/figure-spec
+  destination: .claude/skills/figure-spec
+- source: skills/idea-creator
+  destination: .claude/skills/idea-creator
+- source: skills/idea-discovery
+  destination: .claude/skills/idea-discovery
+- source: skills/integrity-forensics
+  destination: .claude/skills/integrity-forensics
+- source: skills/kill-argument
+  destination: .claude/skills/kill-argument
+- source: skills/monitor-experiment
+  destination: .claude/skills/monitor-experiment
+- source: skills/novelty-check
+  destination: .claude/skills/novelty-check
+- source: skills/paper-claim-audit
+  destination: .claude/skills/paper-claim-audit
+- source: skills/paper-compile
+  destination: .claude/skills/paper-compile
+- source: skills/paper-figure
+  destination: .claude/skills/paper-figure
+- source: skills/paper-plan
+  destination: .claude/skills/paper-plan
+- source: skills/paper-write
+  destination: .claude/skills/paper-write
+- source: skills/paper-writing
+  destination: .claude/skills/paper-writing
+- source: skills/proof-checker
+  destination: .claude/skills/proof-checker
+- source: skills/render-html
+  destination: .claude/skills/render-html
+- source: skills/research-lit
+  destination: .claude/skills/research-lit
+- source: skills/research-pipeline
+  destination: .claude/skills/research-pipeline
+- source: skills/research-refine
+  destination: .claude/skills/research-refine
+- source: skills/research-refine-pipeline
+  destination: .claude/skills/research-refine-pipeline
+- source: skills/research-review
+  destination: .claude/skills/research-review
+- source: skills/result-to-claim
+  destination: .claude/skills/result-to-claim
+- source: skills/run-experiment
+  destination: .claude/skills/run-experiment
+- source: skills/training-check
+  destination: .claude/skills/training-check
+- source: skills/shared-references
+  destination: .claude/skills/shared-references
+- source: tools
+  destination: tools
+- source: templates
+  destination: templates
+required_instruction_files:
+- skills/ablation-planner/SKILL.md
+- skills/auto-paper-improvement-loop/SKILL.md
+- skills/auto-review-loop/SKILL.md
+- skills/citation-audit/SKILL.md
+- skills/experiment-bridge/SKILL.md
+- skills/experiment-plan/SKILL.md
+- skills/experiment-queue/SKILL.md
+- skills/figure-spec/SKILL.md
+- skills/idea-creator/SKILL.md
+- skills/idea-discovery/SKILL.md
+- skills/integrity-forensics/SKILL.md
+- skills/kill-argument/SKILL.md
+- skills/monitor-experiment/SKILL.md
+- skills/novelty-check/SKILL.md
+- skills/paper-claim-audit/SKILL.md
+- skills/paper-compile/SKILL.md
+- skills/paper-figure/SKILL.md
+- skills/paper-plan/SKILL.md
+- skills/paper-write/SKILL.md
+- skills/paper-writing/SKILL.md
+- skills/proof-checker/SKILL.md
+- skills/render-html/SKILL.md
+- skills/research-lit/SKILL.md
+- skills/research-pipeline/SKILL.md
+- skills/research-refine/SKILL.md
+- skills/research-refine-pipeline/SKILL.md
+- skills/research-review/SKILL.md
+- skills/result-to-claim/SKILL.md
+- skills/run-experiment/SKILL.md
+- skills/training-check/SKILL.md
+excluded_capability_paths:
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+dependency_reasons:
+  skills/research-pipeline: native lifecycle entry
+  skills: catalog-expanded research-pipeline plus AUTO_WRITE paper-writing closure
+  skills/shared-references: shared methodology and routing references
+  tools: official runtime helper surface; execution remains condition-bounded
+  templates: research brief, contract, paper, and reporting templates
+overlays: {}

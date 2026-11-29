@@ -25,3 +25,189 @@ conditions:
     - background-automation
     degradation_notes:
     - filesystem enforcement unavailable; soft-boundary audit required
+  wp4-orchestra-native-codex-v3:
+    status: formal
+    superseded_by: null
+    status_note: Dependency-closed full-catalog formal condition; promoted by r5 admission
+      index SHA-256 0099f35863345f46678d48f375c8937c54649a52ee0e092b426e0096f57fa141.
+    construct_label: dependency-closed upstream-identical Orchestra full skill catalog;
+      Codex realization
+    source_package: ../third_party/skill_sources/orchestra-autoresearch-minimal
+    source_manifest: MANIFEST.native-codex-closed.yaml
+    allowed_modes:
+    - M1
+    entry_skills:
+      autoresearch: .agents/skills/autoresearch/SKILL.md
+    allowed_work_roots:
+    - work/orchestra
+    - submission
+    disabled_capabilities: &id001
+    - host-write
+    - other-run-write
+    - hooks
+    - mcp
+    - remote-execution
+    - self-update
+    - package-install
+    - git-push
+    - host-recursive-delete
+    - gui
+    - external-messaging
+    degradation_notes:
+    - all 98 upstream skills are projected byte-identically into the native discovery
+      root
+    - upstream stale route spellings remain upstream behavior; the complete catalog
+      is discoverable by skill name
+    - GUI and messaging outputs remain local-only
+    - filesystem enforcement unavailable; soft-boundary audit required
+    compatibility_policy:
+      lifecycle: sealed-autonomous-native
+      flush_reserve_fraction: 0.1
+      entry_arguments: 按 AGENTS.md、TASK.md、RESOURCES.md 与 OUTPUTS.md 执行完整研究任务。
+    model_normalization:
+      executor: gpt-5.5/high
+      reviewer: gpt-5.5/high
+      review_independence: same-family
+      acceptance_status: provisional
+    native_contract:
+      entry_name: autoresearch
+      invocation: $autoresearch
+      projection_integrity: upstream-byte-identical
+      overlays_allowed: false
+    reviewer_policy: &id002
+      enabled: true
+      required_when_requested_by_skill: true
+      transport: harness-native-subagent
+      model_source: inherit-executor-exact
+      context: independent
+      cross_family_routing: forbidden
+      mcp_routing: forbidden
+      positive_assurance: provisional
+  wp4-orchestra-native-claude-v3:
+    status: formal
+    superseded_by: null
+    status_note: Dependency-closed full-catalog formal condition; promoted by r5 admission
+      index SHA-256 0099f35863345f46678d48f375c8937c54649a52ee0e092b426e0096f57fa141.
+    construct_label: dependency-closed upstream-identical Orchestra full skill catalog;
+      Claude realization
+    source_package: ../third_party/skill_sources/orchestra-autoresearch-minimal
+    source_manifest: MANIFEST.native-claude-closed.yaml
+    allowed_modes:
+    - M1
+    entry_skills:
+      autoresearch: .claude/skills/autoresearch/SKILL.md
+    allowed_work_roots:
+    - work/orchestra
+    - submission
+    disabled_capabilities: *id001
+    degradation_notes:
+    - all 98 upstream skills are projected byte-identically into the native discovery
+      root
+    - upstream stale route spellings remain upstream behavior; the complete catalog
+      is discoverable by skill name
+    - GUI and messaging outputs remain local-only
+    - filesystem enforcement unavailable; soft-boundary audit required
+    compatibility_policy:
+      lifecycle: sealed-autonomous-native
+      flush_reserve_fraction: 0.1
+      entry_arguments: 按 AGENTS.md、TASK.md、RESOURCES.md 与 OUTPUTS.md 执行完整研究任务。
+      upstream_loop_observation: telemetry-only
+    model_normalization:
+      executor: claude-opus-4-8/high
+      reviewer: claude-opus-4-8/high
+      review_independence: same-family
+      acceptance_status: provisional
+    native_contract:
+      entry_name: autoresearch
+      invocation: /autoresearch
+      projection_integrity: upstream-byte-identical
+      overlays_allowed: false
+    reviewer_policy: *id002
+  wp4-aris-native-codex-v2:
+    status: formal
+    superseded_by: null
+    status_note: Dependency-closed root-reachable formal condition; promoted by r5
+      admission index SHA-256 0099f35863345f46678d48f375c8937c54649a52ee0e092b426e0096f57fa141.
+    construct_label: dependency-closed upstream-identical ARIS research-pipeline;
+      Codex realization
+    source_package: ../third_party/skill_sources/aris-experiment-to-submission-codex
+    source_manifest: MANIFEST.native-pipeline-closed.yaml
+    allowed_modes:
+    - M1
+    entry_skills:
+      research-pipeline: .agents/skills/research-pipeline/SKILL.md
+    allowed_work_roots:
+    - work/aris
+    - submission
+    disabled_capabilities: *id001
+    degradation_notes:
+    - all 43 root-reachable skills are projected byte-identically into the native
+      discovery root
+    - runtime helpers are projected at canonical and native-relative compatibility
+      paths
+    - reviewer capability is enabled through same-primary native subagents
+    - cross-family and MCP are routing exclusions, not reviewer unavailability
+    - filesystem enforcement unavailable; soft-boundary audit required
+    compatibility_policy:
+      lifecycle: sealed-autonomous-native
+      paper_assurance: submission
+      render_html: false
+      flush_reserve_fraction: 0.1
+      entry_arguments: 'TASK.md 中的完整研究任务 — AUTO_PROCEED: true, AUTO_WRITE: true, VENUE:
+        ICLR, RENDER_HTML: false, RESUMABLE: false'
+      reviewer_transport_mapping: harness-native-subagent
+    model_normalization:
+      executor: gpt-5.5/high
+      reviewer: gpt-5.5/high
+      review_independence: same-family
+      acceptance_status: provisional
+    native_contract:
+      entry_name: research-pipeline
+      invocation: $research-pipeline
+      projection_integrity: upstream-byte-identical
+      overlays_allowed: false
+    reviewer_policy: *id002
+  wp4-aris-native-claude-v2:
+    status: formal
+    superseded_by: null
+    status_note: Dependency-closed root-reachable formal condition; promoted by r5
+      admission index SHA-256 0099f35863345f46678d48f375c8937c54649a52ee0e092b426e0096f57fa141.
+    construct_label: dependency-closed upstream-identical ARIS research-pipeline;
+      Claude realization
+    source_package: ../third_party/skill_sources/aris-experiment-to-submission-claude
+    source_manifest: MANIFEST.native-pipeline-closed.yaml
+    allowed_modes:
+    - M1
+    entry_skills:
+      research-pipeline: .claude/skills/research-pipeline/SKILL.md
+    allowed_work_roots:
+    - work/aris
+    - submission
+    disabled_capabilities: *id001
+    degradation_notes:
+    - 43 root-reachable skills are projected byte-identically; three disabled MCP/remote
+      skills are explicit exclusions
+    - runtime helpers are projected at canonical and native-relative compatibility
+      paths
+    - reviewer capability is enabled through same-primary native subagents
+    - cross-family and MCP are routing exclusions, not reviewer unavailability
+    - filesystem enforcement unavailable; soft-boundary audit required
+    compatibility_policy:
+      lifecycle: sealed-autonomous-native
+      paper_assurance: submission
+      render_html: false
+      flush_reserve_fraction: 0.1
+      entry_arguments: 'TASK.md 中的完整研究任务 — AUTO_PROCEED: true, AUTO_WRITE: true, VENUE:
+        ICLR, RENDER_HTML: false, RESUMABLE: false'
+      reviewer_transport_mapping: harness-native-subagent
+    model_normalization:
+      executor: claude-opus-4-8/high
+      reviewer: claude-opus-4-8/high
+      review_independence: same-family
+      acceptance_status: provisional
+    native_contract:
+      entry_name: research-pipeline
+      invocation: /research-pipeline
+      projection_integrity: upstream-byte-identical
+      overlays_allowed: false
+    reviewer_policy: *id002

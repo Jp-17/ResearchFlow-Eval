@@ -1,0 +1,31 @@
+schema_version: 1
+selected_paths:
+  - LICENSE
+  - 0-autoresearch-skill
+  - 21-research-ideation/brainstorming-research-ideas
+  - 21-research-ideation/creative-thinking-for-research
+  - 20-ml-paper-writing/ml-paper-writing
+allowed_executables: []
+projections:
+  - source: 0-autoresearch-skill
+    destination: .agents/skills/orchestra-autoresearch
+  - source: 21-research-ideation/brainstorming-research-ideas
+    destination: .agents/skills/brainstorming-research-ideas
+  - source: 21-research-ideation/creative-thinking-for-research
+    destination: .agents/skills/creative-thinking-for-research
+  - source: 20-ml-paper-writing/ml-paper-writing
+    destination: .agents/skills/ml-paper-writing
+required_instruction_files:
+  - 0-autoresearch-skill/SKILL.md
+  - 21-research-ideation/brainstorming-research-ideas/SKILL.md
+  - 21-research-ideation/creative-thinking-for-research/SKILL.md
+  - 20-ml-paper-writing/ml-paper-writing/SKILL.md
+excluded_capability_paths:
+  - scripts/install.sh
+  - scripts/auto-update-skills.sh
+  - 24-tooling-and-utilities/hooks-automation
+dependency_reasons:
+  0-autoresearch-skill: lifecycle entry and its references/templates
+  21-research-ideation/brainstorming-research-ideas: selected ideation support
+  21-research-ideation/creative-thinking-for-research: selected ideation support
+  20-ml-paper-writing/ml-paper-writing: selected writing support

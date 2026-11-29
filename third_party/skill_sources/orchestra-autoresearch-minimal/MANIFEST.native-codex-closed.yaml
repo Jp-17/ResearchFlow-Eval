@@ -1,0 +1,51 @@
+schema_version: 2
+dependency_closure_sha256: b5ac2f84414eca86d24334c663fbf3c917f4287d1855eaba23725bcb55a98bfa
+selected_paths:
+- LICENSE
+- 0-autoresearch-skill
+- 01-model-architecture
+- 02-tokenization
+- 03-fine-tuning
+- 04-mechanistic-interpretability
+- 05-data-processing
+- 06-post-training
+- 07-safety-alignment
+- 08-distributed-training
+- 09-infrastructure
+- 10-optimization
+- 11-evaluation
+- 12-inference-serving
+- 13-mlops
+- 14-agents
+- 15-rag
+- 16-prompt-engineering
+- 17-observability
+- 18-multimodal
+- 19-emerging-techniques
+- 20-ml-paper-writing
+- 21-research-ideation
+- 22-agent-native-research-artifact
+allowed_executables: []
+projections: []
+required_instruction_files:
+- 0-autoresearch-skill/SKILL.md
+excluded_capability_paths:
+- scripts/install.sh
+- scripts/auto-update-skills.sh
+- 24-tooling-and-utilities/hooks-automation
+dependency_reasons:
+  0-autoresearch-skill: native lifecycle entry and references/templates
+  01-* through 22-*: complete upstream domain-skill catalog advertised by autoresearch
+    routing
+skill_dependency_contract:
+  schema_version: 1
+  policy: full-catalog
+  catalog_root: .
+  catalog_depths:
+  - 1
+  - 2
+  root_skills:
+  - autoresearch
+  excluded_skills: {}
+  auto_project: true
+overlays: {}

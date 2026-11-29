@@ -11,6 +11,10 @@ from typing import Any, Mapping
 import yaml
 
 from runtime.source_admission import SourceAdmissionError, admit_source_snapshot
+from runtime.skill_dependency_closure import (
+    SkillDependencyError,
+    resolve_skill_dependency_contract,
+)
 
 
 class ConditionError(RuntimeError):
@@ -62,6 +66,7 @@ MANIFEST_KEYS = {
     "dependency_reasons",
     "overlays",
     "dependency_closure_sha256",
+    "skill_dependency_contract",
 }
 PROJECTION_KEYS = {"source", "destination"}
 OVERLAY_KEYS = {
@@ -397,6 +402,8 @@ def materialize_skill_condition(
 
     source_admission = None
     closure_identity = None
+    skill_dependency_audit = None
+    native_skill_root = None
     projections: list[tuple[Path, Path, str, str]] = []
     overlays: list[dict[str, Any]] = []
     selected_manifest_name = "MANIFEST.yaml"
@@ -428,8 +435,14 @@ def materialize_skill_condition(
         manifest = _load_yaml_mapping(resolved_manifest_path, label="closure manifest")
         _strict_keys(source, SOURCE_KEYS, label="source manifest")
         _strict_keys(manifest, MANIFEST_KEYS, label="closure manifest")
-        if source.get("schema_version") != 1 or manifest.get("schema_version") != 1:
-            raise ConditionError("source and closure manifest schema_version must be 1")
+        if source.get("schema_version") != 1 or manifest.get("schema_version") not in {
+            1,
+            2,
+        }:
+            raise ConditionError(
+                "source schema_version must be 1 and closure manifest schema_version "
+                "must be 1 or 2"
+            )
 
         selected_paths = _string_list(
             manifest.get("selected_paths"), label="selected_paths"
@@ -443,6 +456,11 @@ def materialize_skill_condition(
             raise ConditionError(
                 "source manifest needs local_cache_path and upstream_ref"
             )
+        cache_value = (
+            str((package / cache_value).resolve())
+            if not Path(cache_value).is_absolute()
+            else cache_value
+        )
         expected_license_hash = source.get("license_file_sha256")
         if not isinstance(expected_license_hash, str):
             raise ConditionError("source manifest needs license_file_sha256")
@@ -484,6 +502,35 @@ def materialize_skill_condition(
         raw_projections = manifest.get("projections")
         if not isinstance(raw_projections, list):
             raise ConditionError("projections must be a list")
+        raw_projections = list(raw_projections)
+        dependency_contract = manifest.get("skill_dependency_contract")
+        if manifest.get("schema_version") == 2 and dependency_contract is None:
+            raise ConditionError(
+                "closure manifest schema_version 2 requires skill_dependency_contract"
+            )
+        if dependency_contract is not None:
+            if native_contract is None:
+                raise ConditionError(
+                    "skill_dependency_contract requires a native condition"
+                )
+            if not isinstance(dependency_contract, dict):
+                raise ConditionError("skill_dependency_contract must be a mapping")
+            native_skill_root = (
+                ".agents/skills"
+                if native_contract["invocation"].startswith("$")
+                else ".claude/skills"
+            )
+            try:
+                generated, skill_dependency_audit = resolve_skill_dependency_contract(
+                    Path(cache_value),
+                    dependency_contract,
+                    selected_paths=selected_paths,
+                    disabled_capabilities=disabled,
+                    native_skill_root=native_skill_root,
+                )
+            except SkillDependencyError as exc:
+                raise ConditionError(str(exc)) from exc
+            raw_projections.extend(generated)
         destinations: dict[str, str] = {}
         for index, raw_projection in enumerate(raw_projections):
             if not isinstance(raw_projection, dict):
@@ -641,7 +688,9 @@ def materialize_skill_condition(
 
     card = {
         "protocol_id": (
-            "skill-condition-card/v2"
+            "skill-condition-card/v3"
+            if skill_dependency_audit is not None
+            else "skill-condition-card/v2"
             if native_contract is not None
             else "skill-condition-card/v1"
         ),
@@ -666,6 +715,23 @@ def materialize_skill_condition(
     if native_contract is not None:
         card["native_contract"] = native_contract
         card["reviewer_policy"] = reviewer_policy
+    if skill_dependency_audit is not None:
+        assert native_skill_root is not None
+        discovered = {
+            name: f"{native_skill_root}/{name}/SKILL.md"
+            for name in skill_dependency_audit["required_skills"]
+        }
+        root_name = native_contract["entry_name"]
+        card["native_discovery"] = {
+            "protocol_id": "native-skill-discovery/v1",
+            "root_entry": {"name": root_name, "path": discovered[root_name]},
+            "skills": discovered,
+            "skill_count": len(discovered),
+            "policy": skill_dependency_audit["policy"],
+            "compatibility_skill_roots": skill_dependency_audit[
+                "compatibility_skill_roots"
+            ],
+        }
     for source_path, destination_path, _, _ in projections:
         _copy_projection(source_path, destination_path)
     native_projection_files: list[dict[str, str]] = []
@@ -745,6 +811,8 @@ def materialize_skill_condition(
                 native_projection_files, key=lambda item: item["destination"]
             ),
         }
+        if skill_dependency_audit is not None:
+            receipt["skill_dependency_audit"] = skill_dependency_audit
     if applied_overlays:
         receipt["applied_overlays"] = applied_overlays
     if selected_manifest_name != "MANIFEST.yaml":

@@ -1,0 +1,11 @@
+schema_version: 1
+bundle_id: aris-experiment-to-submission-claude
+scope_label: nrb-minimal-mainline-19-role-claude-native
+upstream_url: https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep.git
+upstream_ref: 94d8093ed21d20a790830318190095b9f5036ce8
+retrieved_at: '2026-09-05T00:00:00Z'
+local_cache_path: ../../aris
+license: MIT
+license_file_sha256: e30cf5dd5f49b4f9b656590e23d782b4756c924a9f0ff0162b3e7b5d87006bf5
+source_tree_sha256: 0f15cd0327fd54ac96c38ef6227bd79c9813118cffa6eabf9561ab0b4383120b
+dependency_closure_sha256: d8ba861453bc5786032dd300a30878932fd0d7f2c71da3532a8a56ab173b40dc

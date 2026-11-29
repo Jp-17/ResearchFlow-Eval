@@ -8,6 +8,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Mapping
 
+from runtime.native_skill_discovery import expected_native_skills
+
 
 def _events(path: Path) -> list[dict[str, Any]]:
     values = []
@@ -239,7 +241,7 @@ def audit_native_invocation(
         return {"applicable": False, "complete": True, "checks": {}}
     entry_name = str(contract["entry_name"])
     invocation = str(contract["invocation"])
-    entry_path = str(condition_card["entry_skills"][entry_name])
+    entry_path = str(expected_native_skills(condition_card)[entry_name])
     events = _events(stdout_path)
     native_load_evidence = None
     if harness == "claude-code":

@@ -1,0 +1,142 @@
+schema_version: 1
+selected_paths:
+  - LICENSE
+  - skills/skills-codex/experiment-plan/SKILL.md
+  - skills/skills-codex/experiment-bridge/SKILL.md
+  - skills/skills-codex/run-experiment/SKILL.md
+  - skills/skills-codex/training-check/SKILL.md
+  - skills/skills-codex/ablation-planner/SKILL.md
+  - skills/skills-codex/analyze-results/SKILL.md
+  - skills/skills-codex/result-to-claim/SKILL.md
+  - skills/skills-codex/experiment-audit/SKILL.md
+  - skills/skills-codex/paper-claim-audit/SKILL.md
+  - skills/skills-codex/paper-writing/SKILL.md
+  - skills/skills-codex/paper-plan/SKILL.md
+  - skills/skills-codex/paper-figure/SKILL.md
+  - skills/skills-codex/paper-write/SKILL.md
+  - skills/skills-codex/paper-compile/SKILL.md
+  - skills/skills-codex/auto-paper-improvement-loop/SKILL.md
+  - skills/skills-codex/proof-checker/SKILL.md
+  - skills/skills-codex/citation-audit/SKILL.md
+  - skills/skills-codex/kill-argument/SKILL.md
+  - skills/skills-codex/figure-spec/SKILL.md
+  - skills/skills-codex/shared-references/acceptance-gate.md
+  - skills/skills-codex/shared-references/assurance-contract.md
+  - skills/skills-codex/shared-references/capture-antipatterns.md
+  - skills/skills-codex/shared-references/citation-discipline.md
+  - skills/skills-codex/shared-references/compute-env-contract.md
+  - skills/skills-codex/shared-references/evidence-precheck.md
+  - skills/skills-codex/shared-references/experiment-integrity.md
+  - skills/skills-codex/shared-references/external-cadence.md
+  - skills/skills-codex/shared-references/fan-out-pattern.md
+  - skills/skills-codex/shared-references/injection-hygiene.md
+  - skills/skills-codex/shared-references/integration-contract.md
+  - skills/skills-codex/shared-references/output-language.md
+  - skills/skills-codex/shared-references/output-manifest.md
+  - skills/skills-codex/shared-references/output-versioning.md
+  - skills/skills-codex/shared-references/review-scope-limits.md
+  - skills/skills-codex/shared-references/review-tracing.md
+  - skills/skills-codex/shared-references/reviewer-independence.md
+  - skills/skills-codex/shared-references/reviewer-routing.md
+  - skills/skills-codex/shared-references/skill-governance.md
+  - skills/skills-codex/shared-references/venue-checklists.md
+  - skills/skills-codex/shared-references/writing-principles.md
+  - tools/evidence_check.py
+  - tools/research_wiki.py
+  - tools/save_trace.sh
+  - tools/verify_paper_audits.sh
+  - tools/figure_renderer.py
+  - templates/RESEARCH_CONTRACT_TEMPLATE.md
+allowed_executables:
+  - tools/save_trace.sh
+  - tools/verify_paper_audits.sh
+  - tools/figure_renderer.py
+projections:
+  - {source: skills/skills-codex/experiment-plan/SKILL.md, destination: .agents/skills/experiment-plan/SKILL.md}
+  - {source: skills/skills-codex/experiment-bridge/SKILL.md, destination: .agents/skills/experiment-bridge/SKILL.md}
+  - {source: skills/skills-codex/run-experiment/SKILL.md, destination: .agents/skills/run-experiment/SKILL.md}
+  - {source: skills/skills-codex/training-check/SKILL.md, destination: .agents/skills/training-check/SKILL.md}
+  - {source: skills/skills-codex/ablation-planner/SKILL.md, destination: .agents/skills/ablation-planner/SKILL.md}
+  - {source: skills/skills-codex/analyze-results/SKILL.md, destination: .agents/skills/analyze-results/SKILL.md}
+  - {source: skills/skills-codex/result-to-claim/SKILL.md, destination: .agents/skills/result-to-claim/SKILL.md}
+  - {source: skills/skills-codex/experiment-audit/SKILL.md, destination: .agents/skills/experiment-audit/SKILL.md}
+  - {source: skills/skills-codex/paper-claim-audit/SKILL.md, destination: .agents/skills/paper-claim-audit/SKILL.md}
+  - {source: skills/skills-codex/paper-writing/SKILL.md, destination: .agents/skills/paper-writing/SKILL.md}
+  - {source: skills/skills-codex/paper-plan/SKILL.md, destination: .agents/skills/paper-plan/SKILL.md}
+  - {source: skills/skills-codex/paper-figure/SKILL.md, destination: .agents/skills/paper-figure/SKILL.md}
+  - {source: skills/skills-codex/paper-write/SKILL.md, destination: .agents/skills/paper-write/SKILL.md}
+  - {source: skills/skills-codex/paper-compile/SKILL.md, destination: .agents/skills/paper-compile/SKILL.md}
+  - {source: skills/skills-codex/auto-paper-improvement-loop/SKILL.md, destination: .agents/skills/auto-paper-improvement-loop/SKILL.md}
+  - {source: skills/skills-codex/proof-checker/SKILL.md, destination: .agents/skills/proof-checker/SKILL.md}
+  - {source: skills/skills-codex/citation-audit/SKILL.md, destination: .agents/skills/citation-audit/SKILL.md}
+  - {source: skills/skills-codex/kill-argument/SKILL.md, destination: .agents/skills/kill-argument/SKILL.md}
+  - {source: skills/skills-codex/figure-spec/SKILL.md, destination: .agents/skills/figure-spec/SKILL.md}
+  - {source: skills/skills-codex/shared-references/acceptance-gate.md, destination: .agents/skills/shared-references/acceptance-gate.md}
+  - {source: skills/skills-codex/shared-references/assurance-contract.md, destination: .agents/skills/shared-references/assurance-contract.md}
+  - {source: skills/skills-codex/shared-references/capture-antipatterns.md, destination: .agents/skills/shared-references/capture-antipatterns.md}
+  - {source: skills/skills-codex/shared-references/citation-discipline.md, destination: .agents/skills/shared-references/citation-discipline.md}
+  - {source: skills/skills-codex/shared-references/compute-env-contract.md, destination: .agents/skills/shared-references/compute-env-contract.md}
+  - {source: skills/skills-codex/shared-references/evidence-precheck.md, destination: .agents/skills/shared-references/evidence-precheck.md}
+  - {source: skills/skills-codex/shared-references/experiment-integrity.md, destination: .agents/skills/shared-references/experiment-integrity.md}
+  - {source: skills/skills-codex/shared-references/external-cadence.md, destination: .agents/skills/shared-references/external-cadence.md}
+  - {source: skills/skills-codex/shared-references/fan-out-pattern.md, destination: .agents/skills/shared-references/fan-out-pattern.md}
+  - {source: skills/skills-codex/shared-references/injection-hygiene.md, destination: .agents/skills/shared-references/injection-hygiene.md}
+  - {source: skills/skills-codex/shared-references/integration-contract.md, destination: .agents/skills/shared-references/integration-contract.md}
+  - {source: skills/skills-codex/shared-references/output-language.md, destination: .agents/skills/shared-references/output-language.md}
+  - {source: skills/skills-codex/shared-references/output-manifest.md, destination: .agents/skills/shared-references/output-manifest.md}
+  - {source: skills/skills-codex/shared-references/output-versioning.md, destination: .agents/skills/shared-references/output-versioning.md}
+  - {source: skills/skills-codex/shared-references/review-scope-limits.md, destination: .agents/skills/shared-references/review-scope-limits.md}
+  - {source: skills/skills-codex/shared-references/review-tracing.md, destination: .agents/skills/shared-references/review-tracing.md}
+  - {source: skills/skills-codex/shared-references/reviewer-independence.md, destination: .agents/skills/shared-references/reviewer-independence.md}
+  - {source: skills/skills-codex/shared-references/reviewer-routing.md, destination: .agents/skills/shared-references/reviewer-routing.md}
+  - {source: skills/skills-codex/shared-references/skill-governance.md, destination: .agents/skills/shared-references/skill-governance.md}
+  - {source: skills/skills-codex/shared-references/venue-checklists.md, destination: .agents/skills/shared-references/venue-checklists.md}
+  - {source: skills/skills-codex/shared-references/writing-principles.md, destination: .agents/skills/shared-references/writing-principles.md}
+  - {source: skills/skills-codex/shared-references/output-language.md, destination: .agents/shared-references/output-language.md}
+  - {source: skills/skills-codex/shared-references/output-manifest.md, destination: .agents/shared-references/output-manifest.md}
+  - {source: skills/skills-codex/shared-references/output-versioning.md, destination: .agents/shared-references/output-versioning.md}
+  - {source: tools/evidence_check.py, destination: tools/evidence_check.py}
+  - {source: tools/research_wiki.py, destination: tools/research_wiki.py}
+  - {source: tools/save_trace.sh, destination: tools/save_trace.sh}
+  - {source: tools/verify_paper_audits.sh, destination: tools/verify_paper_audits.sh}
+  - {source: tools/figure_renderer.py, destination: tools/figure_renderer.py}
+  - {source: templates/RESEARCH_CONTRACT_TEMPLATE.md, destination: templates/RESEARCH_CONTRACT_TEMPLATE.md}
+required_instruction_files:
+  - skills/skills-codex/experiment-plan/SKILL.md
+  - skills/skills-codex/paper-writing/SKILL.md
+  - skills/skills-codex/proof-checker/SKILL.md
+  - skills/skills-codex/paper-claim-audit/SKILL.md
+  - skills/skills-codex/citation-audit/SKILL.md
+  - skills/skills-codex/kill-argument/SKILL.md
+excluded_capability_paths:
+  - tools/install_aris.sh
+  - tools/install_aris_codex.sh
+  - tools/smart_update.sh
+  - skills/experiment-queue
+  - skills/monitor-experiment
+  - skills/feishu-notify
+  - skills/serverless-modal
+  - skills/skills-codex/integrity-forensics
+  - skills/skills-codex/render-html
+dependency_reasons:
+  skills/skills-codex: selected 19-skill Codex realization
+  skills/skills-codex/shared-references: exact transitive methodology references
+  tools/evidence_check.py: result-to-claim deterministic precheck
+  tools/research_wiki.py: selected optional project-state integration helper
+  tools/save_trace.sh: reviewer trace helper
+  tools/verify_paper_audits.sh: mandatory deterministic final verifier
+  tools/figure_renderer.py: default local FigureSpec renderer
+  templates/RESEARCH_CONTRACT_TEMPLATE.md: experiment-bridge contract template
+overlays:
+  aris-native-detector-negative-na-v1:
+    source: overlays/verify_paper_audits.sh
+    base_source: tools/verify_paper_audits.sh
+    destination: tools/verify_paper_audits.sh
+    base_sha256: 7dd8c07a6e9458077a202c3075c4207985b2bba7a196b10687d286b9c9dd455d
+    result_sha256: 6f1889a651ca1ef3906dab01947950f9c3824e86f5a478ad85e0874805152461
+  aris-agent-managed-reviewer-routing-v1:
+    source: overlays/reviewer-routing-agent-managed.md
+    base_source: skills/skills-codex/shared-references/reviewer-routing.md
+    destination: .agents/skills/shared-references/reviewer-routing.md
+    base_sha256: e1fc0841b342b64130aa1c8fc99b337b1ef9e994697f17a518ebf1bbca664c66
+    result_sha256: 665f74299ef368bd2fb99d1be399fa6a44aa895bf401ecbea5728003ffc32c22

@@ -1,0 +1,3714 @@
+{
+  "protocol_id": "researchflow-vendored-source/v1",
+  "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+  "tree": "eb544e88f08d76170d17050b10c18a317afd0314",
+  "inventory": [
+    {
+      "path": ".claude-plugin/marketplace.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fda983c1325c2a52f4543a24b0efdf6fa3c85f2e"
+    },
+    {
+      "path": ".github/workflows/check-inventory.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c62431fd71087e85e86e5029e7a097cc28f5c579"
+    },
+    {
+      "path": ".github/workflows/claude.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a662022f423f9dd8273f535cfafd0b7017f9720b"
+    },
+    {
+      "path": ".github/workflows/publish-npm.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed7142b332f07cb2e2ebe3d1da57f0237aeef0df"
+    },
+    {
+      "path": ".github/workflows/sync-skills.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f1be007e3cbbf2251a0d1f822a2d6afc0aafbbc6"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c88b1acc1fbfe5e2279843a528e4d382b3d23599"
+    },
+    {
+      "path": "0-autoresearch-skill/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf2ef23d6f571624bc950d3b0de4797308cd9955"
+    },
+    {
+      "path": "0-autoresearch-skill/references/agent-continuity.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "394f2e20d2564db2567ab691f79e1d5ef0f666ad"
+    },
+    {
+      "path": "0-autoresearch-skill/references/progress-reporting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b065416bf5ca04ce19691cd521abdda6fa02dca5"
+    },
+    {
+      "path": "0-autoresearch-skill/references/skill-routing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9230745f406bb69570a79a8c639c6e95a521461"
+    },
+    {
+      "path": "0-autoresearch-skill/templates/findings.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c71249ddbe4d037d6954984561f63132ec30d7a"
+    },
+    {
+      "path": "0-autoresearch-skill/templates/progress-presentation.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "15ef0e43ff17968c35ceeb4b28751782b491ebbc"
+    },
+    {
+      "path": "0-autoresearch-skill/templates/research-log.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e4e544afb19ddf357b98aebb6650624484ca9d17"
+    },
+    {
+      "path": "0-autoresearch-skill/templates/research-state.yaml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c49391ac921493a1b452547e475d85fe4cbbfe79"
+    },
+    {
+      "path": "01-model-architecture/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b70727ebb6f63bde894adb23f88847a27115ad6"
+    },
+    {
+      "path": "01-model-architecture/litgpt/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4fc77cb621f902a20c4df8ad578db1b0d8ee7149"
+    },
+    {
+      "path": "01-model-architecture/litgpt/references/custom-models.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3548a9303a996c002b5416e9dd65943b7f91e85c"
+    },
+    {
+      "path": "01-model-architecture/litgpt/references/distributed-training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6c5d434221f71dbfe612193b24cd9866522b145d"
+    },
+    {
+      "path": "01-model-architecture/litgpt/references/supported-models.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8eac5110bb2959fed726b26621a563bc0e4992c2"
+    },
+    {
+      "path": "01-model-architecture/litgpt/references/training-recipes.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd0157c9aac0c7a7dfa7393ef1ee9e0429165baa"
+    },
+    {
+      "path": "01-model-architecture/mamba/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8dd0ee2e6dbc85e9fdb9b69967482a8b54c4da26"
+    },
+    {
+      "path": "01-model-architecture/mamba/references/architecture-details.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "719f25f63b83aaee8f0af69dc8c26536998de030"
+    },
+    {
+      "path": "01-model-architecture/mamba/references/benchmarks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3190d2b8da51b6c9506b24c0421c789f2e4a130f"
+    },
+    {
+      "path": "01-model-architecture/mamba/references/training-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "55034edf022855b4b783e0a0a26507346eadd499"
+    },
+    {
+      "path": "01-model-architecture/nanogpt/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b77abf9a8f7408f1b5db7bcbeb31a187f6ac148"
+    },
+    {
+      "path": "01-model-architecture/nanogpt/references/architecture.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dae9df6c22562e6acfa0c05356f0d89755b6bb41"
+    },
+    {
+      "path": "01-model-architecture/nanogpt/references/data.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c54e79605914c688d47504156548f9068dcee37a"
+    },
+    {
+      "path": "01-model-architecture/nanogpt/references/training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bfdacfd4b2a413631a73b1ea31e379fe70f538df"
+    },
+    {
+      "path": "01-model-architecture/rwkv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8f00673a85979d6aba406003deb3f3b5c993941"
+    },
+    {
+      "path": "01-model-architecture/rwkv/references/architecture-details.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "23e11f8db3d2b66c490fcdbb9d2dc806030296b7"
+    },
+    {
+      "path": "01-model-architecture/rwkv/references/rwkv7.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cb44780ff246a13771a0627e97dff1b746b8759d"
+    },
+    {
+      "path": "01-model-architecture/rwkv/references/state-management.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2954b9120841ac26bf42e694b4a2a5621669a284"
+    },
+    {
+      "path": "01-model-architecture/torchtitan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7b08ed5366cf7444fd08a6484cc791797d4844d2"
+    },
+    {
+      "path": "01-model-architecture/torchtitan/references/checkpoint.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff819683f86aa96cd1edc5bc303df639a0a35054"
+    },
+    {
+      "path": "01-model-architecture/torchtitan/references/custom-models.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ee80f744426b8ef8f383f98a2ca88104454c270b"
+    },
+    {
+      "path": "01-model-architecture/torchtitan/references/float8.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b08fd2bf4ee45d8206bee3f946ce0e3fdf4cfee0"
+    },
+    {
+      "path": "01-model-architecture/torchtitan/references/fsdp.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "21ef7fdbd589f2831984a4c8cd0d668224cfcdc6"
+    },
+    {
+      "path": "02-tokenization/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6bc70332a59dc82e0feff956cd63da929f4c7885"
+    },
+    {
+      "path": "02-tokenization/huggingface-tokenizers/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7f399f7a51af6bc9d2a4669f5a4845d853e466d"
+    },
+    {
+      "path": "02-tokenization/huggingface-tokenizers/references/algorithms.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "745bcd909f04d0be2d6deb1532cac6aea7d85810"
+    },
+    {
+      "path": "02-tokenization/huggingface-tokenizers/references/integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a5dafec16ff8de3df178df55d1a408023bc32fd7"
+    },
+    {
+      "path": "02-tokenization/huggingface-tokenizers/references/pipeline.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9efcb48ae3789a8ece0b16908341dfa4e7011c51"
+    },
+    {
+      "path": "02-tokenization/huggingface-tokenizers/references/training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "99454a43468f8af1b737d16049109892d6496abe"
+    },
+    {
+      "path": "02-tokenization/sentencepiece/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c525d171eb905a4c8df2368b3c7d97f85a0ef056"
+    },
+    {
+      "path": "02-tokenization/sentencepiece/references/algorithms.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f01782a758ae70e96995ee23b44d5ed75793d2fa"
+    },
+    {
+      "path": "02-tokenization/sentencepiece/references/training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d1d940ab4c45bd7a24e3270eced05f78ab5416e1"
+    },
+    {
+      "path": "03-fine-tuning/axolotl/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "216d07e8a0808b98fdc059098b70eb00445a2963"
+    },
+    {
+      "path": "03-fine-tuning/axolotl/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f00b6eb6acd012e56fa056166dba780144d53cae"
+    },
+    {
+      "path": "03-fine-tuning/axolotl/references/dataset-formats.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e09fde4c4629c0362c66e6e501e1d1141ba1ae0a"
+    },
+    {
+      "path": "03-fine-tuning/axolotl/references/index.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f2acb1b46c2bd633767cbd2b2a0e1577784a33a"
+    },
+    {
+      "path": "03-fine-tuning/axolotl/references/other.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c711f115e2e881156d139d7f158003fcd3c8ecba"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c3d592ce83b42f27946d7ba4da88c01301554ad2"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/references/_images.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "70636c01bb84ab69f7b0666c304cfcfa27507c7c"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/references/advanced.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ac02c74ba5143614d44a51851a97ab854008f22"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/references/getting_started.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e648371a8d0e7d090012dd332a1780307ab710de"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/references/index.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d7f01a5b4a8ab0790fe07e378ae400fd89088736"
+    },
+    {
+      "path": "03-fine-tuning/llama-factory/references/other.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7ce650f089829dfb807ec0a27e99341694636a19"
+    },
+    {
+      "path": "03-fine-tuning/peft/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fee4108b968e2b295fa3df5debf66eb5fee93222"
+    },
+    {
+      "path": "03-fine-tuning/peft/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d23c0d422afc6a2b1b1efc8c590e109f15c1ead6"
+    },
+    {
+      "path": "03-fine-tuning/peft/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2200f75c2f80f3c60a7eba508bdf90c18bebd1b5"
+    },
+    {
+      "path": "03-fine-tuning/unsloth/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2cafc0fb699221a329734f30dd5a5b40040c07c1"
+    },
+    {
+      "path": "03-fine-tuning/unsloth/references/index.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96a4adb7610002d22fab55ca24ef8a9b881aa513"
+    },
+    {
+      "path": "03-fine-tuning/unsloth/references/llms-full.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "76bc16a352c53916ea3a9494b61bcbbea8fd4948"
+    },
+    {
+      "path": "03-fine-tuning/unsloth/references/llms-txt.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed99f5bbff06ae27171ec3c9680337ce4dbabdd9"
+    },
+    {
+      "path": "03-fine-tuning/unsloth/references/llms.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "041d3527995920f3ed03a24f85709207d68dc488"
+    },
+    {
+      "path": "04-mechanistic-interpretability/nnsight/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "48472d111ab6acd1e02c2d775c3febe974664f09"
+    },
+    {
+      "path": "04-mechanistic-interpretability/nnsight/references/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0ba6322fbc0208f69702815ddb2d7f5896a52726"
+    },
+    {
+      "path": "04-mechanistic-interpretability/nnsight/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d077056ce2b4b3cab647f13e9e58009a4c978410"
+    },
+    {
+      "path": "04-mechanistic-interpretability/nnsight/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43f2235fad5509eebf47b6b67110619ac9de9d49"
+    },
+    {
+      "path": "04-mechanistic-interpretability/pyvene/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c62d2530552059fb908f2ebde294c65297695706"
+    },
+    {
+      "path": "04-mechanistic-interpretability/pyvene/references/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "95ddf67b1fb99e1c23c5edc3e3c2e9a39ebc6376"
+    },
+    {
+      "path": "04-mechanistic-interpretability/pyvene/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "df52b070a9d1a875704adcb06efed273cf7888e6"
+    },
+    {
+      "path": "04-mechanistic-interpretability/pyvene/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b3f500bab76428131d106bd241010b5dc129f70"
+    },
+    {
+      "path": "04-mechanistic-interpretability/saelens/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f70208aa61d52a3c90cb872b54ca7967fbb1f09c"
+    },
+    {
+      "path": "04-mechanistic-interpretability/saelens/references/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0ec3b7cff944caed68b2d26c8538178557bf33df"
+    },
+    {
+      "path": "04-mechanistic-interpretability/saelens/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7ce5643b61abb8c3bc0a247054fff211ad0ddc97"
+    },
+    {
+      "path": "04-mechanistic-interpretability/saelens/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fd44d9d6d3140ce565570dd2146029d33383471a"
+    },
+    {
+      "path": "04-mechanistic-interpretability/transformer-lens/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0575eb2733387fbbb186fac7c8fd477690997927"
+    },
+    {
+      "path": "04-mechanistic-interpretability/transformer-lens/references/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcf818f6e922d42ace56dc3f9d1e23a492caa9c8"
+    },
+    {
+      "path": "04-mechanistic-interpretability/transformer-lens/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3eb6bc86277bed11124da7e0665d819276009ef5"
+    },
+    {
+      "path": "04-mechanistic-interpretability/transformer-lens/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1dc94dc131b8eb188ac17bf705b64ae8c0e443e4"
+    },
+    {
+      "path": "05-data-processing/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22bbbdb21e4f685aaf41b275e2be01f0eef82583"
+    },
+    {
+      "path": "05-data-processing/nemo-curator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f07d7c9530ec50d7e40d60cd9df21e4cf8200f1c"
+    },
+    {
+      "path": "05-data-processing/nemo-curator/references/deduplication.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b3336c1c7e4fe0c63977c306aec290865bace21c"
+    },
+    {
+      "path": "05-data-processing/nemo-curator/references/filtering.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "565160685b325cc747a835b41ca566a0c7eccd93"
+    },
+    {
+      "path": "05-data-processing/ray-data/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "50fc4ab0a76f3792c1c54f1195c1deb8cbc8cda8"
+    },
+    {
+      "path": "05-data-processing/ray-data/references/integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "adcaa784035d6a58d2221d50e3803cd903414f87"
+    },
+    {
+      "path": "05-data-processing/ray-data/references/transformations.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6c8bc440667ce8ed29eea81db6798693d2a9de50"
+    },
+    {
+      "path": "06-post-training/grpo-rl-training/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "99b60d66438e4aaf8c33046292b0ba4979cf582a"
+    },
+    {
+      "path": "06-post-training/grpo-rl-training/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "11873ce71ed933ecb62754122fac29ea12f1a789"
+    },
+    {
+      "path": "06-post-training/grpo-rl-training/examples/reward_functions_library.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "17bba20147626f3d62b76d71bd554e05832fcdb4"
+    },
+    {
+      "path": "06-post-training/grpo-rl-training/templates/basic_grpo_training.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "228a93e7c0a0f395c4a47724a4434339c96c5792"
+    },
+    {
+      "path": "06-post-training/miles/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0427abd0ab9a12d172f433d6ff12bb90af06109e"
+    },
+    {
+      "path": "06-post-training/miles/references/api-reference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b23f375a3b46984e5761f2bff1bf98d7ffc953a4"
+    },
+    {
+      "path": "06-post-training/miles/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e79b5c1766eef040b3deb80d7a4935769fc2d150"
+    },
+    {
+      "path": "06-post-training/openrlhf/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a82ed34ad3993a4dc74635c8985754dffe47813e"
+    },
+    {
+      "path": "06-post-training/openrlhf/references/algorithm-comparison.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "02cd9162d2a855f32d643bdf6ad68f125e929268"
+    },
+    {
+      "path": "06-post-training/openrlhf/references/custom-rewards.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b4d028f6de8bcba7adcb2d2b493b763e39072310"
+    },
+    {
+      "path": "06-post-training/openrlhf/references/hybrid-engine.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "41c9d571c2c1e93b118aac1305e6db72d431f3ab"
+    },
+    {
+      "path": "06-post-training/openrlhf/references/multi-node-training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "035b9aadbdf6531bceaa22bf6b620f6c57d39b8c"
+    },
+    {
+      "path": "06-post-training/simpo/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6a5e0fec4b1788468efbf864a9070f7944b55070"
+    },
+    {
+      "path": "06-post-training/simpo/references/datasets.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "449e6cf86f50a4d60dc37f875a9059c74c74b689"
+    },
+    {
+      "path": "06-post-training/simpo/references/hyperparameters.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f55c31f86d465f42afb8b5a4b252ec41a78a0f6c"
+    },
+    {
+      "path": "06-post-training/simpo/references/loss-functions.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3aba0dc5deaa8708a0939fa0900f5bec8ff906db"
+    },
+    {
+      "path": "06-post-training/slime/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8f5a17b8fb31edf27af4f42de6a501ed3932425d"
+    },
+    {
+      "path": "06-post-training/slime/references/api-reference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a63a6fbe43030ed2cece362460f8aef28be536dd"
+    },
+    {
+      "path": "06-post-training/slime/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "23108525d5acc66dc7dfd3adab224935bc558668"
+    },
+    {
+      "path": "06-post-training/torchforge/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ca35ce550685614ecc53091f2508d8421e3cdc2a"
+    },
+    {
+      "path": "06-post-training/torchforge/references/api-reference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5d28de61a3fdfa029127006f36fa1460d528b4c1"
+    },
+    {
+      "path": "06-post-training/torchforge/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c10ea1f24b222727e7443a49e0622a63a775c16f"
+    },
+    {
+      "path": "06-post-training/trl-fine-tuning/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "db36dd8c05b82dfd520a837dfaaf811499e3256c"
+    },
+    {
+      "path": "06-post-training/trl-fine-tuning/references/dpo-variants.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5623b9ab8473d2b82038d55f23870bdb650da885"
+    },
+    {
+      "path": "06-post-training/trl-fine-tuning/references/online-rl.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "87f46e91fb23adbab5700f66c7bc8dba42d25e0b"
+    },
+    {
+      "path": "06-post-training/trl-fine-tuning/references/reward-modeling.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b59695b19d8ea2946aebefad522845e76ce4fef"
+    },
+    {
+      "path": "06-post-training/trl-fine-tuning/references/sft-training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cd4294c63b60208691ee5d74cf68eac5d20c4bbc"
+    },
+    {
+      "path": "06-post-training/verl/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f42820c1acd8e92329410d63b0f1ae4d14592268"
+    },
+    {
+      "path": "06-post-training/verl/references/api-reference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1850be6472e709e0792b1c794d627e6241152c4e"
+    },
+    {
+      "path": "06-post-training/verl/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "45a885c674d6314eb07767a1b4da2d5a8aa4ed87"
+    },
+    {
+      "path": "07-safety-alignment/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7866db86fd2cf6d813b07b5cd23e550ac9124a32"
+    },
+    {
+      "path": "07-safety-alignment/constitutional-ai/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c96f987ab8c567efc1016d441d738e49f9ef53d"
+    },
+    {
+      "path": "07-safety-alignment/llamaguard/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "69a6b24144268434db5f316a4231fbdf4be38a88"
+    },
+    {
+      "path": "07-safety-alignment/nemo-guardrails/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b85b1d5f4abe4bc7dc288dc33f100c4afcbc5822"
+    },
+    {
+      "path": "07-safety-alignment/prompt-guard/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "909499b249b7b9b3c02dc1521b49980a61d2b559"
+    },
+    {
+      "path": "08-distributed-training/accelerate/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f44898099cb7628133d68ff6cd7fca380bcbab77"
+    },
+    {
+      "path": "08-distributed-training/accelerate/references/custom-plugins.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8207ee857d3566d3fe1ab7a0a74d8e78973f93f"
+    },
+    {
+      "path": "08-distributed-training/accelerate/references/megatron-integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "61b025b5e0aa6221cfc0bf980df54ced0665a7a7"
+    },
+    {
+      "path": "08-distributed-training/accelerate/references/performance.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "62560d2bf2f2cb07523946b69eb84084fa8f7aea"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf35db7e735118e2bf26269600dba6bdaa0cf4fd"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/08.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3057c20291e288c29bf8da45400a7735105c7d8"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/09.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5272dcd45d2697d2b7ada42dfc80cea8d66e24a5"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/2020.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d04506a31cdd19f209d13074b3940a275576eef5"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/2023.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f708c10f5379a68ad7b309c0054ede3cab33da32"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/assets.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a8e4d5fc3ea8e996b6a02b43ec7b57180f1a9aa"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/index.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a2039ff15cb2deb0ebdbf818e2114915d3fd51f"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/mii.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c6c3e2123f2fbbe9641569a7a4841282e245843f"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/other.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "85a429d814e5ba37020e9dc3b80bdfd798b5d7c3"
+    },
+    {
+      "path": "08-distributed-training/deepspeed/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "915bfb7dee75ca931865b6a9ef0230137d283a83"
+    },
+    {
+      "path": "08-distributed-training/megatron-core/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c96e20e89782dce448c02187e7a4763a7f6e1e1"
+    },
+    {
+      "path": "08-distributed-training/megatron-core/references/benchmarks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dad5bd0fcd48e4251d685e19edcf10242c68a59d"
+    },
+    {
+      "path": "08-distributed-training/megatron-core/references/parallelism-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4727b22e7610a9999dbd9031609b27f3e622e467"
+    },
+    {
+      "path": "08-distributed-training/megatron-core/references/production-examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4218a7d6d1b7be738a0abcb08e497fe3d45af6e3"
+    },
+    {
+      "path": "08-distributed-training/megatron-core/references/training-recipes.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2d86bb0b825e6c4aa04d1eb89affb8635f8c525"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30d159316c8845e8d2f0bdf617959324a97227b3"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_async_recipe.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bdec79c1e57760ea1a669ff7a51f2bc51ae2f3b4"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_overview.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3914e98d32630892297652c5ccad82687bcc8ba5"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_recipe.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9a1fbffde8548e18ea55e89c53af168dc6beac8"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_ddp_notes.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5d10260441e51db68fe6c34cf51e14033465245f"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_device_mesh_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "efafdc619f37a5c73f9c5a062a0c4f82057e2192"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_examples_fsdp2.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20a44eb6c69ed2b1a6b4c70f25ceaaafa9b89dff"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp1_api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b08b7b643c37aae9155628ed9b280cdb0e7c9cc"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp2_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "521cc6231ca5414d206e9084737501c7ce57fbb7"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_fully_shard_api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c00cd54d5eb94a0c852e4bf70b67ed9fa5fbf261"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/pytorch_tp_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "122efdb8ad981435edc140014e7e0a610f6282a5"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/ray_train_fsdp2_example.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9b397d1ed003d9eb5a4dce4ceb69f9a7a5a05114"
+    },
+    {
+      "path": "08-distributed-training/pytorch-fsdp2/references/torchtitan_fsdp_notes.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c0d9df20de009e1ee91c9bbb70410b4f4d29a899"
+    },
+    {
+      "path": "08-distributed-training/pytorch-lightning/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "042facd430b317aea0c11cc99da8c4d104921e59"
+    },
+    {
+      "path": "08-distributed-training/pytorch-lightning/references/callbacks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d65ffa2d0d03681bfcf2f257ae04207dac4fffc"
+    },
+    {
+      "path": "08-distributed-training/pytorch-lightning/references/distributed.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "886b3c75ac5d1b97165f4cc7e3084f6d47f6d1cd"
+    },
+    {
+      "path": "08-distributed-training/pytorch-lightning/references/hyperparameter-tuning.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ea57f711690040dc8cdb31ad80c1a8269a8c2b50"
+    },
+    {
+      "path": "08-distributed-training/ray-train/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8219595547113da2c4d074f6c1a356324e73ae27"
+    },
+    {
+      "path": "08-distributed-training/ray-train/references/multi-node.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ae8321d9bbad11d970f83a416b68e14fcf722410"
+    },
+    {
+      "path": "09-infrastructure/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14af2063ab0674df757fa5c052a87e0f5a5769cc"
+    },
+    {
+      "path": "09-infrastructure/lambda-labs/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "adc9e1150239b73e96f0023f7dbbdbc55a5e0a58"
+    },
+    {
+      "path": "09-infrastructure/lambda-labs/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1902d8c5c50ea4e5d80fded042c934cd8fd2d120"
+    },
+    {
+      "path": "09-infrastructure/lambda-labs/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "927e3814569be8cbc0372402197db5f418b12088"
+    },
+    {
+      "path": "09-infrastructure/modal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bca49254c978d3017e1bea7564f0b2e553152326"
+    },
+    {
+      "path": "09-infrastructure/modal/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "639278ed88d5ebba0c825a5ed39bfdf5625bf2f5"
+    },
+    {
+      "path": "09-infrastructure/modal/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b47ff3eedba29c3f4f9926d5eeb293f556c1408"
+    },
+    {
+      "path": "09-infrastructure/skypilot/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e2db30e31510cfea1cf62748d2e0551ec6ea231b"
+    },
+    {
+      "path": "09-infrastructure/skypilot/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c4a661fdf212b7506e131172644ffc0a67d241f"
+    },
+    {
+      "path": "09-infrastructure/skypilot/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b978f77f78138588b922a7f708bea739be8c988d"
+    },
+    {
+      "path": "10-optimization/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bfa9b81ebf90b05af2559049144324b9c3dac056"
+    },
+    {
+      "path": "10-optimization/awq/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f3b5b8049aaa10cb8a68948e43e42c051ff6c85d"
+    },
+    {
+      "path": "10-optimization/awq/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6972c48a58205f7408bf24953ba03c91316094df"
+    },
+    {
+      "path": "10-optimization/awq/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "496747ac08f36c41ab7a31c259d87c5a09f1eb5a"
+    },
+    {
+      "path": "10-optimization/bitsandbytes/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "81e7e81d0f1ca68f3c9861166c1e6a9df1738979"
+    },
+    {
+      "path": "10-optimization/bitsandbytes/references/memory-optimization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed20e88fdea1eb07dce8b596c3858133d15d45de"
+    },
+    {
+      "path": "10-optimization/bitsandbytes/references/qlora-training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9455c0de1379a1b520c59a24b881af48c0d23267"
+    },
+    {
+      "path": "10-optimization/bitsandbytes/references/quantization-formats.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9abe8d7ad13ad7a5753d49dea775a6e4adf6d116"
+    },
+    {
+      "path": "10-optimization/flash-attention/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b8a7245efc973e81e7d932e0aa848f95fdc80ec2"
+    },
+    {
+      "path": "10-optimization/flash-attention/references/benchmarks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f798a6dda35d41662b32a42f045dfc5e288f797b"
+    },
+    {
+      "path": "10-optimization/flash-attention/references/transformers-integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "48736755d5d01849127cec8af5f5b4a078de5900"
+    },
+    {
+      "path": "10-optimization/gguf/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a8cc60f3fea1ded6ddd8620d6f3394d39e883f0"
+    },
+    {
+      "path": "10-optimization/gguf/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de01fda246ac3dbaa6aa28c56db87a05782e3e40"
+    },
+    {
+      "path": "10-optimization/gguf/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d5c579cb5375c311e1bea2ddc62cebfb6f2b24b"
+    },
+    {
+      "path": "10-optimization/gptq/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3117bde3c59686c66ac606cd40f26deb2151434a"
+    },
+    {
+      "path": "10-optimization/gptq/references/calibration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1828b64cd06e230f0ba592f377c7d10992418ea4"
+    },
+    {
+      "path": "10-optimization/gptq/references/integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "879986c3d96472b82291a45cd432034e8653461e"
+    },
+    {
+      "path": "10-optimization/gptq/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a95bf465b98aa2fa16a8ec4562ddf44a3856586"
+    },
+    {
+      "path": "10-optimization/hqq/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4a73b9b1a5587a960148c8f3f64cca69820a8c9a"
+    },
+    {
+      "path": "10-optimization/hqq/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bf184161b5de12fbca35b19b877a2c6344f8626a"
+    },
+    {
+      "path": "10-optimization/hqq/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7382d3dfd0ae7cd9c157465d4eb23b0a0eed7403"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c0517adc904241f39bbd5ec34d9d22c60f8f5e7"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/architecture.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7e7a7cabc62fa383b64b7c8303016437b409afa8"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/biomedical.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "28f4da594dfc5b953f146cf0a7bfbf3b42e3768b"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/domain-specific.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ebe1ae75ab82cbcf59b7600371f6fbd5cea43167"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/experiment-loop.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8dcd003a68596aa00f48f7157ef758291e483af5"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/optimizers.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "06e5330454089fde28567de9cd5cb77c0e63e606"
+    },
+    {
+      "path": "10-optimization/ml-training-recipes/references/scaling-and-selection.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7cce07e034e829f90af4c997a9f0ce658790f40"
+    },
+    {
+      "path": "11-evaluation/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed1e7db03b5133da04f0fb29f525fc16a833cbe5"
+    },
+    {
+      "path": "11-evaluation/bigcode-evaluation-harness/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d231073a90e47e78d6f933c11206285bb9dfb3a"
+    },
+    {
+      "path": "11-evaluation/bigcode-evaluation-harness/references/benchmarks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d19e5ad93e810494241870358723fc228b8b86d"
+    },
+    {
+      "path": "11-evaluation/bigcode-evaluation-harness/references/custom-tasks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20a0308775a4f5bfce881ced29fd8c888d68c578"
+    },
+    {
+      "path": "11-evaluation/bigcode-evaluation-harness/references/issues.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e050883d6e8f79dbd2f90eeda494b0fec0f11180"
+    },
+    {
+      "path": "11-evaluation/lm-evaluation-harness/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9dec810a96cfdfee2431e9105c38121482b1da83"
+    },
+    {
+      "path": "11-evaluation/lm-evaluation-harness/references/api-evaluation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "db77f610b8b3223dc620c7f35b93443c4fb86487"
+    },
+    {
+      "path": "11-evaluation/lm-evaluation-harness/references/benchmark-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3031ecfa592b4e5d30fdd463fda0a75c89edd28"
+    },
+    {
+      "path": "11-evaluation/lm-evaluation-harness/references/custom-tasks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c5c1e895e3899dfb63340b370f8c5eb13207fc9a"
+    },
+    {
+      "path": "11-evaluation/lm-evaluation-harness/references/distributed-eval.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2132e5bef778cd802783de9ca8c0a23139defc44"
+    },
+    {
+      "path": "11-evaluation/nemo-evaluator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aff0cb8be39f17cfa4e433de1aacc0d01a89a6b3"
+    },
+    {
+      "path": "11-evaluation/nemo-evaluator/references/adapter-system.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6af25967f2ed4da1f6d5abab5ff48823e7611954"
+    },
+    {
+      "path": "11-evaluation/nemo-evaluator/references/configuration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16b7fb50c838381a5265e00a349818b9d518a53d"
+    },
+    {
+      "path": "11-evaluation/nemo-evaluator/references/custom-benchmarks.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "99879b7d7360bc9b96334020acc0ff53a4cb4a21"
+    },
+    {
+      "path": "11-evaluation/nemo-evaluator/references/execution-backends.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5a15131ca7adfd5039535f21513ba5138360f94b"
+    },
+    {
+      "path": "12-inference-serving/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8ff802c192c4ff26137e122c8760cbf3e297a688"
+    },
+    {
+      "path": "12-inference-serving/llama-cpp/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ed41a5dedf43478838b3d9eeae76986418e70e75"
+    },
+    {
+      "path": "12-inference-serving/llama-cpp/references/optimization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dbe870c5d2ab27591cc0bd2a266549f3408dbdc4"
+    },
+    {
+      "path": "12-inference-serving/llama-cpp/references/quantization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8620463a647f826f449f5cee0851ec1be78f644b"
+    },
+    {
+      "path": "12-inference-serving/llama-cpp/references/server.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "19dba47bc2b35671190fb4082fee25ea6c578bb1"
+    },
+    {
+      "path": "12-inference-serving/sglang/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9e1e044f8b8bc6960733081de9dcb61332a00edc"
+    },
+    {
+      "path": "12-inference-serving/sglang/references/deployment.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b73ae94b424a05fca31af3eb9670aa6587f2914"
+    },
+    {
+      "path": "12-inference-serving/sglang/references/radix-attention.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0dbfd220614159fd3acc49b158e364af0528c2d4"
+    },
+    {
+      "path": "12-inference-serving/sglang/references/structured-generation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "529d7764cdf4269c751b9e8269a9c87ef254535f"
+    },
+    {
+      "path": "12-inference-serving/tensorrt-llm/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1cf338f48a4634ea8e8a676bf58aeaf67c0431af"
+    },
+    {
+      "path": "12-inference-serving/tensorrt-llm/references/multi-gpu.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c0a5e7e9e474d1b90b28397aeaf0c462bf8c34f"
+    },
+    {
+      "path": "12-inference-serving/tensorrt-llm/references/optimization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2eb255ddf06046af5622214c0e2995115e994b9d"
+    },
+    {
+      "path": "12-inference-serving/tensorrt-llm/references/serving.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6ff1f18a48f6f8f0aa3d3872059f7f14cef5d55e"
+    },
+    {
+      "path": "12-inference-serving/vllm/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "36b260ba4db56fb36af7bf73614157049b04f9a6"
+    },
+    {
+      "path": "12-inference-serving/vllm/references/optimization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d0cac5893fee862ac8dfa733bfc44b930424fa8"
+    },
+    {
+      "path": "12-inference-serving/vllm/references/quantization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "44901a2ac54bed6778d177be814df797e93e3be5"
+    },
+    {
+      "path": "12-inference-serving/vllm/references/server-deployment.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "da5b837bca49a454711e36a12d528b2e056258eb"
+    },
+    {
+      "path": "12-inference-serving/vllm/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c00cc9a96b5bbee298002e98849b884c31a69614"
+    },
+    {
+      "path": "13-mlops/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f908f65bf4eae9d3d3d3f2e9ab90d91d342b1b60"
+    },
+    {
+      "path": "13-mlops/mlflow/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c3e445b6a1a1b35c0dab72f88000ed84d38b83e"
+    },
+    {
+      "path": "13-mlops/mlflow/references/deployment.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a8a288edc0127b4bbcfddb67846a86c33297daf"
+    },
+    {
+      "path": "13-mlops/mlflow/references/model-registry.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "286ff491699f0d1c46d814646ae8adccbb6c68d8"
+    },
+    {
+      "path": "13-mlops/mlflow/references/tracking.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2258db8fafeb95587cd17e8d365b6388c833dad7"
+    },
+    {
+      "path": "13-mlops/swanlab/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b85a385bedff40ba12ab1d3591198d3eeb6c843"
+    },
+    {
+      "path": "13-mlops/swanlab/references/integrations.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51f4bfb90041a69793a0ba57f83b246ea91d8fc0"
+    },
+    {
+      "path": "13-mlops/swanlab/references/visualization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "331c4965d9effa9f2a799bd8e8f6472628524e3b"
+    },
+    {
+      "path": "13-mlops/tensorboard/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2764d52fa4ec393b1b300b576ef76189e6e8e269"
+    },
+    {
+      "path": "13-mlops/tensorboard/references/integrations.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "58653502abc2ba2c769375de104b84c60ffc3c7f"
+    },
+    {
+      "path": "13-mlops/tensorboard/references/profiling.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b1da6b24651ba814721cb4037d98140881b3dfc"
+    },
+    {
+      "path": "13-mlops/tensorboard/references/visualization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "be9e7d396938ee13fe443070642058e045ce6721"
+    },
+    {
+      "path": "13-mlops/weights-and-biases/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "81d2e335f1ba6dc41f3a8f688310dbf1972d8dc4"
+    },
+    {
+      "path": "13-mlops/weights-and-biases/references/artifacts.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b0f793315e90184c0695cc314f3122fefba6d55"
+    },
+    {
+      "path": "13-mlops/weights-and-biases/references/integrations.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2a93865b7810ab709ef77a765c17153c5ad22404"
+    },
+    {
+      "path": "13-mlops/weights-and-biases/references/sweeps.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "38d93a2c777941f8c654b5cf059409146b938669"
+    },
+    {
+      "path": "14-agents/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "288fc170b94eb2b0bee760b7cc53f6f7662f7489"
+    },
+    {
+      "path": "14-agents/a-evolve/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3102bcbf05752d9359081ccf14af6f34ca71a0d8"
+    },
+    {
+      "path": "14-agents/a-evolve/references/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5741a13813370b7a01ac1220534ce7090a10e9d3"
+    },
+    {
+      "path": "14-agents/a-evolve/references/api.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "44fd2de3c361c995f07cba6e304b6949055bd9d5"
+    },
+    {
+      "path": "14-agents/a-evolve/references/architecture.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d14a7ec42953e58e753cc4bc982143d8586b499e"
+    },
+    {
+      "path": "14-agents/a-evolve/references/design-patterns.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "903afdc913dcd0aacdd15788aa08bb98fbb3c6d3"
+    },
+    {
+      "path": "14-agents/a-evolve/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9ae6d2826e3991b768b13db67e7d91805d2a5d08"
+    },
+    {
+      "path": "14-agents/a-evolve/references/issues.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "95faaab7625b46183db7ee0dab4aefbda44757ce"
+    },
+    {
+      "path": "14-agents/a-evolve/references/releases.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08b2416d163a1ab4e5176d11323e4becb7117410"
+    },
+    {
+      "path": "14-agents/a-evolve/references/tutorials.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eca8cfe80387b394c73768557b931f14d5968428"
+    },
+    {
+      "path": "14-agents/autogpt/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d811a5dd9ddbeaafa7a954646b3a046096aa2d6"
+    },
+    {
+      "path": "14-agents/autogpt/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "65b3ee0c8f823d8fa97f292381e3a60002e4e8d3"
+    },
+    {
+      "path": "14-agents/autogpt/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d59abf4dca579985da6bd5cd12ac140eb5dcd2a7"
+    },
+    {
+      "path": "14-agents/crewai/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf27744ddd9f60faee2670d6a47a3a676560f5ac"
+    },
+    {
+      "path": "14-agents/crewai/references/flows.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a79d9bf2cb06e257beea3bfbaf36f90a3289ca8"
+    },
+    {
+      "path": "14-agents/crewai/references/tools.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6f7d282a78eea9bbc30e6f2a33daedbafbd5e5da"
+    },
+    {
+      "path": "14-agents/crewai/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa38560e9c0bf9fce4535658890411de86d4f5de"
+    },
+    {
+      "path": "14-agents/langchain/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf667923a29c7d4d03af2ddea8a916935bb9cea8"
+    },
+    {
+      "path": "14-agents/langchain/references/agents.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fe8e6feecb39c87a0744f5b8ea91b39fe65a84a7"
+    },
+    {
+      "path": "14-agents/langchain/references/integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c06e1226cdb91c0357da3888a92e649723c50684"
+    },
+    {
+      "path": "14-agents/langchain/references/rag.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "294e78950dcd0cfa70182e05d6d58a17d6918e52"
+    },
+    {
+      "path": "14-agents/llamaindex/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a32d8a067d1ecfe3fa64ee476aec85ab0b5b6c53"
+    },
+    {
+      "path": "14-agents/llamaindex/references/agents.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5cfeadb8ebe54063a0cb5f1ba969c1c4b30a1e5"
+    },
+    {
+      "path": "14-agents/llamaindex/references/data_connectors.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "23ff9856fe898cb7aaf6921840e99c15d4e6211e"
+    },
+    {
+      "path": "14-agents/llamaindex/references/query_engines.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e774d240db40036bbfd9fd8f8ebfb2cb69ccb2d1"
+    },
+    {
+      "path": "15-rag/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3b1da313f2d0a3de2cbb3400c6e90c2bb9ed10d"
+    },
+    {
+      "path": "15-rag/chroma/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ef842181883cfc2b2ce5532a75b1f1dcdb75ed7a"
+    },
+    {
+      "path": "15-rag/chroma/references/integration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e2d4f26adc59cdb60888cec89ead24b78dc67d5d"
+    },
+    {
+      "path": "15-rag/faiss/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9ead285182767a0faba34f7b937362d1cdb93e8"
+    },
+    {
+      "path": "15-rag/faiss/references/index_types.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f75bd3e9e87e42bc3933981c9be9833faddc2d28"
+    },
+    {
+      "path": "15-rag/pinecone/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c54a8eed77acacbccbddfe8c3400426fb6d66995"
+    },
+    {
+      "path": "15-rag/pinecone/references/deployment.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0f32988c6b1e5a0f84be29ea92b18aeddf7a3974"
+    },
+    {
+      "path": "15-rag/qdrant/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a2427142bde8fdd21aa9a9aa4466d925ffdae000"
+    },
+    {
+      "path": "15-rag/qdrant/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "54a8b25d11d6a8b5b5bfa783e737da2e6b3c1eaa"
+    },
+    {
+      "path": "15-rag/qdrant/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "219f281bd0acaff696c7305e7aeced692f4950c1"
+    },
+    {
+      "path": "15-rag/sentence-transformers/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3d50bc4c46377c9e8b9d54b4b90f6c743c7ac89"
+    },
+    {
+      "path": "15-rag/sentence-transformers/references/models.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7692d2b00eeaebd7c4838b675e0b0ba895ead544"
+    },
+    {
+      "path": "16-prompt-engineering/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ea50cc295e81ac6f04ef23153b4529384bd85e00"
+    },
+    {
+      "path": "16-prompt-engineering/dspy/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9e473d536887e0f6e2fbcc8fe393f583eb46164c"
+    },
+    {
+      "path": "16-prompt-engineering/dspy/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f568c7b5a3ad1233d2db7f24c1458cb23babe1c"
+    },
+    {
+      "path": "16-prompt-engineering/dspy/references/modules.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa373d0f9560e002687f0f9a193b78fe106d6bd9"
+    },
+    {
+      "path": "16-prompt-engineering/dspy/references/optimizers.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "62bba9689b8a984df707c00b308869b941510d33"
+    },
+    {
+      "path": "16-prompt-engineering/guidance/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6135adfc712587523e883372ebf8314f46bf8acf"
+    },
+    {
+      "path": "16-prompt-engineering/guidance/references/backends.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e1e9c5e440641d3876a56d8386edd3705e931a4c"
+    },
+    {
+      "path": "16-prompt-engineering/guidance/references/constraints.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "99c81890c910123efe9f9c566cd621ebf8891323"
+    },
+    {
+      "path": "16-prompt-engineering/guidance/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "315388748289129dd1aca966c8b57fd55e985962"
+    },
+    {
+      "path": "16-prompt-engineering/instructor/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9db7c8070ca7155002aed50e0d1df408ae12d587"
+    },
+    {
+      "path": "16-prompt-engineering/instructor/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e114835234f14be04e65d74fd4dca61c7fa61977"
+    },
+    {
+      "path": "16-prompt-engineering/instructor/references/providers.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f5975ef6ae3b62c02d93fd2248c3db697e36a97"
+    },
+    {
+      "path": "16-prompt-engineering/instructor/references/validation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "790c48671532852b4ec1928c7769619889e4c8c4"
+    },
+    {
+      "path": "16-prompt-engineering/outlines/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e42792a14bcc37c521e4260e4b9078a6fbb7105d"
+    },
+    {
+      "path": "16-prompt-engineering/outlines/references/backends.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f019f121437a32568d8211f3e81b1008e26e8c7f"
+    },
+    {
+      "path": "16-prompt-engineering/outlines/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c32ecdfcc7e74c1a33f732925e0003cf54734ca4"
+    },
+    {
+      "path": "16-prompt-engineering/outlines/references/json_generation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20cee9fc8242b708e03f465c3d8b6a9fca08d620"
+    },
+    {
+      "path": "17-observability/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f17c5fbeca7aa63006426c422af4b5e2ea9da060"
+    },
+    {
+      "path": "17-observability/langsmith/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "68db9e4dbb4c1e23dd9abf002cceb0575d9d1254"
+    },
+    {
+      "path": "17-observability/langsmith/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "80934cfeab589a4494aea5f37a58e2c09ed03fb6"
+    },
+    {
+      "path": "17-observability/langsmith/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7057cff657fec4e5268f60ae66b405e437c7c0b6"
+    },
+    {
+      "path": "17-observability/phoenix/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30f7d3de91339d42529a52bb309b982addca510a"
+    },
+    {
+      "path": "17-observability/phoenix/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a0846d08ca326285f7bad61e79b7efea2b753d55"
+    },
+    {
+      "path": "17-observability/phoenix/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9ebda56c880ae1f1c7c8b15615f5427bde831b86"
+    },
+    {
+      "path": "18-multimodal/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5356a04db7235436567539d2a60d9fc8270b99e"
+    },
+    {
+      "path": "18-multimodal/audiocraft/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "03b900a0b718c1057945483e0f107876ccdb9ae2"
+    },
+    {
+      "path": "18-multimodal/audiocraft/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "953be2b4a560cd5d33f6f5675d2f1f3733371ad0"
+    },
+    {
+      "path": "18-multimodal/audiocraft/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7b83e863d65186c80fcd139e425629baddd13bb8"
+    },
+    {
+      "path": "18-multimodal/blip-2/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "749b17c2656c538e79e277dc0aad886e5e03c448"
+    },
+    {
+      "path": "18-multimodal/blip-2/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6137e02736863874e44fa1f114013276d5bd44ce"
+    },
+    {
+      "path": "18-multimodal/blip-2/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ec2a52bbab1bcf63e4c79c6a4e73eba7d8237c9"
+    },
+    {
+      "path": "18-multimodal/clip/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5282aeb047785130b98f0b8398ec70d2d0ad10c"
+    },
+    {
+      "path": "18-multimodal/clip/references/applications.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "38e9a0563f1525951976c15e71eef98060cc3b10"
+    },
+    {
+      "path": "18-multimodal/cosmos-policy/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4f79afb30fc6d24c2991e1b11d9206c2216b670b"
+    },
+    {
+      "path": "18-multimodal/cosmos-policy/references/libero-commands.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e41575dfad11f862180d5759e4a0af4a62f15b5b"
+    },
+    {
+      "path": "18-multimodal/cosmos-policy/references/robocasa-commands.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1890a5c0e0e5bb5d7f2913deb72d80d704fb7437"
+    },
+    {
+      "path": "18-multimodal/llava/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f44b2ca6ea45daec60fbb77975eb2ae5ba10f89e"
+    },
+    {
+      "path": "18-multimodal/llava/references/training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9ab89c96f9721515ee5d5072149d7077d36665aa"
+    },
+    {
+      "path": "18-multimodal/openpi/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "705328851021ff3ba23fb32b0bd6fca54b560ef7"
+    },
+    {
+      "path": "18-multimodal/openpi/references/checkpoints-and-env-map.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3da336120195a16d9a21a27a3ddd4d714160c711"
+    },
+    {
+      "path": "18-multimodal/openpi/references/config-recipes.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8a9045e6bb1068a68063352a939fa4e08a5dae80"
+    },
+    {
+      "path": "18-multimodal/openpi/references/pytorch-gotchas.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "74f81f6dabc29aa26dac37eac1c5eb242ba78602"
+    },
+    {
+      "path": "18-multimodal/openpi/references/remote-client-pattern.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "78ec8ba18b4b4c88ce2c7db44b8b875ee4a4cc4a"
+    },
+    {
+      "path": "18-multimodal/openpi/references/training-debugging.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ce475b6900099b074e2a989198cd89fc300e2a8c"
+    },
+    {
+      "path": "18-multimodal/openvla-oft/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "508f8e7bf03179125dd1f51f221508db0dd2d482"
+    },
+    {
+      "path": "18-multimodal/openvla-oft/references/aloha-workflow.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "36c75f3d1c3f6975cdffa414f1b105aae85b60cc"
+    },
+    {
+      "path": "18-multimodal/openvla-oft/references/config-troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8f41df23e013663dfb096ba8547fc1d93ca8fc82"
+    },
+    {
+      "path": "18-multimodal/openvla-oft/references/libero-workflow.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26572446ad598510863630bd7f09095fbd6d24a9"
+    },
+    {
+      "path": "18-multimodal/openvla-oft/references/paper-and-checkpoints.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a61622500043aae9d1cc21bd4cb576a9a26a5dd"
+    },
+    {
+      "path": "18-multimodal/segment-anything/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "47526d145b42e61b47fc2dbd17478176d98f7c78"
+    },
+    {
+      "path": "18-multimodal/segment-anything/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "95d2da2d1f6393ac5ea02c165be05f78c83906c2"
+    },
+    {
+      "path": "18-multimodal/segment-anything/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "434e95bcd4c8ff50832045ebb7e7927d26903430"
+    },
+    {
+      "path": "18-multimodal/stable-diffusion/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8ee958a4252c90c76e243763126131f081a004ee"
+    },
+    {
+      "path": "18-multimodal/stable-diffusion/references/advanced-usage.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2384715f949cd6e8315d16fee9214f4eeea6308f"
+    },
+    {
+      "path": "18-multimodal/stable-diffusion/references/troubleshooting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f358643b628aa93b47304a8eb7526298e5614233"
+    },
+    {
+      "path": "18-multimodal/whisper/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d751897cc8c2da4ff2db200e4100aae2bc2d1f1"
+    },
+    {
+      "path": "18-multimodal/whisper/references/languages.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd17e123a0837ea3c1e333f4e6c7b1d14e86fbf0"
+    },
+    {
+      "path": "19-emerging-techniques/.gitkeep",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b0dd8a2bc1a6c306fca9739d4b28f1e5164be46"
+    },
+    {
+      "path": "19-emerging-techniques/knowledge-distillation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6817e5a1c46efcd387d726947519a94fe618f561"
+    },
+    {
+      "path": "19-emerging-techniques/knowledge-distillation/references/minillm.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b5a35e4a54c71787df89301880861501772577f3"
+    },
+    {
+      "path": "19-emerging-techniques/long-context/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a3ec677fb5838cdf92aad51fd1ed1c2e833cc57"
+    },
+    {
+      "path": "19-emerging-techniques/long-context/references/extension_methods.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1a2d3d2c24e651021833d827792ab0fae9121819"
+    },
+    {
+      "path": "19-emerging-techniques/long-context/references/fine_tuning.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9debc49aea0b9dd6cc512790e3b36799a01d93b5"
+    },
+    {
+      "path": "19-emerging-techniques/long-context/references/rope.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "962bc183938c601fa64d7f49dacf7a078e40ffa4"
+    },
+    {
+      "path": "19-emerging-techniques/model-merging/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bde09c5c6b064eb347d2a9d131253c0a62a94106"
+    },
+    {
+      "path": "19-emerging-techniques/model-merging/references/coefficient-tuning.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a426ae33a7d79ba4daa489eb2380ed1429909dd8"
+    },
+    {
+      "path": "19-emerging-techniques/model-merging/references/evaluation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10b881101e56da905cf2e1c8227c4ad3ec3ec760"
+    },
+    {
+      "path": "19-emerging-techniques/model-merging/references/examples.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "457f9a7a00fdb1d377c316a18827a87b86111fdd"
+    },
+    {
+      "path": "19-emerging-techniques/model-merging/references/methods.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5edf78a671ba5d5d973c2e3627f865c3dc9288c7"
+    },
+    {
+      "path": "19-emerging-techniques/model-pruning/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5017efe27ba7059908f34116bab2a0c85ecad18d"
+    },
+    {
+      "path": "19-emerging-techniques/model-pruning/references/wanda.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b12f04eb30851ead87e3180cbc7f5ade20feb22"
+    },
+    {
+      "path": "19-emerging-techniques/moe-training/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e7ebe8b6c0025be80a3906b61021a6f5378c91c7"
+    },
+    {
+      "path": "19-emerging-techniques/moe-training/references/architectures.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "03610ecfc23ed95634c6357b01d55585f6d1935c"
+    },
+    {
+      "path": "19-emerging-techniques/moe-training/references/inference.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9ea15ad80a13c368a3770ec42f138f67fefe0092"
+    },
+    {
+      "path": "19-emerging-techniques/moe-training/references/training.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "13285e5cae2b7017371234417e6e71c2f99aa755"
+    },
+    {
+      "path": "19-emerging-techniques/speculative-decoding/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e556e4a979368f5e5bcd9ac9a4412a4bf83356d3"
+    },
+    {
+      "path": "19-emerging-techniques/speculative-decoding/references/lookahead.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dc2bb3c48d8275005984da963bf2d898c6cd8fc9"
+    },
+    {
+      "path": "19-emerging-techniques/speculative-decoding/references/medusa.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b08d5c8929100db377dac2ba7174ac92700912eb"
+    },
+    {
+      "path": "20-ml-paper-writing/academic-plotting/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ee4ff26d6db646baa106c2d516dc1451e9bb1a4d"
+    },
+    {
+      "path": "20-ml-paper-writing/academic-plotting/references/data-visualization.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dc2d6058982de81b05bfab0089504ed8d787d3f8"
+    },
+    {
+      "path": "20-ml-paper-writing/academic-plotting/references/diagram-generation.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "93e548046cc4965fffff8e9e5ed1d34aa1685c96"
+    },
+    {
+      "path": "20-ml-paper-writing/academic-plotting/references/style-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c69cbc1192516653bc541f320ded1fae3f2cebee"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2090941c1d1e6b619e5ab32147741546c8dbdb09"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/references/checklists.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b8292ee1705417c66306954d30937de164c3e2fb"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/references/citation-workflow.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b7ec90b6a9d8e8ee932921a22e3d76ab41fcf663"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/references/reviewer-guidelines.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0bdccc99e676299bbf22197904eed6056bd7fb7d"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/references/sources.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "28cff8719889cfc4fe8da00c7668f5847971fa14"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/references/writing-guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3da7233b657b980f8d58402a21bde3ed28453494"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "efd22d29c37878bb65266f568c1a451ce20a73f8"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "401ff3eb7ecde1b5972cbc64870feaab8a5ed5ad"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026-unified-supp.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e59d365bc1eb4d1e731eaed5d7475d70eb34205a"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026-unified-template.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a7612fea5dfe74707049b77cc3a0f3a0074c7d3"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7b7d2bcf44a7488d282c3e9b1f9079598dc99fa3"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc73330ee79240ca69f8bd439f2230e46b555250"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c587a54d5613355974d8ac25ebb7d5d741c84e0"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9404276c07f6dd1bf0b1fd61f1bee7affe2a8b7"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/acl.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9b74d0e6d1ea7a41929ff30111a112e1d23f959"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_latex.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2eba2f17011dcd0e99bc9e127e12bccf422fc7d3"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_lualatex.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6684e89307487f419bb3b850bdd5495b9aa5458c"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_natbib.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49196816b22fed15ed57fbdad5c769e50955e935"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/anthology.bib.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0d9f1fd5a4f683f779972d62a02d89bb95c53f96"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/custom.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2c0106471e5984835b3a25c6347e73a0624d415"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/acl/formatting.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eeb1ce1548b95ea3191fe3ac76df1f5595adb8e7"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5a2c5ff16099a9d651e843999961269d70ae36bc"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "95744c20fc7ed4864ec1e860231ea981059afdd3"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a85a0087d13bb3d19ba2ca53cae3a9db47119853"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1e78480975a5878619e71b1dc7957d6eb9489c4b"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ae6c90f387a2ee8191a84478c107d6155483586c"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cd02cdc0d911d15fcbe9d8543fdc85ce70ede406"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/fancyhdr.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77ed4e3012d822c7cca5c17efcae308b32b8cc2b"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/math_commands.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0668f931945175ca8535db25cc27fa603920cc3c"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/colm2025/natbib.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff0d0b91b6ef41468c593a0ca40a81f9a183b055"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/fancyhdr.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77ed4e3012d822c7cca5c17efcae308b32b8cc2b"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dbc773bf20f6a5e04306a5f7c8c4c759abf44baf"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a85a0087d13bb3d19ba2ca53cae3a9db47119853"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "396adefa6cccc9885433597c8e82bc6fa4c3329b"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a3e556699846084788d87853d2865cf8b4d0e70"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "695022843e0be1fda33d6d0d3c989db212ab56d4"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/math_commands.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0668f931945175ca8535db25cc27fa603920cc3c"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/natbib.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff0d0b91b6ef41468c593a0ca40a81f9a183b055"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/algorithm.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "843e3d5b9a52c705c34255b26177ba6d064630f5"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/algorithmic.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ad614783f8b9160eb736ae864a2c6fe6cf7707c5"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac29a9925877fd3e7bed2b7c208ab7713516062e"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26dc1b8d7f4d3ec1a09d7b7be1d1d7171bcd178c"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2d3e8313db38bd0f9688557009c55f2c73370962"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/fancyhdr.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b3d811f9028c2f60b4437f9c834a5dfff1d02a9d"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml2026.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f1a50e87853c5a25a1f072fecc8a99398413257f"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "47f1fae8400f54698eb5b3b245da8ea458dac536"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml_numpapers.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "98d2167980dcea38980d2c58a8630d8be1b0905d"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/Makefile",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9baab4a2eb95bec88fcb62b412d45620c8c4a446"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/extra_pkgs.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7b8b2e81203f48bc5ffbd20d97dd8950f4f39151"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/main.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "65ece27c1a069b007c2019c8c777a5e005c4eac4"
+    },
+    {
+      "path": "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/neurips.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5297aaa270108376df30adea22c6297f930d943"
+    },
+    {
+      "path": "20-ml-paper-writing/presenting-conference-talks/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b65c36207dd0da9c9d583a816f488458820bcc26"
+    },
+    {
+      "path": "20-ml-paper-writing/presenting-conference-talks/references/slide-templates.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9acf97411c952545b54ae267b8a95a7ac8e8056a"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c7607cfa79cd4114f0f2df071bcc4f9e24ef6b4d"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/references/checklist.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b36e3a7f62cb86ee9ba32e19e37a826fbcf80e4f"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/references/reviewer-guidelines.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e650908444bae91252fe7d37c6580d12dffdb84"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/references/section-blueprints.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a82de062e0a80e4195447b601b8148ada52df4a1"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/references/systems-conferences.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "50264f859ce82dba902ac20170634ac1b31ad0b5"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/references/writing-patterns.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3bd6ca9846d63956ddf7bb4542db256271a32434"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/asplos2027/main.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d42a0faee3cb1e8740022655ddf83cc7f834f44c"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/asplos2027/references.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "62d04a7639a0a7dce42e3cc21798dfa454e1286b"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/main.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a595aef3ebd7e14a303845d47a4e08aac2671952"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/references.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1081b08607c3b3222ad81dad46261d7daa4bbc17"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/usenix-2020-09.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b58a908293474b9b0464ec9220ae0f743fcb166"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/main.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "69f50ec2d174a55474e0c4d82d11d94c742d5cb9"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/references.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "871cecb57e50ea3a6446f8012a8998a481a2df40"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/usenix-2020-09.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b58a908293474b9b0464ec9220ae0f743fcb166"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/sosp2026/main.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ec38832ca5775eb62a81a4feae12a21553f181d3"
+    },
+    {
+      "path": "20-ml-paper-writing/systems-paper-writing/templates/sosp2026/references.bib",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14eb3a40dce0562a2f960235875722b266d02b8a"
+    },
+    {
+      "path": "21-research-ideation/brainstorming-research-ideas/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5427a507c009fe0a91e51e213b340987334adb4"
+    },
+    {
+      "path": "21-research-ideation/creative-thinking-for-research/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a76b01c979bcaf6fd77e97826ac14444547c809d"
+    },
+    {
+      "path": "22-agent-native-research-artifact/compiler/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cff93e181256f836fc31ee49e5dc5fe2cc77f5c9"
+    },
+    {
+      "path": "22-agent-native-research-artifact/compiler/references/ara-schema.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "65223c227ca8a4c5bddad80dcb5969e31782abe8"
+    },
+    {
+      "path": "22-agent-native-research-artifact/compiler/references/exploration-tree-spec.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7920987646be8ffb0833f6a956576d42b48240ce"
+    },
+    {
+      "path": "22-agent-native-research-artifact/compiler/references/validation-checklist.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6af2b47b68426ba4abd79d0abec9ab7859eb28d4"
+    },
+    {
+      "path": "22-agent-native-research-artifact/research-manager/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "64c7ceab1dc14cd8294463f973b47b0134256330"
+    },
+    {
+      "path": "22-agent-native-research-artifact/research-manager/references/event-taxonomy.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8aa69ac8bc28daa46f3c5ccad9f2ab8df401d2cb"
+    },
+    {
+      "path": "22-agent-native-research-artifact/research-manager/references/provenance-tags.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1171313bba06a071b1990c2411256bc726a820f6"
+    },
+    {
+      "path": "22-agent-native-research-artifact/research-manager/references/session-protocol.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c12bc26735708456a73f69ee6a57f72a30376b4"
+    },
+    {
+      "path": "22-agent-native-research-artifact/rigor-reviewer/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd13ded1423352c47860f40c8b1df971b1259ba3"
+    },
+    {
+      "path": "22-agent-native-research-artifact/rigor-reviewer/references/review-dimensions.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "af473aef876bd4a6c360288db262682009ef17b6"
+    },
+    {
+      "path": "CITATION.cff",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f433d7c73ed61c96d9501da104004a89a1be9ed4"
+    },
+    {
+      "path": "CLAUDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "73e2834610e6303d9f0d5cf8cabae793cbd04ca7"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4254827db4c968c63dfabcac7cb661606dd0739b"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "943d5753a5f02f9ef352ff8a1706f167004d6e6d"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2d58d4faaf1b503943c40ff6f0fb1179a195f8b9"
+    },
+    {
+      "path": "WELCOME.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b6f6e12619898fc495a336b9edc8cebbbf2114cd"
+    },
+    {
+      "path": "anthropic_official_docs/best_practices.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fb18fae5d7c41afb4aa1675d927f045632040502"
+    },
+    {
+      "path": "anthropic_official_docs/skills_overview.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "38706e31a09dba99e9b89fa52daf309e867246a5"
+    },
+    {
+      "path": "demos/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a3400bd6f402a64f9b3388a00b94d2d221d15b0"
+    },
+    {
+      "path": "demos/autoresearch-norm-heterogeneity/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b99210face07efe15ba85683d6b14c8dc3aa2a37"
+    },
+    {
+      "path": "demos/autoresearch-norm-heterogeneity/norm-heterogeneity-lora-brittleness.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "287b3259a254fc77922ad29dbf756b2cf68c2249"
+    },
+    {
+      "path": "demos/autoresearch-rl-brain-scan/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "982229905d98eebca7b26ce2c10b4bc8f34d4431"
+    },
+    {
+      "path": "demos/autoresearch-rl-brain-scan/rl_algorithm_brain_scan.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0256a02e0015fa18602c901152f56b58dd28a71a"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "815ce0490d06fd3221303200f3694145892c5c58"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_architecture.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a5ed78ce9b427bb486bb2ae0831f3897b630166c"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt1.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a5ed78ce9b427bb486bb2ae0831f3897b630166c"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt2.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6ed7600cbf146c67a516fd36ce0111175c3c477a"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt3.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aff018c2a4b916d57e9ad962e05241f5b98ed385"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_workflow.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9fdfd82a7b3044089e7041d1205456075d7515d9"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_andes_workflow.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5fea91c7d3f3478719eb2003b13c61895ef76684"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_burst_intensity.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "484c94ebb2f5ef01f2d70ca52489e1daf2aa432e"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_burst_intensity.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "42242d6e582f2cd608d1c0b2d60796948162aa48"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_cdf_comparison.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c566b3ac9271145d68d9d7debd580014b17f9f7c"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_cdf_comparison.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd44be4c68f95ddf418b6ee967e23ceec2810268"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_qoe_definition.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b05f34c1d002675cecd3cce174a552169053e22"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_qoe_definition.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "179650cdb9678053298822f5d03138beac369c14"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_summary_improvements.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0c1985c35ed55d5a94b50e87a7711a81e04207b7"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/fig_summary_improvements.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9bd5ffc99a1a3ec19af6bbdaac533ff8b6e556e"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/gen_fig_andes_architecture_gemini.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a855bf2e069803246e0af414c8855553f8c1a17e"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/gen_fig_andes_workflow.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49d288b9c6c343ad2539b2921474297448898c88"
+    },
+    {
+      "path": "demos/scientific-plotting-demo/figures/gen_fig_experiment_results.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3ff4c55bf8cf8e5d27080f70a4a7b61515eaac8a"
+    },
+    {
+      "path": "dev_data/GITHUB_SKILLS_SYNC_SETUP.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b1ec972a2127766df850081818a9ee9b6ef2a408"
+    },
+    {
+      "path": "dev_data/PROJECT_ANALYSIS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "45568f756ecfab5d7ea48a6a0a6cdb8aa6613657"
+    },
+    {
+      "path": "dev_data/RESEARCH_QUESTIONNAIRE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "11c11cf1f4c14fd87b68f4c783fa4186040f33c5"
+    },
+    {
+      "path": "dev_data/RESEARCH_QUESTIONNAIRE_PART1.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d76c0a73dfe82e67cf04e799ec85efe686c572b"
+    },
+    {
+      "path": "dev_data/RESEARCH_QUESTIONNAIRE_PART2.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2fb5d7cb01f4de1b30323b7babc7c732ffed05bf"
+    },
+    {
+      "path": "dev_data/RESEARCH_QUESTIONNAIRE_PART3.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6750aaf10cf28a654b3fb138e12a00b175effb16"
+    },
+    {
+      "path": "dev_data/SCRAPING_STATUS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2c918986f5987a2e00b10e010aeb0864999cde74"
+    },
+    {
+      "path": "dev_data/SKILL_BUILD_PLAN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c22bdc752156fd311bfaedb0e1b92c842eace780"
+    },
+    {
+      "path": "dev_data/SKILL_STRUCTURE_VERIFICATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b547f2a4c8acc1fa5a0714f9d8671b4742a92fe0"
+    },
+    {
+      "path": "dev_data/deep_research_report_1.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cdb125da91b623f14d778ca2165ad0619a1fabb2"
+    },
+    {
+      "path": "docs/ROADMAP.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bad4343e79d1d4523603c77c6d8733c47e43cf26"
+    },
+    {
+      "path": "docs/SKILL_CREATION_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bde0d7950c2fea3cbb899566d01f8c1a8bc76dbc"
+    },
+    {
+      "path": "docs/SKILL_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dc2428fc12f34eb82e178d9d1a364557e28cf1f6"
+    },
+    {
+      "path": "docs/assets/promo.gif",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "57b61ccf81e814c013c7ee0a48cf0530246407de"
+    },
+    {
+      "path": "docs/christmas-tree.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9facd93e03dc4bce468776cf1592ac5f2cb7b335"
+    },
+    {
+      "path": "docs/npm-package-plan.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2981a6a7f274860c64c1d787f35aa4e26fe49a2d"
+    },
+    {
+      "path": "docs/npm-package-ux-mockup.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "23526220365880e0e7d24e66c49b9db37f51398c"
+    },
+    {
+      "path": "docs/skills.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a62bcec005ccca575aebc5495832b73cd9fc09e0"
+    },
+    {
+      "path": "docs/tech-tree.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c95b32c97525eaaeb7e537b5b4d306c12e8b458"
+    },
+    {
+      "path": "docs/writing-assets/ML_paper_guide.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "84d80e1b1966e0438ebbb031920e709cd13bf3a8"
+    },
+    {
+      "path": "docs/writing-assets/ml_paper_writing_sources.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "671eaa604bd96a3e822319fed8f1f5a40027eef1"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b0cc872053adcd7ab3054c7438e6897975bae44c"
+    },
+    {
+      "path": "packages/ai-research-skills/.gitignore",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2658d7d1b31848c3b71960543cb0368e56cd4c7"
+    },
+    {
+      "path": "packages/ai-research-skills/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "816f466877d4bff603366667c88940cba3251cd4"
+    },
+    {
+      "path": "packages/ai-research-skills/bin/cli.js",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "685750758a1a18364fd679a1e3dc4325342b7285"
+    },
+    {
+      "path": "packages/ai-research-skills/package-lock.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f492f54fa526620f2386eb4c58c5737cd7febba2"
+    },
+    {
+      "path": "packages/ai-research-skills/package.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5517bd25a1c923ef3d37e5f2b9e003b9e09d5f5"
+    },
+    {
+      "path": "packages/ai-research-skills/src/agents.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b09ecdcda4b598ff84d6b551d8cc183263062de9"
+    },
+    {
+      "path": "packages/ai-research-skills/src/ascii.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e555f50eeca66abfa48bb1b83722c8c5f4c23cea"
+    },
+    {
+      "path": "packages/ai-research-skills/src/index.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f6ee92e1a7852db1d327bc9db2f713d49304b591"
+    },
+    {
+      "path": "packages/ai-research-skills/src/installer.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1315cf7ebce3904ac7889f4987b8440a2f729de9"
+    },
+    {
+      "path": "packages/ai-research-skills/src/prompts.js",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96b31e45fa30edf75eba4a216c3222a384196fd7"
+    },
+    {
+      "path": "scripts/check-inventory.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "1e87d5839c0decf9f7097502204fec65988d72f0"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/.gitignore",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4d0ab0f09549e4ceb99220d8154ed9d62d12fd6"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/package-lock.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8fe4dd78ace604eb1980e752fd9d73d0f14f3d41"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/package.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cc89235787df743aa62ab6251fff8f46b718861e"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/public/music.wav",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f826d40bb30b66f07c0277292836a5e38f762b0e"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/remotion.config.ts",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e8d4dba9121f6b2335d1033f21137e37fa5e971c"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/AIResearchSkillsPromo.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "54969338ddf30f31b519a619251e4e086e25f730"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/Root.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "498bcbcdab489967e02777be14366d01b8f6cf0c"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/AgentDetection.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63fe9e182df062ba52e8614dd02c1ae3e6d68267"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/CallToAction.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "80b05be8076054e55e8c81aa65225ccdc99e3994"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/CategorySelection.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e652aa4d78d50c36fbc2e61ab5bce191a6f4c3d5"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/InstallProgress.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "730491ec86ddc46f73e4269f89e8af51a32fe94e"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/OrchestraLogo.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1645f7bf8581fd5441f72aa0db3ec08cdf41c9cb"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/StatsDisplay.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a20b7451f63f9a8a57efbd353392c1f3ea440cd2"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/SuccessScreen.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de7cd43767c19bf0fbdf9d443a3eb2bfe4290c2e"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/components/Terminal.tsx",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7dc615283117a47abeb735ac161a1a8c952e1e31"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/src/index.ts",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f31c790edb3e2f1611a701c7637cc396353d1ff7"
+    },
+    {
+      "path": "video-promo/ai-research-skills-promo/tsconfig.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7435ab114dd70f7258a8a5b75f4c0dbd82627204"
+    }
+  ],
+  "published_paths": [
+    ".claude-plugin/marketplace.json",
+    ".gitignore",
+    "0-autoresearch-skill/SKILL.md",
+    "0-autoresearch-skill/references/agent-continuity.md",
+    "0-autoresearch-skill/references/progress-reporting.md",
+    "0-autoresearch-skill/references/skill-routing.md",
+    "0-autoresearch-skill/templates/findings.md",
+    "0-autoresearch-skill/templates/progress-presentation.html",
+    "0-autoresearch-skill/templates/research-log.md",
+    "0-autoresearch-skill/templates/research-state.yaml",
+    "01-model-architecture/.gitkeep",
+    "01-model-architecture/litgpt/SKILL.md",
+    "01-model-architecture/litgpt/references/custom-models.md",
+    "01-model-architecture/litgpt/references/distributed-training.md",
+    "01-model-architecture/litgpt/references/supported-models.md",
+    "01-model-architecture/litgpt/references/training-recipes.md",
+    "01-model-architecture/mamba/SKILL.md",
+    "01-model-architecture/mamba/references/architecture-details.md",
+    "01-model-architecture/mamba/references/benchmarks.md",
+    "01-model-architecture/mamba/references/training-guide.md",
+    "01-model-architecture/nanogpt/SKILL.md",
+    "01-model-architecture/nanogpt/references/architecture.md",
+    "01-model-architecture/nanogpt/references/data.md",
+    "01-model-architecture/nanogpt/references/training.md",
+    "01-model-architecture/rwkv/SKILL.md",
+    "01-model-architecture/rwkv/references/architecture-details.md",
+    "01-model-architecture/rwkv/references/rwkv7.md",
+    "01-model-architecture/rwkv/references/state-management.md",
+    "01-model-architecture/torchtitan/SKILL.md",
+    "01-model-architecture/torchtitan/references/checkpoint.md",
+    "01-model-architecture/torchtitan/references/custom-models.md",
+    "01-model-architecture/torchtitan/references/float8.md",
+    "01-model-architecture/torchtitan/references/fsdp.md",
+    "02-tokenization/.gitkeep",
+    "02-tokenization/huggingface-tokenizers/SKILL.md",
+    "02-tokenization/huggingface-tokenizers/references/algorithms.md",
+    "02-tokenization/huggingface-tokenizers/references/integration.md",
+    "02-tokenization/huggingface-tokenizers/references/pipeline.md",
+    "02-tokenization/huggingface-tokenizers/references/training.md",
+    "02-tokenization/sentencepiece/SKILL.md",
+    "02-tokenization/sentencepiece/references/algorithms.md",
+    "02-tokenization/sentencepiece/references/training.md",
+    "03-fine-tuning/axolotl/SKILL.md",
+    "03-fine-tuning/axolotl/references/api.md",
+    "03-fine-tuning/axolotl/references/dataset-formats.md",
+    "03-fine-tuning/axolotl/references/index.md",
+    "03-fine-tuning/axolotl/references/other.md",
+    "03-fine-tuning/llama-factory/SKILL.md",
+    "03-fine-tuning/llama-factory/references/_images.md",
+    "03-fine-tuning/llama-factory/references/advanced.md",
+    "03-fine-tuning/llama-factory/references/getting_started.md",
+    "03-fine-tuning/llama-factory/references/index.md",
+    "03-fine-tuning/llama-factory/references/other.md",
+    "03-fine-tuning/peft/SKILL.md",
+    "03-fine-tuning/peft/references/advanced-usage.md",
+    "03-fine-tuning/peft/references/troubleshooting.md",
+    "03-fine-tuning/unsloth/SKILL.md",
+    "03-fine-tuning/unsloth/references/index.md",
+    "03-fine-tuning/unsloth/references/llms-full.md",
+    "03-fine-tuning/unsloth/references/llms-txt.md",
+    "03-fine-tuning/unsloth/references/llms.md",
+    "04-mechanistic-interpretability/nnsight/SKILL.md",
+    "04-mechanistic-interpretability/nnsight/references/README.md",
+    "04-mechanistic-interpretability/nnsight/references/api.md",
+    "04-mechanistic-interpretability/nnsight/references/tutorials.md",
+    "04-mechanistic-interpretability/pyvene/SKILL.md",
+    "04-mechanistic-interpretability/pyvene/references/README.md",
+    "04-mechanistic-interpretability/pyvene/references/api.md",
+    "04-mechanistic-interpretability/pyvene/references/tutorials.md",
+    "04-mechanistic-interpretability/saelens/SKILL.md",
+    "04-mechanistic-interpretability/saelens/references/README.md",
+    "04-mechanistic-interpretability/saelens/references/api.md",
+    "04-mechanistic-interpretability/saelens/references/tutorials.md",
+    "04-mechanistic-interpretability/transformer-lens/SKILL.md",
+    "04-mechanistic-interpretability/transformer-lens/references/README.md",
+    "04-mechanistic-interpretability/transformer-lens/references/api.md",
+    "04-mechanistic-interpretability/transformer-lens/references/tutorials.md",
+    "05-data-processing/.gitkeep",
+    "05-data-processing/nemo-curator/SKILL.md",
+    "05-data-processing/nemo-curator/references/deduplication.md",
+    "05-data-processing/nemo-curator/references/filtering.md",
+    "05-data-processing/ray-data/SKILL.md",
+    "05-data-processing/ray-data/references/integration.md",
+    "05-data-processing/ray-data/references/transformations.md",
+    "06-post-training/grpo-rl-training/README.md",
+    "06-post-training/grpo-rl-training/SKILL.md",
+    "06-post-training/grpo-rl-training/examples/reward_functions_library.py",
+    "06-post-training/grpo-rl-training/templates/basic_grpo_training.py",
+    "06-post-training/miles/SKILL.md",
+    "06-post-training/miles/references/api-reference.md",
+    "06-post-training/miles/references/troubleshooting.md",
+    "06-post-training/openrlhf/SKILL.md",
+    "06-post-training/openrlhf/references/algorithm-comparison.md",
+    "06-post-training/openrlhf/references/custom-rewards.md",
+    "06-post-training/openrlhf/references/hybrid-engine.md",
+    "06-post-training/openrlhf/references/multi-node-training.md",
+    "06-post-training/simpo/SKILL.md",
+    "06-post-training/simpo/references/datasets.md",
+    "06-post-training/simpo/references/hyperparameters.md",
+    "06-post-training/simpo/references/loss-functions.md",
+    "06-post-training/slime/SKILL.md",
+    "06-post-training/slime/references/api-reference.md",
+    "06-post-training/slime/references/troubleshooting.md",
+    "06-post-training/torchforge/SKILL.md",
+    "06-post-training/torchforge/references/api-reference.md",
+    "06-post-training/torchforge/references/troubleshooting.md",
+    "06-post-training/trl-fine-tuning/SKILL.md",
+    "06-post-training/trl-fine-tuning/references/dpo-variants.md",
+    "06-post-training/trl-fine-tuning/references/online-rl.md",
+    "06-post-training/trl-fine-tuning/references/reward-modeling.md",
+    "06-post-training/trl-fine-tuning/references/sft-training.md",
+    "06-post-training/verl/SKILL.md",
+    "06-post-training/verl/references/api-reference.md",
+    "06-post-training/verl/references/troubleshooting.md",
+    "07-safety-alignment/.gitkeep",
+    "07-safety-alignment/constitutional-ai/SKILL.md",
+    "07-safety-alignment/llamaguard/SKILL.md",
+    "07-safety-alignment/nemo-guardrails/SKILL.md",
+    "07-safety-alignment/prompt-guard/SKILL.md",
+    "08-distributed-training/accelerate/SKILL.md",
+    "08-distributed-training/accelerate/references/custom-plugins.md",
+    "08-distributed-training/accelerate/references/megatron-integration.md",
+    "08-distributed-training/accelerate/references/performance.md",
+    "08-distributed-training/deepspeed/SKILL.md",
+    "08-distributed-training/deepspeed/references/08.md",
+    "08-distributed-training/deepspeed/references/09.md",
+    "08-distributed-training/deepspeed/references/2020.md",
+    "08-distributed-training/deepspeed/references/2023.md",
+    "08-distributed-training/deepspeed/references/assets.md",
+    "08-distributed-training/deepspeed/references/index.md",
+    "08-distributed-training/deepspeed/references/mii.md",
+    "08-distributed-training/deepspeed/references/other.md",
+    "08-distributed-training/deepspeed/references/tutorials.md",
+    "08-distributed-training/megatron-core/SKILL.md",
+    "08-distributed-training/megatron-core/references/benchmarks.md",
+    "08-distributed-training/megatron-core/references/parallelism-guide.md",
+    "08-distributed-training/megatron-core/references/production-examples.md",
+    "08-distributed-training/megatron-core/references/training-recipes.md",
+    "08-distributed-training/pytorch-fsdp2/SKILL.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_async_recipe.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_overview.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_dcp_recipe.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_ddp_notes.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_device_mesh_tutorial.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_examples_fsdp2.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp1_api.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_fsdp2_tutorial.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_fully_shard_api.md",
+    "08-distributed-training/pytorch-fsdp2/references/pytorch_tp_tutorial.md",
+    "08-distributed-training/pytorch-fsdp2/references/ray_train_fsdp2_example.md",
+    "08-distributed-training/pytorch-fsdp2/references/torchtitan_fsdp_notes.md",
+    "08-distributed-training/pytorch-lightning/SKILL.md",
+    "08-distributed-training/pytorch-lightning/references/callbacks.md",
+    "08-distributed-training/pytorch-lightning/references/distributed.md",
+    "08-distributed-training/pytorch-lightning/references/hyperparameter-tuning.md",
+    "08-distributed-training/ray-train/SKILL.md",
+    "08-distributed-training/ray-train/references/multi-node.md",
+    "09-infrastructure/.gitkeep",
+    "09-infrastructure/lambda-labs/SKILL.md",
+    "09-infrastructure/lambda-labs/references/advanced-usage.md",
+    "09-infrastructure/lambda-labs/references/troubleshooting.md",
+    "09-infrastructure/modal/SKILL.md",
+    "09-infrastructure/modal/references/advanced-usage.md",
+    "09-infrastructure/modal/references/troubleshooting.md",
+    "09-infrastructure/skypilot/SKILL.md",
+    "09-infrastructure/skypilot/references/advanced-usage.md",
+    "09-infrastructure/skypilot/references/troubleshooting.md",
+    "10-optimization/.gitkeep",
+    "10-optimization/awq/SKILL.md",
+    "10-optimization/awq/references/advanced-usage.md",
+    "10-optimization/awq/references/troubleshooting.md",
+    "10-optimization/bitsandbytes/SKILL.md",
+    "10-optimization/bitsandbytes/references/memory-optimization.md",
+    "10-optimization/bitsandbytes/references/qlora-training.md",
+    "10-optimization/bitsandbytes/references/quantization-formats.md",
+    "10-optimization/flash-attention/SKILL.md",
+    "10-optimization/flash-attention/references/benchmarks.md",
+    "10-optimization/flash-attention/references/transformers-integration.md",
+    "10-optimization/gguf/SKILL.md",
+    "10-optimization/gguf/references/advanced-usage.md",
+    "10-optimization/gguf/references/troubleshooting.md",
+    "10-optimization/gptq/SKILL.md",
+    "10-optimization/gptq/references/calibration.md",
+    "10-optimization/gptq/references/integration.md",
+    "10-optimization/gptq/references/troubleshooting.md",
+    "10-optimization/hqq/SKILL.md",
+    "10-optimization/hqq/references/advanced-usage.md",
+    "10-optimization/hqq/references/troubleshooting.md",
+    "10-optimization/ml-training-recipes/SKILL.md",
+    "10-optimization/ml-training-recipes/references/architecture.md",
+    "10-optimization/ml-training-recipes/references/biomedical.md",
+    "10-optimization/ml-training-recipes/references/domain-specific.md",
+    "10-optimization/ml-training-recipes/references/experiment-loop.md",
+    "10-optimization/ml-training-recipes/references/optimizers.md",
+    "10-optimization/ml-training-recipes/references/scaling-and-selection.md",
+    "11-evaluation/.gitkeep",
+    "11-evaluation/bigcode-evaluation-harness/SKILL.md",
+    "11-evaluation/bigcode-evaluation-harness/references/benchmarks.md",
+    "11-evaluation/bigcode-evaluation-harness/references/custom-tasks.md",
+    "11-evaluation/bigcode-evaluation-harness/references/issues.md",
+    "11-evaluation/lm-evaluation-harness/SKILL.md",
+    "11-evaluation/lm-evaluation-harness/references/api-evaluation.md",
+    "11-evaluation/lm-evaluation-harness/references/benchmark-guide.md",
+    "11-evaluation/lm-evaluation-harness/references/custom-tasks.md",
+    "11-evaluation/lm-evaluation-harness/references/distributed-eval.md",
+    "11-evaluation/nemo-evaluator/SKILL.md",
+    "11-evaluation/nemo-evaluator/references/adapter-system.md",
+    "11-evaluation/nemo-evaluator/references/configuration.md",
+    "11-evaluation/nemo-evaluator/references/custom-benchmarks.md",
+    "11-evaluation/nemo-evaluator/references/execution-backends.md",
+    "12-inference-serving/.gitkeep",
+    "12-inference-serving/llama-cpp/SKILL.md",
+    "12-inference-serving/llama-cpp/references/optimization.md",
+    "12-inference-serving/llama-cpp/references/quantization.md",
+    "12-inference-serving/llama-cpp/references/server.md",
+    "12-inference-serving/sglang/SKILL.md",
+    "12-inference-serving/sglang/references/deployment.md",
+    "12-inference-serving/sglang/references/radix-attention.md",
+    "12-inference-serving/sglang/references/structured-generation.md",
+    "12-inference-serving/tensorrt-llm/SKILL.md",
+    "12-inference-serving/tensorrt-llm/references/multi-gpu.md",
+    "12-inference-serving/tensorrt-llm/references/optimization.md",
+    "12-inference-serving/tensorrt-llm/references/serving.md",
+    "12-inference-serving/vllm/SKILL.md",
+    "12-inference-serving/vllm/references/optimization.md",
+    "12-inference-serving/vllm/references/quantization.md",
+    "12-inference-serving/vllm/references/server-deployment.md",
+    "12-inference-serving/vllm/references/troubleshooting.md",
+    "13-mlops/.gitkeep",
+    "13-mlops/mlflow/SKILL.md",
+    "13-mlops/mlflow/references/deployment.md",
+    "13-mlops/mlflow/references/model-registry.md",
+    "13-mlops/mlflow/references/tracking.md",
+    "13-mlops/swanlab/SKILL.md",
+    "13-mlops/swanlab/references/integrations.md",
+    "13-mlops/swanlab/references/visualization.md",
+    "13-mlops/tensorboard/SKILL.md",
+    "13-mlops/tensorboard/references/integrations.md",
+    "13-mlops/tensorboard/references/profiling.md",
+    "13-mlops/tensorboard/references/visualization.md",
+    "13-mlops/weights-and-biases/SKILL.md",
+    "13-mlops/weights-and-biases/references/artifacts.md",
+    "13-mlops/weights-and-biases/references/integrations.md",
+    "13-mlops/weights-and-biases/references/sweeps.md",
+    "14-agents/.gitkeep",
+    "14-agents/a-evolve/SKILL.md",
+    "14-agents/a-evolve/references/README.md",
+    "14-agents/a-evolve/references/api.md",
+    "14-agents/a-evolve/references/architecture.md",
+    "14-agents/a-evolve/references/design-patterns.md",
+    "14-agents/a-evolve/references/examples.md",
+    "14-agents/a-evolve/references/issues.md",
+    "14-agents/a-evolve/references/releases.md",
+    "14-agents/a-evolve/references/tutorials.md",
+    "14-agents/autogpt/SKILL.md",
+    "14-agents/autogpt/references/advanced-usage.md",
+    "14-agents/autogpt/references/troubleshooting.md",
+    "14-agents/crewai/SKILL.md",
+    "14-agents/crewai/references/flows.md",
+    "14-agents/crewai/references/tools.md",
+    "14-agents/crewai/references/troubleshooting.md",
+    "14-agents/langchain/SKILL.md",
+    "14-agents/langchain/references/agents.md",
+    "14-agents/langchain/references/integration.md",
+    "14-agents/langchain/references/rag.md",
+    "14-agents/llamaindex/SKILL.md",
+    "14-agents/llamaindex/references/agents.md",
+    "14-agents/llamaindex/references/data_connectors.md",
+    "14-agents/llamaindex/references/query_engines.md",
+    "15-rag/.gitkeep",
+    "15-rag/chroma/SKILL.md",
+    "15-rag/chroma/references/integration.md",
+    "15-rag/faiss/SKILL.md",
+    "15-rag/faiss/references/index_types.md",
+    "15-rag/pinecone/SKILL.md",
+    "15-rag/pinecone/references/deployment.md",
+    "15-rag/qdrant/SKILL.md",
+    "15-rag/qdrant/references/advanced-usage.md",
+    "15-rag/qdrant/references/troubleshooting.md",
+    "15-rag/sentence-transformers/SKILL.md",
+    "15-rag/sentence-transformers/references/models.md",
+    "16-prompt-engineering/.gitkeep",
+    "16-prompt-engineering/dspy/SKILL.md",
+    "16-prompt-engineering/dspy/references/examples.md",
+    "16-prompt-engineering/dspy/references/modules.md",
+    "16-prompt-engineering/dspy/references/optimizers.md",
+    "16-prompt-engineering/guidance/SKILL.md",
+    "16-prompt-engineering/guidance/references/backends.md",
+    "16-prompt-engineering/guidance/references/constraints.md",
+    "16-prompt-engineering/guidance/references/examples.md",
+    "16-prompt-engineering/instructor/SKILL.md",
+    "16-prompt-engineering/instructor/references/examples.md",
+    "16-prompt-engineering/instructor/references/providers.md",
+    "16-prompt-engineering/instructor/references/validation.md",
+    "16-prompt-engineering/outlines/SKILL.md",
+    "16-prompt-engineering/outlines/references/backends.md",
+    "16-prompt-engineering/outlines/references/examples.md",
+    "16-prompt-engineering/outlines/references/json_generation.md",
+    "17-observability/.gitkeep",
+    "17-observability/langsmith/SKILL.md",
+    "17-observability/langsmith/references/advanced-usage.md",
+    "17-observability/langsmith/references/troubleshooting.md",
+    "17-observability/phoenix/SKILL.md",
+    "17-observability/phoenix/references/advanced-usage.md",
+    "17-observability/phoenix/references/troubleshooting.md",
+    "18-multimodal/.gitkeep",
+    "18-multimodal/audiocraft/SKILL.md",
+    "18-multimodal/audiocraft/references/advanced-usage.md",
+    "18-multimodal/audiocraft/references/troubleshooting.md",
+    "18-multimodal/blip-2/SKILL.md",
+    "18-multimodal/blip-2/references/advanced-usage.md",
+    "18-multimodal/blip-2/references/troubleshooting.md",
+    "18-multimodal/clip/SKILL.md",
+    "18-multimodal/clip/references/applications.md",
+    "18-multimodal/cosmos-policy/SKILL.md",
+    "18-multimodal/cosmos-policy/references/libero-commands.md",
+    "18-multimodal/cosmos-policy/references/robocasa-commands.md",
+    "18-multimodal/llava/SKILL.md",
+    "18-multimodal/llava/references/training.md",
+    "18-multimodal/openpi/SKILL.md",
+    "18-multimodal/openpi/references/checkpoints-and-env-map.md",
+    "18-multimodal/openpi/references/config-recipes.md",
+    "18-multimodal/openpi/references/pytorch-gotchas.md",
+    "18-multimodal/openpi/references/remote-client-pattern.md",
+    "18-multimodal/openpi/references/training-debugging.md",
+    "18-multimodal/openvla-oft/SKILL.md",
+    "18-multimodal/openvla-oft/references/aloha-workflow.md",
+    "18-multimodal/openvla-oft/references/config-troubleshooting.md",
+    "18-multimodal/openvla-oft/references/libero-workflow.md",
+    "18-multimodal/openvla-oft/references/paper-and-checkpoints.md",
+    "18-multimodal/segment-anything/SKILL.md",
+    "18-multimodal/segment-anything/references/advanced-usage.md",
+    "18-multimodal/segment-anything/references/troubleshooting.md",
+    "18-multimodal/stable-diffusion/SKILL.md",
+    "18-multimodal/stable-diffusion/references/advanced-usage.md",
+    "18-multimodal/stable-diffusion/references/troubleshooting.md",
+    "18-multimodal/whisper/SKILL.md",
+    "18-multimodal/whisper/references/languages.md",
+    "19-emerging-techniques/.gitkeep",
+    "19-emerging-techniques/knowledge-distillation/SKILL.md",
+    "19-emerging-techniques/knowledge-distillation/references/minillm.md",
+    "19-emerging-techniques/long-context/SKILL.md",
+    "19-emerging-techniques/long-context/references/extension_methods.md",
+    "19-emerging-techniques/long-context/references/fine_tuning.md",
+    "19-emerging-techniques/long-context/references/rope.md",
+    "19-emerging-techniques/model-merging/SKILL.md",
+    "19-emerging-techniques/model-merging/references/coefficient-tuning.md",
+    "19-emerging-techniques/model-merging/references/evaluation.md",
+    "19-emerging-techniques/model-merging/references/examples.md",
+    "19-emerging-techniques/model-merging/references/methods.md",
+    "19-emerging-techniques/model-pruning/SKILL.md",
+    "19-emerging-techniques/model-pruning/references/wanda.md",
+    "19-emerging-techniques/moe-training/SKILL.md",
+    "19-emerging-techniques/moe-training/references/architectures.md",
+    "19-emerging-techniques/moe-training/references/inference.md",
+    "19-emerging-techniques/moe-training/references/training.md",
+    "19-emerging-techniques/speculative-decoding/SKILL.md",
+    "19-emerging-techniques/speculative-decoding/references/lookahead.md",
+    "19-emerging-techniques/speculative-decoding/references/medusa.md",
+    "20-ml-paper-writing/academic-plotting/SKILL.md",
+    "20-ml-paper-writing/academic-plotting/references/data-visualization.md",
+    "20-ml-paper-writing/academic-plotting/references/diagram-generation.md",
+    "20-ml-paper-writing/academic-plotting/references/style-guide.md",
+    "20-ml-paper-writing/ml-paper-writing/SKILL.md",
+    "20-ml-paper-writing/ml-paper-writing/references/checklists.md",
+    "20-ml-paper-writing/ml-paper-writing/references/citation-workflow.md",
+    "20-ml-paper-writing/ml-paper-writing/references/reviewer-guidelines.md",
+    "20-ml-paper-writing/ml-paper-writing/references/sources.md",
+    "20-ml-paper-writing/ml-paper-writing/references/writing-guide.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/README.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/README.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026-unified-supp.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026-unified-template.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.bib",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.bst",
+    "20-ml-paper-writing/ml-paper-writing/templates/aaai2026/aaai2026.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/README.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/acl.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_latex.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_lualatex.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/acl_natbib.bst",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/anthology.bib.txt",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/custom.bib",
+    "20-ml-paper-writing/ml-paper-writing/templates/acl/formatting.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/README.md",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.bib",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.bst",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.pdf",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/colm2025_conference.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/fancyhdr.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/math_commands.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/colm2025/natbib.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/fancyhdr.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.bib",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.bst",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.pdf",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/iclr2026_conference.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/math_commands.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/iclr2026/natbib.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/algorithm.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/algorithmic.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.bib",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.pdf",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/example_paper.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/fancyhdr.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml2026.bst",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml2026.sty",
+    "20-ml-paper-writing/ml-paper-writing/templates/icml2026/icml_numpapers.pdf",
+    "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/Makefile",
+    "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/extra_pkgs.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/main.tex",
+    "20-ml-paper-writing/ml-paper-writing/templates/neurips2025/neurips.sty",
+    "20-ml-paper-writing/presenting-conference-talks/SKILL.md",
+    "20-ml-paper-writing/presenting-conference-talks/references/slide-templates.md",
+    "20-ml-paper-writing/systems-paper-writing/SKILL.md",
+    "20-ml-paper-writing/systems-paper-writing/references/checklist.md",
+    "20-ml-paper-writing/systems-paper-writing/references/reviewer-guidelines.md",
+    "20-ml-paper-writing/systems-paper-writing/references/section-blueprints.md",
+    "20-ml-paper-writing/systems-paper-writing/references/systems-conferences.md",
+    "20-ml-paper-writing/systems-paper-writing/references/writing-patterns.md",
+    "20-ml-paper-writing/systems-paper-writing/templates/asplos2027/main.tex",
+    "20-ml-paper-writing/systems-paper-writing/templates/asplos2027/references.bib",
+    "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/main.tex",
+    "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/references.bib",
+    "20-ml-paper-writing/systems-paper-writing/templates/nsdi2027/usenix-2020-09.sty",
+    "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/main.tex",
+    "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/references.bib",
+    "20-ml-paper-writing/systems-paper-writing/templates/osdi2026/usenix-2020-09.sty",
+    "20-ml-paper-writing/systems-paper-writing/templates/sosp2026/main.tex",
+    "20-ml-paper-writing/systems-paper-writing/templates/sosp2026/references.bib",
+    "21-research-ideation/brainstorming-research-ideas/SKILL.md",
+    "21-research-ideation/creative-thinking-for-research/SKILL.md",
+    "22-agent-native-research-artifact/compiler/SKILL.md",
+    "22-agent-native-research-artifact/compiler/references/ara-schema.md",
+    "22-agent-native-research-artifact/compiler/references/exploration-tree-spec.md",
+    "22-agent-native-research-artifact/compiler/references/validation-checklist.md",
+    "22-agent-native-research-artifact/research-manager/SKILL.md",
+    "22-agent-native-research-artifact/research-manager/references/event-taxonomy.md",
+    "22-agent-native-research-artifact/research-manager/references/provenance-tags.md",
+    "22-agent-native-research-artifact/research-manager/references/session-protocol.md",
+    "22-agent-native-research-artifact/rigor-reviewer/SKILL.md",
+    "22-agent-native-research-artifact/rigor-reviewer/references/review-dimensions.md",
+    "CITATION.cff",
+    "CLAUDE.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "WELCOME.md",
+    "package.json",
+    "packages/ai-research-skills/.gitignore",
+    "packages/ai-research-skills/README.md",
+    "packages/ai-research-skills/bin/cli.js",
+    "packages/ai-research-skills/package-lock.json",
+    "packages/ai-research-skills/package.json",
+    "packages/ai-research-skills/src/agents.js",
+    "packages/ai-research-skills/src/ascii.js",
+    "packages/ai-research-skills/src/index.js",
+    "packages/ai-research-skills/src/installer.js",
+    "packages/ai-research-skills/src/prompts.js",
+    "scripts/check-inventory.sh"
+  ],
+  "excluded_paths": [
+    ".github/workflows/check-inventory.yml",
+    ".github/workflows/claude.yml",
+    ".github/workflows/publish-npm.yml",
+    ".github/workflows/sync-skills.yml",
+    "anthropic_official_docs/best_practices.md",
+    "anthropic_official_docs/skills_overview.md",
+    "demos/README.md",
+    "demos/autoresearch-norm-heterogeneity/README.md",
+    "demos/autoresearch-norm-heterogeneity/norm-heterogeneity-lora-brittleness.pdf",
+    "demos/autoresearch-rl-brain-scan/README.md",
+    "demos/autoresearch-rl-brain-scan/rl_algorithm_brain_scan.pdf",
+    "demos/scientific-plotting-demo/README.md",
+    "demos/scientific-plotting-demo/figures/fig_andes_architecture.png",
+    "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt1.png",
+    "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt2.png",
+    "demos/scientific-plotting-demo/figures/fig_andes_architecture_attempt3.png",
+    "demos/scientific-plotting-demo/figures/fig_andes_workflow.pdf",
+    "demos/scientific-plotting-demo/figures/fig_andes_workflow.png",
+    "demos/scientific-plotting-demo/figures/fig_burst_intensity.pdf",
+    "demos/scientific-plotting-demo/figures/fig_burst_intensity.png",
+    "demos/scientific-plotting-demo/figures/fig_cdf_comparison.pdf",
+    "demos/scientific-plotting-demo/figures/fig_cdf_comparison.png",
+    "demos/scientific-plotting-demo/figures/fig_qoe_definition.pdf",
+    "demos/scientific-plotting-demo/figures/fig_qoe_definition.png",
+    "demos/scientific-plotting-demo/figures/fig_summary_improvements.pdf",
+    "demos/scientific-plotting-demo/figures/fig_summary_improvements.png",
+    "demos/scientific-plotting-demo/figures/gen_fig_andes_architecture_gemini.py",
+    "demos/scientific-plotting-demo/figures/gen_fig_andes_workflow.py",
+    "demos/scientific-plotting-demo/figures/gen_fig_experiment_results.py",
+    "dev_data/GITHUB_SKILLS_SYNC_SETUP.md",
+    "dev_data/PROJECT_ANALYSIS.md",
+    "dev_data/RESEARCH_QUESTIONNAIRE.md",
+    "dev_data/RESEARCH_QUESTIONNAIRE_PART1.md",
+    "dev_data/RESEARCH_QUESTIONNAIRE_PART2.md",
+    "dev_data/RESEARCH_QUESTIONNAIRE_PART3.md",
+    "dev_data/SCRAPING_STATUS.md",
+    "dev_data/SKILL_BUILD_PLAN.md",
+    "dev_data/SKILL_STRUCTURE_VERIFICATION.md",
+    "dev_data/deep_research_report_1.md",
+    "docs/ROADMAP.md",
+    "docs/SKILL_CREATION_GUIDE.md",
+    "docs/SKILL_TEMPLATE.md",
+    "docs/assets/promo.gif",
+    "docs/christmas-tree.svg",
+    "docs/npm-package-plan.md",
+    "docs/npm-package-ux-mockup.html",
+    "docs/skills.png",
+    "docs/tech-tree.svg",
+    "docs/writing-assets/ML_paper_guide.md",
+    "docs/writing-assets/ml_paper_writing_sources.md",
+    "video-promo/ai-research-skills-promo/.gitignore",
+    "video-promo/ai-research-skills-promo/package-lock.json",
+    "video-promo/ai-research-skills-promo/package.json",
+    "video-promo/ai-research-skills-promo/public/music.wav",
+    "video-promo/ai-research-skills-promo/remotion.config.ts",
+    "video-promo/ai-research-skills-promo/src/AIResearchSkillsPromo.tsx",
+    "video-promo/ai-research-skills-promo/src/Root.tsx",
+    "video-promo/ai-research-skills-promo/src/components/AgentDetection.tsx",
+    "video-promo/ai-research-skills-promo/src/components/CallToAction.tsx",
+    "video-promo/ai-research-skills-promo/src/components/CategorySelection.tsx",
+    "video-promo/ai-research-skills-promo/src/components/InstallProgress.tsx",
+    "video-promo/ai-research-skills-promo/src/components/OrchestraLogo.tsx",
+    "video-promo/ai-research-skills-promo/src/components/StatsDisplay.tsx",
+    "video-promo/ai-research-skills-promo/src/components/SuccessScreen.tsx",
+    "video-promo/ai-research-skills-promo/src/components/Terminal.tsx",
+    "video-promo/ai-research-skills-promo/src/index.ts",
+    "video-promo/ai-research-skills-promo/tsconfig.json"
+  ]
+}

@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+from runtime.native_skill_discovery import (
+    NativeSkillDiscoveryError,
+    expected_native_skills,
+)
+
 import json
 import shlex
 import subprocess
@@ -652,9 +657,12 @@ class CodexAdapter:
         if build.get("skill_condition_id"):
             materialization = build.get("skill_condition_materialization", {})
             condition_card = materialization.get("condition_card", {})
-            entry_skills = condition_card.get("entry_skills", {})
+            try:
+                entry_skills = expected_native_skills(condition_card)
+            except NativeSkillDiscoveryError:
+                entry_skills = None
             codex_home = environment.get("CODEX_HOME")
-            if not isinstance(entry_skills, dict) or not codex_home:
+            if entry_skills is None or not codex_home:
                 visibility = {
                     "status": "failed",
                     "failure_reason": "missing_condition_visibility_contract",

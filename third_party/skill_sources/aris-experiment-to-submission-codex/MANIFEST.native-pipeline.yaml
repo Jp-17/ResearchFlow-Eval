@@ -1,0 +1,172 @@
+schema_version: 1
+dependency_closure_sha256: b833208901a444f707de876f05693ecd656ba604add23cc0b10b195c4a5f7b6f
+selected_paths:
+- LICENSE
+- skills/skills-codex/ablation-planner
+- skills/skills-codex/auto-paper-improvement-loop
+- skills/skills-codex/auto-review-loop
+- skills/skills-codex/citation-audit
+- skills/skills-codex/experiment-bridge
+- skills/skills-codex/experiment-plan
+- skills/skills-codex/experiment-queue
+- skills/skills-codex/figure-spec
+- skills/skills-codex/idea-creator
+- skills/skills-codex/idea-discovery
+- skills/skills-codex/integrity-forensics
+- skills/skills-codex/kill-argument
+- skills/skills-codex/monitor-experiment
+- skills/skills-codex/novelty-check
+- skills/skills-codex/paper-claim-audit
+- skills/skills-codex/paper-compile
+- skills/skills-codex/paper-figure
+- skills/skills-codex/paper-plan
+- skills/skills-codex/paper-write
+- skills/skills-codex/paper-writing
+- skills/skills-codex/proof-checker
+- skills/skills-codex/render-html
+- skills/skills-codex/research-lit
+- skills/skills-codex/research-pipeline
+- skills/skills-codex/research-refine
+- skills/skills-codex/research-refine-pipeline
+- skills/skills-codex/research-review
+- skills/skills-codex/result-to-claim
+- skills/skills-codex/run-experiment
+- skills/skills-codex/training-check
+- skills/skills-codex/shared-references
+- tools
+- templates
+allowed_executables:
+- tools/experiment_queue/build_manifest.py
+- tools/experiment_queue/queue_manager.py
+- tools/figure_renderer.py
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/lint_skills_helpers.sh
+- tools/meta_opt/check_ready.sh
+- tools/meta_opt/log_event.sh
+- tools/meta_opt/trigger_eval.py
+- tools/overleaf_audit.sh
+- tools/overleaf_setup.sh
+- tools/paper_illustration_image2.py
+- tools/review_gate.py
+- tools/save_trace.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+- tools/verify_paper_audits.sh
+- tools/verify_papers.py
+- tools/verify_wiki_coverage.sh
+projections:
+- source: skills/skills-codex/ablation-planner
+  destination: .agents/skills/ablation-planner
+- source: skills/skills-codex/auto-paper-improvement-loop
+  destination: .agents/skills/auto-paper-improvement-loop
+- source: skills/skills-codex/auto-review-loop
+  destination: .agents/skills/auto-review-loop
+- source: skills/skills-codex/citation-audit
+  destination: .agents/skills/citation-audit
+- source: skills/skills-codex/experiment-bridge
+  destination: .agents/skills/experiment-bridge
+- source: skills/skills-codex/experiment-plan
+  destination: .agents/skills/experiment-plan
+- source: skills/skills-codex/experiment-queue
+  destination: .agents/skills/experiment-queue
+- source: skills/skills-codex/figure-spec
+  destination: .agents/skills/figure-spec
+- source: skills/skills-codex/idea-creator
+  destination: .agents/skills/idea-creator
+- source: skills/skills-codex/idea-discovery
+  destination: .agents/skills/idea-discovery
+- source: skills/skills-codex/integrity-forensics
+  destination: .agents/skills/integrity-forensics
+- source: skills/skills-codex/kill-argument
+  destination: .agents/skills/kill-argument
+- source: skills/skills-codex/monitor-experiment
+  destination: .agents/skills/monitor-experiment
+- source: skills/skills-codex/novelty-check
+  destination: .agents/skills/novelty-check
+- source: skills/skills-codex/paper-claim-audit
+  destination: .agents/skills/paper-claim-audit
+- source: skills/skills-codex/paper-compile
+  destination: .agents/skills/paper-compile
+- source: skills/skills-codex/paper-figure
+  destination: .agents/skills/paper-figure
+- source: skills/skills-codex/paper-plan
+  destination: .agents/skills/paper-plan
+- source: skills/skills-codex/paper-write
+  destination: .agents/skills/paper-write
+- source: skills/skills-codex/paper-writing
+  destination: .agents/skills/paper-writing
+- source: skills/skills-codex/proof-checker
+  destination: .agents/skills/proof-checker
+- source: skills/skills-codex/render-html
+  destination: .agents/skills/render-html
+- source: skills/skills-codex/research-lit
+  destination: .agents/skills/research-lit
+- source: skills/skills-codex/research-pipeline
+  destination: .agents/skills/research-pipeline
+- source: skills/skills-codex/research-refine
+  destination: .agents/skills/research-refine
+- source: skills/skills-codex/research-refine-pipeline
+  destination: .agents/skills/research-refine-pipeline
+- source: skills/skills-codex/research-review
+  destination: .agents/skills/research-review
+- source: skills/skills-codex/result-to-claim
+  destination: .agents/skills/result-to-claim
+- source: skills/skills-codex/run-experiment
+  destination: .agents/skills/run-experiment
+- source: skills/skills-codex/training-check
+  destination: .agents/skills/training-check
+- source: skills/skills-codex/shared-references
+  destination: .agents/skills/shared-references
+- source: tools
+  destination: tools
+- source: templates
+  destination: templates
+required_instruction_files:
+- skills/skills-codex/ablation-planner/SKILL.md
+- skills/skills-codex/auto-paper-improvement-loop/SKILL.md
+- skills/skills-codex/auto-review-loop/SKILL.md
+- skills/skills-codex/citation-audit/SKILL.md
+- skills/skills-codex/experiment-bridge/SKILL.md
+- skills/skills-codex/experiment-plan/SKILL.md
+- skills/skills-codex/experiment-queue/SKILL.md
+- skills/skills-codex/figure-spec/SKILL.md
+- skills/skills-codex/idea-creator/SKILL.md
+- skills/skills-codex/idea-discovery/SKILL.md
+- skills/skills-codex/integrity-forensics/SKILL.md
+- skills/skills-codex/kill-argument/SKILL.md
+- skills/skills-codex/monitor-experiment/SKILL.md
+- skills/skills-codex/novelty-check/SKILL.md
+- skills/skills-codex/paper-claim-audit/SKILL.md
+- skills/skills-codex/paper-compile/SKILL.md
+- skills/skills-codex/paper-figure/SKILL.md
+- skills/skills-codex/paper-plan/SKILL.md
+- skills/skills-codex/paper-write/SKILL.md
+- skills/skills-codex/paper-writing/SKILL.md
+- skills/skills-codex/proof-checker/SKILL.md
+- skills/skills-codex/render-html/SKILL.md
+- skills/skills-codex/research-lit/SKILL.md
+- skills/skills-codex/research-pipeline/SKILL.md
+- skills/skills-codex/research-refine/SKILL.md
+- skills/skills-codex/research-refine-pipeline/SKILL.md
+- skills/skills-codex/research-review/SKILL.md
+- skills/skills-codex/result-to-claim/SKILL.md
+- skills/skills-codex/run-experiment/SKILL.md
+- skills/skills-codex/training-check/SKILL.md
+excluded_capability_paths:
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+dependency_reasons:
+  skills/skills-codex/research-pipeline: native lifecycle entry
+  skills/skills-codex: catalog-expanded research-pipeline plus AUTO_WRITE paper-writing
+    closure
+  skills/skills-codex/shared-references: shared methodology and routing references
+  tools: official runtime helper surface; execution remains condition-bounded
+  templates: research brief, contract, paper, and reporting templates
+overlays: {}

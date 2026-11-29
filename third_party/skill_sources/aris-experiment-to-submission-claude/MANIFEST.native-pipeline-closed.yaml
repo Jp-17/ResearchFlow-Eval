@@ -1,0 +1,118 @@
+schema_version: 2
+dependency_closure_sha256: dc7e0f319d9acf6160a85497bb3c5c9facf1e3aae1911142d6bb3bd874690fde
+selected_paths:
+- LICENSE
+- skills/ablation-planner
+- skills/alphaxiv
+- skills/analyze-results
+- skills/arxiv
+- skills/auto-paper-improvement-loop
+- skills/auto-review-loop
+- skills/citation-audit
+- skills/deepxiv
+- skills/exa-search
+- skills/experiment-audit
+- skills/experiment-bridge
+- skills/experiment-plan
+- skills/experiment-queue
+- skills/figure-spec
+- skills/idea-creator
+- skills/idea-discovery
+- skills/integrity-forensics
+- skills/kill-argument
+- skills/mermaid-diagram
+- skills/monitor-experiment
+- skills/novelty-check
+- skills/overleaf-sync
+- skills/paper-claim-audit
+- skills/paper-compile
+- skills/paper-figure
+- skills/paper-illustration
+- skills/paper-plan
+- skills/paper-write
+- skills/paper-writing
+- skills/proof-checker
+- skills/rebuttal
+- skills/render-html
+- skills/research-lit
+- skills/research-pipeline
+- skills/research-refine
+- skills/research-refine-pipeline
+- skills/research-review
+- skills/research-wiki
+- skills/resubmit-pipeline
+- skills/result-to-claim
+- skills/run-experiment
+- skills/semantic-scholar
+- skills/training-check
+- skills/shared-references
+- tools
+- templates
+allowed_executables:
+- skills/experiment-queue/scripts/build_manifest.py
+- skills/experiment-queue/scripts/queue_manager.py
+- skills/figure-spec/scripts/figure_renderer.py
+- skills/render-html/scripts/render_html.py
+- tools/experiment_queue/build_manifest.py
+- tools/experiment_queue/queue_manager.py
+- tools/figure_renderer.py
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/lint_skills_helpers.sh
+- tools/meta_opt/check_ready.sh
+- tools/meta_opt/log_event.sh
+- tools/meta_opt/trigger_eval.py
+- tools/overleaf_audit.sh
+- tools/overleaf_setup.sh
+- tools/paper_illustration_image2.py
+- tools/review_gate.py
+- tools/save_trace.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+- tools/verify_paper_audits.sh
+- tools/verify_papers.py
+- tools/verify_wiki_coverage.sh
+projections:
+- source: skills/shared-references
+  destination: .claude/skills/shared-references
+- source: tools
+  destination: tools
+- source: tools
+  destination: .claude/tools
+- source: templates
+  destination: templates
+- source: skills/shared-references
+  destination: skills/shared-references
+required_instruction_files:
+- skills/research-pipeline/SKILL.md
+excluded_capability_paths:
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+dependency_reasons:
+  skills/research-pipeline: native lifecycle entry
+  skills: root-reachable research-pipeline skill closure
+  skills/shared-references: shared methodology and routing references
+  tools: official runtime helper surface plus native-relative compatibility projection
+  templates: research and reporting templates
+skill_dependency_contract:
+  schema_version: 1
+  policy: transitive
+  catalog_root: skills
+  catalog_depths:
+  - 1
+  root_skills:
+  - research-pipeline
+  compatibility_skill_roots:
+  - skills
+  excluded_skills:
+    paper-illustration-image2: mcp
+    serverless-modal: remote-execution
+    vast-gpu: remote-execution
+  auto_project: true
+overlays: {}

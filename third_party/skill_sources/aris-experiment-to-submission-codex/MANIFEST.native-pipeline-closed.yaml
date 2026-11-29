@@ -1,0 +1,113 @@
+schema_version: 2
+dependency_closure_sha256: 1ad6a967e6b60dfc011f2a1edf08dac38f26331b41e7ee6b6e7e3f8722fe50c0
+selected_paths:
+- LICENSE
+- skills/skills-codex/ablation-planner
+- skills/skills-codex/alphaxiv
+- skills/skills-codex/analyze-results
+- skills/skills-codex/arxiv
+- skills/skills-codex/auto-paper-improvement-loop
+- skills/skills-codex/auto-review-loop
+- skills/skills-codex/citation-audit
+- skills/skills-codex/deepxiv
+- skills/skills-codex/exa-search
+- skills/skills-codex/experiment-audit
+- skills/skills-codex/experiment-bridge
+- skills/skills-codex/experiment-plan
+- skills/skills-codex/experiment-queue
+- skills/skills-codex/figure-spec
+- skills/skills-codex/idea-creator
+- skills/skills-codex/idea-discovery
+- skills/skills-codex/integrity-forensics
+- skills/skills-codex/kill-argument
+- skills/skills-codex/mermaid-diagram
+- skills/skills-codex/monitor-experiment
+- skills/skills-codex/novelty-check
+- skills/skills-codex/overleaf-sync
+- skills/skills-codex/paper-claim-audit
+- skills/skills-codex/paper-compile
+- skills/skills-codex/paper-figure
+- skills/skills-codex/paper-illustration
+- skills/skills-codex/paper-plan
+- skills/skills-codex/paper-write
+- skills/skills-codex/paper-writing
+- skills/skills-codex/proof-checker
+- skills/skills-codex/rebuttal
+- skills/skills-codex/render-html
+- skills/skills-codex/research-lit
+- skills/skills-codex/research-pipeline
+- skills/skills-codex/research-refine
+- skills/skills-codex/research-refine-pipeline
+- skills/skills-codex/research-review
+- skills/skills-codex/research-wiki
+- skills/skills-codex/resubmit-pipeline
+- skills/skills-codex/result-to-claim
+- skills/skills-codex/run-experiment
+- skills/skills-codex/semantic-scholar
+- skills/skills-codex/training-check
+- skills/skills-codex/shared-references
+- tools
+- templates
+allowed_executables:
+- tools/experiment_queue/build_manifest.py
+- tools/experiment_queue/queue_manager.py
+- tools/figure_renderer.py
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/lint_skills_helpers.sh
+- tools/meta_opt/check_ready.sh
+- tools/meta_opt/log_event.sh
+- tools/meta_opt/trigger_eval.py
+- tools/overleaf_audit.sh
+- tools/overleaf_setup.sh
+- tools/paper_illustration_image2.py
+- tools/review_gate.py
+- tools/save_trace.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+- tools/verify_paper_audits.sh
+- tools/verify_papers.py
+- tools/verify_wiki_coverage.sh
+projections:
+- source: skills/skills-codex/shared-references
+  destination: .agents/skills/shared-references
+- source: skills/skills-codex/shared-references
+  destination: .agents/shared-references
+- source: tools
+  destination: tools
+- source: tools
+  destination: .agents/tools
+- source: templates
+  destination: templates
+- source: skills/skills-codex/shared-references
+  destination: skills/shared-references
+required_instruction_files:
+- skills/skills-codex/research-pipeline/SKILL.md
+excluded_capability_paths:
+- tools/install_aris.sh
+- tools/install_aris_codex.sh
+- tools/install_aris_copilot.sh
+- tools/smart_update.sh
+- tools/smart_update_codex.sh
+- tools/smart_update_copilot.sh
+dependency_reasons:
+  skills/skills-codex/research-pipeline: native lifecycle entry
+  skills/skills-codex: root-reachable research-pipeline skill closure
+  skills/skills-codex/shared-references: shared methodology and routing references
+  tools: official runtime helper surface plus native-relative compatibility projection
+  templates: research and reporting templates
+skill_dependency_contract:
+  schema_version: 1
+  policy: transitive
+  catalog_root: skills/skills-codex
+  catalog_depths:
+  - 1
+  root_skills:
+  - research-pipeline
+  compatibility_skill_roots:
+  - skills
+  excluded_skills: {}
+  auto_project: true
+overlays: {}

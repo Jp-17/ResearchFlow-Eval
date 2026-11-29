@@ -1,0 +1,4911 @@
+{
+  "protocol_id": "researchflow-vendored-source/v1",
+  "commit": "94d8093ed21d20a790830318190095b9f5036ce8",
+  "tree": "d60d90dac5cd095e92459ac0739472685f988731",
+  "inventory": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e3f08e3ed5429760ea4ac45c244d75c3f9aaf9a"
+    },
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "39723e5663f0018d05d501d84dc132b9d84ba282"
+    },
+    {
+      "path": ".github/agents/aris-reviewer-claude.agent.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c270ceede2844d46d033929ccc9a40d60f6f9795"
+    },
+    {
+      "path": ".github/agents/aris-reviewer-openai.agent.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b91a182a48a93d4280fa6896fc4480c758f588c2"
+    },
+    {
+      "path": ".github/workflows/check-skills-inventory.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6cf4adaf25c48cb9d70583c34e96bc9ce990b613"
+    },
+    {
+      "path": ".github/workflows/lint-skills-helpers.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c593670bc8601fec352c1c529efef781e48ebbed"
+    },
+    {
+      "path": ".github/workflows/test-install-aris-ps1.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0b54609ffe0033196e1509a793c6f93acea1a434"
+    },
+    {
+      "path": ".github/workflows/test-suite.yml",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "09433b55606a7d6e7d5233ccfc31f2c4491b0d77"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fdf4adf2dea0d1f77cf640a18af6c83e9f3ac0a0"
+    },
+    {
+      "path": "AGENT_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5e133191475f8e59a806aa933d325b14e12b5136"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7e14cbb6f94412d5b5c91a4fe56209f7335f886b"
+    },
+    {
+      "path": "CONTRIBUTING_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8bee361bb7a6a4e283def64693eab5f8f35424b8"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8fe03d26d87a5e5d4934ee50039ff255eb67406a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7fc663047797c071f2bbd906c8e91b66e01f041"
+    },
+    {
+      "path": "README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4971eace513d9b6f5f46b9c90e3038eecd96a4a0"
+    },
+    {
+      "path": "SETUP_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d60ff6838f28b066ad26ddbb1f128936cc2a4322"
+    },
+    {
+      "path": "SETUP_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a969f16fe72f5702fab9fe968741f658427151a"
+    },
+    {
+      "path": "aris-monitor/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d4f42b07286c2418531823341026dac5f14b018"
+    },
+    {
+      "path": "aris-monitor/assets/screenshot.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1b267261cd9d8812880610b33dee19b0b99abc46"
+    },
+    {
+      "path": "aris-monitor/focus-tty.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "0f9094a89355af2c69b4f4947ce2f46126dbb406"
+    },
+    {
+      "path": "aris-monitor/focus.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "12c74151959209e9564ab65642ab1fc2fd0ab7b3"
+    },
+    {
+      "path": "aris-monitor/run.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "a5de73e719e8adc460f9b101210b3d61f31708e7"
+    },
+    {
+      "path": "aris-monitor/scanner.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4310ef99a16557e236e5811de9077f9ea3e57975"
+    },
+    {
+      "path": "aris-monitor/ticker.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3d8c1f82a12a44a495fd4a0e1cb8017b4507daba"
+    },
+    {
+      "path": "aris-monitor/widget.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26a0735c8ec09ca5c8d8db1b13abb790e83207e7"
+    },
+    {
+      "path": "assets/claude-fleet-preview.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16ae85e7ab9713ebd72ab5d2f49f561678c4e2ab"
+    },
+    {
+      "path": "assets/community_showcase_7_10_codex.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3d1ff1f25d85b752ce5844d092be6083a658e10"
+    },
+    {
+      "path": "assets/community_showcase_8_10.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a5666dea92a05bc2ed3f763a728e1e7644312058"
+    },
+    {
+      "path": "assets/feishu_interactive.jpg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b96e8e06b0d0cb4b031e74fac07c1c760c5ca1d4"
+    },
+    {
+      "path": "assets/feishu_push.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cd8be3c66483258d5c6d0d81701917161d799b39"
+    },
+    {
+      "path": "assets/paper_illustration_demo.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1d4c4e53d29768acc03f4b19da472ac172406123"
+    },
+    {
+      "path": "community_papers/UAV-CC.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5c4e3f9d796302986b659fa5adda23fddfe54b5"
+    },
+    {
+      "path": "docs/ALI_CODING_PLAN_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "74e121e0c4f84d587d5f075b6c6fc51f4e054394"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_ADAPTATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3488ded4d500f5abcf4c127fde590463094cbd06"
+    },
+    {
+      "path": "docs/ANTIGRAVITY_ADAPTATION_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cd9c00b52d01b7892f51a8a1aeae90f76ebfa14c"
+    },
+    {
+      "path": "docs/ARIS-Code-README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8d98fae678e7a8be85d2ec52284033ab3d39d6f"
+    },
+    {
+      "path": "docs/ARIS-Code-README_EN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "48582456b100449482ce30a18488d78a091323f7"
+    },
+    {
+      "path": "docs/ARIS_INTRO.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ad26382060526e45f05d96a5cda5dd976a972762"
+    },
+    {
+      "path": "docs/ARIS_INTRO.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "93664fbfc89b7beea9418392db8f13b6fc7ea6b1"
+    },
+    {
+      "path": "docs/ARIS_INTRO.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63de2320832e6e47b08ec57f9ea2ce2ca7ae0e26"
+    },
+    {
+      "path": "docs/CODEX_CLAUDE_REVIEW_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c4452b258cbaae89fef11769223bf47cbb128e4"
+    },
+    {
+      "path": "docs/CODEX_CLAUDE_REVIEW_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a3c7cf8aef7aea4d8c83a7b71af71cf20478012"
+    },
+    {
+      "path": "docs/CODEX_GEMINI_REVIEW_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bbd477b83e2280a23244a5f6c00d6f6452126a9f"
+    },
+    {
+      "path": "docs/CODEX_GEMINI_REVIEW_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d4267aaea932478c8ced9e70bab589c3d94088d"
+    },
+    {
+      "path": "docs/COPILOT_CLI_ADAPTATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a47a4c196754f44a8870fda28cbb01bae524d905"
+    },
+    {
+      "path": "docs/CURSOR_ADAPTATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8dc4b7f81aff57d15149a8374dc93890daf2f84f"
+    },
+    {
+      "path": "docs/CUSTOMIZATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a1214ebaea56fd6dbb317329f0f2bc3ca60ba0ab"
+    },
+    {
+      "path": "docs/CUSTOMIZATION_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "515b6e595ef78905f79cc08e2d9369a99740764f"
+    },
+    {
+      "path": "docs/GPU_SETUP.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "06a258525077522270ad2721db4eb3a256a3450f"
+    },
+    {
+      "path": "docs/GPU_SETUP_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bffeece688239d5c7849bf225c9502f077d85a3a"
+    },
+    {
+      "path": "docs/LLM_API_MIX_MATCH_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "061c9661d53ea7fe30ca72c095669fdd4957acd5"
+    },
+    {
+      "path": "docs/MANUAL_REVIEW_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d32b64c31970fbb9d3dbb6c8dd6ee06a8f66b38"
+    },
+    {
+      "path": "docs/MANUAL_REVIEW_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51be079879bf20e5d069750f8b2a2dc62f6c9bb3"
+    },
+    {
+      "path": "docs/MINIMAX_MCP_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a11f204cc81a1d1452fc8d728d6e398d6feb6089"
+    },
+    {
+      "path": "docs/MODELSCOPE_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a2ff253582e7b707c4f35c978dae11156b768b8"
+    },
+    {
+      "path": "docs/MODEL_COMBINATIONS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0bf965b279de1d1745427955526fb0512b4d4097"
+    },
+    {
+      "path": "docs/MODEL_COMBINATIONS_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3947c54ac6219c0b1120673c125221f9664decd9"
+    },
+    {
+      "path": "docs/MiniMax-GLM-Configuration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c332dfd5a2dabb6c70a3045db70aa931e1e99ae"
+    },
+    {
+      "path": "docs/NARRATIVE_REPORT_EXAMPLE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c24608e38da728f8aa8a71c0ed4eeb3a009b9cf7"
+    },
+    {
+      "path": "docs/OPENCLAW_ADAPTATION.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b9657c917007816391ce343766617fc82f26ef17"
+    },
+    {
+      "path": "docs/OPENROUTER_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fe8566ddc15523ae8c9194c33181abe3fb50ccf0"
+    },
+    {
+      "path": "docs/OPENROUTER_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e11149a8b10904a18a7354ed141265c1c41af6ce"
+    },
+    {
+      "path": "docs/PROJECT_FILES_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "99d8b2c03725d8089ec82eb4396020c0bb69552b"
+    },
+    {
+      "path": "docs/PROJECT_FILES_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4f1e3038f6b7caa0aa0393de767897435ec1abe3"
+    },
+    {
+      "path": "docs/RESUBMIT_AND_TALK.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc255d8dfd63907749e91fa01f180f2b3fa3d840"
+    },
+    {
+      "path": "docs/RESUBMIT_AND_TALK_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51b3976ab6f998f0b61a9d6ba48594f9adc61f36"
+    },
+    {
+      "path": "docs/SESSION_RECOVERY_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c587baba999639b866248182c7a0ab394128e535"
+    },
+    {
+      "path": "docs/SESSION_RECOVERY_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f6d8304137ad79b86fc3461b8d1c4ea85ad5bd51"
+    },
+    {
+      "path": "docs/SKILLS_CATALOG.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43038f3937d536dcd20e6e53952340a3e28bdd69"
+    },
+    {
+      "path": "docs/TRAE_ARIS_RUNBOOK_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "433daa506c578b1e9314e226ecb68d0ac00b225e"
+    },
+    {
+      "path": "docs/TRAE_ARIS_RUNBOOK_EN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7451a353719222940549af04c866336818deb2b6"
+    },
+    {
+      "path": "docs/WATCHDOG_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96d2336a3f04be9b5294e8605be7464cdfb8f59f"
+    },
+    {
+      "path": "docs/WATCHDOG_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "751759ac585e1959d374e89a262337e45983bd23"
+    },
+    {
+      "path": "docs/aris-code-banner.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "78bf3af8a1d78c18764df20d314a16a0fa7089ce"
+    },
+    {
+      "path": "docs/aris-code-screenshot.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ae5e95d4e9564ca2f66e4d4721420600f042fb94"
+    },
+    {
+      "path": "docs/aris-movie-director-method.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b25e43318c65e2530b08c94d9f0a36c2be8d372"
+    },
+    {
+      "path": "docs/aris_intro_slides.pdf",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9471cb6e7f51efd0ae763cdfcd51726333fe35e"
+    },
+    {
+      "path": "docs/aris_logo.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa4608a398a2743576cfc94e3db5d156248b7e3b"
+    },
+    {
+      "path": "docs/auto_review_score_curve.png",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "658510e254bc76e2013628c570b9e756113b60d8"
+    },
+    {
+      "path": "docs/blogs/continuous_dlm_2026h1_survey.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "711a7c8e8de4847a03964bfa5c8b5c3fa56cbbeb"
+    },
+    {
+      "path": "docs/hero_combined.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ba014c08ebbf21ff9ab9fef86afaf7d6ab33264b"
+    },
+    {
+      "path": "docs/hero_idea.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "da0a8e4391701ff9a8d328df5e582a83c886b092"
+    },
+    {
+      "path": "docs/hero_implement.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1836ebd7b6afea83593467cc74633b01a3643c99"
+    },
+    {
+      "path": "docs/hero_interaction.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22bccc435d8cafb74e9d3e2ba8f0f8d55466277b"
+    },
+    {
+      "path": "docs/hf_daily_paper_1.svg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3a97100be574b804b8b4e54e7283257cb281d597"
+    },
+    {
+      "path": "docs/integrations/FEISHU.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c57bce609d2ab59d796ae0be6fdaed5e617f127d"
+    },
+    {
+      "path": "docs/integrations/FEISHU_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7fb2be25fc4f9657a02bfade80782c3338ccf593"
+    },
+    {
+      "path": "docs/integrations/OBSIDIAN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "54e47824c2a1bd07400bdb4bcf583b9f1f7577df"
+    },
+    {
+      "path": "docs/integrations/OBSIDIAN_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ee4fc5ba6658cde32173941f053d28f7948edb8"
+    },
+    {
+      "path": "docs/integrations/VAST_GPU_GUIDE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "099e691e2352d72645dd748dc3026c8c98aafd1e"
+    },
+    {
+      "path": "docs/integrations/VAST_GPU_GUIDE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "094b676c5dff643d6cb76a4e3faf29387bac07de"
+    },
+    {
+      "path": "docs/integrations/ZOTERO.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bd289a237da7b6ae57dc1fc12fe1757b6b44b703"
+    },
+    {
+      "path": "docs/integrations/ZOTERO_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e52ed6956cd0053bd868bb983a9b4fff3e59d7fb"
+    },
+    {
+      "path": "docs/tutorials/3d_generation_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3c03ab11ac7ff75bb8937ed3cf6034f303bb85c"
+    },
+    {
+      "path": "docs/tutorials/3d_generation_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d839ce4fd4bcdbc5e08d7725eec7638a12f8fa58"
+    },
+    {
+      "path": "docs/tutorials/3d_generation_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3e69f7ab0ebaafb916c9e5189f284e71143ae662"
+    },
+    {
+      "path": "docs/tutorials/3d_generation_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "72bc1c7748579810face7c948fc5579450566312"
+    },
+    {
+      "path": "docs/tutorials/3d_generation_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a644cd648c1eb6fe5aab8f171f8c3330c90001f9"
+    },
+    {
+      "path": "docs/tutorials/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eea6943b00bc2ac1ad78fc9b69738da602649820"
+    },
+    {
+      "path": "docs/tutorials/agent_foundations_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "273d18abb08ad3ec4251c0b5835d8dde9d92c6f1"
+    },
+    {
+      "path": "docs/tutorials/agent_foundations_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08ca77e96c83307acb5c801b65cd1b96f8f711c4"
+    },
+    {
+      "path": "docs/tutorials/agent_foundations_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0d0a4e84dbef503bae00e101bbd9739e68faa475"
+    },
+    {
+      "path": "docs/tutorials/agent_foundations_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e1c4e9a300400ca3cf19573fca52621ec090ae7"
+    },
+    {
+      "path": "docs/tutorials/agent_foundations_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fef81c9c51ac0b0a115fd83f63251ccad3fdbdc0"
+    },
+    {
+      "path": "docs/tutorials/agentic_rl_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1de1da548c34c209bfa5db11e59d71d35976720d"
+    },
+    {
+      "path": "docs/tutorials/agentic_rl_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d404e92c352effcc56abfd1460b363ac5a7ce113"
+    },
+    {
+      "path": "docs/tutorials/agentic_rl_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e99c08c048b8ec47cf5e7b16e7d4a2ec105ae31e"
+    },
+    {
+      "path": "docs/tutorials/agentic_rl_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e27d5b26fb78c359f8af60852206fc5633dd5e2"
+    },
+    {
+      "path": "docs/tutorials/agentic_rl_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a347efa9d6190be919afd743e162ed66147d2772"
+    },
+    {
+      "path": "docs/tutorials/attention_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0e4095f22bcee3638fc1e58637a9d497a05144ca"
+    },
+    {
+      "path": "docs/tutorials/attention_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "965727336c406b22f11ce5eef4e7befa01ad09f5"
+    },
+    {
+      "path": "docs/tutorials/attention_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f1d0f73f804b303c82763cc39fb9d97f05258530"
+    },
+    {
+      "path": "docs/tutorials/attention_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "97d86c701550b77f46c77523322135b2346bf8c9"
+    },
+    {
+      "path": "docs/tutorials/attention_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "78654dfd737a45e58186b5b8091409486b55708b"
+    },
+    {
+      "path": "docs/tutorials/diffusion_distillation_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d6c20f4cc1a17264429ab9650fbb7a67b8e16933"
+    },
+    {
+      "path": "docs/tutorials/diffusion_distillation_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1512e8fc1554a1a2ccdd14edb122dde071946e43"
+    },
+    {
+      "path": "docs/tutorials/diffusion_distillation_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10f26bb2e4e858746ab81d92cc8657c9d30c7750"
+    },
+    {
+      "path": "docs/tutorials/diffusion_distillation_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "94590114476b03ea4e0dde8f85cfafb6a2e83f1c"
+    },
+    {
+      "path": "docs/tutorials/diffusion_distillation_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "14ab490abfc08d8620096e90608a34aca53d4086"
+    },
+    {
+      "path": "docs/tutorials/diffusion_foundations_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7dea74b56881042eb4d59f5018c2a25cb8faf051"
+    },
+    {
+      "path": "docs/tutorials/diffusion_foundations_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a08f7fd99ba2409b81e9ab4fbd973fca2f25361d"
+    },
+    {
+      "path": "docs/tutorials/diffusion_foundations_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "013ec8465d657809c6f72662e9ed360ed7e60480"
+    },
+    {
+      "path": "docs/tutorials/diffusion_foundations_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0e92b7ed63f0fe8e21b305a01cb5fa1be03fcc31"
+    },
+    {
+      "path": "docs/tutorials/diffusion_foundations_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "97a7644249c7689ca1625563df6969050dd03491"
+    },
+    {
+      "path": "docs/tutorials/diffusion_post_training_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "028776e4b9d30cf6d9237b72b47fa9c092346054"
+    },
+    {
+      "path": "docs/tutorials/diffusion_post_training_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa4c2a3135933603d3f4279f5f6b54e79b999e80"
+    },
+    {
+      "path": "docs/tutorials/diffusion_post_training_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5c6afa42ec975edc249fdc3b03ddbfba547c88e0"
+    },
+    {
+      "path": "docs/tutorials/diffusion_post_training_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "103378146bcabed01433ba4573a2983bfc2cdc84"
+    },
+    {
+      "path": "docs/tutorials/diffusion_post_training_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a16bd9befc3a73371c15ede3a18f5435eac6f242"
+    },
+    {
+      "path": "docs/tutorials/distributed_training_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a1e42f014303cf872c0f34a25d7c643b96bf24bb"
+    },
+    {
+      "path": "docs/tutorials/distributed_training_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "86b879c80d2da5a9d9677eda09243a4fe4787966"
+    },
+    {
+      "path": "docs/tutorials/distributed_training_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26a89bbebc7f7343c2070d443cbb0f7c041371f3"
+    },
+    {
+      "path": "docs/tutorials/distributed_training_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "887ff478e892c1cffca5b882b7511281884bfad2"
+    },
+    {
+      "path": "docs/tutorials/distributed_training_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "807e161abaa5e3f1c8a6ea9ba21b9d751349d73d"
+    },
+    {
+      "path": "docs/tutorials/flow_matching_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4bc4bb7180b8476ce59ef0f33113ac4228e1336c"
+    },
+    {
+      "path": "docs/tutorials/flow_matching_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5624729c1ccf390479c932e779cab56b55067de4"
+    },
+    {
+      "path": "docs/tutorials/flow_matching_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3da998c84d72cc2f46f298ef26c2339092d4294c"
+    },
+    {
+      "path": "docs/tutorials/flow_matching_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "10ab60310cc49a92f2806a564019b65ee8bd5e29"
+    },
+    {
+      "path": "docs/tutorials/flow_matching_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4b3c49197df2e098b444683490975b51da22ecdb"
+    },
+    {
+      "path": "docs/tutorials/image_generation_systems_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c49e30ab316bb8523db8a165217bac8ff26e2e84"
+    },
+    {
+      "path": "docs/tutorials/image_generation_systems_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bb283addae3939d2078e0e3e36c5d0a355cfbb6e"
+    },
+    {
+      "path": "docs/tutorials/image_generation_systems_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa293c7659a41e20068c1032610020d25dfc383a"
+    },
+    {
+      "path": "docs/tutorials/image_generation_systems_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "716c722a1c6443efb4752d4509e7f867787b357c"
+    },
+    {
+      "path": "docs/tutorials/image_generation_systems_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22e7be8ff94b2c6d475ed7ed659c4ad50ac2f44a"
+    },
+    {
+      "path": "docs/tutorials/kl_divergence_rlhf_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bae0e37573ce6453b7d37e3314b23494e6e705f6"
+    },
+    {
+      "path": "docs/tutorials/kl_divergence_rlhf_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d0c0283858b87cc0052ee8510462ec4a65dbfcd"
+    },
+    {
+      "path": "docs/tutorials/kl_divergence_rlhf_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "87dfcda1ff33c9f57411210964d28f21f334e5dd"
+    },
+    {
+      "path": "docs/tutorials/kl_divergence_rlhf_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1e5a048d3e91a8baf200219230a66a9aeb3428d9"
+    },
+    {
+      "path": "docs/tutorials/kl_divergence_rlhf_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bcf5975ebea219b40223364bdff87b5dd622b4a3"
+    },
+    {
+      "path": "docs/tutorials/kv_cache_speculative_decoding_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aa45aa87a6c48470aa969f645c0b3ef89fe45cd1"
+    },
+    {
+      "path": "docs/tutorials/kv_cache_speculative_decoding_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dc50be44350dec227648d7d005e295ada45eaf9a"
+    },
+    {
+      "path": "docs/tutorials/kv_cache_speculative_decoding_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc14f17c424306f117d7d7d9e060c817775c7440"
+    },
+    {
+      "path": "docs/tutorials/kv_cache_speculative_decoding_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2e12da9ef4075bbb64df31e6f6504434e4d2b7f7"
+    },
+    {
+      "path": "docs/tutorials/kv_cache_speculative_decoding_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9c640ceb17185b6352f5f05466cc153c3610b5c9"
+    },
+    {
+      "path": "docs/tutorials/llm_opd_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b78ed6d0019c3e2f8db288d94ee78c5302468c76"
+    },
+    {
+      "path": "docs/tutorials/llm_opd_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d46ed37cd60dc36c113d32cc552177a153c92134"
+    },
+    {
+      "path": "docs/tutorials/llm_opd_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96facf98b4ec674635f3a89f77df9c939f81d9e2"
+    },
+    {
+      "path": "docs/tutorials/llm_opd_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "72d39e330a01a653cdcd635c890783f51217d7fb"
+    },
+    {
+      "path": "docs/tutorials/llm_opd_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c76e4e13c6ad7f6ed59ce24df4bf19fb9f47995"
+    },
+    {
+      "path": "docs/tutorials/long_context_rope_yarn_mla_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a37a34028b2ff739dfbe01e260953eed29760f80"
+    },
+    {
+      "path": "docs/tutorials/long_context_rope_yarn_mla_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa4b5bcae77197b6ef66c76882860acba4658070"
+    },
+    {
+      "path": "docs/tutorials/long_context_rope_yarn_mla_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf49bdeda505dd05dc32a51ada074c27677e75ea"
+    },
+    {
+      "path": "docs/tutorials/long_context_rope_yarn_mla_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "756c39f81783b65d8c29642875a35486c33fbeb7"
+    },
+    {
+      "path": "docs/tutorials/long_context_rope_yarn_mla_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "74bd84cc408ae9f3d830bac90b6aecead518474c"
+    },
+    {
+      "path": "docs/tutorials/moe_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f90b1548d3b3985a45963c556eed08d54178800f"
+    },
+    {
+      "path": "docs/tutorials/moe_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9f6926e69ccf11172166c94118aa91c024656626"
+    },
+    {
+      "path": "docs/tutorials/moe_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8e9bca4bed949469e384389a30c22285307dffa"
+    },
+    {
+      "path": "docs/tutorials/moe_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "69318fbb3a9e86fe01d125d2bf62bedc66e1861f"
+    },
+    {
+      "path": "docs/tutorials/moe_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f604ecbbecd7eb7acd5c00ead52bc9821d2c6430"
+    },
+    {
+      "path": "docs/tutorials/multi_agent_long_horizon_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "295b95c8731b37490f376122b6053e3da566b432"
+    },
+    {
+      "path": "docs/tutorials/multi_agent_long_horizon_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "38cb8895c581c50e8cb4d82f7734f1bc2be7c91b"
+    },
+    {
+      "path": "docs/tutorials/multi_agent_long_horizon_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b22b7ee52f8642a8f31bb2c923e3412703684ffd"
+    },
+    {
+      "path": "docs/tutorials/multi_agent_long_horizon_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f5ada9f1e036ec1ca6a443894a2ca23da188c834"
+    },
+    {
+      "path": "docs/tutorials/multi_agent_long_horizon_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a58162d86d86fb5b4e584c829c6b425914880499"
+    },
+    {
+      "path": "docs/tutorials/quantization_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fa2ae0f6693a6eeadedfbbd36330b56573790efb"
+    },
+    {
+      "path": "docs/tutorials/quantization_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3c2a0b0737a1f7eb23e630559168c0672520e97c"
+    },
+    {
+      "path": "docs/tutorials/quantization_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f77cc07880e810d52c2df3a47f0a745669545f0e"
+    },
+    {
+      "path": "docs/tutorials/quantization_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "332db681054e1a03d1549611a20d150e75e7c7f9"
+    },
+    {
+      "path": "docs/tutorials/quantization_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e89a3e3e2ad1309a1b1150f943cbe79bd131d834"
+    },
+    {
+      "path": "docs/tutorials/reasoning_models_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f1f144a9b5eced466e2e4d73d562fab57113e19"
+    },
+    {
+      "path": "docs/tutorials/reasoning_models_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "20509a391b4634c6f6b24104dd03ada555bc7786"
+    },
+    {
+      "path": "docs/tutorials/reasoning_models_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e593f28511aabf406e509d25e04dfc11477ad641"
+    },
+    {
+      "path": "docs/tutorials/reasoning_models_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "26b449ba79f01bf13777a8888077797c64072d4b"
+    },
+    {
+      "path": "docs/tutorials/reasoning_models_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c06bd1ef70ecd897050ff72d1495bfeede3711b"
+    },
+    {
+      "path": "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3abc27919c96d86f49a53138a49f8840077ef06b"
+    },
+    {
+      "path": "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1f4d45dd6ecd1bcfa530bca0b64de77e9948eea0"
+    },
+    {
+      "path": "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "076aa731fcc472871dd458c8a9221bdaedf7a989"
+    },
+    {
+      "path": "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "908113543ed2d6b3b8a388b283c308191d9cdd2d"
+    },
+    {
+      "path": "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "16bab14d9d300f13696af42999597e0b0fd4b5a9"
+    },
+    {
+      "path": "docs/tutorials/self_evolving_agents_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0d812e8df29688824ebf0c6d4a16e3daeb800c2d"
+    },
+    {
+      "path": "docs/tutorials/self_evolving_agents_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f04937f9f9b3a7fafdcac96b50f43bac24d0ab8a"
+    },
+    {
+      "path": "docs/tutorials/self_evolving_agents_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a2a5531e883cbd616ee4aa478248891c44ae7f65"
+    },
+    {
+      "path": "docs/tutorials/self_evolving_agents_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b265660aca666b94c342f7d0dc75b0e5b5bcae77"
+    },
+    {
+      "path": "docs/tutorials/self_evolving_agents_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "223201eb0bfe4ff38e58d801e7c449d9253e47c3"
+    },
+    {
+      "path": "docs/tutorials/vae_vqvae_vqgan_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4904406a7c65f8011eda8b0dc08dead008ae651"
+    },
+    {
+      "path": "docs/tutorials/vae_vqvae_vqgan_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b11ca29b2fd177fcd4b3bbed51aeba8ad2a8ed13"
+    },
+    {
+      "path": "docs/tutorials/vae_vqvae_vqgan_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b965a6254e48b7cf65a3975853eef90c3655bbde"
+    },
+    {
+      "path": "docs/tutorials/vae_vqvae_vqgan_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7dfd5bb5a379b4d613e24e35c926e431d647262b"
+    },
+    {
+      "path": "docs/tutorials/vae_vqvae_vqgan_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c2d2b6e40472904273a27a531a4dde2d67636bb"
+    },
+    {
+      "path": "docs/tutorials/video_generation_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "956618831a18b6400174cd3fe435cbdc94c3fd31"
+    },
+    {
+      "path": "docs/tutorials/video_generation_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46876801c127e8c1c8868d187418bded013bc3e0"
+    },
+    {
+      "path": "docs/tutorials/video_generation_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cb05308b7f8c66ee9f2d3a6bb4eb2d84825ca4c7"
+    },
+    {
+      "path": "docs/tutorials/video_generation_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c0d4c903dcf8f78d576fa829eae84d36a27b36d4"
+    },
+    {
+      "path": "docs/tutorials/video_generation_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51811e655f8787b068602fab5bf37799abfc9d59"
+    },
+    {
+      "path": "docs/tutorials/vlm_multimodal_tutorial.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b32793bafc41d88427181ac7deb1915657e84d2f"
+    },
+    {
+      "path": "docs/tutorials/vlm_multimodal_tutorial.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cc9e91a4fbe48936ddbf068a30ef6050fcf5b91b"
+    },
+    {
+      "path": "docs/tutorials/vlm_multimodal_tutorial.review.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9022d2f8c8969410b4f3a8133389c664b533eae3"
+    },
+    {
+      "path": "docs/tutorials/vlm_multimodal_tutorial_en.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f39e72b25cc65f5cbc5349d174f7fb595130e07"
+    },
+    {
+      "path": "docs/tutorials/vlm_multimodal_tutorial_en.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "687d5936c3d0890b013d8f168cbafa90477a356a"
+    },
+    {
+      "path": "docs/wechat_group.jpg",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "339e1bf18a6fb5c490b0064fe78e4de468b23c3f"
+    },
+    {
+      "path": "mcp-servers/claude-review/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63eff953c246df16e9dd94b2056af339df15fe96"
+    },
+    {
+      "path": "mcp-servers/claude-review/run_with_claude_aws.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "e5f455d3f20725ddb912983babbc0a7fcf854d05"
+    },
+    {
+      "path": "mcp-servers/claude-review/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "86a40aa6cd1d63f28e954afe5011b5d9843ada28"
+    },
+    {
+      "path": "mcp-servers/codex-image2/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9b5f9006ee540aba2e5d9c20e40be0a33dff6a7e"
+    },
+    {
+      "path": "mcp-servers/codex-image2/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf4d841e433d790580257ed523fa97b9a7f44f98"
+    },
+    {
+      "path": "mcp-servers/feishu-bridge/requirements.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d94ad5d20f747bf587afe8dd3f267bb89b46653c"
+    },
+    {
+      "path": "mcp-servers/feishu-bridge/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "34b2876c4b7f3dcc09bef73ebc59b578f7224481"
+    },
+    {
+      "path": "mcp-servers/gemini-review/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eecfec0fc87b322cccf177641eef70a44abffe88"
+    },
+    {
+      "path": "mcp-servers/gemini-review/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "892e4f191aeab1389db1914866bb174601878791"
+    },
+    {
+      "path": "mcp-servers/llm-chat/requirements.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "986e1f7648d4139f5f30657bedfd10efe685ab36"
+    },
+    {
+      "path": "mcp-servers/llm-chat/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0d033fe4f8a7e0d9c3a513297f753d9da7bf93f1"
+    },
+    {
+      "path": "mcp-servers/manual-review/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1305bc30424dd99f415da77d4435c0089c86e2b6"
+    },
+    {
+      "path": "mcp-servers/manual-review/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c32c158566852144122813906275df8a9ae0fdf"
+    },
+    {
+      "path": "mcp-servers/manual-review/ui.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c428ca282371283652fd1c55d9da17f19678f057"
+    },
+    {
+      "path": "mcp-servers/minimax-chat/requirements.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "986e1f7648d4139f5f30657bedfd10efe685ab36"
+    },
+    {
+      "path": "mcp-servers/minimax-chat/server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a4d87682198b25fc71d0561273159101917d4ea1"
+    },
+    {
+      "path": "skills/ablation-planner/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bf421af9d671e9b942dc2696d11f83d39a8f2467"
+    },
+    {
+      "path": "skills/alphaxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a4c06284d4676295d5b8d5f0912ae184b80bf54"
+    },
+    {
+      "path": "skills/analyze-results/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3e800880394f27441edb2c64604e12bcb9de1135"
+    },
+    {
+      "path": "skills/arxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f3d0a3408f1534acd1d51624e7b55afacc90a7ae"
+    },
+    {
+      "path": "skills/auto-paper-improvement-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8e68308f7439b0c5c093856f27c7785dcca31d7b"
+    },
+    {
+      "path": "skills/auto-review-loop-llm/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a10803494e87ac3bd039a3454604cbfd0f157419"
+    },
+    {
+      "path": "skills/auto-review-loop-minimax/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff6aed07f190e6778dbd71d2932bff557374a84a"
+    },
+    {
+      "path": "skills/auto-review-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d32eb9b463ac7acc4cb6f842f60706d1c5d8f989"
+    },
+    {
+      "path": "skills/citation-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1667e4324ef59289ec9cdf775ec56797ae54c785"
+    },
+    {
+      "path": "skills/claims-drafting/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7d160524d05304c181456511405f38710d3314c"
+    },
+    {
+      "path": "skills/comm-lit-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "841a18a451ba062b9cb814f050a81e9e73f1e0d1"
+    },
+    {
+      "path": "skills/deepxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b3036f6ce73f9bf4d4ba0d200c624d3bd6be5680"
+    },
+    {
+      "path": "skills/dse-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "30c8f55c1b8584f43cde452520d740e05288b459"
+    },
+    {
+      "path": "skills/embodiment-description/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcc287b1a43c0ed417892b2832b1b2cf5bf49197"
+    },
+    {
+      "path": "skills/exa-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1da87d78a3da2e8c54229fb6c29a1107ae844381"
+    },
+    {
+      "path": "skills/experiment-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fee0a2a75fcc02ba503668ba49ec54ca827b080d"
+    },
+    {
+      "path": "skills/experiment-bridge/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b49c5eb1cc54c7a9347b91c5bac5979b17fe4de8"
+    },
+    {
+      "path": "skills/experiment-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc7021bcc7a1a081c02cd02bc14f0ccd774292e2"
+    },
+    {
+      "path": "skills/experiment-queue/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9cddd766f06b766535c29af15e004ce2fcc8a8e"
+    },
+    {
+      "path": "skills/experiment-queue/scripts/build_manifest.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "ec52fb749d0c1e25908f54a90759e1d438579057"
+    },
+    {
+      "path": "skills/experiment-queue/scripts/queue_manager.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "5c5d09420b3f9e4aad82d55ddbb69a5fcb9f5d82"
+    },
+    {
+      "path": "skills/feishu-notify/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b5fbfd93d28133160a86551646b763b60163b3b"
+    },
+    {
+      "path": "skills/figure-description/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "800df81e6e71bc918c2d0ca8941f760fd692d77b"
+    },
+    {
+      "path": "skills/figure-spec/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c8a9feda88717c6441d3911fa5a8a302014f3ac"
+    },
+    {
+      "path": "skills/figure-spec/scripts/figure_renderer.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "11e226560961262587c76d6e1a8ce1d1ac48c754"
+    },
+    {
+      "path": "skills/formula-derivation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "52f594841f2bf65f43077fdcd3899c3c84239c61"
+    },
+    {
+      "path": "skills/gemini-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b87c4c87866f4290b47325fc1739a01aafed9059"
+    },
+    {
+      "path": "skills/grant-proposal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8a1965250cf3aaca038b77a976ee1c413a3536d6"
+    },
+    {
+      "path": "skills/idea-creator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5797aea5a2b5f5708aceca61e02c8d87b3d85efe"
+    },
+    {
+      "path": "skills/idea-discovery-robot/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1cae1ee1ffe4c208c10d36df90b6a1287d1bdc69"
+    },
+    {
+      "path": "skills/idea-discovery/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c8f0b5122dc5bcff72001da7546ba0d0011bd3f"
+    },
+    {
+      "path": "skills/integrity-forensics/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "11f9217c767af28289bab2377cff246058720e3f"
+    },
+    {
+      "path": "skills/interview-cheatsheet/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8422693ef64a672544939f4f7b4931e39590a7b8"
+    },
+    {
+      "path": "skills/invention-structuring/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7c340f4967561f46861061d42289634d153de42a"
+    },
+    {
+      "path": "skills/jurisdiction-format/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5232a8a5a37a9855c485823e38b95ad86f5b9df7"
+    },
+    {
+      "path": "skills/kill-argument/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5e2a0ba5e5a91d4c954dbe83225b29a81fd5a9c4"
+    },
+    {
+      "path": "skills/mermaid-diagram/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e665c697aa09df9b7993220892641269e370370c"
+    },
+    {
+      "path": "skills/meta-apply/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "81f791b140eea6b5e7faf8577cb43a811ed4f6df"
+    },
+    {
+      "path": "skills/meta-optimize/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6e36d89fcf67035e009c8c7a374a35682b8eb940"
+    },
+    {
+      "path": "skills/monitor-experiment/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49037f88f9caedecc7851bb3a5e22b79c3893cc9"
+    },
+    {
+      "path": "skills/novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0edf0cd2b1990b67b676ac6d93a50068b49fd5aa"
+    },
+    {
+      "path": "skills/openalex/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f18a7bf63c1934dabe3576b176840a57cc5dc974"
+    },
+    {
+      "path": "skills/overleaf-sync/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c148b8d8fd986369695a430ae3f721d219e2d311"
+    },
+    {
+      "path": "skills/paper-claim-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a286b25f421b6de44b4516b306fafb1e828f3b16"
+    },
+    {
+      "path": "skills/paper-compile/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b95e40a178264c39aaa3ff43c231ec95662f94b"
+    },
+    {
+      "path": "skills/paper-figure/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fea7897b320ffe7c077d7dcd9c09176da4bdb479"
+    },
+    {
+      "path": "skills/paper-illustration-image2/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43eb7541d21b04ce0bead14a2474bd0aec027d50"
+    },
+    {
+      "path": "skills/paper-illustration-image2/scripts/paper_illustration_image2.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "dfcad7678b6db822d113da6a5cb7d35c245a00d1"
+    },
+    {
+      "path": "skills/paper-illustration/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49df2234b086e0c514ab5309daf19c477b948bbe"
+    },
+    {
+      "path": "skills/paper-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "83bc75cf723314f779429aaf24ed57ef6e80e5bc"
+    },
+    {
+      "path": "skills/paper-poster-html/DESIGN_FINAL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a39faf4fcbd07047849eaf8944f4045ee7d95ef"
+    },
+    {
+      "path": "skills/paper-poster-html/IMPLEMENTATION_CONVENTIONS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cbc4b559e1d8328987e56f6316840103136a2d48"
+    },
+    {
+      "path": "skills/paper-poster-html/LICENSES/posterly-MIT.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3491fa988baeaa6ecd562582308ad4b091065a5"
+    },
+    {
+      "path": "skills/paper-poster-html/NOTICE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "60a0b7587215c3eb8394c98586a4bfb2488c482f"
+    },
+    {
+      "path": "skills/paper-poster-html/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "05e1142161c1af2d25742a13bdee3c1bf69ed528"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/canvas.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f345788107c296c5da42a99ed1113e4c5b59e830"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/measure.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "662cac2c59494e71bff0d159c1a8cd7b219905a9"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/polish.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8346f6c87b2fed86103356e35a7a47d1fec81abf"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/preflight.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "02f08595d0af4d633122db2b0fa9a18541cccc7c"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/render.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8ce2ea4931f55907ad10e36d98cae359dff49f29"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/textutil.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cad0b119d8c01f8b72eb0dd35f1ef093906ced9e"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/_posterly/verify_final.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc3eec091836163f95d21348948bb271d6285dee"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/asset_check.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b1e69c6564f003232bd01eb37c05b32ca82863d8"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/extract_pdf_figures.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9d22dd82ea84564d9e9d9f78f002c40c21d338b"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/poster_check.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "975b7c6bf2e36bacf416197bdb4ade56f7c6e308"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/preprocess_figures.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bee209e9bdea39a4cbd0bbbf67aae7ce6cb75f1c"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/render_preview.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2075e5ecc69c8573926e05de34b773d1815a3dd2"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/run_gates.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c5a0bb2ae632cec8aeab8424a0ef5e9fe329ad92"
+    },
+    {
+      "path": "skills/paper-poster-html/scripts/style_check.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1997e6acbf3331a13c9f553f5719f8b53ea9acca"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/COMPONENTS.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3539fe57df718848af80b26ec475e8ae924f0db"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e267afee68b90edca913e387eadea0d5612cd51c"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/landscape_4col.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e34d263f213cf052b7dd72be11610299c59067f0"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/landscape_hero.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2a13aad09ce015a832df46359421a1213adca4fa"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/portrait_2col.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22dea7c927990b38f55d195d069d43638e5c3ed8"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/acl.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "65ddfb101c7f4a89c3b71617d1ee24be106bf78e"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/cvpr.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c7ea0ec389c8fa74965dcb207f16d643f425706c"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/generic.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d2f34a54d013d9584ad046b1f541db023440b087"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/iclr.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3307626b3df2eb9b997e5085020ecb01d88d146c"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/icml.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d0b2b28e3704f8ce98f900f930b8977d38eaa4f3"
+    },
+    {
+      "path": "skills/paper-poster-html/templates/tokens/neurips.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d203bc805dee61e52817342c42bb8b827b1e9d5b"
+    },
+    {
+      "path": "skills/paper-poster/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ee749c9a42ec0a44611d134f420d19f43e8d7383"
+    },
+    {
+      "path": "skills/paper-slides/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a6fd415be0ac8641f572c3cb791890fdb941c303"
+    },
+    {
+      "path": "skills/paper-talk/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cbbcf7e93464cf27684b3ff110f05862a847df2d"
+    },
+    {
+      "path": "skills/paper-write/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1feacfe212998b69fa1f1321477c33ab313e78df"
+    },
+    {
+      "path": "skills/paper-write/templates/IEEEtran.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9c03d79f4fb8df4cd260e69258dbba3bb4dfd04"
+    },
+    {
+      "path": "skills/paper-write/templates/IEEEtran.cls",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d2b1c6478f81e0e2f65cb62debabbf236fb0304"
+    },
+    {
+      "path": "skills/paper-write/templates/iclr2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7de6fb8b5cdbbf66bccfa83ba3ee843702cf3c74"
+    },
+    {
+      "path": "skills/paper-write/templates/icml2025.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "baeeb519e95dc79410b1109ac23ab71b26ff75b9"
+    },
+    {
+      "path": "skills/paper-write/templates/ieee_conference.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bcc58c7c10816006cfdd4746b410b4718c1bbeca"
+    },
+    {
+      "path": "skills/paper-write/templates/ieee_journal.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3225d461b6b0b42a9e815b03d0b1290d29a82398"
+    },
+    {
+      "path": "skills/paper-write/templates/math_commands.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "661102b4fd7de281c12050af89b40249aee669a7"
+    },
+    {
+      "path": "skills/paper-write/templates/neurips2025.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ca53d8646fb63066eb376ba5433fbbf20aafeaeb"
+    },
+    {
+      "path": "skills/paper-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8f3a0f3a1b42fd7fef4ded04428c5432e7137274"
+    },
+    {
+      "path": "skills/patent-novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5aab7191cab1d5cde838eb26e058e3cbaf4adc74"
+    },
+    {
+      "path": "skills/patent-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "391040216b7d4b8905d63e849694075258980d42"
+    },
+    {
+      "path": "skills/patent-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2b4b1357dba6bfbafe49945f23a9d4c8298f9da8"
+    },
+    {
+      "path": "skills/pixel-art/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b95e1de85a6683d898b12acbf98dc1b8387ee391"
+    },
+    {
+      "path": "skills/prior-art-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1a3316fecfdb62b7a13aae919db5de3cbc8e4d37"
+    },
+    {
+      "path": "skills/proof-checker/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5b12a4c5995beb58469064ec91a7fbeb1bd1b96e"
+    },
+    {
+      "path": "skills/proof-orchestrator/NOTICE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "02338d306c8e823f9b53ba4bc6e7b1375f421968"
+    },
+    {
+      "path": "skills/proof-orchestrator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "34e86d5ca4b4881947c4834ce266b4d50c845e7c"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/audit-output-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "228c271add0f33cdb78f9f760989a3e710f67616"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/deepseek-routing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a121417608c96d54c3660d6afd7bfdda6ba4247"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/dispatch-prompts.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "84c58dde6e4249fbdad511249b0595d70576f9d9"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/notation-audit.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "81c29a533d90af9906dd90cacb438b9ffcdcdc99"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/proof-audit-rubric.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4049a5c047bf7569c5612a5a9fae874c0711c557"
+    },
+    {
+      "path": "skills/proof-orchestrator/references/stress-tests.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f079e61b7ddb6c85f259370f49f1c7f7ef662fa5"
+    },
+    {
+      "path": "skills/proof-writer/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b6c9f32ef735ed79ec580f79823424bfa1cc0cf1"
+    },
+    {
+      "path": "skills/qzcli/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "151aad7357835c12ef6f3a771ce7178c95534e3b"
+    },
+    {
+      "path": "skills/rebuttal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aab8834eba0d6819e22d789e4df55356c7fb5e00"
+    },
+    {
+      "path": "skills/render-html/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "32e58d09b8a34a1621bf1714930ad64214badc74"
+    },
+    {
+      "path": "skills/render-html/scripts/render_html.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "405186cf37e0422acbf3083ceacf744951281d32"
+    },
+    {
+      "path": "skills/render-html/scripts/templates/academic.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a9de7621a32969b45b9cc486764187787bb1ac66"
+    },
+    {
+      "path": "skills/render-html/scripts/templates/dashboard.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ce26857a8403e79efd710f67815c2101615e6241"
+    },
+    {
+      "path": "skills/research-lit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f76d4db7a9cda6147c27febfc2c6d42998ebbad3"
+    },
+    {
+      "path": "skills/research-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "076f4bcb6752a6f8c563646ec52c56615b4bcc9f"
+    },
+    {
+      "path": "skills/research-refine-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6dd378c464e2d58e23bdf0252cbdf7c2e949d43f"
+    },
+    {
+      "path": "skills/research-refine/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1afdbb98e2c34069fd46f04b27bc616357c30fb9"
+    },
+    {
+      "path": "skills/research-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "765bae38aebf1a0317b7ed97813faa09177d8a99"
+    },
+    {
+      "path": "skills/research-wiki/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46279548983860725a49557af8e4c84b7182cefe"
+    },
+    {
+      "path": "skills/resubmit-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77b2043e6831425fe8cbaf05b1cb724123985706"
+    },
+    {
+      "path": "skills/result-to-claim/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "12e135c687f0760b4040f689e8ef0a3cdf41469b"
+    },
+    {
+      "path": "skills/run-experiment/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ebc54d6196433a702c609e232dfbad5e20d8f6da"
+    },
+    {
+      "path": "skills/semantic-scholar/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "423c1e29b49ece42ca2ff1745a562361fd9f70f2"
+    },
+    {
+      "path": "skills/serverless-modal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fa54596fa395d2af515b8c1dab7a3871016861e"
+    },
+    {
+      "path": "skills/shared-references/acceptance-gate.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5573622746cb25fdee9c12835c91904144656eec"
+    },
+    {
+      "path": "skills/shared-references/assurance-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "153d971e0436d3627ac1cc7587da05e9a8befc83"
+    },
+    {
+      "path": "skills/shared-references/capture-antipatterns.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ec90833f441a5eae9bf212c1d777ee2eef412b6e"
+    },
+    {
+      "path": "skills/shared-references/citation-discipline.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1e4632726ae52e2a48856de825701ac9148b0731"
+    },
+    {
+      "path": "skills/shared-references/compute-env-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cc4abcc8742044069d38d80aa97b0ff805ff209e"
+    },
+    {
+      "path": "skills/shared-references/effort-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "721ee3ec008df659ebffd69a179a5666645c8618"
+    },
+    {
+      "path": "skills/shared-references/evidence-precheck.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b302d218eecbaf2a673330f60009d7f3ba14461"
+    },
+    {
+      "path": "skills/shared-references/experiment-integrity.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc27a74ae7731497c080183cb7bc25c2ba663482"
+    },
+    {
+      "path": "skills/shared-references/external-cadence.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46b13d0680641f77c1a9e483746fa63c0fd1483b"
+    },
+    {
+      "path": "skills/shared-references/fan-out-pattern.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4c304ed16ffd03df948d8587a88db251c7333b2f"
+    },
+    {
+      "path": "skills/shared-references/injection-hygiene.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "553f0cdba25bc0db9435a9c576a1d654f3d59e06"
+    },
+    {
+      "path": "skills/shared-references/integration-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2537deff7099f4b068d1e83795f956fa8e7f7c7d"
+    },
+    {
+      "path": "skills/shared-references/output-composition.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6bdd6d2bee9ba076fadaa357f0cc70d83bdd239f"
+    },
+    {
+      "path": "skills/shared-references/output-language.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "52f2a1759d7fe1ad87e88fe25eae76d07ef1f71a"
+    },
+    {
+      "path": "skills/shared-references/output-manifest.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "88b5b1fe6ad3eefba11d412a38dce1b7365549fa"
+    },
+    {
+      "path": "skills/shared-references/output-versioning.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "97671807f7b1f647906b231105366a0c35e5668f"
+    },
+    {
+      "path": "skills/shared-references/patent-format-cn.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "254c45027be482718c3066b21d96373b29bc4721"
+    },
+    {
+      "path": "skills/shared-references/patent-format-ep.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c009233fa0436faa150863d6d577ac3c3b3f5147"
+    },
+    {
+      "path": "skills/shared-references/patent-format-us.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff6b13ed4db684057c3cb2eef9ebf77342b00135"
+    },
+    {
+      "path": "skills/shared-references/patent-writing-principles.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d89c488be0b56241b0d7fd7af39e1fce84bbef21"
+    },
+    {
+      "path": "skills/shared-references/prior-art-databases.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1200a80feda17027ea0be7ad65f35c058b2e41ba"
+    },
+    {
+      "path": "skills/shared-references/resumable-runs.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4f0f9f965d0c0accf0add86944aaeb27f91e2e63"
+    },
+    {
+      "path": "skills/shared-references/review-scope-limits.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4949910d65ef44fd12f28cb5e97277f0ad5402ce"
+    },
+    {
+      "path": "skills/shared-references/review-tracing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "343cbc5979b49b88fe6c84037e8ad0faf8278885"
+    },
+    {
+      "path": "skills/shared-references/reviewer-independence.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "41a3a7e61f6fe32c490f5a70a1151baaefeb81e9"
+    },
+    {
+      "path": "skills/shared-references/reviewer-routing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2ff6fd2175fe77f8be3a67e61a378ac233765177"
+    },
+    {
+      "path": "skills/shared-references/skill-governance.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "614100ad7f897a484d6a4d2bee944e118adfbe6b"
+    },
+    {
+      "path": "skills/shared-references/taste-calibration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2794a8cafdc9da62ad4bd29d1d3d04d492a28887"
+    },
+    {
+      "path": "skills/shared-references/venue-checklists.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f898bb0c6d4d498c0fc7b37b10e6ba7f3464232f"
+    },
+    {
+      "path": "skills/shared-references/wiki-helper-resolution.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ca323670ea70bef455cc6ad3083a745ac0c03d21"
+    },
+    {
+      "path": "skills/shared-references/writing-principles.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "50188b3c8e4c77f30c0b46914166b727270adea4"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "87203047bb577789db5c820c7a86aa47fcf65e37"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46d388e1903b3e086d82a25100b5970f0746ea69"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/auto-paper-improvement-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3cdbbfc3acd52944c7b01666145019755f85594b"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/auto-review-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7f89ddadbce00cfc4b6e5746d95bb6d2d0c5286c"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4eba48e50393dbb9f16e936cfc95055300be33e7"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/paper-figure/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8cd995f359ad0a8a76ad96903005bc4a3bbb01b2"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/paper-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3f34a1dda54af4f2fc1b7aa159cda8fe526cb6b9"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/paper-write/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "053ac38fae0dacd2e8b1ace8aa1ff6d57e0e38b9"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/research-refine/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "650ba3c04147167d371d930d7aa9991400b25ba0"
+    },
+    {
+      "path": "skills/skills-codex-claude-review/research-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bbfde7bd355662a5e987a5419f64b3e3b8d01a1c"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c56522f7de10b66913f1af61f6537d6a33eac1a2"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "69cd6e2a9f69c94730653688691000d336f4dbb6"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/auto-paper-improvement-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "43cb6cd310a8acc3b71593ef719fee97d00da7b9"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/auto-review-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49d345e9708b3509d282dcaf43a0bd1f1c570943"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/grant-proposal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "033676a90fe06a520281ab75e1715bd8e77636b2"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/idea-creator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "05289eff57d9cffbe943df57c11fd6f294faf57f"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/idea-discovery-robot/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9990cc95f116823e823954f640650c50a7e3f5fa"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/idea-discovery/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a68dbc9c656f23b2f0ed8675472121fadad7cee1"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f26fd3576ee98cf953dfff39f54ba14788f50803"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-figure/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "47b5cb4ddf5125289686756507333c9efb97ed19"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5d401942f87a01e0115137a0dfb339a47c646c01"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-poster-html/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "24851135e7411772a3041855057a9cf7d3c97e64"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-slides/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "aabff0816ac43f3c7dcd2b2075d72a9ed052d417"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-write/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4202a5e9410ba49c71916e74808809d804666c4e"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/paper-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d949aa1d4d6fdf059dee713a8f84e32e23fc2e34"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/research-refine/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2bfbde0c7f21f44848fa550dd0b5127999925855"
+    },
+    {
+      "path": "skills/skills-codex-gemini-review/research-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a6ac643a0ec9e89fe2406560a5bfe57a3c4fb79"
+    },
+    {
+      "path": "skills/skills-codex/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fdbf3923050277d27d3e5993e357dff05e480610"
+    },
+    {
+      "path": "skills/skills-codex/README_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cbca00faea170d9e8c4ce12e602a2c9a0b2eb261"
+    },
+    {
+      "path": "skills/skills-codex/ablation-planner/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5563d12a191e18c46dd3926e976890180b37fead"
+    },
+    {
+      "path": "skills/skills-codex/alphaxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0f211bc73dd11c920b2383761be60cbb9dd515a0"
+    },
+    {
+      "path": "skills/skills-codex/analyze-results/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "06614fea27ed673c97a8e599c8520d7f9a5af952"
+    },
+    {
+      "path": "skills/skills-codex/arxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bb33698e1bbbcadeed23c1f74aabd24a903e84ba"
+    },
+    {
+      "path": "skills/skills-codex/auto-paper-improvement-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c5d82e60b9269fdc31b3b25faca85b58e3ef6962"
+    },
+    {
+      "path": "skills/skills-codex/auto-review-loop-llm/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ba0dceaad95aed435ffe4490bff92a45179c26c2"
+    },
+    {
+      "path": "skills/skills-codex/auto-review-loop-minimax/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "896180c1c13c1179acf2f8ea06cfc144283c2082"
+    },
+    {
+      "path": "skills/skills-codex/auto-review-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3caba747ff72c91543c0ac7d9c4a873ffd7bb9a1"
+    },
+    {
+      "path": "skills/skills-codex/citation-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "25a9ccf919ff3e2fd8e5460a1fb1aeb95fc0578a"
+    },
+    {
+      "path": "skills/skills-codex/claims-drafting/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f06d60bf9d0e2634cb16751c4757058dd0e5f386"
+    },
+    {
+      "path": "skills/skills-codex/comm-lit-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "407795f7f346f5a148bdfca80f0c33fcd8dd1770"
+    },
+    {
+      "path": "skills/skills-codex/comm-lit-review/references/domain-taxonomy.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f20d11dbea4bdd3d2b7f1288d246325fb3d75dc"
+    },
+    {
+      "path": "skills/skills-codex/comm-lit-review/references/output-template.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2990cae61387e8d99e52eea0597b8220d63410e6"
+    },
+    {
+      "path": "skills/skills-codex/comm-lit-review/references/source-policy.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e8677cb8b8fcd2b71366ff4ecc27bfeb91aaeeb9"
+    },
+    {
+      "path": "skills/skills-codex/comm-lit-review/references/venue-tiering.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a7c6b59473811a602393208379539883c914d1e"
+    },
+    {
+      "path": "skills/skills-codex/deepxiv/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "88b4d22bff7d61bfcf3a5b87aa0c5d06ef570931"
+    },
+    {
+      "path": "skills/skills-codex/dse-loop/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "12d865df6ecca2b0b8b36b81198c4ec587867d73"
+    },
+    {
+      "path": "skills/skills-codex/embodiment-description/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dcc287b1a43c0ed417892b2832b1b2cf5bf49197"
+    },
+    {
+      "path": "skills/skills-codex/exa-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0ae8cb0dfe3d3ef20aa006ebd09f293089e6146b"
+    },
+    {
+      "path": "skills/skills-codex/experiment-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6b6ed2b41f354c9adf15acb801ed580908bc4a2e"
+    },
+    {
+      "path": "skills/skills-codex/experiment-bridge/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "593e84f6211821e7f6669629694de309167ec7fd"
+    },
+    {
+      "path": "skills/skills-codex/experiment-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e80f4ace42eae57ae5c908d97c707807e9ba1bdd"
+    },
+    {
+      "path": "skills/skills-codex/experiment-queue/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "11929ccad866eda101c0b44afafb18f26a5570b4"
+    },
+    {
+      "path": "skills/skills-codex/feishu-notify/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c720b65cdf2ee1836305821e285c315c73763041"
+    },
+    {
+      "path": "skills/skills-codex/figure-description/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "800df81e6e71bc918c2d0ca8941f760fd692d77b"
+    },
+    {
+      "path": "skills/skills-codex/figure-spec/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4d0d8e450ea41764462b9d3d7cc6c84913864d1e"
+    },
+    {
+      "path": "skills/skills-codex/formula-derivation/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "52f594841f2bf65f43077fdcd3899c3c84239c61"
+    },
+    {
+      "path": "skills/skills-codex/gemini-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "17063fd53218bb7eaacd8f916253e38dfdec01f3"
+    },
+    {
+      "path": "skills/skills-codex/grant-proposal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7706be8bc7dc043e27f9bde40377c1e33a8cd384"
+    },
+    {
+      "path": "skills/skills-codex/idea-creator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "91aa9a4c5892857c9faac866b658cb0e45b70a60"
+    },
+    {
+      "path": "skills/skills-codex/idea-discovery-robot/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc34ab43c3d7878301e5c5995a1da687707bd3b3"
+    },
+    {
+      "path": "skills/skills-codex/idea-discovery/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6d79b3c4301ef5251d32c30da7d9e0098ea3961d"
+    },
+    {
+      "path": "skills/skills-codex/integrity-forensics/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63e6f17b35c02344bd62b013bcb1c631273651b5"
+    },
+    {
+      "path": "skills/skills-codex/interview-cheatsheet/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "981adcd393ab313e61cee62c358fd4adb8b0c4a8"
+    },
+    {
+      "path": "skills/skills-codex/invention-structuring/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "11268df2d4f6979c7fbbc03e7342d3114959f8e9"
+    },
+    {
+      "path": "skills/skills-codex/jurisdiction-format/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "5232a8a5a37a9855c485823e38b95ad86f5b9df7"
+    },
+    {
+      "path": "skills/skills-codex/kill-argument/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "818ae1b1f204b4b607531a48ce96ec0ca148991d"
+    },
+    {
+      "path": "skills/skills-codex/mermaid-diagram/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c0c7b8a206caca1382cfb33363e1638b46f6ce39"
+    },
+    {
+      "path": "skills/skills-codex/meta-apply/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "64fd7276310675ed4ebced753966730518e36bae"
+    },
+    {
+      "path": "skills/skills-codex/meta-optimize/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "717d7c4fd6b0539470bb5b0d94c1c90f76ecca2c"
+    },
+    {
+      "path": "skills/skills-codex/monitor-experiment/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b1485768c86abbaeb128eaeb3830f5b01126c6eb"
+    },
+    {
+      "path": "skills/skills-codex/novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8a150de7afc0309be502524e0fc43a925a76ca7c"
+    },
+    {
+      "path": "skills/skills-codex/openalex/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6f1db9cf07d579f2991f99f065bb013dd239528e"
+    },
+    {
+      "path": "skills/skills-codex/overleaf-sync/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c148b8d8fd986369695a430ae3f721d219e2d311"
+    },
+    {
+      "path": "skills/skills-codex/paper-claim-audit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "59860357895f8ce87e61c9e614400c24387a989b"
+    },
+    {
+      "path": "skills/skills-codex/paper-compile/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6445930f29866419eec4e25934830fe57652a94f"
+    },
+    {
+      "path": "skills/skills-codex/paper-figure/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6208518fdb2a33f3acb186f0971a7afc394074c7"
+    },
+    {
+      "path": "skills/skills-codex/paper-illustration-image2/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4f6bba77670f0b17ff4e58015a690b1f5ab0907"
+    },
+    {
+      "path": "skills/skills-codex/paper-illustration-image2/scripts/paper_illustration_image2.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dfcad7678b6db822d113da6a5cb7d35c245a00d1"
+    },
+    {
+      "path": "skills/skills-codex/paper-illustration/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6dd660ea13d9767b8d8e50a8ab74b9d10812baa6"
+    },
+    {
+      "path": "skills/skills-codex/paper-plan/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a4d501e1871c8c72697912b1b1a78c54813ac889"
+    },
+    {
+      "path": "skills/skills-codex/paper-poster-html/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ad438d600407b6152f70de3c03b109ac9f1f6f5b"
+    },
+    {
+      "path": "skills/skills-codex/paper-poster/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b239266d1bf1f0ddb34daf4bf5d3252b5ba58fd4"
+    },
+    {
+      "path": "skills/skills-codex/paper-slides/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9893ad3fed60c4413172d3c6b775ed630a516674"
+    },
+    {
+      "path": "skills/skills-codex/paper-talk/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7538f6f49a61f0f92f000aeb9a408ef7cad2853d"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6fdb7dea5aeaf9318ac0693176d989a5cd398e0a"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/IEEEtran.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9c03d79f4fb8df4cd260e69258dbba3bb4dfd04"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/IEEEtran.cls",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d2b1c6478f81e0e2f65cb62debabbf236fb0304"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/aaai2026.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc73330ee79240ca69f8bd439f2230e46b555250"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/aaai2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1c587a54d5613355974d8ac25ebb7d5d741c84e0"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/aaai2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a7612fea5dfe74707049b77cc3a0f3a0074c7d3"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acl.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9b74d0e6d1ea7a41929ff30111a112e1d23f959"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acl2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2eba2f17011dcd0e99bc9e127e12bccf422fc7d3"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acl_natbib.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "49196816b22fed15ed57fbdad5c769e50955e935"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acm.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ef3470f54203f39ed982f7faa821ab3ce555d641"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acm_mm2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "af413ad9f0b0da9ffcb58bfc277874e0eb9540bb"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/acmart.cls",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8852a92a7d1c5331d0b00d16d59919e55498c9d8"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/cvpr.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "261b8c3ccb3fd5c07a88ffc4945c40909bdcf535"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/cvpr.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6ce0bd812c7528ac2eb0859a4584e96049543ec4"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/cvpr2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd886005c9bd6b48c5623d7f8c108cb5a46e6308"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/iclr2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7de6fb8b5cdbbf66bccfa83ba3ee843702cf3c74"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/iclr2026_conference.bst",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a85a0087d13bb3d19ba2ca53cae3a9db47119853"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/iclr2026_conference.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7a3e556699846084788d87853d2865cf8b4d0e70"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/icml2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "47f1fae8400f54698eb5b3b245da8ea458dac536"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/icml2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2d3e8313db38bd0f9688557009c55f2c73370962"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/ieee_conference.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bcc58c7c10816006cfdd4746b410b4718c1bbeca"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/ieee_journal.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3225d461b6b0b42a9e815b03d0b1290d29a82398"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/math_commands.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "661102b4fd7de281c12050af89b40249aee669a7"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/neurips2026.tex",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a4d50215fa066353ae236d48ba645da773a5423d"
+    },
+    {
+      "path": "skills/skills-codex/paper-write/templates/neurips_2026.sty",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c2ac0132d137670fb2f9f670ae9986f1fd54364a"
+    },
+    {
+      "path": "skills/skills-codex/paper-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bced0c665399bdf37d08ce617112c72af39d211a"
+    },
+    {
+      "path": "skills/skills-codex/patent-novelty-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "31dba9ef9c48ee6b89ba8d059051df1a8695694d"
+    },
+    {
+      "path": "skills/skills-codex/patent-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "613b1bc5e969e8bda938bc7c8deabe9e796ee578"
+    },
+    {
+      "path": "skills/skills-codex/patent-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "07d56e4a07183bb0a3387dbc4c835fa86265cfd4"
+    },
+    {
+      "path": "skills/skills-codex/pixel-art/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a272e5947a108ea34f16a2918736bdf2949bf8bd"
+    },
+    {
+      "path": "skills/skills-codex/prior-art-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1a3316fecfdb62b7a13aae919db5de3cbc8e4d37"
+    },
+    {
+      "path": "skills/skills-codex/proof-checker/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7fd3cd3e02a4c6b83c861e858c7060b30ec006c6"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "600c5c724e267bc8a702d3e981405f76b002c6d0"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/audit-output-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "228c271add0f33cdb78f9f760989a3e710f67616"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/deepseek-routing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac84f468a39c140095e6a0645fb2fd6d1f738fcc"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/dispatch-prompts.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e0c4038bb50d0aded88a29467dd14d5faebe8cbe"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/notation-audit.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "81c29a533d90af9906dd90cacb438b9ffcdcdc99"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/proof-audit-rubric.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4049a5c047bf7569c5612a5a9fae874c0711c557"
+    },
+    {
+      "path": "skills/skills-codex/proof-orchestrator/references/stress-tests.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7dc6516f6194430f4af71af2d3428eda1e2b3e9d"
+    },
+    {
+      "path": "skills/skills-codex/proof-writer/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3e52c489f6d33e973cf01e1c74895a42d2fc97b3"
+    },
+    {
+      "path": "skills/skills-codex/qzcli/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "151aad7357835c12ef6f3a771ce7178c95534e3b"
+    },
+    {
+      "path": "skills/skills-codex/rebuttal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9dc078c32f9f31d3c9e059ec79ba00e0eed2a519"
+    },
+    {
+      "path": "skills/skills-codex/render-html/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "270e695e07b723074ad88128c3d0a55398c0b06b"
+    },
+    {
+      "path": "skills/skills-codex/render-html/scripts/render_html.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "74eca3d361cd58e802adbb81579674e967dd9542"
+    },
+    {
+      "path": "skills/skills-codex/render-html/scripts/templates/academic.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eefa166dc5ccbbafae5e10d3bf5f9853d8ed9a36"
+    },
+    {
+      "path": "skills/skills-codex/render-html/scripts/templates/dashboard.html",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ce26857a8403e79efd710f67815c2101615e6241"
+    },
+    {
+      "path": "skills/skills-codex/research-lit/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d5c604376a38de164a96e6cc5194ad2a33814f02"
+    },
+    {
+      "path": "skills/skills-codex/research-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "53eeef452cef46902cddd5550ba6ca648c9ae8f3"
+    },
+    {
+      "path": "skills/skills-codex/research-refine-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7cfe5ce654739277a4a7c56a68ca775a6b33a0ca"
+    },
+    {
+      "path": "skills/skills-codex/research-refine/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "adea5b0ca1ca209173617d9f0bd24eef74a93e2d"
+    },
+    {
+      "path": "skills/skills-codex/research-review/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a7470c1f781464c618107b4e3e3a814aa091b7f"
+    },
+    {
+      "path": "skills/skills-codex/research-wiki/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7d2ed21645052a2dcb9c505e4efc80db4d0f3154"
+    },
+    {
+      "path": "skills/skills-codex/resubmit-pipeline/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "88a3b391079a89c17999675a73942f64f0ca832e"
+    },
+    {
+      "path": "skills/skills-codex/result-to-claim/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8d88f9b6e8b473f4593e088818c18613b1fcc375"
+    },
+    {
+      "path": "skills/skills-codex/run-experiment/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "48c69e8afa1004138a9130d4a76896e85a6fde70"
+    },
+    {
+      "path": "skills/skills-codex/semantic-scholar/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dd035228c598b2334c265933f38f8b60da3320da"
+    },
+    {
+      "path": "skills/skills-codex/serverless-modal/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9a1792025e03b5ca96b891877167b49a2964d16a"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/acceptance-gate.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2128cd6de3b0c3c51640849a64842d1bedc2f341"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/assurance-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "887df9cdf4b86fa8746c87960f5309a3de0f2078"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/capture-antipatterns.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3270f2fe9853f4e3d29e0f14a9bb1b9d1c18749f"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/citation-discipline.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "22905f6fdcad920c24585749af3c66b5f57308d1"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/compute-env-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "784d2d86ea8d1c2610cbd00b13f8808d7add743b"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/effort-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eae171007f6853ef96eda6fdf434f9d08458cd56"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/evidence-precheck.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "12b77e50a261f115077ab43abfd92c2b27de72d5"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/experiment-integrity.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bc27a74ae7731497c080183cb7bc25c2ba663482"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/external-cadence.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "56a1406ddc2db806875bdf90d56001e640b87998"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/fan-out-pattern.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "629ebc1d35a3e7c1c91c28bdbe108e1c7cfaa226"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/injection-hygiene.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "52c9e86ebabb1c7e380a54a2467335bd37d9b7d9"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/integration-contract.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e9fb1f3874ffc3487fcb3595c7ee356d7e41407d"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/output-composition.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "06ab994c9b1afc0f04e0d4de6c660e771ba1abf9"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/output-language.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6df6fa56c62a26783420503a17fb7dbcfeab9146"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/output-manifest.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d47919b01d3952d29bbd8251a459f184ff256f85"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/output-versioning.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9324f39461d86dfbc0dc0d20dc723f91f10f8dd"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/patent-format-cn.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "254c45027be482718c3066b21d96373b29bc4721"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/patent-format-ep.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c009233fa0436faa150863d6d577ac3c3b3f5147"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/patent-format-us.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ff6b13ed4db684057c3cb2eef9ebf77342b00135"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/patent-writing-principles.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d89c488be0b56241b0d7fd7af39e1fce84bbef21"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/prior-art-databases.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1200a80feda17027ea0be7ad65f35c058b2e41ba"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/resumable-runs.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0b141afcc437e229c82ab4a5c2fc3037633ca272"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/review-scope-limits.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4949910d65ef44fd12f28cb5e97277f0ad5402ce"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/review-tracing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d1acf651dbbdc72c9f03a3c6e757bfcd1804f357"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/reviewer-independence.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d526ad2c3ae631f9600f16bdc1fd38cdeeef8e07"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/reviewer-routing.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2c795c758350bd8ebc3da75ee1be215eb8551838"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/skill-governance.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "91f5f768bf31c285e7dbbed3f49631e340659761"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/taste-calibration.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ded0ec579cd70dc26c67b5cdf1a513efcaffba31"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/venue-checklists.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b54d0a154cb21ee73e11f85e0f2cb91a8fc6bc5a"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/wiki-helper-resolution.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6e7b09ff1383fdc5c9aaa24a2d4a97c0388a9131"
+    },
+    {
+      "path": "skills/skills-codex/shared-references/writing-principles.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "50188b3c8e4c77f30c0b46914166b727270adea4"
+    },
+    {
+      "path": "skills/skills-codex/slides-polish/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d6d2056a22a28d4508c5946d0863c77b88ea55d8"
+    },
+    {
+      "path": "skills/skills-codex/specification-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a703686bfa0793356ae916c24e0d3bfcdeffb40"
+    },
+    {
+      "path": "skills/skills-codex/system-profile/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eadb0ecca9855f51125c6ea341e652d8b2f1c51d"
+    },
+    {
+      "path": "skills/skills-codex/training-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e5c60759dd7a8b06225ea54aadc669cc14d9c662"
+    },
+    {
+      "path": "skills/skills-codex/vast-gpu/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a03091cd4d5c905341ee804ec272ae7380d8ad60"
+    },
+    {
+      "path": "skills/skills-codex/web-debug-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bcc37f9925f2f711ea74d5424bd6a04fd5d8597a"
+    },
+    {
+      "path": "skills/skills-codex/wiki-enrich/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "710b4084f903a8503774f486aa6ff61432d4f754"
+    },
+    {
+      "path": "skills/skills-codex/writing-systems-papers/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2da497a92739c0d7b9c0fcd42ae19283838fc40d"
+    },
+    {
+      "path": "skills/slides-polish/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c4c36cb5dd59f4e5743280a4e4c063dcfd89f444"
+    },
+    {
+      "path": "skills/specification-writing/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "90708649c3205c222252771daa3a1567fc896ec5"
+    },
+    {
+      "path": "skills/system-profile/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eadb0ecca9855f51125c6ea341e652d8b2f1c51d"
+    },
+    {
+      "path": "skills/training-check/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4f2039e073ce149be0bf5149d4fd239cacd8331c"
+    },
+    {
+      "path": "skills/vast-gpu/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b8395c0395f997da36cb8953ba4a65440fea1955"
+    },
+    {
+      "path": "skills/web-debug-search/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bcc37f9925f2f711ea74d5424bd6a04fd5d8597a"
+    },
+    {
+      "path": "skills/wiki-enrich/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "696bb622d71fe2db8b716601cb58d8939c723bd0"
+    },
+    {
+      "path": "skills/writing-systems-papers/SKILL.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "56170d66cd11b68ba02dd3f995d2c954d6736ba5"
+    },
+    {
+      "path": "templates/CLAUDE_MD_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b9c40c2dedab87c7d82c2bf452c5863f569a568e"
+    },
+    {
+      "path": "templates/EXPERIMENT_LOG_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9fb2eb35f9c6e4c085ec3203dc064a64d0c73ab"
+    },
+    {
+      "path": "templates/EXPERIMENT_PLAN_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "667dabce271a46f8802f239c200319c0ea8eb443"
+    },
+    {
+      "path": "templates/EXPERIMENT_PLAN_TEMPLATE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "75450d948a204e3228fb7eadd9928fb6290132c1"
+    },
+    {
+      "path": "templates/FINDINGS_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d9913d80ed47d788857b47e7c10364186b8235f7"
+    },
+    {
+      "path": "templates/IDEA_CANDIDATES_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ac84c46b8219107abe274c58c99ea9773ab7565e"
+    },
+    {
+      "path": "templates/IDEA_CANDIDATES_TEMPLATE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c12e37848671cb1c09cd8a82af2bb101419b20a9"
+    },
+    {
+      "path": "templates/INVENTION_BRIEF_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "51799f12ff80a273d34afe4888358e29034feeee"
+    },
+    {
+      "path": "templates/MANIFEST_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c6de03f64f317f2d61a7c582cfa79963b71f8caf"
+    },
+    {
+      "path": "templates/NARRATIVE_REPORT_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8843bf21cbbfab4257e3712f86c955b9025c461e"
+    },
+    {
+      "path": "templates/PAPER_PLAN_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "98ebe3bfb0136630e92b5e720093104bc07df982"
+    },
+    {
+      "path": "templates/PATENT_CLAIMS_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f52c1b9e37b4ca39f7ecf207f1f34643209c56c7"
+    },
+    {
+      "path": "templates/PATENT_SPECIFICATION_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "b961cd4b53d244710c7decbb7b82fcc4f5fea93f"
+    },
+    {
+      "path": "templates/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ea8d8877a5b2ca5c6a8625800d524e83caef0b2d"
+    },
+    {
+      "path": "templates/RESEARCH_BRIEF_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c70b620e6e958ede8c64a5545b94a6894cf5cae1"
+    },
+    {
+      "path": "templates/RESEARCH_BRIEF_TEMPLATE_CN.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f9eb72741ed5dd3d0a250dd54ab7e029aacfaf0f"
+    },
+    {
+      "path": "templates/RESEARCH_CONTRACT_TEMPLATE.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "09f075b4f3203fc5b3b15537c7b69c6a64160d56"
+    },
+    {
+      "path": "templates/claude-hooks/corpus_write_guard.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de806e5cb32cd5306ff6a857af16941a89ff1561"
+    },
+    {
+      "path": "templates/claude-hooks/corpus_write_guard.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8c4e48755a36f444fd21b9a9cae800723c7793f0"
+    },
+    {
+      "path": "templates/claude-hooks/meta_logging.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "78a2bd4d07150ade009b7ad84d61fe7ae1234135"
+    },
+    {
+      "path": "templates/gitignore-trace.txt",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4fd0b7f5683118fcbd2ea6b1e327e8f76aa7942a"
+    },
+    {
+      "path": "tests/__init__.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "tests/_feishu_bridge_helpers.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a7bf87fceb57ad41ba977fb28bd46c60f3049aff"
+    },
+    {
+      "path": "tests/_llm_chat_helpers.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c780799f8c50039483cfc76341133e94d80b7cf5"
+    },
+    {
+      "path": "tests/_minimax_helpers.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "500bb04d9540779dc8454d756b0b69013cb3419d"
+    },
+    {
+      "path": "tests/test_argument_hint_lint.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "d8087e0906884626cb831a19d6512b1682cf99a8"
+    },
+    {
+      "path": "tests/test_arxiv_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "af94dc490e7414bfc5072898fab6ae91e703310c"
+    },
+    {
+      "path": "tests/test_auto_proceed_contract.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2a6b21ae416a2557ba35a01f636c0163eb6bfa88"
+    },
+    {
+      "path": "tests/test_capture_filter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "de81e507ba7ca766319144426bd1b1c848f7337c"
+    },
+    {
+      "path": "tests/test_claude_review_generator.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "9ab071bc39caf88d1eabbff26031238b964f67ec"
+    },
+    {
+      "path": "tests/test_claude_review_overlay.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "484cf3cdc8ddaf8901228fe4d684fc322d1f1134"
+    },
+    {
+      "path": "tests/test_claude_review_parse.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "993e4dcd444676593332575d5e9322bb29ae9295"
+    },
+    {
+      "path": "tests/test_codex_image2_server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "edd1ea6d20a2f74412b85a99be99326884ab0a54"
+    },
+    {
+      "path": "tests/test_codex_install_update.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3c0c135e0c46d9352c2841cbc19b5999e9d76ff5"
+    },
+    {
+      "path": "tests/test_codex_skill_mirror.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f4f5e6a4fc511e4ae6635ea5af69e3f73fc3741e"
+    },
+    {
+      "path": "tests/test_copilot_install.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a8f3ac2be42b17dc0c1f3e960e4ed2218c20a774"
+    },
+    {
+      "path": "tests/test_copilot_native_evidence.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a3cac5b0d4f3cf0c2ac418cc1bd77bfb45dba33d"
+    },
+    {
+      "path": "tests/test_corpus_write_guard.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1aea90bfc66d0be887142ca7d2d80bb216ccd32d"
+    },
+    {
+      "path": "tests/test_deepxiv_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "242e16da7476f73f01948e8be6de26f92f650a95"
+    },
+    {
+      "path": "tests/test_evidence_check.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c29bf011d6d9b8c3ce03732f0a44ec1b3b40923e"
+    },
+    {
+      "path": "tests/test_exa_search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "163ddaa763bcbc4987a6aedc829807490640b565"
+    },
+    {
+      "path": "tests/test_feishu_bridge_server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "59ce5d0a76574297af6e64346a61a153457115a4"
+    },
+    {
+      "path": "tests/test_forensics_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4e2573a62f90f608e37f8dd07eff252e02f8ec4e"
+    },
+    {
+      "path": "tests/test_http_reviewer_fallback_contract.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a751045dc9b829fa23998deeb319805d618cf396"
+    },
+    {
+      "path": "tests/test_http_reviewer_provenance_alignment.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0358e5c2225b34d6f6aff20191b18f16eaec4e70"
+    },
+    {
+      "path": "tests/test_http_reviewer_review_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3909c30bda41bc456b8106b0edac8b55f3f3dabc"
+    },
+    {
+      "path": "tests/test_idea_creator_query_pack_scan.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "f1a5224e8c33d3f4a3fd3bfd6edb9d1f04ffe26c"
+    },
+    {
+      "path": "tests/test_idea_discovery_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "12de431b5f5a6ea8955bee1c46850114f99f847d"
+    },
+    {
+      "path": "tests/test_install_aris_ps1.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4a1774725a6b1c87137ea591b74aac29c6541de7"
+    },
+    {
+      "path": "tests/test_install_aris_replace_link.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "96fd02d5aec3099e2e80262deb09d0b346e76e41"
+    },
+    {
+      "path": "tests/test_install_aris_selective.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "37b10f6cded6494b4c75deaa990e71817245b3fc"
+    },
+    {
+      "path": "tests/test_install_aris_tools_symlink.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "851c114eaca017a2f9527b9ecddea40f9ac6b9dd"
+    },
+    {
+      "path": "tests/test_iteration_log.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "77836778f3206fe4f68e801c9348827e568691b8"
+    },
+    {
+      "path": "tests/test_llm_chat_converter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "46805e6ac2a426ce1d74d65bdc42acfac9f8c723"
+    },
+    {
+      "path": "tests/test_llm_chat_review_fallback.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2abe1c4d866b340da93d5576bd949aae7d131969"
+    },
+    {
+      "path": "tests/test_llm_chat_server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "a91f8678726ead756338a506c421703ac84f1d5f"
+    },
+    {
+      "path": "tests/test_mainline_large_payload_prompts.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "57b3cd0fe3f0033c717c8714ac07b80c00a58d64"
+    },
+    {
+      "path": "tests/test_manual_review.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dfbed36890a8449f874bd7bcc5d0d921b1b8c114"
+    },
+    {
+      "path": "tests/test_manual_review_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "dc21bea4dc760871b61493a0598fc0e0f505311c"
+    },
+    {
+      "path": "tests/test_minimax_chat_server.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08dc4c84b7cad1fd59ebcaaf582811722fa5e524"
+    },
+    {
+      "path": "tests/test_minimax_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "21e1dadc793af91eea8b204d9c119f2e15a821ff"
+    },
+    {
+      "path": "tests/test_openalex_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "23968e952cf5780d7c6e3cce3cf7cec2c0a41d6f"
+    },
+    {
+      "path": "tests/test_proof_suite_integration.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "6202ba7c3ae21ab8a77974d535d75404f699cac3"
+    },
+    {
+      "path": "tests/test_provenance.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "872b2a5363fde27063b824a7861234252f0e8b7d"
+    },
+    {
+      "path": "tests/test_research_wiki_claims.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "192b3a5021a084e377cac654738ac0168a375998"
+    },
+    {
+      "path": "tests/test_research_wiki_encoding.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "cf93cb3268a825297e478f4ccad85778335f5843"
+    },
+    {
+      "path": "tests/test_research_wiki_experiments.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "bea183aba0a4203895181cd1fd7643139b25a989"
+    },
+    {
+      "path": "tests/test_research_wiki_fetch_arxiv_metadata.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "98b3bc3b028483c0c4af4693143fdd96672ced08"
+    },
+    {
+      "path": "tests/test_research_wiki_helper_resolution.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1fce553f71453333b4f70dbf123107fe5dccb54f"
+    },
+    {
+      "path": "tests/test_research_wiki_ideas.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0a8c1c0c02eb9b35c6e7abc5cd8079819ec45aaf"
+    },
+    {
+      "path": "tests/test_review_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0e7e601376c4e968c413263b7d80589087ee6cb4"
+    },
+    {
+      "path": "tests/test_reviewer_pins.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "3b2919066c2d68e298809761d1ef374e687adce3"
+    },
+    {
+      "path": "tests/test_run_state.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "86139e97044afafc16ec13bcc6aff84be1214897"
+    },
+    {
+      "path": "tests/test_skill_groups.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "eb460ee94bd9f83ffc1f11df751567ef6b546443"
+    },
+    {
+      "path": "tests/test_skill_picker.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "63bc45da9c777ee25902bbb0e01e7c24f2263d02"
+    },
+    {
+      "path": "tests/test_threat_scan.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8f189b4a9ff66ec73a4d3e03e1e8452ff8802da9"
+    },
+    {
+      "path": "tests/test_trigger_eval.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7866c13f7465a88b78292b9dc2b72692cb09823c"
+    },
+    {
+      "path": "tests/test_verify_paper_audits.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "195286fb94a301daa80c6f4f3f1fe4c5b0ea2014"
+    },
+    {
+      "path": "tests/test_watchdog.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "071f199b08dbde1eee2bb5491303214b5ec1db83"
+    },
+    {
+      "path": "tests/test_watchdog_loop.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ef5bef13e153f7e38c08643b01e355306be239af"
+    },
+    {
+      "path": "tests/test_web_debug_search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "7606e63b56156ab8c39ac08969c8bb9f41ff1d3f"
+    },
+    {
+      "path": "tools/arxiv_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "65202ab067faad79c4657d6f351f7b6ee9db1719"
+    },
+    {
+      "path": "tools/capture_filter.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e28fe4f2d563a9b8b6d2ff0aa144e437d0c956b6"
+    },
+    {
+      "path": "tools/check_skills_inventory.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "373fb5139b9250caffffbc7dc9500be27a4bc8ad"
+    },
+    {
+      "path": "tools/convert_skills_to_llm_chat.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "08269a6a29052a1ec463b44c1e383b835d032b22"
+    },
+    {
+      "path": "tools/copilot_native_evidence.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c35d1aff99250c083e6ec22c79bb9cf7b1edeaf7"
+    },
+    {
+      "path": "tools/deepxiv_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "598bd590b2085b06f4fffbbd278b8fb4764271c6"
+    },
+    {
+      "path": "tools/evidence_check.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "34d508ca2316fd7f9ca9b7fb8a4fc1c73786f0f2"
+    },
+    {
+      "path": "tools/exa_search.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "131af87d4fdc91656e879a37f7efe93672123865"
+    },
+    {
+      "path": "tools/experiment_queue/README.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "fd4e6839317bb4008a3d918155486f94fed1378b"
+    },
+    {
+      "path": "tools/experiment_queue/build_manifest.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "ad930d33b275166fde8f35aa8212282d9669eb27"
+    },
+    {
+      "path": "tools/experiment_queue/queue_manager.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "ee18c28e59823dc30d007e27009cb744ad32a80e"
+    },
+    {
+      "path": "tools/extract_paper_style.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "70517359735e5470a3b2ce418d3fc819c5a68983"
+    },
+    {
+      "path": "tools/figure_renderer.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "7fb4598616a9d9ee39ac02128b7539f0e136ac03"
+    },
+    {
+      "path": "tools/forensics_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "c62b48251487d7c024a96597c67c8bad09f05452"
+    },
+    {
+      "path": "tools/generate_codex_claude_review_overrides.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e3639a6b5c2a3f38861e6042cb84d4f19a4a2738"
+    },
+    {
+      "path": "tools/idea_discovery_gate.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "84a48ed4c372c5658c86878f701a0e005f731184"
+    },
+    {
+      "path": "tools/install_aris.ps1",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "e33e9aa0ac051e50c6f060c1b091ecc715b04095"
+    },
+    {
+      "path": "tools/install_aris.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "d1a3ca85ad64d67db0382a6a5e7cfbafb59bccd5"
+    },
+    {
+      "path": "tools/install_aris_codex.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "c080c4e0f1b4ef56fa63e5762b234057e7de92cd"
+    },
+    {
+      "path": "tools/install_aris_copilot.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "87c970d76f500399852a48b16253b2758fcfc177"
+    },
+    {
+      "path": "tools/iteration_log.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "39d9812a5c3b2ec27dd8dbc23d1613209e985636"
+    },
+    {
+      "path": "tools/lint_skills_helpers.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "12fda3609cb7f43406c1a6600622a4b161aed8dc"
+    },
+    {
+      "path": "tools/meta_opt/check_ready.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "d6b8a4e225b2184959f6c1f122907a12d87a59e3"
+    },
+    {
+      "path": "tools/meta_opt/log_event.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "aed70d8392ae4dd02d0c385f93189e6728d2d123"
+    },
+    {
+      "path": "tools/meta_opt/trigger_eval.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "f0a6589c970b7692b885ebf36b82f3f8dc1dd996"
+    },
+    {
+      "path": "tools/meta_opt/trigger_evals.sample.json",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1d3d037e3b4ec88aceeffaf52a0b8f1a8c3ca26d"
+    },
+    {
+      "path": "tools/openalex_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "515c4f6f03b317040e868aea753fb9d4f5400852"
+    },
+    {
+      "path": "tools/overleaf_audit.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "15254cd86ed32b015e8a82c88a1052ac032c6e3d"
+    },
+    {
+      "path": "tools/overleaf_setup.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "b3e3481b18be539c0ba119ff31ad96ff8d87bfd8"
+    },
+    {
+      "path": "tools/paper_illustration_image2.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "ddd7b58b16f1ed3222162bc1a12d6a401eb23ca5"
+    },
+    {
+      "path": "tools/provenance.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "97a97927c87981e9e67551cb1110940ad71dbf68"
+    },
+    {
+      "path": "tools/research_wiki.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "1ffbf626a95313f199870b9482b4567877847a47"
+    },
+    {
+      "path": "tools/review_gate.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "c6f0bd9187739a7378e15bb7dba8e8a5535a1a35"
+    },
+    {
+      "path": "tools/run_state.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "15256ff2016d5b405d123ed0302381462241f622"
+    },
+    {
+      "path": "tools/save_trace.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "698f6b41b9fbc84037b724f5f0966b369b37f8a0"
+    },
+    {
+      "path": "tools/semantic_scholar_fetch.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "480d9fd3741595043663b76b13e9c8495f13165c"
+    },
+    {
+      "path": "tools/skill-groups.tsv",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "2f608516153907c826d9836b071bd77292809442"
+    },
+    {
+      "path": "tools/skill_picker.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "ae8c48d70fae7e99e49a0eae62ff0ed063a201e8"
+    },
+    {
+      "path": "tools/smart_update.ps1",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "0dc86de16f9bda3c6bf7abb2fc97f7cb044193c3"
+    },
+    {
+      "path": "tools/smart_update.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "fc927ff3b50a76ab8daa29e33147e4849d05b76e"
+    },
+    {
+      "path": "tools/smart_update_codex.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "781a9b7735a372739643ee7b42c4e8548ca98d29"
+    },
+    {
+      "path": "tools/smart_update_copilot.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "476340591a4cbb23919f063f571824ec3d4f6586"
+    },
+    {
+      "path": "tools/threat_scan.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "623b4d3e447b47ed16a038e60e4d8e9e9d99709f"
+    },
+    {
+      "path": "tools/verify_paper_audits.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "a076167d8e511eefd386574c0813966a44067337"
+    },
+    {
+      "path": "tools/verify_papers.py",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "2e79d5f60ace5a8ab38d9d1874d909e983e943f2"
+    },
+    {
+      "path": "tools/verify_wiki_coverage.sh",
+      "mode": "100755",
+      "object_type": "blob",
+      "object_id": "22b7825d7bce05b70d8f4ed55b83978e83684151"
+    },
+    {
+      "path": "tools/watchdog.py",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "8b4dd24a3d13a2d2b06a9a0c558538147bff7219"
+    },
+    {
+      "path": "xhs_post.md",
+      "mode": "100644",
+      "object_type": "blob",
+      "object_id": "4ba8a4a8efe4b5a1deb9302caec1bae25447335b"
+    }
+  ],
+  "published_paths": [
+    ".env.example",
+    ".gitattributes",
+    ".gitignore",
+    "AGENT_GUIDE.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SETUP_GUIDE.md",
+    "aris-monitor/README.md",
+    "aris-monitor/focus-tty.sh",
+    "aris-monitor/focus.py",
+    "aris-monitor/run.sh",
+    "aris-monitor/scanner.py",
+    "aris-monitor/ticker.py",
+    "aris-monitor/widget.py",
+    "mcp-servers/claude-review/README.md",
+    "mcp-servers/claude-review/run_with_claude_aws.sh",
+    "mcp-servers/claude-review/server.py",
+    "mcp-servers/codex-image2/README.md",
+    "mcp-servers/codex-image2/server.py",
+    "mcp-servers/feishu-bridge/requirements.txt",
+    "mcp-servers/feishu-bridge/server.py",
+    "mcp-servers/gemini-review/README.md",
+    "mcp-servers/gemini-review/server.py",
+    "mcp-servers/llm-chat/requirements.txt",
+    "mcp-servers/llm-chat/server.py",
+    "mcp-servers/manual-review/README.md",
+    "mcp-servers/manual-review/server.py",
+    "mcp-servers/manual-review/ui.html",
+    "mcp-servers/minimax-chat/requirements.txt",
+    "mcp-servers/minimax-chat/server.py",
+    "skills/ablation-planner/SKILL.md",
+    "skills/alphaxiv/SKILL.md",
+    "skills/analyze-results/SKILL.md",
+    "skills/arxiv/SKILL.md",
+    "skills/auto-paper-improvement-loop/SKILL.md",
+    "skills/auto-review-loop-llm/SKILL.md",
+    "skills/auto-review-loop-minimax/SKILL.md",
+    "skills/auto-review-loop/SKILL.md",
+    "skills/citation-audit/SKILL.md",
+    "skills/claims-drafting/SKILL.md",
+    "skills/comm-lit-review/SKILL.md",
+    "skills/deepxiv/SKILL.md",
+    "skills/dse-loop/SKILL.md",
+    "skills/embodiment-description/SKILL.md",
+    "skills/exa-search/SKILL.md",
+    "skills/experiment-audit/SKILL.md",
+    "skills/experiment-bridge/SKILL.md",
+    "skills/experiment-plan/SKILL.md",
+    "skills/experiment-queue/SKILL.md",
+    "skills/experiment-queue/scripts/build_manifest.py",
+    "skills/experiment-queue/scripts/queue_manager.py",
+    "skills/feishu-notify/SKILL.md",
+    "skills/figure-description/SKILL.md",
+    "skills/figure-spec/SKILL.md",
+    "skills/figure-spec/scripts/figure_renderer.py",
+    "skills/formula-derivation/SKILL.md",
+    "skills/gemini-search/SKILL.md",
+    "skills/grant-proposal/SKILL.md",
+    "skills/idea-creator/SKILL.md",
+    "skills/idea-discovery-robot/SKILL.md",
+    "skills/idea-discovery/SKILL.md",
+    "skills/integrity-forensics/SKILL.md",
+    "skills/interview-cheatsheet/SKILL.md",
+    "skills/invention-structuring/SKILL.md",
+    "skills/jurisdiction-format/SKILL.md",
+    "skills/kill-argument/SKILL.md",
+    "skills/mermaid-diagram/SKILL.md",
+    "skills/meta-apply/SKILL.md",
+    "skills/meta-optimize/SKILL.md",
+    "skills/monitor-experiment/SKILL.md",
+    "skills/novelty-check/SKILL.md",
+    "skills/openalex/SKILL.md",
+    "skills/overleaf-sync/SKILL.md",
+    "skills/paper-claim-audit/SKILL.md",
+    "skills/paper-compile/SKILL.md",
+    "skills/paper-figure/SKILL.md",
+    "skills/paper-illustration-image2/SKILL.md",
+    "skills/paper-illustration-image2/scripts/paper_illustration_image2.py",
+    "skills/paper-illustration/SKILL.md",
+    "skills/paper-plan/SKILL.md",
+    "skills/paper-poster-html/DESIGN_FINAL.md",
+    "skills/paper-poster-html/IMPLEMENTATION_CONVENTIONS.md",
+    "skills/paper-poster-html/LICENSES/posterly-MIT.txt",
+    "skills/paper-poster-html/NOTICE.md",
+    "skills/paper-poster-html/SKILL.md",
+    "skills/paper-poster-html/scripts/_posterly/__init__.py",
+    "skills/paper-poster-html/scripts/_posterly/canvas.py",
+    "skills/paper-poster-html/scripts/_posterly/measure.py",
+    "skills/paper-poster-html/scripts/_posterly/polish.py",
+    "skills/paper-poster-html/scripts/_posterly/preflight.py",
+    "skills/paper-poster-html/scripts/_posterly/render.py",
+    "skills/paper-poster-html/scripts/_posterly/textutil.py",
+    "skills/paper-poster-html/scripts/_posterly/verify_final.py",
+    "skills/paper-poster-html/scripts/asset_check.py",
+    "skills/paper-poster-html/scripts/extract_pdf_figures.py",
+    "skills/paper-poster-html/scripts/poster_check.py",
+    "skills/paper-poster-html/scripts/preprocess_figures.py",
+    "skills/paper-poster-html/scripts/render_preview.py",
+    "skills/paper-poster-html/scripts/run_gates.py",
+    "skills/paper-poster-html/scripts/style_check.py",
+    "skills/paper-poster-html/templates/COMPONENTS.md",
+    "skills/paper-poster-html/templates/README.md",
+    "skills/paper-poster-html/templates/landscape_4col.html",
+    "skills/paper-poster-html/templates/landscape_hero.html",
+    "skills/paper-poster-html/templates/portrait_2col.html",
+    "skills/paper-poster-html/templates/tokens/acl.json",
+    "skills/paper-poster-html/templates/tokens/cvpr.json",
+    "skills/paper-poster-html/templates/tokens/generic.json",
+    "skills/paper-poster-html/templates/tokens/iclr.json",
+    "skills/paper-poster-html/templates/tokens/icml.json",
+    "skills/paper-poster-html/templates/tokens/neurips.json",
+    "skills/paper-poster/SKILL.md",
+    "skills/paper-slides/SKILL.md",
+    "skills/paper-talk/SKILL.md",
+    "skills/paper-write/SKILL.md",
+    "skills/paper-write/templates/IEEEtran.bst",
+    "skills/paper-write/templates/IEEEtran.cls",
+    "skills/paper-write/templates/iclr2026.tex",
+    "skills/paper-write/templates/icml2025.tex",
+    "skills/paper-write/templates/ieee_conference.tex",
+    "skills/paper-write/templates/ieee_journal.tex",
+    "skills/paper-write/templates/math_commands.tex",
+    "skills/paper-write/templates/neurips2025.tex",
+    "skills/paper-writing/SKILL.md",
+    "skills/patent-novelty-check/SKILL.md",
+    "skills/patent-pipeline/SKILL.md",
+    "skills/patent-review/SKILL.md",
+    "skills/pixel-art/SKILL.md",
+    "skills/prior-art-search/SKILL.md",
+    "skills/proof-checker/SKILL.md",
+    "skills/proof-orchestrator/NOTICE.md",
+    "skills/proof-orchestrator/SKILL.md",
+    "skills/proof-orchestrator/references/audit-output-contract.md",
+    "skills/proof-orchestrator/references/deepseek-routing.md",
+    "skills/proof-orchestrator/references/dispatch-prompts.md",
+    "skills/proof-orchestrator/references/notation-audit.md",
+    "skills/proof-orchestrator/references/proof-audit-rubric.md",
+    "skills/proof-orchestrator/references/stress-tests.md",
+    "skills/proof-writer/SKILL.md",
+    "skills/qzcli/SKILL.md",
+    "skills/rebuttal/SKILL.md",
+    "skills/render-html/SKILL.md",
+    "skills/render-html/scripts/render_html.py",
+    "skills/render-html/scripts/templates/academic.html",
+    "skills/render-html/scripts/templates/dashboard.html",
+    "skills/research-lit/SKILL.md",
+    "skills/research-pipeline/SKILL.md",
+    "skills/research-refine-pipeline/SKILL.md",
+    "skills/research-refine/SKILL.md",
+    "skills/research-review/SKILL.md",
+    "skills/research-wiki/SKILL.md",
+    "skills/resubmit-pipeline/SKILL.md",
+    "skills/result-to-claim/SKILL.md",
+    "skills/run-experiment/SKILL.md",
+    "skills/semantic-scholar/SKILL.md",
+    "skills/serverless-modal/SKILL.md",
+    "skills/shared-references/acceptance-gate.md",
+    "skills/shared-references/assurance-contract.md",
+    "skills/shared-references/capture-antipatterns.md",
+    "skills/shared-references/citation-discipline.md",
+    "skills/shared-references/compute-env-contract.md",
+    "skills/shared-references/effort-contract.md",
+    "skills/shared-references/evidence-precheck.md",
+    "skills/shared-references/experiment-integrity.md",
+    "skills/shared-references/external-cadence.md",
+    "skills/shared-references/fan-out-pattern.md",
+    "skills/shared-references/injection-hygiene.md",
+    "skills/shared-references/integration-contract.md",
+    "skills/shared-references/output-composition.md",
+    "skills/shared-references/output-language.md",
+    "skills/shared-references/output-manifest.md",
+    "skills/shared-references/output-versioning.md",
+    "skills/shared-references/patent-format-cn.md",
+    "skills/shared-references/patent-format-ep.md",
+    "skills/shared-references/patent-format-us.md",
+    "skills/shared-references/patent-writing-principles.md",
+    "skills/shared-references/prior-art-databases.md",
+    "skills/shared-references/resumable-runs.md",
+    "skills/shared-references/review-scope-limits.md",
+    "skills/shared-references/review-tracing.md",
+    "skills/shared-references/reviewer-independence.md",
+    "skills/shared-references/reviewer-routing.md",
+    "skills/shared-references/skill-governance.md",
+    "skills/shared-references/taste-calibration.md",
+    "skills/shared-references/venue-checklists.md",
+    "skills/shared-references/wiki-helper-resolution.md",
+    "skills/shared-references/writing-principles.md",
+    "skills/skills-codex-claude-review/README.md",
+    "skills/skills-codex-claude-review/auto-paper-improvement-loop/SKILL.md",
+    "skills/skills-codex-claude-review/auto-review-loop/SKILL.md",
+    "skills/skills-codex-claude-review/novelty-check/SKILL.md",
+    "skills/skills-codex-claude-review/paper-figure/SKILL.md",
+    "skills/skills-codex-claude-review/paper-plan/SKILL.md",
+    "skills/skills-codex-claude-review/paper-write/SKILL.md",
+    "skills/skills-codex-claude-review/research-refine/SKILL.md",
+    "skills/skills-codex-claude-review/research-review/SKILL.md",
+    "skills/skills-codex-gemini-review/README.md",
+    "skills/skills-codex-gemini-review/auto-paper-improvement-loop/SKILL.md",
+    "skills/skills-codex-gemini-review/auto-review-loop/SKILL.md",
+    "skills/skills-codex-gemini-review/grant-proposal/SKILL.md",
+    "skills/skills-codex-gemini-review/idea-creator/SKILL.md",
+    "skills/skills-codex-gemini-review/idea-discovery-robot/SKILL.md",
+    "skills/skills-codex-gemini-review/idea-discovery/SKILL.md",
+    "skills/skills-codex-gemini-review/novelty-check/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-figure/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-plan/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-poster-html/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-slides/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-write/SKILL.md",
+    "skills/skills-codex-gemini-review/paper-writing/SKILL.md",
+    "skills/skills-codex-gemini-review/research-refine/SKILL.md",
+    "skills/skills-codex-gemini-review/research-review/SKILL.md",
+    "skills/skills-codex/README.md",
+    "skills/skills-codex/ablation-planner/SKILL.md",
+    "skills/skills-codex/alphaxiv/SKILL.md",
+    "skills/skills-codex/analyze-results/SKILL.md",
+    "skills/skills-codex/arxiv/SKILL.md",
+    "skills/skills-codex/auto-paper-improvement-loop/SKILL.md",
+    "skills/skills-codex/auto-review-loop-llm/SKILL.md",
+    "skills/skills-codex/auto-review-loop-minimax/SKILL.md",
+    "skills/skills-codex/auto-review-loop/SKILL.md",
+    "skills/skills-codex/citation-audit/SKILL.md",
+    "skills/skills-codex/claims-drafting/SKILL.md",
+    "skills/skills-codex/comm-lit-review/SKILL.md",
+    "skills/skills-codex/comm-lit-review/references/domain-taxonomy.md",
+    "skills/skills-codex/comm-lit-review/references/output-template.md",
+    "skills/skills-codex/comm-lit-review/references/source-policy.md",
+    "skills/skills-codex/comm-lit-review/references/venue-tiering.md",
+    "skills/skills-codex/deepxiv/SKILL.md",
+    "skills/skills-codex/dse-loop/SKILL.md",
+    "skills/skills-codex/embodiment-description/SKILL.md",
+    "skills/skills-codex/exa-search/SKILL.md",
+    "skills/skills-codex/experiment-audit/SKILL.md",
+    "skills/skills-codex/experiment-bridge/SKILL.md",
+    "skills/skills-codex/experiment-plan/SKILL.md",
+    "skills/skills-codex/experiment-queue/SKILL.md",
+    "skills/skills-codex/feishu-notify/SKILL.md",
+    "skills/skills-codex/figure-description/SKILL.md",
+    "skills/skills-codex/figure-spec/SKILL.md",
+    "skills/skills-codex/formula-derivation/SKILL.md",
+    "skills/skills-codex/gemini-search/SKILL.md",
+    "skills/skills-codex/grant-proposal/SKILL.md",
+    "skills/skills-codex/idea-creator/SKILL.md",
+    "skills/skills-codex/idea-discovery-robot/SKILL.md",
+    "skills/skills-codex/idea-discovery/SKILL.md",
+    "skills/skills-codex/integrity-forensics/SKILL.md",
+    "skills/skills-codex/interview-cheatsheet/SKILL.md",
+    "skills/skills-codex/invention-structuring/SKILL.md",
+    "skills/skills-codex/jurisdiction-format/SKILL.md",
+    "skills/skills-codex/kill-argument/SKILL.md",
+    "skills/skills-codex/mermaid-diagram/SKILL.md",
+    "skills/skills-codex/meta-apply/SKILL.md",
+    "skills/skills-codex/meta-optimize/SKILL.md",
+    "skills/skills-codex/monitor-experiment/SKILL.md",
+    "skills/skills-codex/novelty-check/SKILL.md",
+    "skills/skills-codex/openalex/SKILL.md",
+    "skills/skills-codex/overleaf-sync/SKILL.md",
+    "skills/skills-codex/paper-claim-audit/SKILL.md",
+    "skills/skills-codex/paper-compile/SKILL.md",
+    "skills/skills-codex/paper-figure/SKILL.md",
+    "skills/skills-codex/paper-illustration-image2/SKILL.md",
+    "skills/skills-codex/paper-illustration-image2/scripts/paper_illustration_image2.py",
+    "skills/skills-codex/paper-illustration/SKILL.md",
+    "skills/skills-codex/paper-plan/SKILL.md",
+    "skills/skills-codex/paper-poster-html/SKILL.md",
+    "skills/skills-codex/paper-poster/SKILL.md",
+    "skills/skills-codex/paper-slides/SKILL.md",
+    "skills/skills-codex/paper-talk/SKILL.md",
+    "skills/skills-codex/paper-write/SKILL.md",
+    "skills/skills-codex/paper-write/templates/IEEEtran.bst",
+    "skills/skills-codex/paper-write/templates/IEEEtran.cls",
+    "skills/skills-codex/paper-write/templates/aaai2026.bst",
+    "skills/skills-codex/paper-write/templates/aaai2026.sty",
+    "skills/skills-codex/paper-write/templates/aaai2026.tex",
+    "skills/skills-codex/paper-write/templates/acl.sty",
+    "skills/skills-codex/paper-write/templates/acl2026.tex",
+    "skills/skills-codex/paper-write/templates/acl_natbib.bst",
+    "skills/skills-codex/paper-write/templates/acm.bst",
+    "skills/skills-codex/paper-write/templates/acm_mm2026.tex",
+    "skills/skills-codex/paper-write/templates/acmart.cls",
+    "skills/skills-codex/paper-write/templates/cvpr.bst",
+    "skills/skills-codex/paper-write/templates/cvpr.sty",
+    "skills/skills-codex/paper-write/templates/cvpr2026.tex",
+    "skills/skills-codex/paper-write/templates/iclr2026.tex",
+    "skills/skills-codex/paper-write/templates/iclr2026_conference.bst",
+    "skills/skills-codex/paper-write/templates/iclr2026_conference.sty",
+    "skills/skills-codex/paper-write/templates/icml2026.sty",
+    "skills/skills-codex/paper-write/templates/icml2026.tex",
+    "skills/skills-codex/paper-write/templates/ieee_conference.tex",
+    "skills/skills-codex/paper-write/templates/ieee_journal.tex",
+    "skills/skills-codex/paper-write/templates/math_commands.tex",
+    "skills/skills-codex/paper-write/templates/neurips2026.tex",
+    "skills/skills-codex/paper-write/templates/neurips_2026.sty",
+    "skills/skills-codex/paper-writing/SKILL.md",
+    "skills/skills-codex/patent-novelty-check/SKILL.md",
+    "skills/skills-codex/patent-pipeline/SKILL.md",
+    "skills/skills-codex/patent-review/SKILL.md",
+    "skills/skills-codex/pixel-art/SKILL.md",
+    "skills/skills-codex/prior-art-search/SKILL.md",
+    "skills/skills-codex/proof-checker/SKILL.md",
+    "skills/skills-codex/proof-orchestrator/SKILL.md",
+    "skills/skills-codex/proof-orchestrator/references/audit-output-contract.md",
+    "skills/skills-codex/proof-orchestrator/references/deepseek-routing.md",
+    "skills/skills-codex/proof-orchestrator/references/dispatch-prompts.md",
+    "skills/skills-codex/proof-orchestrator/references/notation-audit.md",
+    "skills/skills-codex/proof-orchestrator/references/proof-audit-rubric.md",
+    "skills/skills-codex/proof-orchestrator/references/stress-tests.md",
+    "skills/skills-codex/proof-writer/SKILL.md",
+    "skills/skills-codex/qzcli/SKILL.md",
+    "skills/skills-codex/rebuttal/SKILL.md",
+    "skills/skills-codex/render-html/SKILL.md",
+    "skills/skills-codex/render-html/scripts/render_html.py",
+    "skills/skills-codex/render-html/scripts/templates/academic.html",
+    "skills/skills-codex/render-html/scripts/templates/dashboard.html",
+    "skills/skills-codex/research-lit/SKILL.md",
+    "skills/skills-codex/research-pipeline/SKILL.md",
+    "skills/skills-codex/research-refine-pipeline/SKILL.md",
+    "skills/skills-codex/research-refine/SKILL.md",
+    "skills/skills-codex/research-review/SKILL.md",
+    "skills/skills-codex/research-wiki/SKILL.md",
+    "skills/skills-codex/resubmit-pipeline/SKILL.md",
+    "skills/skills-codex/result-to-claim/SKILL.md",
+    "skills/skills-codex/run-experiment/SKILL.md",
+    "skills/skills-codex/semantic-scholar/SKILL.md",
+    "skills/skills-codex/serverless-modal/SKILL.md",
+    "skills/skills-codex/shared-references/acceptance-gate.md",
+    "skills/skills-codex/shared-references/assurance-contract.md",
+    "skills/skills-codex/shared-references/capture-antipatterns.md",
+    "skills/skills-codex/shared-references/citation-discipline.md",
+    "skills/skills-codex/shared-references/compute-env-contract.md",
+    "skills/skills-codex/shared-references/effort-contract.md",
+    "skills/skills-codex/shared-references/evidence-precheck.md",
+    "skills/skills-codex/shared-references/experiment-integrity.md",
+    "skills/skills-codex/shared-references/external-cadence.md",
+    "skills/skills-codex/shared-references/fan-out-pattern.md",
+    "skills/skills-codex/shared-references/injection-hygiene.md",
+    "skills/skills-codex/shared-references/integration-contract.md",
+    "skills/skills-codex/shared-references/output-composition.md",
+    "skills/skills-codex/shared-references/output-language.md",
+    "skills/skills-codex/shared-references/output-manifest.md",
+    "skills/skills-codex/shared-references/output-versioning.md",
+    "skills/skills-codex/shared-references/patent-format-cn.md",
+    "skills/skills-codex/shared-references/patent-format-ep.md",
+    "skills/skills-codex/shared-references/patent-format-us.md",
+    "skills/skills-codex/shared-references/patent-writing-principles.md",
+    "skills/skills-codex/shared-references/prior-art-databases.md",
+    "skills/skills-codex/shared-references/resumable-runs.md",
+    "skills/skills-codex/shared-references/review-scope-limits.md",
+    "skills/skills-codex/shared-references/review-tracing.md",
+    "skills/skills-codex/shared-references/reviewer-independence.md",
+    "skills/skills-codex/shared-references/reviewer-routing.md",
+    "skills/skills-codex/shared-references/skill-governance.md",
+    "skills/skills-codex/shared-references/taste-calibration.md",
+    "skills/skills-codex/shared-references/venue-checklists.md",
+    "skills/skills-codex/shared-references/wiki-helper-resolution.md",
+    "skills/skills-codex/shared-references/writing-principles.md",
+    "skills/skills-codex/slides-polish/SKILL.md",
+    "skills/skills-codex/specification-writing/SKILL.md",
+    "skills/skills-codex/system-profile/SKILL.md",
+    "skills/skills-codex/training-check/SKILL.md",
+    "skills/skills-codex/vast-gpu/SKILL.md",
+    "skills/skills-codex/web-debug-search/SKILL.md",
+    "skills/skills-codex/wiki-enrich/SKILL.md",
+    "skills/skills-codex/writing-systems-papers/SKILL.md",
+    "skills/slides-polish/SKILL.md",
+    "skills/specification-writing/SKILL.md",
+    "skills/system-profile/SKILL.md",
+    "skills/training-check/SKILL.md",
+    "skills/vast-gpu/SKILL.md",
+    "skills/web-debug-search/SKILL.md",
+    "skills/wiki-enrich/SKILL.md",
+    "skills/writing-systems-papers/SKILL.md",
+    "templates/CLAUDE_MD_TEMPLATE.md",
+    "templates/EXPERIMENT_LOG_TEMPLATE.md",
+    "templates/EXPERIMENT_PLAN_TEMPLATE.md",
+    "templates/EXPERIMENT_PLAN_TEMPLATE_CN.md",
+    "templates/FINDINGS_TEMPLATE.md",
+    "templates/IDEA_CANDIDATES_TEMPLATE.md",
+    "templates/IDEA_CANDIDATES_TEMPLATE_CN.md",
+    "templates/INVENTION_BRIEF_TEMPLATE.md",
+    "templates/MANIFEST_TEMPLATE.md",
+    "templates/NARRATIVE_REPORT_TEMPLATE.md",
+    "templates/PAPER_PLAN_TEMPLATE.md",
+    "templates/PATENT_CLAIMS_TEMPLATE.md",
+    "templates/PATENT_SPECIFICATION_TEMPLATE.md",
+    "templates/README.md",
+    "templates/RESEARCH_BRIEF_TEMPLATE.md",
+    "templates/RESEARCH_BRIEF_TEMPLATE_CN.md",
+    "templates/RESEARCH_CONTRACT_TEMPLATE.md",
+    "templates/claude-hooks/corpus_write_guard.json",
+    "templates/claude-hooks/corpus_write_guard.py",
+    "templates/claude-hooks/meta_logging.json",
+    "templates/gitignore-trace.txt",
+    "tools/arxiv_fetch.py",
+    "tools/capture_filter.py",
+    "tools/check_skills_inventory.py",
+    "tools/convert_skills_to_llm_chat.py",
+    "tools/copilot_native_evidence.py",
+    "tools/deepxiv_fetch.py",
+    "tools/evidence_check.py",
+    "tools/exa_search.py",
+    "tools/experiment_queue/README.md",
+    "tools/experiment_queue/build_manifest.py",
+    "tools/experiment_queue/queue_manager.py",
+    "tools/extract_paper_style.py",
+    "tools/figure_renderer.py",
+    "tools/forensics_gate.py",
+    "tools/generate_codex_claude_review_overrides.py",
+    "tools/idea_discovery_gate.py",
+    "tools/install_aris.ps1",
+    "tools/install_aris.sh",
+    "tools/install_aris_codex.sh",
+    "tools/install_aris_copilot.sh",
+    "tools/iteration_log.py",
+    "tools/lint_skills_helpers.sh",
+    "tools/meta_opt/check_ready.sh",
+    "tools/meta_opt/log_event.sh",
+    "tools/meta_opt/trigger_eval.py",
+    "tools/meta_opt/trigger_evals.sample.json",
+    "tools/openalex_fetch.py",
+    "tools/overleaf_audit.sh",
+    "tools/overleaf_setup.sh",
+    "tools/paper_illustration_image2.py",
+    "tools/provenance.py",
+    "tools/research_wiki.py",
+    "tools/review_gate.py",
+    "tools/run_state.py",
+    "tools/save_trace.sh",
+    "tools/semantic_scholar_fetch.py",
+    "tools/skill-groups.tsv",
+    "tools/skill_picker.py",
+    "tools/smart_update.ps1",
+    "tools/smart_update.sh",
+    "tools/smart_update_codex.sh",
+    "tools/smart_update_copilot.sh",
+    "tools/threat_scan.py",
+    "tools/verify_paper_audits.sh",
+    "tools/verify_papers.py",
+    "tools/verify_wiki_coverage.sh",
+    "tools/watchdog.py",
+    "xhs_post.md"
+  ],
+  "excluded_paths": [
+    ".github/agents/aris-reviewer-claude.agent.md",
+    ".github/agents/aris-reviewer-openai.agent.md",
+    ".github/workflows/check-skills-inventory.yml",
+    ".github/workflows/lint-skills-helpers.yml",
+    ".github/workflows/test-install-aris-ps1.yml",
+    ".github/workflows/test-suite.yml",
+    "CONTRIBUTING_CN.md",
+    "README_CN.md",
+    "SETUP_GUIDE_CN.md",
+    "aris-monitor/assets/screenshot.png",
+    "assets/claude-fleet-preview.png",
+    "assets/community_showcase_7_10_codex.png",
+    "assets/community_showcase_8_10.png",
+    "assets/feishu_interactive.jpg",
+    "assets/feishu_push.png",
+    "assets/paper_illustration_demo.png",
+    "community_papers/UAV-CC.pdf",
+    "docs/ALI_CODING_PLAN_GUIDE.md",
+    "docs/ANTIGRAVITY_ADAPTATION.md",
+    "docs/ANTIGRAVITY_ADAPTATION_CN.md",
+    "docs/ARIS-Code-README_CN.md",
+    "docs/ARIS-Code-README_EN.md",
+    "docs/ARIS_INTRO.html",
+    "docs/ARIS_INTRO.md",
+    "docs/ARIS_INTRO.review.json",
+    "docs/CODEX_CLAUDE_REVIEW_GUIDE.md",
+    "docs/CODEX_CLAUDE_REVIEW_GUIDE_CN.md",
+    "docs/CODEX_GEMINI_REVIEW_GUIDE.md",
+    "docs/CODEX_GEMINI_REVIEW_GUIDE_CN.md",
+    "docs/COPILOT_CLI_ADAPTATION.md",
+    "docs/CURSOR_ADAPTATION.md",
+    "docs/CUSTOMIZATION.md",
+    "docs/CUSTOMIZATION_CN.md",
+    "docs/GPU_SETUP.md",
+    "docs/GPU_SETUP_CN.md",
+    "docs/LLM_API_MIX_MATCH_GUIDE.md",
+    "docs/MANUAL_REVIEW_GUIDE.md",
+    "docs/MANUAL_REVIEW_GUIDE_CN.md",
+    "docs/MINIMAX_MCP_GUIDE.md",
+    "docs/MODELSCOPE_GUIDE.md",
+    "docs/MODEL_COMBINATIONS.md",
+    "docs/MODEL_COMBINATIONS_CN.md",
+    "docs/MiniMax-GLM-Configuration.md",
+    "docs/NARRATIVE_REPORT_EXAMPLE.md",
+    "docs/OPENCLAW_ADAPTATION.md",
+    "docs/OPENROUTER_GUIDE.md",
+    "docs/OPENROUTER_GUIDE_CN.md",
+    "docs/PROJECT_FILES_GUIDE.md",
+    "docs/PROJECT_FILES_GUIDE_CN.md",
+    "docs/RESUBMIT_AND_TALK.md",
+    "docs/RESUBMIT_AND_TALK_CN.md",
+    "docs/SESSION_RECOVERY_GUIDE.md",
+    "docs/SESSION_RECOVERY_GUIDE_CN.md",
+    "docs/SKILLS_CATALOG.md",
+    "docs/TRAE_ARIS_RUNBOOK_CN.md",
+    "docs/TRAE_ARIS_RUNBOOK_EN.md",
+    "docs/WATCHDOG_GUIDE.md",
+    "docs/WATCHDOG_GUIDE_CN.md",
+    "docs/aris-code-banner.png",
+    "docs/aris-code-screenshot.png",
+    "docs/aris-movie-director-method.png",
+    "docs/aris_intro_slides.pdf",
+    "docs/aris_logo.svg",
+    "docs/auto_review_score_curve.png",
+    "docs/blogs/continuous_dlm_2026h1_survey.html",
+    "docs/hero_combined.svg",
+    "docs/hero_idea.svg",
+    "docs/hero_implement.svg",
+    "docs/hero_interaction.svg",
+    "docs/hf_daily_paper_1.svg",
+    "docs/integrations/FEISHU.md",
+    "docs/integrations/FEISHU_CN.md",
+    "docs/integrations/OBSIDIAN.md",
+    "docs/integrations/OBSIDIAN_CN.md",
+    "docs/integrations/VAST_GPU_GUIDE.md",
+    "docs/integrations/VAST_GPU_GUIDE_CN.md",
+    "docs/integrations/ZOTERO.md",
+    "docs/integrations/ZOTERO_CN.md",
+    "docs/tutorials/3d_generation_tutorial.html",
+    "docs/tutorials/3d_generation_tutorial.md",
+    "docs/tutorials/3d_generation_tutorial.review.json",
+    "docs/tutorials/3d_generation_tutorial_en.html",
+    "docs/tutorials/3d_generation_tutorial_en.md",
+    "docs/tutorials/README.md",
+    "docs/tutorials/agent_foundations_tutorial.html",
+    "docs/tutorials/agent_foundations_tutorial.md",
+    "docs/tutorials/agent_foundations_tutorial.review.json",
+    "docs/tutorials/agent_foundations_tutorial_en.html",
+    "docs/tutorials/agent_foundations_tutorial_en.md",
+    "docs/tutorials/agentic_rl_tutorial.html",
+    "docs/tutorials/agentic_rl_tutorial.md",
+    "docs/tutorials/agentic_rl_tutorial.review.json",
+    "docs/tutorials/agentic_rl_tutorial_en.html",
+    "docs/tutorials/agentic_rl_tutorial_en.md",
+    "docs/tutorials/attention_tutorial.html",
+    "docs/tutorials/attention_tutorial.md",
+    "docs/tutorials/attention_tutorial.review.json",
+    "docs/tutorials/attention_tutorial_en.html",
+    "docs/tutorials/attention_tutorial_en.md",
+    "docs/tutorials/diffusion_distillation_tutorial.html",
+    "docs/tutorials/diffusion_distillation_tutorial.md",
+    "docs/tutorials/diffusion_distillation_tutorial.review.json",
+    "docs/tutorials/diffusion_distillation_tutorial_en.html",
+    "docs/tutorials/diffusion_distillation_tutorial_en.md",
+    "docs/tutorials/diffusion_foundations_tutorial.html",
+    "docs/tutorials/diffusion_foundations_tutorial.md",
+    "docs/tutorials/diffusion_foundations_tutorial.review.json",
+    "docs/tutorials/diffusion_foundations_tutorial_en.html",
+    "docs/tutorials/diffusion_foundations_tutorial_en.md",
+    "docs/tutorials/diffusion_post_training_tutorial.html",
+    "docs/tutorials/diffusion_post_training_tutorial.md",
+    "docs/tutorials/diffusion_post_training_tutorial.review.json",
+    "docs/tutorials/diffusion_post_training_tutorial_en.html",
+    "docs/tutorials/diffusion_post_training_tutorial_en.md",
+    "docs/tutorials/distributed_training_tutorial.html",
+    "docs/tutorials/distributed_training_tutorial.md",
+    "docs/tutorials/distributed_training_tutorial.review.json",
+    "docs/tutorials/distributed_training_tutorial_en.html",
+    "docs/tutorials/distributed_training_tutorial_en.md",
+    "docs/tutorials/flow_matching_tutorial.html",
+    "docs/tutorials/flow_matching_tutorial.md",
+    "docs/tutorials/flow_matching_tutorial.review.json",
+    "docs/tutorials/flow_matching_tutorial_en.html",
+    "docs/tutorials/flow_matching_tutorial_en.md",
+    "docs/tutorials/image_generation_systems_tutorial.html",
+    "docs/tutorials/image_generation_systems_tutorial.md",
+    "docs/tutorials/image_generation_systems_tutorial.review.json",
+    "docs/tutorials/image_generation_systems_tutorial_en.html",
+    "docs/tutorials/image_generation_systems_tutorial_en.md",
+    "docs/tutorials/kl_divergence_rlhf_tutorial.html",
+    "docs/tutorials/kl_divergence_rlhf_tutorial.md",
+    "docs/tutorials/kl_divergence_rlhf_tutorial.review.json",
+    "docs/tutorials/kl_divergence_rlhf_tutorial_en.html",
+    "docs/tutorials/kl_divergence_rlhf_tutorial_en.md",
+    "docs/tutorials/kv_cache_speculative_decoding_tutorial.html",
+    "docs/tutorials/kv_cache_speculative_decoding_tutorial.md",
+    "docs/tutorials/kv_cache_speculative_decoding_tutorial.review.json",
+    "docs/tutorials/kv_cache_speculative_decoding_tutorial_en.html",
+    "docs/tutorials/kv_cache_speculative_decoding_tutorial_en.md",
+    "docs/tutorials/llm_opd_tutorial.html",
+    "docs/tutorials/llm_opd_tutorial.md",
+    "docs/tutorials/llm_opd_tutorial.review.json",
+    "docs/tutorials/llm_opd_tutorial_en.html",
+    "docs/tutorials/llm_opd_tutorial_en.md",
+    "docs/tutorials/long_context_rope_yarn_mla_tutorial.html",
+    "docs/tutorials/long_context_rope_yarn_mla_tutorial.md",
+    "docs/tutorials/long_context_rope_yarn_mla_tutorial.review.json",
+    "docs/tutorials/long_context_rope_yarn_mla_tutorial_en.html",
+    "docs/tutorials/long_context_rope_yarn_mla_tutorial_en.md",
+    "docs/tutorials/moe_tutorial.html",
+    "docs/tutorials/moe_tutorial.md",
+    "docs/tutorials/moe_tutorial.review.json",
+    "docs/tutorials/moe_tutorial_en.html",
+    "docs/tutorials/moe_tutorial_en.md",
+    "docs/tutorials/multi_agent_long_horizon_tutorial.html",
+    "docs/tutorials/multi_agent_long_horizon_tutorial.md",
+    "docs/tutorials/multi_agent_long_horizon_tutorial.review.json",
+    "docs/tutorials/multi_agent_long_horizon_tutorial_en.html",
+    "docs/tutorials/multi_agent_long_horizon_tutorial_en.md",
+    "docs/tutorials/quantization_tutorial.html",
+    "docs/tutorials/quantization_tutorial.md",
+    "docs/tutorials/quantization_tutorial.review.json",
+    "docs/tutorials/quantization_tutorial_en.html",
+    "docs/tutorials/quantization_tutorial_en.md",
+    "docs/tutorials/reasoning_models_tutorial.html",
+    "docs/tutorials/reasoning_models_tutorial.md",
+    "docs/tutorials/reasoning_models_tutorial.review.json",
+    "docs/tutorials/reasoning_models_tutorial_en.html",
+    "docs/tutorials/reasoning_models_tutorial_en.md",
+    "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.html",
+    "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.md",
+    "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial.review.json",
+    "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial_en.html",
+    "docs/tutorials/rlhf_dpo_grpo_ppo_tutorial_en.md",
+    "docs/tutorials/self_evolving_agents_tutorial.html",
+    "docs/tutorials/self_evolving_agents_tutorial.md",
+    "docs/tutorials/self_evolving_agents_tutorial.review.json",
+    "docs/tutorials/self_evolving_agents_tutorial_en.html",
+    "docs/tutorials/self_evolving_agents_tutorial_en.md",
+    "docs/tutorials/vae_vqvae_vqgan_tutorial.html",
+    "docs/tutorials/vae_vqvae_vqgan_tutorial.md",
+    "docs/tutorials/vae_vqvae_vqgan_tutorial.review.json",
+    "docs/tutorials/vae_vqvae_vqgan_tutorial_en.html",
+    "docs/tutorials/vae_vqvae_vqgan_tutorial_en.md",
+    "docs/tutorials/video_generation_tutorial.html",
+    "docs/tutorials/video_generation_tutorial.md",
+    "docs/tutorials/video_generation_tutorial.review.json",
+    "docs/tutorials/video_generation_tutorial_en.html",
+    "docs/tutorials/video_generation_tutorial_en.md",
+    "docs/tutorials/vlm_multimodal_tutorial.html",
+    "docs/tutorials/vlm_multimodal_tutorial.md",
+    "docs/tutorials/vlm_multimodal_tutorial.review.json",
+    "docs/tutorials/vlm_multimodal_tutorial_en.html",
+    "docs/tutorials/vlm_multimodal_tutorial_en.md",
+    "docs/wechat_group.jpg",
+    "skills/skills-codex-claude-review/README_CN.md",
+    "skills/skills-codex-gemini-review/README_CN.md",
+    "skills/skills-codex/README_CN.md",
+    "tests/__init__.py",
+    "tests/_feishu_bridge_helpers.py",
+    "tests/_llm_chat_helpers.py",
+    "tests/_minimax_helpers.py",
+    "tests/test_argument_hint_lint.py",
+    "tests/test_arxiv_fetch.py",
+    "tests/test_auto_proceed_contract.py",
+    "tests/test_capture_filter.py",
+    "tests/test_claude_review_generator.py",
+    "tests/test_claude_review_overlay.py",
+    "tests/test_claude_review_parse.py",
+    "tests/test_codex_image2_server.py",
+    "tests/test_codex_install_update.py",
+    "tests/test_codex_skill_mirror.py",
+    "tests/test_copilot_install.py",
+    "tests/test_copilot_native_evidence.py",
+    "tests/test_corpus_write_guard.py",
+    "tests/test_deepxiv_fetch.py",
+    "tests/test_evidence_check.py",
+    "tests/test_exa_search.py",
+    "tests/test_feishu_bridge_server.py",
+    "tests/test_forensics_gate.py",
+    "tests/test_http_reviewer_fallback_contract.py",
+    "tests/test_http_reviewer_provenance_alignment.py",
+    "tests/test_http_reviewer_review_gate.py",
+    "tests/test_idea_creator_query_pack_scan.py",
+    "tests/test_idea_discovery_gate.py",
+    "tests/test_install_aris_ps1.py",
+    "tests/test_install_aris_replace_link.py",
+    "tests/test_install_aris_selective.py",
+    "tests/test_install_aris_tools_symlink.py",
+    "tests/test_iteration_log.py",
+    "tests/test_llm_chat_converter.py",
+    "tests/test_llm_chat_review_fallback.py",
+    "tests/test_llm_chat_server.py",
+    "tests/test_mainline_large_payload_prompts.py",
+    "tests/test_manual_review.py",
+    "tests/test_manual_review_integration.py",
+    "tests/test_minimax_chat_server.py",
+    "tests/test_minimax_integration.py",
+    "tests/test_openalex_fetch.py",
+    "tests/test_proof_suite_integration.py",
+    "tests/test_provenance.py",
+    "tests/test_research_wiki_claims.py",
+    "tests/test_research_wiki_encoding.py",
+    "tests/test_research_wiki_experiments.py",
+    "tests/test_research_wiki_fetch_arxiv_metadata.py",
+    "tests/test_research_wiki_helper_resolution.py",
+    "tests/test_research_wiki_ideas.py",
+    "tests/test_review_gate.py",
+    "tests/test_reviewer_pins.py",
+    "tests/test_run_state.py",
+    "tests/test_skill_groups.py",
+    "tests/test_skill_picker.py",
+    "tests/test_threat_scan.py",
+    "tests/test_trigger_eval.py",
+    "tests/test_verify_paper_audits.py",
+    "tests/test_watchdog.py",
+    "tests/test_watchdog_loop.py",
+    "tests/test_web_debug_search.py"
+  ]
+}

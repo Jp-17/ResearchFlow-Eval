@@ -2,6 +2,11 @@
 
 from __future__ import annotations
 
+from runtime.native_skill_discovery import (
+    NativeSkillDiscoveryError,
+    inventory_native_skills,
+)
+
 import hashlib
 import json
 import re
@@ -237,15 +242,9 @@ def _explicit_skill_visibility(
     if not build.get("skill_condition_id"):
         return None
     condition_card = _condition_card(build)
-    entry_skills = (
-        condition_card.get("entry_skills")
-        if isinstance(condition_card, Mapping)
-        else None
-    )
-    if not isinstance(entry_skills, Mapping) or not all(
-        isinstance(name, str) and isinstance(relative, str)
-        for name, relative in entry_skills.items()
-    ):
+    try:
+        declared = inventory_native_skills(agent_space, condition_card)
+    except NativeSkillDiscoveryError:
         return {
             "status": "failed",
             "failure_reason": "missing_condition_entry_path_contract",
@@ -258,24 +257,9 @@ def _explicit_skill_visibility(
             "checked_at": now_utc(),
         }
 
-    inventory: list[dict[str, Any]] = []
-    missing: list[str] = []
-    for name, relative in sorted(entry_skills.items()):
-        path = agent_space / relative
-        regular = path.is_file() and not path.is_symlink()
-        if not regular:
-            missing.append(relative)
-        digest = None
-        if regular:
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-        inventory.append(
-            {
-                "name": name,
-                "path": relative,
-                "regular_file": regular,
-                "sha256": digest,
-            }
-        )
+    entry_skills = declared["skills"]
+    inventory = declared["inventory"]
+    missing = declared["missing_paths"]
     native = _native_contract(build)
     mechanism = (
         "native_project_skill_discovery"
@@ -293,9 +277,13 @@ def _explicit_skill_visibility(
         "mechanism": mechanism,
         "activation_route": activation_route,
         "automatic_discovery_claimed": native is not None,
+        "complete_catalog_runtime_observability": "partial",
+        "complete_catalog_runtime_claimed": False,
         "actual_read_claimed": False,
         "actual_invocation_claimed": False,
         "projected_entry_paths": sorted(entry_skills.values()),
+        "declared_project_skills": sorted(entry_skills),
+        "declared_project_skill_count": len(entry_skills),
         "projected_entry_inventory": inventory,
         "missing_entry_paths": missing,
         "ambient_customization": {

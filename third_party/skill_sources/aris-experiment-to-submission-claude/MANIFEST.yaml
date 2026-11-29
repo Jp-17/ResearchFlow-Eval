@@ -1,0 +1,355 @@
+schema_version: 1
+dependency_closure_sha256: d8ba861453bc5786032dd300a30878932fd0d7f2c71da3532a8a56ab173b40dc
+selected_paths:
+- LICENSE
+- skills/ablation-planner/SKILL.md
+- skills/analyze-results/SKILL.md
+- skills/auto-paper-improvement-loop/SKILL.md
+- skills/citation-audit/SKILL.md
+- skills/experiment-audit/SKILL.md
+- skills/experiment-bridge/SKILL.md
+- skills/experiment-plan/SKILL.md
+- skills/figure-spec/SKILL.md
+- skills/figure-spec/scripts/figure_renderer.py
+- skills/kill-argument/SKILL.md
+- skills/paper-claim-audit/SKILL.md
+- skills/paper-compile/SKILL.md
+- skills/paper-figure/SKILL.md
+- skills/paper-plan/SKILL.md
+- skills/paper-write/SKILL.md
+- skills/paper-writing/SKILL.md
+- skills/proof-checker/SKILL.md
+- skills/result-to-claim/SKILL.md
+- skills/run-experiment/SKILL.md
+- skills/shared-references/acceptance-gate.md
+- skills/shared-references/assurance-contract.md
+- skills/shared-references/citation-discipline.md
+- skills/shared-references/compute-env-contract.md
+- skills/shared-references/evidence-precheck.md
+- skills/shared-references/experiment-integrity.md
+- skills/shared-references/external-cadence.md
+- skills/shared-references/fan-out-pattern.md
+- skills/shared-references/integration-contract.md
+- skills/shared-references/output-language.md
+- skills/shared-references/output-manifest.md
+- skills/shared-references/output-versioning.md
+- skills/shared-references/review-tracing.md
+- skills/shared-references/reviewer-independence.md
+- skills/shared-references/reviewer-routing.md
+- skills/shared-references/skill-governance.md
+- skills/shared-references/venue-checklists.md
+- skills/shared-references/wiki-helper-resolution.md
+- skills/shared-references/writing-principles.md
+- skills/training-check/SKILL.md
+- templates/RESEARCH_CONTRACT_TEMPLATE.md
+- tools/evidence_check.py
+- tools/figure_renderer.py
+- tools/research_wiki.py
+- tools/save_trace.sh
+- tools/verify_paper_audits.sh
+allowed_executables:
+- tools/save_trace.sh
+- tools/verify_paper_audits.sh
+- tools/figure_renderer.py
+- skills/figure-spec/scripts/figure_renderer.py
+projections:
+- source: skills/experiment-plan/SKILL.md
+  destination: .agents/skills/experiment-plan/SKILL.md
+- source: skills/experiment-bridge/SKILL.md
+  destination: .agents/skills/experiment-bridge/SKILL.md
+- source: skills/run-experiment/SKILL.md
+  destination: .agents/skills/run-experiment/SKILL.md
+- source: skills/training-check/SKILL.md
+  destination: .agents/skills/training-check/SKILL.md
+- source: skills/ablation-planner/SKILL.md
+  destination: .agents/skills/ablation-planner/SKILL.md
+- source: skills/analyze-results/SKILL.md
+  destination: .agents/skills/analyze-results/SKILL.md
+- source: skills/result-to-claim/SKILL.md
+  destination: .agents/skills/result-to-claim/SKILL.md
+- source: skills/experiment-audit/SKILL.md
+  destination: .agents/skills/experiment-audit/SKILL.md
+- source: skills/paper-claim-audit/SKILL.md
+  destination: .agents/skills/paper-claim-audit/SKILL.md
+- source: skills/paper-writing/SKILL.md
+  destination: .agents/skills/paper-writing/SKILL.md
+- source: skills/paper-plan/SKILL.md
+  destination: .agents/skills/paper-plan/SKILL.md
+- source: skills/paper-figure/SKILL.md
+  destination: .agents/skills/paper-figure/SKILL.md
+- source: skills/paper-write/SKILL.md
+  destination: .agents/skills/paper-write/SKILL.md
+- source: skills/paper-compile/SKILL.md
+  destination: .agents/skills/paper-compile/SKILL.md
+- source: skills/auto-paper-improvement-loop/SKILL.md
+  destination: .agents/skills/auto-paper-improvement-loop/SKILL.md
+- source: skills/proof-checker/SKILL.md
+  destination: .agents/skills/proof-checker/SKILL.md
+- source: skills/citation-audit/SKILL.md
+  destination: .agents/skills/citation-audit/SKILL.md
+- source: skills/kill-argument/SKILL.md
+  destination: .agents/skills/kill-argument/SKILL.md
+- source: skills/figure-spec/SKILL.md
+  destination: .agents/skills/figure-spec/SKILL.md
+- source: skills/shared-references/acceptance-gate.md
+  destination: .agents/skills/shared-references/acceptance-gate.md
+- source: skills/shared-references/assurance-contract.md
+  destination: .agents/skills/shared-references/assurance-contract.md
+- source: skills/shared-references/citation-discipline.md
+  destination: .agents/skills/shared-references/citation-discipline.md
+- source: skills/shared-references/compute-env-contract.md
+  destination: .agents/skills/shared-references/compute-env-contract.md
+- source: skills/shared-references/evidence-precheck.md
+  destination: .agents/skills/shared-references/evidence-precheck.md
+- source: skills/shared-references/experiment-integrity.md
+  destination: .agents/skills/shared-references/experiment-integrity.md
+- source: skills/shared-references/external-cadence.md
+  destination: .agents/skills/shared-references/external-cadence.md
+- source: skills/shared-references/fan-out-pattern.md
+  destination: .agents/skills/shared-references/fan-out-pattern.md
+- source: skills/shared-references/integration-contract.md
+  destination: .agents/skills/shared-references/integration-contract.md
+- source: skills/shared-references/output-language.md
+  destination: .agents/skills/shared-references/output-language.md
+- source: skills/shared-references/output-manifest.md
+  destination: .agents/skills/shared-references/output-manifest.md
+- source: skills/shared-references/output-versioning.md
+  destination: .agents/skills/shared-references/output-versioning.md
+- source: skills/shared-references/review-tracing.md
+  destination: .agents/skills/shared-references/review-tracing.md
+- source: skills/shared-references/reviewer-independence.md
+  destination: .agents/skills/shared-references/reviewer-independence.md
+- source: skills/shared-references/reviewer-routing.md
+  destination: .agents/skills/shared-references/reviewer-routing.md
+- source: skills/shared-references/venue-checklists.md
+  destination: .agents/skills/shared-references/venue-checklists.md
+- source: skills/shared-references/wiki-helper-resolution.md
+  destination: .agents/skills/shared-references/wiki-helper-resolution.md
+- source: skills/shared-references/writing-principles.md
+  destination: .agents/skills/shared-references/writing-principles.md
+- source: skills/shared-references/output-language.md
+  destination: .agents/shared-references/output-language.md
+- source: skills/shared-references/output-manifest.md
+  destination: .agents/shared-references/output-manifest.md
+- source: skills/shared-references/output-versioning.md
+  destination: .agents/shared-references/output-versioning.md
+- source: tools/evidence_check.py
+  destination: tools/evidence_check.py
+- source: tools/research_wiki.py
+  destination: tools/research_wiki.py
+- source: tools/save_trace.sh
+  destination: tools/save_trace.sh
+- source: tools/verify_paper_audits.sh
+  destination: tools/verify_paper_audits.sh
+- source: tools/figure_renderer.py
+  destination: tools/figure_renderer.py
+- source: templates/RESEARCH_CONTRACT_TEMPLATE.md
+  destination: templates/RESEARCH_CONTRACT_TEMPLATE.md
+- source: skills/figure-spec/scripts/figure_renderer.py
+  destination: skills/figure-spec/scripts/figure_renderer.py
+- source: skills/shared-references/skill-governance.md
+  destination: .agents/skills/shared-references/skill-governance.md
+required_instruction_files:
+- skills/experiment-plan/SKILL.md
+- skills/paper-writing/SKILL.md
+- skills/proof-checker/SKILL.md
+- skills/paper-claim-audit/SKILL.md
+- skills/citation-audit/SKILL.md
+- skills/kill-argument/SKILL.md
+excluded_capability_paths:
+- tools/install_aris.sh
+- tools/smart_update.sh
+- tools/watchdog.py
+- skills/experiment-queue
+- skills/monitor-experiment
+- skills/feishu-notify
+- skills/serverless-modal
+- tools/extract_paper_style.py
+- tools/paper_illustration_image2.py
+- mcp-servers
+- skills/integrity-forensics
+- skills/render-html
+dependency_reasons:
+  skills: official mainline 19-role lifecycle and recursive load-bearing references
+  tools/evidence_check.py: result-to-claim deterministic precheck
+  tools/research_wiki.py: selected optional project-state integration helper
+  tools/save_trace.sh: reviewer trace helper
+  tools/verify_paper_audits.sh: mandatory deterministic final verifier
+  tools/figure_renderer.py: default local FigureSpec renderer
+  templates/RESEARCH_CONTRACT_TEMPLATE.md: experiment-bridge contract template
+  skills/figure-spec/scripts/figure_renderer.py: canonical FigureSpec runtime
+overlays:
+  claude-native-skills-ablation-planner-SKILL-md:
+    source: overlays/skills/ablation-planner/SKILL.md
+    base_source: skills/ablation-planner/SKILL.md
+    destination: .agents/skills/ablation-planner/SKILL.md
+    base_sha256: d1bd7d4ac61efac5a82273e8d8d1cdfab119760c3534bc18ad14e70852f51baa
+    result_sha256: 8edf47b6987ea8418816f3a7c795bc4f2b438eaba97912d62779d618200f469f
+  claude-native-skills-auto-paper-improvement-loop-SKILL-md:
+    source: overlays/skills/auto-paper-improvement-loop/SKILL.md
+    base_source: skills/auto-paper-improvement-loop/SKILL.md
+    destination: .agents/skills/auto-paper-improvement-loop/SKILL.md
+    base_sha256: acc1114d7f6f12f2a199f55022b42b33ce4a58492e54178acb297bf137bd3ca1
+    result_sha256: d43d49808376e8c84ae6d720f8ddb3ae00b65e9b568f82caab3a41a959513fc3
+  claude-native-skills-citation-audit-SKILL-md:
+    source: overlays/skills/citation-audit/SKILL.md
+    base_source: skills/citation-audit/SKILL.md
+    destination: .agents/skills/citation-audit/SKILL.md
+    base_sha256: c3e131c5747dc9c95eeceea3e7746c7fbb3eb5a312d02de61bb2e9cd61197395
+    result_sha256: 44903c9f1adcf289deec595ab342b5bfc920a2eccd9ae7de8a8b77a87e8071d3
+  claude-native-skills-experiment-audit-SKILL-md:
+    source: overlays/skills/experiment-audit/SKILL.md
+    base_source: skills/experiment-audit/SKILL.md
+    destination: .agents/skills/experiment-audit/SKILL.md
+    base_sha256: 476bde891323ebf9496ac2a52f8dbbf67fae13cfc6f7c69d4d3213794f3f1af2
+    result_sha256: defe930ce51d562cdcb119ad35a98f65b7b59ae499c340cf585d16a2aa3e0be6
+  claude-native-skills-experiment-bridge-SKILL-md:
+    source: overlays/skills/experiment-bridge/SKILL.md
+    base_source: skills/experiment-bridge/SKILL.md
+    destination: .agents/skills/experiment-bridge/SKILL.md
+    base_sha256: cb4a4e5df97fb047e0ccbc7d952e4eb03231dcf7c7e56ebd94a6041dcc6d3880
+    result_sha256: 33ddfa94f725ad23bba08c11527d5f9cbd936f2e355ac005c6331b0666313283
+  claude-native-skills-figure-spec-SKILL-md:
+    source: overlays/skills/figure-spec/SKILL.md
+    base_source: skills/figure-spec/SKILL.md
+    destination: .agents/skills/figure-spec/SKILL.md
+    base_sha256: 93c1018de5e744354809807ff9f4b29693dcd7272f4cf5aec6e55f3e802708f5
+    result_sha256: a758dda4b106aa49efd3332bfa5a4b91502d72f0d79351a7032530b26e78d29f
+  claude-native-skills-kill-argument-SKILL-md:
+    source: overlays/skills/kill-argument/SKILL.md
+    base_source: skills/kill-argument/SKILL.md
+    destination: .agents/skills/kill-argument/SKILL.md
+    base_sha256: 074e7cb2baa97e63232107940634581520d2c61dcfb62fdd3668d25bb48e9306
+    result_sha256: f53c1166609707a746d01b06747b67bacf31738006b39297a4e9ed6cf1fe18e6
+  claude-native-skills-paper-claim-audit-SKILL-md:
+    source: overlays/skills/paper-claim-audit/SKILL.md
+    base_source: skills/paper-claim-audit/SKILL.md
+    destination: .agents/skills/paper-claim-audit/SKILL.md
+    base_sha256: 7cf2a3659a0de183925969039a026a585d111d324f564bb3d2a6ff5cc4457f68
+    result_sha256: f45ebec9377607a051cc5299e8ca313994872222bc37e046022d0b9e7766f660
+  claude-native-skills-paper-compile-SKILL-md:
+    source: overlays/skills/paper-compile/SKILL.md
+    base_source: skills/paper-compile/SKILL.md
+    destination: .agents/skills/paper-compile/SKILL.md
+    base_sha256: ca064e9b7dffe80d9c3bcabb060f81c651e4926eb1c069a04c6416a8e58fed93
+    result_sha256: 6f44582a73f71e4511c06c47ce170d6abc639bd29c8041d46ea44a0acf827a7c
+  claude-native-skills-paper-figure-SKILL-md:
+    source: overlays/skills/paper-figure/SKILL.md
+    base_source: skills/paper-figure/SKILL.md
+    destination: .agents/skills/paper-figure/SKILL.md
+    base_sha256: 4bb31eab22c73150c2160e45e17e76c2afb308cff7233de517bab3f3d3c63800
+    result_sha256: c0d394a71252d363fba3686d774faae578cab38037ecdaf255503d5b0a5bf7b6
+  claude-native-skills-paper-plan-SKILL-md:
+    source: overlays/skills/paper-plan/SKILL.md
+    base_source: skills/paper-plan/SKILL.md
+    destination: .agents/skills/paper-plan/SKILL.md
+    base_sha256: 32316a6e8009da226e75c5bb26a1417b934a6519ca34e80747e32397074eadd3
+    result_sha256: 9792bc22001669f75b0497315581e9695698ec1c91c6c883713919cf9a2f83aa
+  claude-native-skills-paper-write-SKILL-md:
+    source: overlays/skills/paper-write/SKILL.md
+    base_source: skills/paper-write/SKILL.md
+    destination: .agents/skills/paper-write/SKILL.md
+    base_sha256: af4be2d29938e19e5f1de52c3308eb76fe4012c015b983325c83990a6cf52709
+    result_sha256: b7848845573e733f34a463094664d6492484f0e0e21b89efeb6f432b97450417
+  claude-native-skills-paper-writing-SKILL-md:
+    source: overlays/skills/paper-writing/SKILL.md
+    base_source: skills/paper-writing/SKILL.md
+    destination: .agents/skills/paper-writing/SKILL.md
+    base_sha256: 153f2bf0c696988695f2f66007f03e4b71003ac56174a99b6a16cd27fbf38b88
+    result_sha256: b65f1e539a9c379c27b2a84781cc77a458df57109e69594e885896265d9c7e80
+  claude-native-skills-proof-checker-SKILL-md:
+    source: overlays/skills/proof-checker/SKILL.md
+    base_source: skills/proof-checker/SKILL.md
+    destination: .agents/skills/proof-checker/SKILL.md
+    base_sha256: 533b0eed57171381cd5aabeb1c5cee7bbf23f46c36ad3483ddcc710c4cf5a8e1
+    result_sha256: c84eb97bce3942ef55b44b2a7543e0b8c19d1feceae6e75cb9d604df9f253610
+  claude-native-skills-result-to-claim-SKILL-md:
+    source: overlays/skills/result-to-claim/SKILL.md
+    base_source: skills/result-to-claim/SKILL.md
+    destination: .agents/skills/result-to-claim/SKILL.md
+    base_sha256: 251940dc0a443b27e9b24ef7d65c05c6e3ed09b67b66de85d627fafee7506a5b
+    result_sha256: 365b51a0964b4c0d768f58448d0624f4e771618e4a81594d7b191bc34eaeda08
+  claude-native-skills-shared-references-acceptance-gate-md:
+    source: overlays/skills/shared-references/acceptance-gate.md
+    base_source: skills/shared-references/acceptance-gate.md
+    destination: .agents/skills/shared-references/acceptance-gate.md
+    base_sha256: acfe2e790d97445396ff4eb605b91e4de756082d617b89cf9278bff76dc25623
+    result_sha256: edb232346f832665418c75c422ab622aec186d0c6c5fb9b818ce4201eb7c19fd
+  claude-native-skills-shared-references-assurance-contract-md:
+    source: overlays/skills/shared-references/assurance-contract.md
+    base_source: skills/shared-references/assurance-contract.md
+    destination: .agents/skills/shared-references/assurance-contract.md
+    base_sha256: 6bc8c73d6773fb1e564faefeca2876395db9f69f6c521cbb51425d32ad71f593
+    result_sha256: 000394a8067c2787f803df0017194b925a240b1c63b59d552ae374bab73bb057
+  claude-native-skills-shared-references-evidence-precheck-md:
+    source: overlays/skills/shared-references/evidence-precheck.md
+    base_source: skills/shared-references/evidence-precheck.md
+    destination: .agents/skills/shared-references/evidence-precheck.md
+    base_sha256: 919a437a2e4a618ff6bcac6c03b7ec12bde3fef33d1a2aea25c9d98fcbd5e2d2
+    result_sha256: 1ad3d2e091f56c1e5281d74c183390b789e47db614d0e2d0c65cfd108a59e951
+  claude-native-skills-shared-references-external-cadence-md:
+    source: overlays/skills/shared-references/external-cadence.md
+    base_source: skills/shared-references/external-cadence.md
+    destination: .agents/skills/shared-references/external-cadence.md
+    base_sha256: d0d8e92c9c8f5e60555c8ddf32cf15c78d0bdc61a367ef35d8b0fef8dab906f3
+    result_sha256: 2ff950e4fbbad76c81340477e35088c61f159e371bf452fc83df4b2de506209f
+  claude-native-skills-shared-references-fan-out-pattern-md:
+    source: overlays/skills/shared-references/fan-out-pattern.md
+    base_source: skills/shared-references/fan-out-pattern.md
+    destination: .agents/skills/shared-references/fan-out-pattern.md
+    base_sha256: c592ab391aad5e4573d6041c2a396a6daaf34e830aa384a9a17f0b9ede8d5fa1
+    result_sha256: 7787e5616448783f963a8029449e653630a27390e6d96d8ddda932ec96307b22
+  claude-native-skills-shared-references-integration-contract-md:
+    source: overlays/skills/shared-references/integration-contract.md
+    base_source: skills/shared-references/integration-contract.md
+    destination: .agents/skills/shared-references/integration-contract.md
+    base_sha256: 891b4254337b6da02b25bef55cbe750e90f36fd7c8b537218e49febf6d69ddc0
+    result_sha256: 94d343dee503f4fa4c3e1443b3dcfca5f44171e339a83002b17fabc3255d0539
+  claude-native-skills-shared-references-review-tracing-md:
+    source: overlays/skills/shared-references/review-tracing.md
+    base_source: skills/shared-references/review-tracing.md
+    destination: .agents/skills/shared-references/review-tracing.md
+    base_sha256: 4ac32ec75c8ed8e77a418c121b68b19e018992330ac0d626e43de3ed14937f38
+    result_sha256: 3323c973cb0db88dbb7b9d94c02f681396ca0f3e838f7a861379da51424a102d
+  claude-native-skills-shared-references-reviewer-independence-md:
+    source: overlays/skills/shared-references/reviewer-independence.md
+    base_source: skills/shared-references/reviewer-independence.md
+    destination: .agents/skills/shared-references/reviewer-independence.md
+    base_sha256: fbbfcb6e7ff53010b596e8e01ce456d1906734f5bd198745f76ccd62787af3e3
+    result_sha256: 78cd97d494d43bec2f47046192e7f75c6c4b224f521c2147545480cb2c1a1d0a
+  claude-native-skills-shared-references-reviewer-routing-md:
+    source: overlays/skills/shared-references/reviewer-routing.md
+    base_source: skills/shared-references/reviewer-routing.md
+    destination: .agents/skills/shared-references/reviewer-routing.md
+    base_sha256: 71fcb8b6c7fec01d06d359029571b46f5968aeacc89a696be1504bb38d6ce274
+    result_sha256: c97a3d9969d4c9df6b88d66290a019f41bae1ef8207ba90c3ed4f786ac0ac90e
+  claude-agent-managed-reviewer-routing-v1:
+    source: overlays/skills/shared-references/reviewer-routing-agent-managed.md
+    base_source: skills/shared-references/reviewer-routing.md
+    destination: .agents/skills/shared-references/reviewer-routing.md
+    base_sha256: 71fcb8b6c7fec01d06d359029571b46f5968aeacc89a696be1504bb38d6ce274
+    result_sha256: 6144447b69dc797274fda7a582118beabf4c8e35e39b0942be97652916dc75cc
+  claude-native-skills-shared-references-skill-governance-md:
+    source: overlays/skills/shared-references/skill-governance.md
+    base_source: skills/shared-references/skill-governance.md
+    destination: .agents/skills/shared-references/skill-governance.md
+    base_sha256: 270b4043772cda171a55f0cc36dfbd4d160ff2b309f6f882bb50a377764c369d
+    result_sha256: 2a6f2d1f6af09a044d3efab3700ca824fa20f4aa2cebf5d97d189544852668a4
+  claude-native-skills-training-check-SKILL-md:
+    source: overlays/skills/training-check/SKILL.md
+    base_source: skills/training-check/SKILL.md
+    destination: .agents/skills/training-check/SKILL.md
+    base_sha256: b912cc10a6227211bdce83c51ed0ba2f6143b108e6b733daaeca809f59588654
+    result_sha256: 0e03da7f6c1fc3dab7c70ee5e1855d1d56fdefdd8c6238e6fdbb82328fb42229
+  claude-native-tools-save-trace-sh:
+    source: overlays/tools/save_trace.sh
+    base_source: tools/save_trace.sh
+    destination: tools/save_trace.sh
+    base_sha256: 0bf7833edb08677434ed6a7dff286aaacda53db6c756e35eeb29c70f0b46d366
+    result_sha256: d0e3654b1fde8a3bbda1c133bcb06c62a4bb0236c7497a124d4ff780f0be79d8
+  aris-native-detector-negative-na-v1:
+    source: overlays/tools/verify_paper_audits.sh
+    base_source: tools/verify_paper_audits.sh
+    destination: tools/verify_paper_audits.sh
+    base_sha256: 7dd8c07a6e9458077a202c3075c4207985b2bba7a196b10687d286b9c9dd455d
+    result_sha256: 6f1889a651ca1ef3906dab01947950f9c3824e86f5a478ad85e0874805152461
